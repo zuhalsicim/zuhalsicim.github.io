@@ -289,7 +289,7 @@ export function Playground({ lang }: { readonly lang: Lang }) {
       <h2 id="playground-title">{copy.title}</h2>
       <p className="section-lede playground-lede">{copy.lede}</p>
 
-      <div className="badge-tray" aria-label={copy.badgesHeading}>
+      <div className="badge-tray" role="group" aria-label={copy.badgesHeading}>
         <div className="badge-tray-head">
           <span className="badge-tray-count">{badgeCountText}</span>
           <span className="badge-toast" role="status" aria-live="polite">
