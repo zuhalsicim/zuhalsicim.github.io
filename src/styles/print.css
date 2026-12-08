@@ -32,6 +32,13 @@
   #rule-30,
   .hero,
   .proof-nav,
+  .intro-actions,
+  .project-filters,
+  .projects-more,
+  .oss-more,
+  .more-repos-details,
+  .stack-box,
+  .background-cv,
   #summary,
   .footer-handles,
   .chart,
@@ -41,7 +48,6 @@
   .live,
   .proof,
   .card-links,
-  .status,
   .footer,
   #more,
   #demos,
@@ -125,6 +131,24 @@
     margin-top: 1.6mm;
   }
 
+  .section-surface {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .background-grid {
+    display: block;
+  }
+
+  .background-card {
+    padding: 0;
+    border: 0;
+    background: none;
+    margin-bottom: 1.2mm;
+  }
+
   section > h2 {
     font-size: 6.6pt;
     padding-bottom: 0.5mm;
@@ -156,13 +180,13 @@
     break-inside: avoid;
   }
 
-  .card h4 {
+  .card h3 {
     display: inline;
     font-size: inherit;
     font-weight: 600;
   }
 
-  .card h4::after {
+  .card h3::after {
     content: ": ";
   }
 

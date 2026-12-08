@@ -31,9 +31,9 @@ const root = document.getElementById("root");
 // #root holds only the <!--app--> placeholder: a node, but no element.
 if (root?.firstElementChild) {
   hydrateIslands();
+  enhanceProjectFilters();
   enhanceFigures();
   enhanceReveals();
-  enhanceProjectFilters();
   enhanceCopyEmail();
 } else if (import.meta.env.DEV) {
   // The dev server sends the empty template, so the whole page renders in the browser there.

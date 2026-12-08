@@ -95,7 +95,7 @@ test("figures count up as an overlay and finish, while their text stays exact", 
   page,
 }) => {
   await page.goto("/");
-  const figures = page.locator("a.fig");
+  const figures = page.locator("a.fig:visible");
   const before = await figures.allTextContents();
   await expect(page.locator("a.fig[data-shown]").first()).toBeAttached();
   const count = await figures.count();

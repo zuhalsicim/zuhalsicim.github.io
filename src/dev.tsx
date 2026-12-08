@@ -22,9 +22,9 @@ export function renderForDevelopment(): void {
     </StrictMode>,
   );
   requestAnimationFrame(() => {
+    enhanceProjectFilters();
     enhanceFigures();
     enhanceReveals();
-    enhanceProjectFilters();
     enhanceCopyEmail();
   });
 }

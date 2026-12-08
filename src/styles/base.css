@@ -14,9 +14,10 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: var(--step-0);
   line-height: 1.6;
+  font-feature-settings: "cv02", "cv03", "cv04";
   font-variant-numeric: lining-nums;
   text-rendering: optimizeLegibility;
 }
@@ -25,7 +26,8 @@ h1,
 h2,
 h3,
 h4 {
-  line-height: 1.15;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
   margin: 0;
   font-weight: 600;
   text-wrap: balance;

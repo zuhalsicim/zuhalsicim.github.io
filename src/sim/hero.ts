@@ -27,6 +27,12 @@ interface Renderer {
 
 export type SimulationState = "running" | "paused";
 
+export interface HeroController {
+  readonly stop: () => void;
+  readonly drop: (nx?: number, ny?: number) => void;
+  readonly setPaused: (paused: boolean) => void;
+}
+
 function hexToRgb(hex: string): Rgb {
   const value = Number.parseInt(hex.trim().replace("#", ""), 16);
   return [((value >> 16) & 255) / 255, ((value >> 8) & 255) / 255, (value & 255) / 255];
@@ -158,11 +164,11 @@ function canvas2d(canvas: HTMLCanvasElement, width: number, height: number): Ren
   };
 }
 
-/** Starts the wave field on `canvas`. Returns the function that stops it and frees its listeners. */
+/** Starts the wave field on `canvas`. Returns controls to disturb, pause, or stop it. */
 export function startHero(
   canvas: HTMLCanvasElement,
   onState: (state: SimulationState) => void,
-): () => void {
+): HeroController {
   const height = Math.max(8, Math.round((GRID_WIDTH * canvas.clientHeight) / canvas.clientWidth));
   const wave = new WaveField(GRID_WIDTH, height, HERO_WAVE);
   const fit = () => {
@@ -172,12 +178,24 @@ export function startHero(
   };
   fit();
   const renderer = webgl(canvas, GRID_WIDTH, height) ?? canvas2d(canvas, GRID_WIDTH, height);
-  if (!renderer) return () => undefined;
+  if (!renderer) {
+    return {
+      stop: () => undefined,
+      drop: () => undefined,
+      setPaused: () => undefined,
+    };
+  }
   let colours = readColours(canvas);
 
-  const randomDrop = () => {
-    const x = 1 + Math.random() * (GRID_WIDTH - 2);
-    const y = 1 + Math.random() * (height - 2);
+  const dropAt = (nx?: number, ny?: number) => {
+    const x =
+      nx === undefined
+        ? 1 + Math.random() * (GRID_WIDTH - 2)
+        : Math.max(1, Math.min(GRID_WIDTH - 2, nx * GRID_WIDTH));
+    const y =
+      ny === undefined
+        ? 1 + Math.random() * (height - 2)
+        : Math.max(1, Math.min(height - 2, ny * height));
     wave.disturb(x, y, DROP.amplitude, DROP.radius);
   };
   const toGrid = (event: PointerEvent) => {
@@ -193,7 +211,7 @@ export function startHero(
   let lastTrail = 0;
   const tick = (now: number) => {
     if (now - lastDrop > DROP_EVERY_MS) {
-      randomDrop();
+      dropAt();
       lastDrop = now;
     }
     for (let n = 0; n < STEPS_PER_FRAME; n++) wave.step();
@@ -202,9 +220,10 @@ export function startHero(
   };
 
   let onScreen = false;
+  let userPaused = false;
   let running = false;
   const update = () => {
-    const next = onScreen && document.visibilityState === "visible";
+    const next = onScreen && !userPaused && document.visibilityState === "visible";
     if (next === running) return;
     running = next;
     if (running) frame = requestAnimationFrame(tick);
@@ -213,7 +232,7 @@ export function startHero(
   };
 
   const onMove = (event: PointerEvent) => {
-    if (event.timeStamp - lastTrail < TRAIL.everyMs) return;
+    if (userPaused || event.timeStamp - lastTrail < TRAIL.everyMs) return;
     lastTrail = event.timeStamp;
     const [x, y] = toGrid(event);
     wave.disturb(x, y, TRAIL.amplitude, TRAIL.radius);
@@ -221,12 +240,16 @@ export function startHero(
   const onDown = (event: PointerEvent) => {
     const [x, y] = toGrid(event);
     wave.disturb(x, y, DROP.amplitude, DROP.radius);
+    if (userPaused) {
+      userPaused = false;
+      update();
+    }
   };
   const recolour = () => {
     colours = readColours(canvas);
   };
 
-  randomDrop();
+  dropAt();
   const resize = new ResizeObserver(fit);
   resize.observe(canvas);
   const theme = new MutationObserver(recolour);
@@ -241,14 +264,28 @@ export function startHero(
     update();
   });
 
-  return () => {
-    cancelAnimationFrame(frame);
-    stopObserving();
-    resize.disconnect();
-    theme.disconnect();
-    scheme.removeEventListener("change", recolour);
-    canvas.removeEventListener("pointermove", onMove);
-    canvas.removeEventListener("pointerdown", onDown);
-    document.removeEventListener("visibilitychange", update);
+  return {
+    stop: () => {
+      cancelAnimationFrame(frame);
+      stopObserving();
+      resize.disconnect();
+      theme.disconnect();
+      scheme.removeEventListener("change", recolour);
+      canvas.removeEventListener("pointermove", onMove);
+      canvas.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("visibilitychange", update);
+    },
+    drop: (nx?: number, ny?: number) => {
+      dropAt(nx, ny);
+      if (userPaused) {
+        userPaused = false;
+        update();
+      }
+      if (!running) renderer.draw(wave.values, colours);
+    },
+    setPaused: (paused: boolean) => {
+      userPaused = paused;
+      update();
+    },
   };
 }

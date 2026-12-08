@@ -10,9 +10,6 @@ const CommandPalette = lazy(async () => {
   return { default: component };
 });
 
-/** How long a confirmation such as "copied" stays on screen. */
-const STATUS_MS = 2400;
-
 function isApple(): boolean {
   return /Mac|iPhone|iPad/.test(navigator.userAgent);
 }
@@ -24,7 +21,6 @@ function isApple(): boolean {
 export function PaletteLauncher({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
   const [open, setOpen] = useState(false);
-  const [status, setStatus] = useState("");
   // The platform never changes. The store form renders "Ctrl" while hydrating, as the prerendered
   // HTML does, and the real key right after, without a hydration mismatch.
   const apple = useSyncExternalStore(
@@ -46,16 +42,6 @@ export function PaletteLauncher({ lang }: { lang: Lang }) {
     };
   }, []);
 
-  useEffect(() => {
-    if (!status) return;
-    const timer = window.setTimeout(() => {
-      setStatus("");
-    }, STATUS_MS);
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, [status]);
-
   return (
     <>
       <button
@@ -69,9 +55,6 @@ export function PaletteLauncher({ lang }: { lang: Lang }) {
       >
         {t.palette} <kbd>{apple ? "⌘ K" : "Ctrl K"}</kbd>
       </button>
-      <p className="status" role="status">
-        {status}
-      </p>
       {open && (
         <Suspense fallback={null}>
           <CommandPalette
@@ -79,7 +62,6 @@ export function PaletteLauncher({ lang }: { lang: Lang }) {
             onClose={() => {
               setOpen(false);
             }}
-            onStatus={setStatus}
           />
         </Suspense>
       )}

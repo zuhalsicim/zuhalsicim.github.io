@@ -13,15 +13,15 @@ const SERVER = "dist-ssr";
 
 /** Fonts used above the fold. Preloading them lets the text render in its final face at once. */
 const PRELOADED_FONTS = [
-  /^source-serif-4-latin-400-normal-.*\.woff2$/,
-  /^source-serif-4-latin-600-normal-.*\.woff2$/,
+  /^inter-latin-400-normal-.*\.woff2$/,
+  /^inter-latin-600-normal-.*\.woff2$/,
   /^ibm-plex-mono-latin-400-normal-.*\.woff2$/,
 ];
 
 /** Extra latin-ext subsets preloaded only on Turkish pages (EN/DE pages never download them). */
 const PRELOADED_FONTS_TR = [
-  /^source-serif-4-latin-ext-400-normal-.*\.woff2$/,
-  /^source-serif-4-latin-ext-600-normal-.*\.woff2$/,
+  /^inter-latin-ext-400-normal-.*\.woff2$/,
+  /^inter-latin-ext-600-normal-.*\.woff2$/,
   /^ibm-plex-mono-latin-ext-400-normal-.*\.woff2$/,
 ];
 

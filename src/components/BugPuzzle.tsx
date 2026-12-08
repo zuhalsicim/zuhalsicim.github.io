@@ -192,7 +192,7 @@ export function BugPuzzle({ lang = "en" }: { lang?: Lang }) {
         const solved = chosenLine?.bug === true;
         return (
           <div key={puzzle.id} className="bug-puzzle-card">
-            <h3 className="bug-puzzle-title">{puzzle.title[lang]}</h3>
+            <p className="bug-puzzle-title">{puzzle.title[lang]}</p>
             <p className="bug-puzzle-prompt">{puzzle.prompt[lang]}</p>
             <ol className="bug-puzzle-code">
               {puzzle.lines.map((line, index) => {

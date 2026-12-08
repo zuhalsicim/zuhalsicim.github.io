@@ -3,7 +3,7 @@
 
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { CommandPalette } from "./CommandPalette.tsx";
 
 beforeAll(() => {
@@ -17,16 +17,22 @@ beforeAll(() => {
   };
 });
 
-afterEach(() => {
-  delete document.documentElement.dataset.theme;
-});
-
-function open(onStatus = vi.fn<(status: string) => void>(), onClose = vi.fn<() => void>()) {
-  render(<CommandPalette lang="en" onClose={onClose} onStatus={onStatus} />);
-  return { input: screen.getByRole("combobox"), onStatus, onClose };
+function open(onClose = vi.fn<() => void>()) {
+  render(<CommandPalette lang="en" onClose={onClose} />);
+  return { input: screen.getByRole("combobox"), onClose };
 }
 
 describe("CommandPalette", () => {
+  it("lists only Sections and Projects, without Actions or Profiles", () => {
+    open();
+    const groups = new Set(
+      screen
+        .getAllByRole("option")
+        .map((option) => option.querySelector(".palette-group")?.textContent),
+    );
+    expect([...groups]).toEqual(["Sections", "Projects"]);
+  });
+
   it("filters by every word typed", async () => {
     const user = userEvent.setup();
     const { input } = open();
@@ -36,27 +42,13 @@ describe("CommandPalette", () => {
     ]);
   });
 
-  it("moves the selection with the arrow keys and runs it with Enter", async () => {
+  it("moves the selection with the arrow keys", async () => {
     const user = userEvent.setup();
-    const { input, onClose } = open();
-    await user.type(input, "theme");
-    expect(input.getAttribute("aria-activedescendant")).toMatch(/theme-system$/);
+    const { input } = open();
+    await user.type(input, "section");
+    expect(input.getAttribute("aria-activedescendant")).toMatch(/section-work$/);
     await user.keyboard("{ArrowDown}{ArrowDown}");
-    expect(input.getAttribute("aria-activedescendant")).toMatch(/theme-dark$/);
-    await user.keyboard("{Enter}");
-    expect(document.documentElement.dataset.theme).toBe("dark");
-    expect(onClose).toHaveBeenCalledOnce();
-  });
-
-  it("copies the e-mail address and says so", async () => {
-    const user = userEvent.setup();
-    const writeText = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue();
-    const { input, onStatus } = open();
-    await user.type(input, "copy{Enter}");
-    expect(writeText).toHaveBeenCalledWith("sicimzuhal@gmail.com");
-    await vi.waitFor(() => {
-      expect(onStatus).toHaveBeenCalledWith("E-mail address copied");
-    });
+    expect(input.getAttribute("aria-activedescendant")).toMatch(/section-demos$/);
   });
 
   it("says when nothing matches", async () => {

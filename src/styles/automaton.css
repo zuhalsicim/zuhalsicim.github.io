@@ -111,20 +111,29 @@ html[data-automaton="grown"] .automaton[data-band="idle"] .automaton-poster,
 }
 
 .automaton[data-band="done"] .automaton-stage {
-  cursor: crosshair;
+  cursor: pointer;
 }
 
 .automaton-caption {
   position: absolute;
   left: var(--gutter);
   bottom: 0.7rem;
+  padding: 0.22rem 0.7rem;
+  border: 1px solid rgb(227 232 255 / 24%);
+  border-radius: 999px;
+  background: rgb(7 15 54 / 78%);
   font-family: var(--mono);
   font-size: 0.75rem;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
 }
 
 .automaton-caption a {
   color: var(--band-ink);
+  text-decoration: none;
+}
+
+.automaton-caption a:hover {
+  text-decoration: underline;
 }
 
 .automaton-caption a:focus-visible {
@@ -136,7 +145,7 @@ html[data-automaton="grown"] .automaton[data-band="idle"] .automaton-poster,
   display: none;
 }
 
-@container (min-width: 60rem) {
+@container (min-width: 34rem) {
   .automaton-more {
     display: inline;
   }
@@ -154,7 +163,7 @@ html[data-automaton="grown"] .automaton[data-band="idle"] .automaton-poster,
   text-align: left;
   padding-top: 0.5rem;
   color: var(--ink-2);
-  font-family: var(--serif);
+  font-family: var(--sans);
 }
 
 .rule-table th {

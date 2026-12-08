@@ -12,13 +12,15 @@ describe("enhanceProjectFilters", () => {
     document.body.innerHTML = "";
   });
 
-  it("filters cards by topic and restores all cards on All", () => {
+  it("shows 6 flagship projects initially, expands all 13 on demand, and filters by topic", () => {
     document.body.innerHTML = renderToStaticMarkup(<Home lang="en" />);
     enhanceProjectFilters();
 
     const cards = [...document.querySelectorAll<HTMLElement>("#projects .card[data-topic]")];
     expect(cards).toHaveLength(13);
+    expect(cards.filter((card) => !card.hidden)).toHaveLength(6);
 
+    const showAllBtn = document.querySelector<HTMLButtonElement>("button[data-show-all-projects]");
     const scienceBtn = document.querySelector<HTMLButtonElement>('button[data-filter="science"]');
     const formalBtn = document.querySelector<HTMLButtonElement>(
       'button[data-filter="formal-data"]',
@@ -26,6 +28,9 @@ describe("enhanceProjectFilters", () => {
     const systemsBtn = document.querySelector<HTMLButtonElement>('button[data-filter="systems"]');
     const allBtn = document.querySelector<HTMLButtonElement>('button[data-filter="all"]');
 
+    expect(showAllBtn).not.toBeNull();
+    expect(showAllBtn?.hidden).toBe(false);
+    expect(showAllBtn?.getAttribute("aria-expanded")).toBe("false");
     expect(scienceBtn).not.toBeNull();
     expect(formalBtn).not.toBeNull();
     expect(systemsBtn).not.toBeNull();
@@ -35,6 +40,7 @@ describe("enhanceProjectFilters", () => {
     expect(scienceBtn?.getAttribute("aria-pressed")).toBe("true");
     expect(allBtn?.getAttribute("aria-pressed")).toBe("false");
     expect(cards.filter((card) => !card.hidden)).toHaveLength(5);
+    expect(showAllBtn?.hidden).toBe(true);
 
     formalBtn?.click();
     expect(formalBtn?.getAttribute("aria-pressed")).toBe("true");
@@ -46,6 +52,15 @@ describe("enhanceProjectFilters", () => {
 
     allBtn?.click();
     expect(allBtn?.getAttribute("aria-pressed")).toBe("true");
+    expect(cards.filter((card) => !card.hidden)).toHaveLength(6);
+    expect(showAllBtn?.hidden).toBe(false);
+
+    showAllBtn?.click();
+    expect(showAllBtn?.getAttribute("aria-expanded")).toBe("true");
     expect(cards.filter((card) => !card.hidden)).toHaveLength(13);
+
+    showAllBtn?.click();
+    expect(showAllBtn?.getAttribute("aria-expanded")).toBe("false");
+    expect(cards.filter((card) => !card.hidden)).toHaveLength(6);
   });
 });

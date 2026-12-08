@@ -5,7 +5,15 @@ import { EXECUTIVE_BRIEF, PROOF_STRIP, cvFor } from "../data/profile.ts";
 import type { Lang } from "../data/types.ts";
 import { STRINGS } from "../i18n.ts";
 
-export function ProofStrip({ lang, baseHref = "" }: { lang: Lang; baseHref?: string }) {
+export function ProofStrip({
+  lang,
+  baseHref = "",
+  showCv = true,
+}: {
+  lang: Lang;
+  baseHref?: string;
+  showCv?: boolean;
+}) {
   const t = STRINGS[lang];
   return (
     <nav className="proof-nav" aria-label={t.proofStripLabel}>
@@ -22,11 +30,13 @@ export function ProofStrip({ lang, baseHref = "" }: { lang: Lang; baseHref?: str
             {t.demosShort}
           </a>
         </li>
-        <li>
-          <a className="pill pill-accent" href={cvFor(lang)}>
-            {t.cvPdf}
-          </a>
-        </li>
+        {showCv && (
+          <li>
+            <a className="pill pill-accent" href={cvFor(lang)}>
+              {t.cvPdf}
+            </a>
+          </li>
+        )}
       </ul>
     </nav>
   );

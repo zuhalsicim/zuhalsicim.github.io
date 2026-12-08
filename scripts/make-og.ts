@@ -11,8 +11,8 @@ async function dataUri(path: string, mime: string): Promise<string> {
   return `data:${mime};base64,${bytes.toString("base64")}`;
 }
 
-const serif400 = await dataUri("src/fonts/source-serif-4-latin-400-normal.woff2", "font/woff2");
-const serif600 = await dataUri("src/fonts/source-serif-4-latin-600-normal.woff2", "font/woff2");
+const sans400 = await dataUri("src/fonts/inter-latin-400-normal.woff2", "font/woff2");
+const sans600 = await dataUri("src/fonts/inter-latin-600-normal.woff2", "font/woff2");
 const mono400 = await dataUri("src/fonts/ibm-plex-mono-latin-400-normal.woff2", "font/woff2");
 const portrait = await dataUri("public/portrait.jpg", "image/jpeg");
 
@@ -22,14 +22,14 @@ const html = `<!doctype html>
     <meta charset="utf-8" />
     <style>
       @font-face {
-        font-family: "Source Serif 4";
+        font-family: "Inter";
         font-weight: 400;
-        src: url("${serif400}") format("woff2");
+        src: url("${sans400}") format("woff2");
       }
       @font-face {
-        font-family: "Source Serif 4";
+        font-family: "Inter";
         font-weight: 600;
-        src: url("${serif600}") format("woff2");
+        src: url("${sans600}") format("woff2");
       }
       @font-face {
         font-family: "IBM Plex Mono";
@@ -46,7 +46,7 @@ const html = `<!doctype html>
         height: 630px;
         background: #f7f6f2;
         color: #16181b;
-        font-family: "Source Serif 4", Georgia, serif;
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
         display: flex;
         flex-direction: column;
         justify-content: space-between;

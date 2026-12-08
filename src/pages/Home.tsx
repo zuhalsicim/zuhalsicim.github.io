@@ -7,9 +7,9 @@ import { Island } from "../components/Island.tsx";
 import { Portrait } from "../components/Portrait.tsx";
 import { ProfileItems, PublishedItems } from "../components/ProfileLinks.tsx";
 import { ProjectVisual } from "../components/ProjectVisual.tsx";
-import { ExecutiveBrief, ProofStrip } from "../components/ProofAndBrief.tsx";
+import { ProofStrip } from "../components/ProofAndBrief.tsx";
 import { RuleSection } from "../components/RuleSection.tsx";
-import { PR_STATES_CHECKED, PULL_REQUESTS } from "../data/open-source.ts";
+import { PR_STATES_CHECKED, PULL_REQUESTS, type PullRequest } from "../data/open-source.ts";
 import { ARTICLES, DEMOS } from "../data/pending.ts";
 import {
   EDUCATION,
@@ -18,35 +18,67 @@ import {
   PERSON,
   PLACE,
   ROLE,
+  STACK_SUMMARY,
   WORK,
   WORK_INTRO,
   WORK_NOTE,
   cvFor,
 } from "../data/profile.ts";
 import { PROJECT_TOPICS, projectList } from "../data/projects.ts";
-import type { Lang, Project, ProjectTopic } from "../data/types.ts";
+import type { Lang, Project, ProjectSlug, ProjectTopic } from "../data/types.ts";
 import { STRINGS, formatDate } from "../i18n.ts";
 
-function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
+const FLAGSHIP_SLUGS: readonly ProjectSlug[] = [
+  "tunnel-taught",
+  "mixed-precision-stencils",
+  "cooling-surrogate",
+  "tenant-guard",
+  "release-gate",
+  "table-aware-chunking",
+];
+
+const FLAGSHIP_SET = new Set<ProjectSlug>(FLAGSHIP_SLUGS);
+
+const ORDERED_PROJECTS: readonly Project[] = [
+  ...FLAGSHIP_SLUGS.map((slug) => projectList.find((project) => project.slug === slug)).filter(
+    (project): project is Project => project !== undefined,
+  ),
+  ...projectList.filter((project) => !FLAGSHIP_SET.has(project.slug)),
+];
+
+const FEATURED_REPO_COUNT = 3;
+
+function ProjectCard({
+  project,
+  lang,
+  flagship,
+}: {
+  project: Project;
+  lang: Lang;
+  flagship: boolean;
+}) {
   const t = STRINGS[lang];
   const projectHref =
     lang === "en" ? `/projects/${project.slug}/` : `/${lang}/projects/${project.slug}/`;
-  const projectHrefLang = lang;
   return (
-    <li className="card reveal" data-topic={PROJECT_TOPICS[project.slug]}>
+    <li
+      className="card reveal"
+      data-topic={PROJECT_TOPICS[project.slug]}
+      data-flagship={flagship ? "true" : undefined}
+    >
       <a className="card-visual" href={projectHref} aria-hidden="true" tabIndex={-1}>
         <ProjectVisual slug={project.slug} badge={project.badge[lang]} />
       </a>
       <div className="card-body">
         <p className="card-slug">{project.slug}</p>
-        <h4>
+        <h3>
           <a href={projectHref}>{project.hook[lang]}</a>
-        </h4>
+        </h3>
         <p className="card-summary">
           <ClaimText claim={project.summary[lang]} sources={project.sources} />
         </p>
         <p className="card-links">
-          <a href={projectHref} hrefLang={projectHrefLang}>
+          <a href={projectHref} hrefLang={lang}>
             {t.readProject}
           </a>
           {project.liveUrl && (
@@ -59,11 +91,57 @@ function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
   );
 }
 
+function PrTable({
+  rows,
+  lang,
+  reveal = false,
+}: {
+  rows: readonly PullRequest[];
+  lang: Lang;
+  reveal?: boolean;
+}) {
+  const t = STRINGS[lang];
+  return (
+    <table className="oss">
+      <thead>
+        <tr>
+          <th scope="col">{t.pullRequest}</th>
+          <th scope="col">{t.whatItDoes}</th>
+          <th scope="col">{t.state}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((pr) => (
+          <tr key={pr.url} className={reveal ? "reveal" : undefined}>
+            <td>
+              <a href={pr.url}>
+                {pr.repo} #{pr.number}
+              </a>
+            </td>
+            <td>{pr.what[lang]}</td>
+            <td>
+              <span className={`state state-${pr.state}`}>
+                {pr.state === "merged" ? t.merged : t.open}
+              </span>
+              {pr.merged && <span className="state-date">{formatDate(pr.merged, lang)}</span>}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 export function Home({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
   const liveDemos = DEMOS.filter((demo) => demo.live);
   const projectPrefix = lang === "en" ? "/projects" : `/${lang}/projects`;
   const neeLabel = lang === "de" ? "geb." : lang === "tr" ? "doğ." : "née";
+  const mergedPrs = PULL_REQUESTS.filter((pr) => pr.state === "merged");
+  const openPrs = PULL_REQUESTS.filter((pr) => pr.state === "open");
+  const featuredRepos = MORE_REPOS.slice(0, FEATURED_REPO_COUNT);
+  const secondaryRepos = MORE_REPOS.slice(FEATURED_REPO_COUNT);
+
   const filterTopics: readonly {
     readonly key: "all" | ProjectTopic;
     readonly label: string;
@@ -86,6 +164,7 @@ export function Home({ lang }: { lang: Lang }) {
       count: projectList.filter((project) => PROJECT_TOPICS[project.slug] === "systems").length,
     },
   ];
+
   return (
     <Layout lang={lang} languages={{ en: "/", de: "/de/", tr: "/tr/" }}>
       <Island name="automaton" lang={lang} />
@@ -104,32 +183,117 @@ export function Home({ lang }: { lang: Lang }) {
           </div>
           <Portrait lang={lang} />
         </div>
-        <ProofStrip lang={lang} />
+
         <p className="lede">{INTRO[lang]}</p>
+
+        <div className="intro-actions">
+          <a className="btn-primary" href={cvFor(lang)}>
+            {t.downloadCv}
+          </a>
+          <button
+            type="button"
+            className="btn-secondary copy-email needs-js"
+            data-copy-email={PERSON.email}
+            data-label={t.copyEmailShort}
+            data-copied={t.copiedShort}
+            title={t.copyEmail}
+          >
+            {t.copyEmailShort}
+          </button>
+          <a className="intro-email" href={`mailto:${PERSON.email}`}>
+            {PERSON.email}
+          </a>
+        </div>
+
+        <ProofStrip lang={lang} showCv={false} />
+
         <ul className="contact">
-          <li className="contact-email">
-            <a href={`mailto:${PERSON.email}`}>{PERSON.email}</a>
-            <button
-              type="button"
-              className="copy-email needs-js"
-              data-copy-email={PERSON.email}
-              data-label={t.copyEmailShort}
-              data-copied={t.copiedShort}
-              title={t.copyEmail}
-            >
-              {t.copyEmailShort}
-            </button>
-          </li>
           <ProfileItems />
-          <li>
-            <a href={cvFor(lang)}>{t.cvPdf}</a>
-          </li>
         </ul>
       </section>
 
       <Island name="hero" lang={lang} />
 
-      <ExecutiveBrief lang={lang} />
+      <section id="background" className="section-surface" aria-labelledby="background-title">
+        <h2 id="background-title">{t.backgroundSection}</h2>
+        <div className="background-grid">
+          <div id="work" className="background-card">
+            <h3 id="work-title">{t.work}</h3>
+            <p className="background-intro">{WORK_INTRO[lang]}</p>
+            <ul className="plain">
+              {WORK.map((item) => (
+                <li key={item.en}>{item[lang]}</li>
+              ))}
+            </ul>
+            <p className="note">{WORK_NOTE[lang]}</p>
+          </div>
+
+          <div id="education" className="background-card">
+            <h3 id="education-title">{t.education}</h3>
+            <ul className="plain">
+              {EDUCATION.map((item) => (
+                <li key={item.en}>{item[lang]}</li>
+              ))}
+            </ul>
+            <div className="stack-box">
+              <h4>{t.stackHeading}</h4>
+              <p>{STACK_SUMMARY[lang]}</p>
+            </div>
+            <p className="background-cv">
+              <a className="btn-secondary" href={cvFor(lang)}>
+                {t.downloadCv}
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="demos" className="section-surface" aria-labelledby="demos-title">
+        <h2 id="demos-title">{t.demosSection}</h2>
+
+        {liveDemos.length > 0 && (
+          <div className="demos-block">
+            <h3>{t.demosHeading}</h3>
+            <ul className="demo-grid">
+              {liveDemos.map((demo) => {
+                const shortName = demo.space.split("/")[1] ?? demo.space;
+                return (
+                  <li key={demo.space} className="demo-card reveal">
+                    <p className="demo-kicker">{demo.space}</p>
+                    <p className="demo-title">{shortName}</p>
+                    <p className="demo-desc">{demo.what[lang]}</p>
+                    <div className="demo-actions">
+                      <a className="btn-demo" href={`https://huggingface.co/spaces/${demo.space}`}>
+                        {t.tryDemo} <span aria-hidden="true">→</span>
+                      </a>
+                      {demo.project ? (
+                        <a className="demo-secondary" href={`${projectPrefix}/${demo.project}/`}>
+                          {t.projectPage}
+                        </a>
+                      ) : demo.repo ? (
+                        <a
+                          className="demo-secondary"
+                          href={`https://github.com/zuhalsicim/${demo.repo}`}
+                        >
+                          {t.code}
+                        </a>
+                      ) : null}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+
+        <div id="bug-puzzle" className="puzzle-block">
+          <div className="puzzle-header">
+            <h3>{t.bugPuzzleTitle}</h3>
+            <span className="interactive-badge needs-js">{t.bugPuzzleBadge}</span>
+          </div>
+          <Island name="bugPuzzle" lang={lang} />
+        </div>
+      </section>
 
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">{t.projects}</h2>
@@ -151,38 +315,48 @@ export function Home({ lang }: { lang: Lang }) {
             </button>
           ))}
         </div>
-        {(["science", "llm"] as const).map((area) => (
-          <div key={area} className="area">
-            <h3>{area === "llm" ? t.areaLlm : t.areaScience}</h3>
-            <ul className="cards">
-              {projectList
-                .filter((project) => project.area === area)
-                .map((project) => (
-                  <ProjectCard key={project.slug} project={project} lang={lang} />
-                ))}
-            </ul>
-          </div>
-        ))}
+        <ul className="cards">
+          {ORDERED_PROJECTS.map((project) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              lang={lang}
+              flagship={FLAGSHIP_SET.has(project.slug)}
+            />
+          ))}
+        </ul>
+        <div className="projects-more needs-js">
+          <button
+            type="button"
+            className="btn-secondary show-all-projects"
+            data-show-all-projects=""
+            data-expand-label={t.showAllProjects}
+            data-collapse-label={t.showFeaturedProjects}
+            aria-expanded="false"
+          >
+            {t.showAllProjects}
+          </button>
+        </div>
       </section>
 
-      {liveDemos.length > 0 && (
-        <section id="demos" aria-labelledby="demos-title">
-          <h2 id="demos-title">{t.demos}</h2>
-          <ul className="plain">
-            {liveDemos.map((demo) => (
-              <li key={demo.space}>
-                <a href={`https://huggingface.co/spaces/${demo.space}`}>{demo.space}</a>:{" "}
-                {demo.what[lang]}{" "}
-                {demo.project ? (
-                  <a href={`${projectPrefix}/${demo.project}/`}>{t.projectPage}</a>
-                ) : demo.repo ? (
-                  <a href={`https://github.com/zuhalsicim/${demo.repo}`}>{t.code}</a>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <section id="open-source" aria-labelledby="oss-title">
+        <h2 id="oss-title">{t.openSource}</h2>
+        <p className="section-lede">
+          {t.checkedOn} {formatDate(PR_STATES_CHECKED, lang)}.
+        </p>
+        <ul className="contact oss-published">
+          <PublishedItems />
+        </ul>
+        <PrTable rows={mergedPrs} lang={lang} reveal />
+        {openPrs.length > 0 && (
+          <details className="oss-more">
+            <summary>{t.showOpenPrs.replace("{count}", String(openPrs.length))}</summary>
+            <div className="oss-more-body">
+              <PrTable rows={openPrs} lang={lang} />
+            </div>
+          </details>
+        )}
+      </section>
 
       {ARTICLES.length > 0 && (
         <section id="article" aria-labelledby="article-title">
@@ -214,78 +388,29 @@ export function Home({ lang }: { lang: Lang }) {
         </section>
       )}
 
-      <section id="open-source" aria-labelledby="oss-title">
-        <h2 id="oss-title">{t.openSource}</h2>
-        <p className="section-lede">
-          {t.checkedOn} {formatDate(PR_STATES_CHECKED, lang)}.
-        </p>
-        <ul className="contact">
-          <PublishedItems />
-        </ul>
-        <table className="oss">
-          <thead>
-            <tr>
-              <th scope="col">{t.pullRequest}</th>
-              <th scope="col">{t.whatItDoes}</th>
-              <th scope="col">{t.state}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {PULL_REQUESTS.map((pr) => (
-              <tr key={pr.url} className="reveal">
-                <td>
-                  <a href={pr.url}>
-                    {pr.repo} #{pr.number}
-                  </a>
-                </td>
-                <td>{pr.what[lang]}</td>
-                <td>
-                  <span className={`state state-${pr.state}`}>
-                    {pr.state === "merged" ? t.merged : t.open}
-                  </span>
-                  {pr.merged && <span className="state-date">{formatDate(pr.merged, lang)}</span>}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
-
-      <section id="work" aria-labelledby="work-title">
-        <h2 id="work-title">{t.work}</h2>
-        <p>{WORK_INTRO[lang]}</p>
-        <ul className="plain">
-          {WORK.map((item) => (
-            <li key={item.en}>{item[lang]}</li>
-          ))}
-        </ul>
-        <p className="note">{WORK_NOTE[lang]}</p>
-      </section>
-
       <section id="more" aria-labelledby="more-title">
         <h2 id="more-title">{t.moreRepos}</h2>
         <ul className="plain">
-          {MORE_REPOS.map((repo) => (
+          {featuredRepos.map((repo) => (
             <li key={repo.name}>
               <a href={`https://github.com/zuhalsicim/${repo.name}`}>{repo.name}</a>:{" "}
               {repo.what[lang]}
             </li>
           ))}
         </ul>
-      </section>
-
-      <section id="education" aria-labelledby="education-title">
-        <h2 id="education-title">{t.education}</h2>
-        <ul className="plain">
-          {EDUCATION.map((item) => (
-            <li key={item.en}>{item[lang]}</li>
-          ))}
-        </ul>
-        <p>
-          <a className="cv" href={cvFor(lang)}>
-            {t.cvPdf}
-          </a>
-        </p>
+        {secondaryRepos.length > 0 && (
+          <details className="more-repos-details">
+            <summary>{t.showMoreRepos.replace("{count}", String(secondaryRepos.length))}</summary>
+            <ul className="plain more-repos-list">
+              {secondaryRepos.map((repo) => (
+                <li key={repo.name}>
+                  <a href={`https://github.com/zuhalsicim/${repo.name}`}>{repo.name}</a>:{" "}
+                  {repo.what[lang]}
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
       </section>
 
       <RuleSection lang={lang} />

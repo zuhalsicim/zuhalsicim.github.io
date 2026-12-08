@@ -20,25 +20,26 @@ function itemsFor(lang: Lang): readonly NavItem[] {
   const hasLiveDemos = DEMOS.some((demo) => demo.live);
   const items: NavItem[] = [
     { id: "home", label: t.home, href: home },
-    { id: "summary", label: t.summary, href: `${home}#summary`, sectionId: "summary" },
-    { id: "projects", label: t.projects, href: `${home}#projects`, sectionId: "projects" },
+    { id: "work", label: t.work, href: `${home}#work`, sectionId: "work" },
+    { id: "education", label: t.educationNav, href: `${home}#education`, sectionId: "education" },
   ];
   if (hasLiveDemos) {
     items.push({ id: "demos", label: t.demosNav, href: `${home}#demos`, sectionId: "demos" });
   }
-  if (ARTICLES.length > 0) {
-    items.push({ id: "article", label: t.article, href: `${home}#article`, sectionId: "article" });
-  }
   items.push(
+    { id: "projects", label: t.projects, href: `${home}#projects`, sectionId: "projects" },
     {
       id: "open-source",
       label: t.openSourceNav,
       href: `${home}#open-source`,
       sectionId: "open-source",
     },
-    { id: "work", label: t.work, href: `${home}#work`, sectionId: "work" },
+  );
+  if (ARTICLES.length > 0) {
+    items.push({ id: "article", label: t.article, href: `${home}#article`, sectionId: "article" });
+  }
+  items.push(
     { id: "more", label: t.moreRepos, href: `${home}#more`, sectionId: "more" },
-    { id: "education", label: t.educationNav, href: `${home}#education`, sectionId: "education" },
     { id: "rule-30", label: t.rule30Nav, href: `${home}#rule-30`, sectionId: "rule-30" },
     { id: "cv", label: t.cvPdf, href: cvFor(lang) },
   );

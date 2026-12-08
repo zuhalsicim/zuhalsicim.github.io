@@ -148,7 +148,7 @@ test("the band pauses off screen and finishes when it is back", async ({ page })
   test.skip(!(await canAnimate(page)), "this browser cannot animate elements");
   const band = page.locator(".automaton");
   await expect(band).toHaveAttribute("data-band", "running");
-  await page.locator("#education").scrollIntoViewIfNeeded();
+  await page.locator("#rule-30").scrollIntoViewIfNeeded();
   await expect(band).toHaveAttribute("data-band", "paused");
   await page.locator("#name").scrollIntoViewIfNeeded();
   await expect(band).toHaveAttribute("data-band", "done", { timeout: GROWN_WITHIN });

@@ -21,7 +21,7 @@ test("the first Tab reaches the skip link, which moves focus to the content", as
 test("Ctrl+K opens the palette; typing and Enter go to a project", async ({ page }) => {
   await page.goto("/");
   const dialog = page.getByRole("dialog", {
-    name: "Jump to a section, project, profile or action",
+    name: "Jump to a section or project",
   });
   // The shortcut works once its island has hydrated, a moment after the load event.
   await expect(async () => {

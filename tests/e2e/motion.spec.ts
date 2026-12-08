@@ -20,7 +20,7 @@ test("the hero waits for the visitor, runs, and pauses off screen", async ({ pag
   await expect(hero).toHaveAttribute("data-sim", "poster");
   await page.keyboard.press("Shift");
   await expect(hero).toHaveAttribute("data-sim", "running");
-  await page.locator("#education").scrollIntoViewIfNeeded();
+  await page.locator("#rule-30").scrollIntoViewIfNeeded();
   await expect(hero).toHaveAttribute("data-sim", "paused");
   await page.locator("#name").scrollIntoViewIfNeeded();
   await expect(hero).toHaveAttribute("data-sim", "running");

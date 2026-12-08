@@ -110,7 +110,7 @@ function ValueRows({ spec, lang, sources }: { spec: ValueChart; lang: Lang; sour
             <circle className="dot" cx={x(datum.value)} cy={MARK_Y} r="5" />
           </>
         )}
-        <text className="mark-value" x={valueAt} y={MARK_Y + 4}>
+        <text className="mark-value" x={valueAt} y={MARK_Y} dominantBaseline="central">
           {label}
         </text>
       </Mark>
@@ -172,12 +172,18 @@ function DivergingRows({
           <text
             className="mark-value"
             x={centre - length(pair.left) - VALUE_GAP}
-            y={MARK_Y + 4}
+            y={MARK_Y}
+            dominantBaseline="central"
             textAnchor="end"
           >
             {pair.left}
           </text>
-          <text className="mark-value" x={centre + length(pair.right) + VALUE_GAP} y={MARK_Y + 4}>
+          <text
+            className="mark-value"
+            x={centre + length(pair.right) + VALUE_GAP}
+            y={MARK_Y}
+            dominantBaseline="central"
+          >
             {pair.right}
           </text>
         </Mark>

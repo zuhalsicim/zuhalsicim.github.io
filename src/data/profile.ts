@@ -300,6 +300,12 @@ export interface BriefCard {
   readonly linkLabel: Localized<string>;
 }
 
+export const STACK_SUMMARY: Localized<string> = {
+  en: "Python, async FastAPI, PostgreSQL (row-level security), Kubernetes (OpenShift), PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, TypeScript, WebGPU, and CUDA.",
+  de: "Python, async FastAPI, PostgreSQL (Row-Level Security), Kubernetes (OpenShift), PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, TypeScript, WebGPU und CUDA.",
+  tr: "Python, async FastAPI, PostgreSQL (row-level security), Kubernetes (OpenShift), PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, TypeScript, WebGPU ve CUDA.",
+};
+
 export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
   {
     id: "stack",
@@ -308,11 +314,7 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       de: "Wissenschaftlicher & Produktiv-Stack",
       tr: "Bilimsel & production teknoloji yığını",
     },
-    body: {
-      en: "Python, async FastAPI, PostgreSQL (row-level security), Kubernetes (OpenShift), PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, TypeScript, WebGPU, and CUDA.",
-      de: "Python, async FastAPI, PostgreSQL (Row-Level Security), Kubernetes (OpenShift), PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, TypeScript, WebGPU und CUDA.",
-      tr: "Python, async FastAPI, PostgreSQL (row-level security), Kubernetes (OpenShift), PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, TypeScript, WebGPU ve CUDA.",
-    },
+    body: STACK_SUMMARY,
     href: "#work",
     linkLabel: {
       en: "Production systems",

@@ -48,8 +48,9 @@ main .hero {
 .wordmark {
   color: var(--ink);
   text-decoration: none;
-  font-family: var(--serif);
-  font-weight: 600;
+  font-family: var(--sans);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   font-size: 1.05rem;
   view-transition-name: wordmark;
 }
@@ -83,6 +84,19 @@ section {
   margin-top: 4.5rem;
 }
 
+.section-surface {
+  padding: 1.75rem 1.75rem 2rem;
+  border: 1px solid var(--hair);
+  border-radius: 16px;
+  background: var(--bg-2);
+}
+
+@media (max-width: 38rem) {
+  .section-surface {
+    padding: 1.25rem 1rem 1.5rem;
+  }
+}
+
 section > h2 {
   counter-increment: section;
   font-family: var(--mono);
@@ -91,9 +105,9 @@ section > h2 {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent);
-  padding-bottom: 0.6rem;
+  padding-bottom: 0.65rem;
   border-bottom: 1px solid var(--hair);
-  margin-bottom: 1rem;
+  margin-bottom: 1.15rem;
 }
 
 /* Section numbers as in a paper; generated, so they never reach the text a crawler reads. */
@@ -105,7 +119,7 @@ section > h2::before {
 
 section h3 {
   font-size: var(--step-1);
-  margin: 2rem 0 0.75rem;
+  margin: 1.5rem 0 0.75rem;
 }
 
 .section-lede,
