@@ -115,7 +115,6 @@ export function Home({ lang }: { lang: Lang }) {
               data-copy-email={PERSON.email}
               data-label={t.copyEmailShort}
               data-copied={t.copiedShort}
-              aria-label={t.copyEmail}
               title={t.copyEmail}
             >
               {t.copyEmailShort}

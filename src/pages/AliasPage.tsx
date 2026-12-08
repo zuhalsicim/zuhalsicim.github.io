@@ -49,7 +49,6 @@ export function AliasPage({ slug }: { slug: AliasSlug }) {
               data-copy-email={PERSON.email}
               data-label={t.copyEmailShort}
               data-copied={t.copiedShort}
-              aria-label={t.copyEmail}
               title={t.copyEmail}
             >
               {t.copyEmailShort}
