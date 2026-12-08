@@ -215,6 +215,8 @@ export function Home({ lang }: { lang: Lang }) {
 
       <Island name="hero" lang={lang} />
 
+      <Island name="playground" lang={lang} />
+
       <section id="background" className="section-surface" aria-labelledby="background-title">
         <h2 id="background-title">{t.backgroundSection}</h2>
         <div className="background-grid">
@@ -250,52 +252,40 @@ export function Home({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section id="demos" className="section-surface" aria-labelledby="demos-title">
-        <h2 id="demos-title">{t.demosSection}</h2>
-
-        {liveDemos.length > 0 && (
-          <div className="demos-block">
-            <h3>{t.demosHeading}</h3>
-            <ul className="demo-grid">
-              {liveDemos.map((demo) => {
-                const shortName = demo.space.split("/")[1] ?? demo.space;
-                return (
-                  <li key={demo.space} className="demo-card reveal">
-                    <p className="demo-kicker">{demo.space}</p>
-                    <p className="demo-title">{shortName}</p>
-                    <p className="demo-desc">{demo.what[lang]}</p>
-                    <div className="demo-actions">
-                      <a className="btn-demo" href={`https://huggingface.co/spaces/${demo.space}`}>
-                        {t.tryDemo} <span aria-hidden="true">→</span>
+      {liveDemos.length > 0 && (
+        <section id="demos" className="section-surface" aria-labelledby="demos-title">
+          <h2 id="demos-title">{t.demosSection}</h2>
+          <ul className="demo-grid">
+            {liveDemos.map((demo) => {
+              const shortName = demo.space.split("/")[1] ?? demo.space;
+              return (
+                <li key={demo.space} className="demo-card reveal">
+                  <p className="demo-kicker">{demo.space}</p>
+                  <p className="demo-title">{shortName}</p>
+                  <p className="demo-desc">{demo.what[lang]}</p>
+                  <div className="demo-actions">
+                    <a className="btn-demo" href={`https://huggingface.co/spaces/${demo.space}`}>
+                      {t.tryDemo} <span aria-hidden="true">→</span>
+                    </a>
+                    {demo.project ? (
+                      <a className="demo-secondary" href={`${projectPrefix}/${demo.project}/`}>
+                        {t.projectPage}
                       </a>
-                      {demo.project ? (
-                        <a className="demo-secondary" href={`${projectPrefix}/${demo.project}/`}>
-                          {t.projectPage}
-                        </a>
-                      ) : demo.repo ? (
-                        <a
-                          className="demo-secondary"
-                          href={`https://github.com/zuhalsicim/${demo.repo}`}
-                        >
-                          {t.code}
-                        </a>
-                      ) : null}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        )}
-
-        <div id="bug-puzzle" className="puzzle-block">
-          <div className="puzzle-header">
-            <h3>{t.bugPuzzleTitle}</h3>
-            <span className="interactive-badge needs-js">{t.bugPuzzleBadge}</span>
-          </div>
-          <Island name="bugPuzzle" lang={lang} />
-        </div>
-      </section>
+                    ) : demo.repo ? (
+                      <a
+                        className="demo-secondary"
+                        href={`https://github.com/zuhalsicim/${demo.repo}`}
+                      >
+                        {t.code}
+                      </a>
+                    ) : null}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">{t.projects}</h2>

@@ -20,6 +20,12 @@ function itemsFor(lang: Lang): readonly NavItem[] {
   const hasLiveDemos = DEMOS.some((demo) => demo.live);
   const items: NavItem[] = [
     { id: "home", label: t.home, href: home },
+    {
+      id: "playground",
+      label: t.playgroundNav,
+      href: `${home}#playground`,
+      sectionId: "playground",
+    },
     { id: "work", label: t.work, href: `${home}#work`, sectionId: "work" },
     { id: "education", label: t.educationNav, href: `${home}#education`, sectionId: "education" },
   ];

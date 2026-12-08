@@ -1,0 +1,67 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Zuhal Karadavut
+
+import { describe, expect, it } from "vitest";
+import {
+  BARE_CARGO_BASELINE_DRAG,
+  CARGO_X0,
+  CARGO_X1,
+  CARGO_Y0,
+  CARGO_Y1,
+  TUNNEL_NX,
+  TUNNEL_NY,
+  createWindTunnel,
+  measureBareCargoDrag,
+} from "./wind-tunnel.ts";
+
+describe("wind-tunnel D2Q9 solver", () => {
+  it("matches the calibrated bare-cargo baseline drag constant", () => {
+    const measured = measureBareCargoDrag();
+    expect(Math.abs(measured - BARE_CARGO_BASELINE_DRAG) / measured).toBeLessThan(0.01);
+  });
+
+  it("genuinely reduces aerodynamic drag for wedge and teardrop presets", () => {
+    const wedge = createWindTunnel();
+    wedge.applyPreset("wedge");
+    expect(wedge.stepMany(1100)).toBe(true);
+    expect(wedge.getMetrics().reductionPct).toBeGreaterThanOrEqual(15);
+
+    const teardrop = createWindTunnel();
+    teardrop.applyPreset("teardrop");
+    expect(teardrop.stepMany(850)).toBe(true);
+    expect(teardrop.getMetrics().reductionPct).toBeGreaterThanOrEqual(27);
+  });
+
+  it("paints and erases fairing cells without ever erasing the fixed cargo block", () => {
+    const sim = createWindTunnel();
+    const painted = sim.paintSegment(
+      CARGO_X0 - 6,
+      CARGO_Y0 + 3,
+      CARGO_X0 - 2,
+      CARGO_Y0 + 3,
+      "paint",
+    );
+    expect(painted).toBe(true);
+    expect(sim.fairingMask[(CARGO_X0 - 4) * TUNNEL_NY + (CARGO_Y0 + 3)]).toBe(1);
+
+    // Attempt to erase straight across the cargo block.
+    sim.paintSegment(CARGO_X0 - 6, CARGO_Y0 + 3, CARGO_X1 + 2, CARGO_Y0 + 3, "erase", 3);
+    for (let i = CARGO_X0; i <= CARGO_X1; i++) {
+      for (let j = CARGO_Y0; j <= CARGO_Y1; j++) {
+        const k = i * TUNNEL_NY + j;
+        expect(sim.cargoMask[k]).toBe(1);
+        expect(sim.solid[k]).toBe(1);
+      }
+    }
+  });
+
+  it("renders RGBA pixels cleanly with fixed cargo highlighted", () => {
+    const sim = createWindTunnel();
+    sim.stepMany(10);
+    const rgba = new Uint8ClampedArray(TUNNEL_NX * TUNNEL_NY * 4);
+    sim.renderToRgba(rgba);
+    const cargoPixel = (CARGO_Y0 * TUNNEL_NX + CARGO_X0) * 4;
+    expect(rgba[cargoPixel]).toBeGreaterThan(200);
+    expect(rgba[cargoPixel + 3]).toBe(255);
+  });
+});

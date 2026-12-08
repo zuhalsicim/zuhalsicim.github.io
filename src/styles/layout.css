@@ -22,11 +22,15 @@ main > * {
   display: contents;
 }
 
-/* The hero sits inside its island's wrapper, so it is placed by class, not as a direct child. */
+/* The hero and playground sit inside island wrappers, so they are placed by class, not as direct children. */
 main .hero {
   grid-column: wide;
   justify-self: center;
   width: min(100% - 2 * var(--gutter), var(--wide));
+}
+
+main .playground {
+  grid-column: content;
 }
 
 .topbar {

@@ -46,9 +46,9 @@ describe("CommandPalette", () => {
     const user = userEvent.setup();
     const { input } = open();
     await user.type(input, "section");
-    expect(input.getAttribute("aria-activedescendant")).toMatch(/section-work$/);
+    expect(input.getAttribute("aria-activedescendant")).toMatch(/section-playground$/);
     await user.keyboard("{ArrowDown}{ArrowDown}");
-    expect(input.getAttribute("aria-activedescendant")).toMatch(/section-demos$/);
+    expect(input.getAttribute("aria-activedescendant")).toMatch(/section-education$/);
   });
 
   it("says when nothing matches", async () => {

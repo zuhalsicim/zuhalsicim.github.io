@@ -181,7 +181,13 @@ const PUZZLES: readonly Puzzle[] = [
   },
 ];
 
-export function BugPuzzle({ lang = "en" }: { lang?: Lang }) {
+export function BugPuzzle({
+  lang = "en",
+  onSolve,
+}: {
+  readonly lang?: Lang;
+  readonly onSolve?: (solvedCount: number) => void;
+}) {
   const [selected, setSelected] = useState<Record<string, number>>({});
 
   return (
@@ -205,7 +211,15 @@ export function BugPuzzle({ lang = "en" }: { lang?: Lang }) {
                       className={`bug-puzzle-line${stateClass}`}
                       aria-pressed={isPicked}
                       onClick={() => {
-                        setSelected((prev) => ({ ...prev, [puzzle.id]: index }));
+                        const next = { ...selected, [puzzle.id]: index };
+                        setSelected(next);
+                        if (onSolve) {
+                          const solvedCount = PUZZLES.filter((p) => {
+                            const pick = next[p.id];
+                            return pick !== undefined && p.lines[pick]?.bug === true;
+                          }).length;
+                          if (solvedCount > 0) onSolve(solvedCount);
+                        }
                       }}
                     >
                       <span className="bug-puzzle-num" aria-hidden="true">

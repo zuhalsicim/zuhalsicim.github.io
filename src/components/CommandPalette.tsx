@@ -25,10 +25,10 @@ function itemsFor(lang: Lang): Item[] {
   const home = lang === "en" ? "/" : `/${lang}/`;
   const projectPrefix = lang === "en" ? "/projects" : `/${lang}/projects`;
   const sections = [
+    ["playground", t.playgroundNav],
     ["work", t.work],
     ["education", t.education],
     ["demos", t.demosNav],
-    ["bug-puzzle", t.bugPuzzleNav],
     ["projects", t.projects],
     ["open-source", t.openSource],
     ["article", t.article],
@@ -40,7 +40,10 @@ function itemsFor(lang: Lang): Item[] {
       id: `section-${id}`,
       group: t.groupSections,
       label,
-      keywords: `${id} section abschnitt bölüm`,
+      keywords:
+        id === "playground"
+          ? "playground wind tunnel float32 optics bug puzzle labor laboratuvar section abschnitt bölüm"
+          : `${id} section abschnitt bölüm`,
       run: go(`${home}#${id}`),
     })),
     ...PROJECT_SLUGS.map((slug) => ({
