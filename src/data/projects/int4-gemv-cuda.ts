@@ -18,9 +18,9 @@ export const int4GemvCuda: Project = {
   },
   badge: { en: "3.57× faster", de: "3,57× schneller", tr: "3,57× daha hızlı" },
   summary: {
-    en: "Hand-written CUDA 4-bit GEMV kernel for single-token decode: {2.91 to 3.57 times|blackwell} faster than fp16 cuBLAS on RTX PRO 6000 Blackwell, matching PyTorch tinygemm with {10 times|blackwell} lower numerical error.",
-    de: "Handgeschriebener CUDA-4-Bit-GEMV-Kernel für Einzel-Token-Decode: {2,91- bis 3,57-mal|blackwell} schneller als fp16-cuBLAS auf RTX PRO 6000 Blackwell, auf Augenhöhe mit PyTorch tinygemm bei {10-mal|blackwell} kleinerem Rechenfehler.",
-    tr: "Tek token decode için elle yazılmış CUDA 4-bit GEMV kerneli: RTX PRO 6000 Blackwell üzerinde fp16 cuBLAS'tan {2,91 ile 3,57 kat|blackwell} daha hızlı, PyTorch tinygemm hızında ve {10 kat|blackwell} daha düşük nümerik hatayla.",
+    en: "Hand-written CUDA 4-bit GEMV kernel for single-token decode: {2.91 to 3.57 times|blackwell} faster than fp16 cuBLAS on RTX PRO 6000 Blackwell, matching PyTorch tinygemm with {9.9 times|blackwell} lower numerical error.",
+    de: "Handgeschriebener CUDA-4-Bit-GEMV-Kernel für Einzel-Token-Decode: {2,91- bis 3,57-mal|blackwell} schneller als fp16-cuBLAS auf RTX PRO 6000 Blackwell, auf Augenhöhe mit PyTorch tinygemm bei {9,9-mal|blackwell} kleinerem Rechenfehler.",
+    tr: "Tek token decode için elle yazılmış CUDA 4-bit GEMV kerneli: RTX PRO 6000 Blackwell üzerinde fp16 cuBLAS'tan {2,91 ile 3,57 kat|blackwell} daha hızlı, PyTorch tinygemm hızında ve {9,9 kat|blackwell} daha düşük nümerik hatayla.",
   },
   question:
     "Single-token LLM decode reads every layer weight once for a single multiply-add, making it memory-bandwidth bound: how close to the DRAM ceiling can a custom CUDA 4-bit weight-only GEMV kernel get across Turing, Ampere and Blackwell GPUs?",
@@ -49,14 +49,14 @@ export const int4GemvCuda: Project = {
     },
   ],
   results: [
-    "Blackwell (RTX PRO 6000, {1,598 GB/s|blackwell} peak, {1,530 GB/s|blackwell} plain-read ceiling): {1,030 to 1,289 GB/s|blackwell} at batch {1|blackwell} ({2.91 to 3.57 times|blackwell} faster than fp16 cuBLAS at {1,301 to 1,435 GB/s|blackwell}), staying {1.28 to 1.53 times|blackwell} ahead through batch {8|blackwell} with p10 to p90 spread under {5.9 %|blackwell} across {96|blackwell} timed configurations ({28 to 48 C|blackwell}).",
-    "Numerical accuracy vs PyTorch tinygemm: matches bfloat16 tinygemm throughput ({1,018 to 1,347 GB/s|blackwell}) with {10 times|blackwell} lower worst-case relative error against float64 ({2.16e-04 vs 2.14e-03|blackwell}).",
-    "Turing (Tesla T4, {320 GB/s|t4} peak, {269 GB/s|t4} plain read, {48 to 62 C|t4}): {182 to 199 GB/s|t4} median ({2.78 to 2.99 times|t4} over fp16 cuBLAS, up to {259 GB/s|t4} before {70 W|t4} board power capping), whereas naive dequantize-then-cuBLAS drops to {19 to 20 GB/s|t4} ({0.29 to 0.30 times|t4}).",
-    "Ampere laptop (RTX 3050): peak repetitions hit {155 to 169 GB/s|laptop} against a {167 GB/s|laptop} read ceiling, while {65 to 88 C|laptop} thermal throttling widened spreads up to {113 %|laptop}.",
+    "Blackwell (RTX PRO 6000, {1,598 GB/s|blackwell} peak, {1,530 GB/s|blackwell} plain-read ceiling): {1,030 to 1,289 GB/s|blackwell} effective DRAM bandwidth at batch {1|blackwell} ({2.91 to 3.57 times|blackwell} wall-clock latency speedup over fp16 cuBLAS at {1,301 to 1,435 GB/s|blackwell}, cutting median latency from {63.3 to 21.7 µs|blackwell} at the low end and from {95.9 to 26.9 µs|blackwell} on {8192 × 8192|blackwell} because 4-bit reads nearly {4 times|blackwell} fewer bytes), staying {1.28 to 1.53 times|blackwell} ahead at batch {8|blackwell} ({20.1 vs 25.7 µs|blackwell} to {64.3 vs 98.3 µs|blackwell}) with p10 to p90 spread under {5.9 %|blackwell} across {96|blackwell} timed configurations ({28 to 48 C|blackwell}).",
+    "Numerical accuracy vs PyTorch tinygemm: matches bfloat16 tinygemm throughput ({1,018 to 1,347 GB/s|blackwell}) with {9.9 times|blackwell} lower worst-case relative error against float64 ({2.16e-04 vs 2.14e-03|blackwell}).",
+    "Turing (Tesla T4, {320 GB/s|t4} peak, {269 GB/s|t4} plain read, {48 to 62 C|t4}): {182 to 199 GB/s|t4} median ({2.78 to 2.99 times|t4} faster than fp16 cuBLAS at {253 to 259 GB/s|t4}, {125.6 vs 348.6 µs|t4} to {173.7 vs 519.2 µs|t4}, reaching {259 GB/s|t4} on fastest repetitions before {70 W|t4} board power capping), whereas naive dequantize-then-cuBLAS drops to {19 to 20 GB/s|t4} ({0.29 to 0.30 times|t4}: {1,790.2 vs 519.2 µs|t4} and {438.2 vs 132.7 µs|t4}).",
+    "Ampere laptop (RTX 3050, {176 GB/s|laptop} theoretical peak, plain-read kernel {167 GB/s|laptop} median and {168 GB/s|laptop} best): the fused kernel averaged {63 to 107 GB/s|laptop} median at batch {1|laptop}, while its single fastest unthrottled repetition per shape reached {155 to 169 GB/s|laptop} (burst timing slightly above the sustained plain-read median, still below the {176 GB/s|laptop} DRAM peak), as {65 to 88 C|laptop} thermal throttling widened spreads up to {113 %|laptop}.",
     "Verification: {144|blackwell} correctness checks pass on Blackwell and Ampere ({112|t4} on T4), with {0|ci} register spills in CI.",
   ],
   limits: [
-    "The kernel uses FP32 CUDA cores rather than Tensor Cores: once batch size passes {8|blackwell} on Blackwell (or {4|t4} on T4), Tensor-Core fp16 cuBLAS overtakes it ({0.50 to 0.69 times|blackwell} at batch {16|blackwell}), where a Tensor-Core W4A16 kernel such as Marlin is needed.",
+    "The kernel uses FP32 CUDA cores rather than Tensor Cores: once batch size passes {8|blackwell} on Blackwell (or {4|t4} on T4), Tensor-Core fp16 cuBLAS overtakes it ({0.50 to 0.69 times|blackwell} at batch {16|blackwell}: {51.6 vs 25.9 µs|blackwell} on {4096 × 4096|blackwell} to {142.1 vs 98.3 µs|blackwell} on {8192 × 8192|blackwell}), where a Tensor-Core W4A16 kernel such as Marlin is needed.",
     "Layers are timed in isolation on synthetic normal weights: kernel speed depends only on tensor shape and memory traffic, whereas real LLM outlier channels require activation-aware scaling to preserve model quality.",
   ],
   reproduce: {
@@ -86,18 +86,18 @@ export const int4GemvCuda: Project = {
   chart: {
     kind: "bars",
     title: {
-      en: "Achieved DRAM bandwidth at batch 1 on 8192 × 8192, RTX PRO 6000 Blackwell",
-      de: "Erreichte DRAM-Bandbreite bei Batch 1 auf 8192 × 8192, RTX PRO 6000 Blackwell",
-      tr: "RTX PRO 6000 Blackwell üzerinde 8192 × 8192 ve batch 1 için ulaşılan DRAM bant genişliği",
+      en: "Effective DRAM bandwidth at batch 1 on 8192 × 8192, RTX PRO 6000 Blackwell",
+      de: "Effektive DRAM-Bandbreite bei Batch 1 auf 8192 × 8192, RTX PRO 6000 Blackwell",
+      tr: "RTX PRO 6000 Blackwell üzerinde 8192 × 8192 ve batch 1 için etkin DRAM bant genişliği",
     },
     unit: { en: "GB/s", de: "GB/s", tr: "GB/s" },
     scale: "linear",
     data: [
       {
         name: {
-          en: "4-bit naive (dequant + cuBLAS)",
-          de: "4-Bit naiv (Dequant + cuBLAS)",
-          tr: "4-bit saf (dequant + cuBLAS)",
+          en: "4-bit naive (160.9 µs, 0.60× latency)",
+          de: "4-Bit naiv (160,9 µs, 0,60× Laufzeit)",
+          tr: "4-bit saf (160,9 µs, 0,60× süre)",
         },
         value: 215,
         label: "215",
@@ -105,22 +105,30 @@ export const int4GemvCuda: Project = {
       },
       {
         name: {
-          en: "4-bit fused (this repo, 3.57x fp16)",
-          de: "4-Bit fusioniert (3,57x fp16)",
-          tr: "4-bit birleştirilmiş (3,57x fp16)",
+          en: "4-bit fused (26.9 µs, 3.57× latency speedup)",
+          de: "4-Bit fusioniert (26,9 µs, 3,57× kürzere Laufzeit)",
+          tr: "4-bit birleştirilmiş (26,9 µs, 3,57× daha kısa süre)",
         },
         value: 1289,
         label: "1,289",
         source: "blackwell",
       },
       {
-        name: "4-bit torch tinygemm (bf16)",
+        name: {
+          en: "4-bit torch tinygemm (bf16, 25.7 µs)",
+          de: "4-Bit torch tinygemm (bf16, 25,7 µs)",
+          tr: "4-bit torch tinygemm (bf16, 25,7 µs)",
+        },
         value: 1347,
         label: "1,347",
         source: "blackwell",
       },
       {
-        name: "fp16 cuBLAS (torch.mm)",
+        name: {
+          en: "fp16 cuBLAS (torch.mm, 95.9 µs baseline)",
+          de: "fp16 cuBLAS (torch.mm, 95,9 µs Referenz)",
+          tr: "fp16 cuBLAS (torch.mm, 95,9 µs referans)",
+        },
         value: 1400,
         label: "1,400",
         source: "blackwell",

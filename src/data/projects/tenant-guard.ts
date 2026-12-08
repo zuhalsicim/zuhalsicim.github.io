@@ -30,12 +30,12 @@ export const tenantGuard: Project = {
     {
       label: "Attack matrix",
       detail:
-        "{3 tenants|isolation} with {3 roles|isolation} each attack every other tenant's records across list, get, update, delete, and spoofed-header chat routes, including deliberately buggy endpoints that opt out of the ORM filter or run raw SQL.",
+        "{3 tenants|isolation} with {3 roles|isolation} each ({9|isolation} callers) attack the other {2|isolation} tenants ({2|isolation} records per tenant, {4|isolation} foreign records per caller): {72|isolation} cross-tenant reads ({4|isolation} list/summary routes times {9|isolation} callers plus {1|isolation} get-by-id route times {9|isolation} callers times {4|isolation} foreign records) and {180|isolation} cross-tenant writes ({4|isolation} per-record routes times {36|isolation} plus {2|isolation} per-tenant routes times {18|isolation}), totaling {252|isolation} cross-tenant attempts ({108|isolation} through five deliberately buggy endpoints), alongside {45 of 45|isolation} own-tenant legitimate control calls.",
     },
     {
       label: "Defense configurations",
       detail:
-        "Four setups tested against the same {252|isolation}-attempt matrix: ORM filter plus row-level security (shipped), row-level security alone, ORM filter alone, and neither (control check ensuring {72 of 72|isolation} unprotected reads pass).",
+        "Four setups tested against the same {252|isolation}-attempt matrix: ORM filter plus row-level security (shipped), row-level security alone, ORM filter alone, and neither (unprotected harness check where all {72 of 72|isolation} cross-tenant reads and {126 of 180|isolation} cross-tenant writes succeed, giving {198|isolation} total leaks while RBAC and ignored spoofed headers block the remaining {54|isolation} writes; all {45 of 45|isolation} own-tenant controls pass in every setup).",
     },
     {
       label: "Database enforcement",
@@ -45,12 +45,12 @@ export const tenantGuard: Project = {
     {
       label: "Auth & latency setup",
       detail:
-        "Invalid tokens are tested against a live Keycloak container in CI (expired, wrong issuer, wrong audience, alg=none, missing tenant, tampered payload, rotated signing key). Overhead compares the same endpoint with and without the guard over {3,000|overhead} requests each.",
+        "{13|tokens} invalid, unauthorized, or tampered token test cases across {8|tokens} rejection categories (expired, unknown/wrong-issuer/rotated key, bad audience/ID token, tampered signature/payload, unsupported algorithm alg=none/HS256, missing tenant, missing token, and valid token without role) plus {5|tokens} valid control tokens are tested against a live Keycloak container in CI. Overhead compares the same endpoint with and without the guard over {3,000|overhead} requests each.",
     },
   ],
   results: [
-    "Cross-tenant isolation ({252|isolation} attempts): {0|isolation} succeeded with filter plus row-level security or row-level security alone, {108|isolation} leaked with the ORM filter only (all through the buggy endpoints), and {198|isolation} leaked with neither.",
-    "Token rejection (live Keycloak): {13 of 13|tokens} invalid or tampered tokens rejected.",
+    "Cross-tenant isolation ({252|isolation} attempts: {72|isolation} reads and {180|isolation} writes): {0|isolation} succeeded with filter plus row-level security or row-level security alone, {108|isolation} leaked with the ORM filter only ({18|isolation} reads and {90|isolation} writes, all {108 of 108|isolation} through the buggy endpoints), and {198|isolation} leaked with neither ({72 of 72|isolation} unprotected reads plus {126 of 180|isolation} writes, including all {108|isolation} buggy-endpoint attempts).",
+    "Token rejection (live Keycloak): {13 of 13|tokens} invalid or tampered token cases rejected across {8|tokens} failure categories ({5 of 5|tokens} valid control tokens accepted).",
     "Request latency overhead: {0.61 ms|overhead} median (p50) added per request.",
   ],
   limits: [

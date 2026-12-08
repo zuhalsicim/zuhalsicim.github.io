@@ -364,9 +364,9 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       tr: "Eğitim & diller",
     },
     body: {
-      en: "B.Sc. Computer Science at Philipps-Universität Marburg (clinical Text-to-SQL thesis on MIMIC-IV, PhysioNet credentialed), prior Electrical Engineering studies at Turkish-German University in Istanbul, top 0.5 % in YKS. German C2 (DSH-3), English C1, Turkish native.",
-      de: "B.Sc. Informatik an der Philipps-Universität Marburg (klinisches Text-to-SQL auf MIMIC-IV, PhysioNet-zugelassen), vorheriges Elektrotechnikstudium an der Türkisch-Deutschen Universität in Istanbul, Top 0,5 % im YKS. Deutsch C2 (DSH-3), Englisch C1, Türkisch Muttersprache.",
-      tr: "Philipps-Universität Marburg Bilgisayar Bilimleri lisans (MIMIC-IV üzerinde klinik Text-to-SQL tezi, PhysioNet yetkili araştırmacı), öncesinde Türk-Alman Üniversitesi (İstanbul) Elektrik Mühendisliği eğitimi, YKS'de ilk %0,5. Almanca C2 (DSH-3), İngilizce C1, Türkçe anadil.",
+      en: "B.Sc. Computer Science at Philipps-Universität Marburg (clinical Text-to-SQL thesis on MIMIC-IV, PhysioNet credentialed), prior Electrical Engineering studies at Turkish-German University in Istanbul, top 0.5 % in YKS. German C2 (DSH-3), English C1, Turkish native. Authorized to work full-time in Germany (EU Blue Card eligible).",
+      de: "B.Sc. Informatik an der Philipps-Universität Marburg (klinisches Text-to-SQL auf MIMIC-IV, PhysioNet-zugelassen), vorheriges Elektrotechnikstudium an der Türkisch-Deutschen Universität in Istanbul, Top 0,5 % im YKS. Deutsch C2 (DSH-3), Englisch C1, Türkisch Muttersprache. Arbeitsberechtigung für Vollzeitstellen in Deutschland vorhanden (EU Blue Card fähig).",
+      tr: "Philipps-Universität Marburg Bilgisayar Bilimleri lisans (MIMIC-IV üzerinde klinik Text-to-SQL tezi, PhysioNet yetkili araştırmacı), öncesinde Türk-Alman Üniversitesi (İstanbul) Elektrik Mühendisliği eğitimi, YKS'de ilk %0,5. Almanca C2 (DSH-3), İngilizce C1, Türkçe anadil. Almanya'da tam zamanlı çalışma yetkisine sahip (EU Blue Card uygunluğu).",
     },
     href: "#education",
     linkLabel: { en: "Education & CV", de: "Ausbildung & Lebenslauf", tr: "Eğitim & CV" },
@@ -380,9 +380,9 @@ export const INTRO: Localized<string> = {
 };
 
 export const WORK_INTRO: Localized<string> = {
-  en: "Since November 2025 I build LLM systems in production as a software developer in Marburg, in Python: async FastAPI, Pydantic, LangChain, LangGraph, PostgreSQL.",
-  de: "Seit November 2025 baue ich als Softwareentwicklerin in Marburg LLM-Systeme für den Produktivbetrieb, in Python: async FastAPI, Pydantic, LangChain, LangGraph, PostgreSQL.",
-  tr: "Kasım 2025'ten bu yana Marburg'da yazılım geliştirici olarak Python ile production ortamında LLM sistemleri geliştiriyorum: async FastAPI, Pydantic, LangChain, LangGraph, PostgreSQL.",
+  en: "Since November 2025 I build LLM systems in production as a software developer at Inosoft AG in Marburg, in Python: async FastAPI, Pydantic, LangChain, LangGraph, PostgreSQL. Other engineers on the team run my CI evaluation tool on every pull request and operate the production services alongside me.",
+  de: "Seit November 2025 baue ich als Softwareentwicklerin bei der Inosoft AG in Marburg LLM-Systeme für den Produktivbetrieb, in Python: async FastAPI, Pydantic, LangChain, LangGraph, PostgreSQL. Andere Entwickler im Team lassen mein CI-Evaluationswerkzeug bei jedem Pull Request laufen und betreiben die Produktivdienste gemeinsam mit mir.",
+  tr: "Kasım 2025'ten bu yana Marburg'da Inosoft AG bünyesinde yazılım geliştirici olarak Python ile production ortamında LLM sistemleri geliştiriyorum: async FastAPI, Pydantic, LangChain, LangGraph, PostgreSQL. Ekipteki diğer mühendisler geliştirdiğim CI değerlendirme aracını her pull request üzerinde çalıştırıyor ve production servislerini benimle birlikte işletiyor.",
 };
 
 export const WORK: readonly Localized<string>[] = [
@@ -594,4 +594,15 @@ export const EDUCATION: readonly Localized<string>[] = [
     de: "Deutsch C2 (DSH-3; mein Studium war auf Deutsch), Englisch C1, Türkisch Muttersprache.",
     tr: "Almanca C2 (DSH-3; lisans eğitimimi Almanca tamamladım), İngilizce C1, Türkçe anadil.",
   },
+  {
+    en: "Authorized to work full-time in Germany (EU Blue Card eligible).",
+    de: "Arbeitsberechtigung für Vollzeitstellen in Deutschland vorhanden (EU Blue Card fähig).",
+    tr: "Almanya'da tam zamanlı çalışma yetkisine sahip (EU Blue Card uygunluğu).",
+  },
 ];
+
+export const CONTACT_PRIVACY_NOTE: Localized<string> = {
+  en: "Full postal address and telephone number are provided in direct applications.",
+  de: "Vollständige Anschrift und Telefonnummer erhalten Sie in der direkten Bewerbung.",
+  tr: "Açık adres ve telefon bilgileri doğrudan başvurularda paylaşılır.",
+};

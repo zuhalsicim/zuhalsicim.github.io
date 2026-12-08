@@ -53,7 +53,7 @@ export const coolingSurrogate: Project = {
     },
   ],
   results: [
-    "Accuracy and speed (float32, promoted): {0.055 %|evaluation} mean cooling-time error ({95 % interval 0.052 to 0.058 %|evaluation}) at {0.271 ms against 0.342 s|speed} for the solver, a {1,266 times|speed} single-thread speedup with only {1 of 1,000|evaluation} physics-check failures.",
+    "Accuracy and speed (float32, promoted): {0.055 %|evaluation} mean cooling-time error ({95 % interval 0.052 to 0.058 %|evaluation}) at {0.2705 ms against 342.4 ms|speed} ({0.3424 s|speed}) for the solver, a {1,266 times|speed} single-thread speedup with only {1 of 1,000|evaluation} physics-check failures.",
     "Quantization failure caught by gate: the int8 copy passed both accuracy thresholds yet failed a physics check in {749 of 1,000|evaluation} test cases and was blocked; an under-trained quick variant failed in {1,000 of 1,000|evaluation} cases. Of the int8 failures, {677|evaluation} are a coolest point away from the wall face, {272|evaluation} are temperature bounds, and energy balance fails {6|evaluation} times.",
     "Solver verification: converges to the exact analytical series solution at order {2.02|solver}.",
   ],

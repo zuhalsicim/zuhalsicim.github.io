@@ -44,11 +44,11 @@ export const PROJECT_BODY_DE: Readonly<Record<ProjectSlug, ProjectBodyDe>> = {
       "Konstanz der besten LLMs: Gegenüber {1,519|trial} offiziellem Widerstand der nackten Fracht lag Claude Fable in allen {3|board} Versuchen eng beisammen ({1,1035|board}, {1,1038|board} und {1,1057|board}, also {27 %|board} weniger Widerstand).",
       "Streuung bei Einzelversuchen und Tools: Grok 4.7 erreichte im ersten Versuch {1,115|board} (Platz zwei insgesamt), fiel in Wiederholungen aber auf {1,320|board} und {1,169|board} zurück (Platz neun insgesamt). Grok 4.7 Heavy mit Websuche und Code-Ausführung kam auf einen Median von {1,173|board} gegenüber {1,169|board} mit reinem Text.",
       "Vergleichswerte und Schutz vor Ausnutzung: Blinde Zufallssuche landete auf Platz sechzehn von {23|board} ({10|board} Versuche, Median {1,236|board}). CMA-ES erreichte nach {2.048|curse} Übungsläufen {1,093|curse} offiziellen Widerstand bei einer Rangkorrelation von {0,988|curse} zum offiziellen Schiedsrichter und überholte die besten Acht-Lauf-LLMs zwischen {512 und 1.024|curse} Läufen.",
-      "Physik-Benchmark und Gleichlauf über GPUs: Zylinderwiderstand {5,594|channel} und Auftrieb {0,0104|channel} bei niedriger Reynolds-Zahl sowie maximaler Widerstand {3,251|channel}, maximaler Auftrieb {0,992|channel} und Strouhal-Zahl {0,302|channel} bei Wirbelablösung. Alle {36|refereeT4} offiziellen Werte stimmten über verschiedene GPUs bis auf vier Nachkommastellen überein, und WebGPU im Browser traf Python Warp bei der nackten Fracht ({1,5583 gegenüber 1,558|trial}).",
+      "Physik-Benchmark und Gleichlauf über GPUs: Gegen die Referenzbereiche nach Schaefer und Turek (2D-1 und 2D-2) liegen bei stationärem Re {20|channel} der Zylinderwiderstand bei {5,594|channel} (Referenz {5,57 bis 5,59|channel}) und der Auftrieb bei {0,0104|channel} (Referenz {0,0104 bis 0,0110|channel}); bei Wirbelablösung (Re {100|channel}) liegen der maximale Widerstand bei {3,251|channel} (Referenz {3,22 bis 3,24|channel}), der maximale Auftrieb bei {0,992|channel} (Referenz {0,99 bis 1,01|channel}) und die Strouhal-Zahl bei {0,302|channel} (Referenz {0,295 bis 0,305|channel}). Alle {36|refereeT4} offiziellen Werte stimmten über verschiedene GPUs bis auf vier Nachkommastellen überein, und WebGPU im Browser traf Python Warp bei der nackten Fracht ({1,5583 gegenüber 1,558|trial}).",
       "Durchsatz: {746 Millionen|referee} Zell-Updates pro Sekunde auf einer Laptop-RTX 3050 ({27-mal|referee} schneller als CPU) und {2.455 Millionen|refereeT4} Zell-Updates pro Sekunde auf einer Tesla T4 in Batches von {16|refereeT4}.",
     ],
     limits: [
-      "Stationärer Zylinderwiderstand und maximaler Widerstand liegen knapp über den im Repository zitierten Bereichen nach Schaefer und Turek. Auftrieb, maximaler Auftrieb und Strouhal-Zahl liegen innerhalb dieser Bereiche.",
+      "Stationärer Zylinderwiderstand ({5,594|channel} gegenüber {5,57 bis 5,59|channel}) und maximaler Widerstand ({3,251|channel} gegenüber {3,22 bis 3,24|channel}) liegen knapp über den Bereichen nach Schaefer und Turek (2D-1 und 2D-2). Auftrieb ({0,0104|channel}), maximaler Auftrieb ({0,992|channel}) und Strouhal-Zahl ({0,302|channel}) liegen innerhalb dieser Bereiche.",
       "Eine einzelne aerodynamische Aufgabe und höchstens fünf Versuche je Modellzugang. Hohe Konturen, die fast die gesamte Baubox ausfüllten, machten den groben Übungslauf in {94 von 623|board} Antworten instabil.",
       "Die fünf Zugänge zur Prüfung (Anbieter-Endpunkte, Kaggle, Desktop-Agenten und Chat-App) geben den Modellen unterschiedliche Denkbudgets, sodass jede Zeile das Modell genau so einordnet, wie es über diesen Zugang ausgeliefert wird.",
     ],
@@ -125,7 +125,7 @@ export const PROJECT_BODY_DE: Readonly<Record<ProjectSlug, ProjectBodyDe>> = {
       },
     ],
     results: [
-      "Genauigkeit und Tempo (float32, freigegeben): {0,055 %|evaluation} mittlerer Fehler bei der Abkühlzeit ({95-%-Intervall 0,052 bis 0,058 %|evaluation}) bei {0,271 ms gegenüber 0,342 s|speed} des Solvers, also eine {1.266-fache|speed} Beschleunigung auf einem Thread mit nur {1 von 1.000|evaluation} fehlgeschlagenen Physik-Checks.",
+      "Genauigkeit und Tempo (float32, freigegeben): {0,055 %|evaluation} mittlerer Fehler bei der Abkühlzeit ({95-%-Intervall 0,052 bis 0,058 %|evaluation}) bei {0,2705 ms gegenüber 342,4 ms|speed} ({0,3424 s|speed}) des Solvers, also eine {1.266-fache|speed} Beschleunigung auf einem Thread mit nur {1 von 1.000|evaluation} fehlgeschlagenen Physik-Checks.",
       "Vom Gate abgefangener Quantisierungsfehler: Die int8-Kopie bestand beide Genauigkeitsgrenzen, verletzte aber in {749 von 1.000|evaluation} Testfällen einen Physik-Check und wurde blockiert; eine zu kurz trainierte Variante fiel in {1.000 von 1.000|evaluation} Fällen durch. Von den int8-Fehlern betreffen {677|evaluation} einen kältesten Punkt abseits der Wandfläche, {272|evaluation} die Temperaturgrenzen, und die Energiebilanz schlägt {6|evaluation}-mal fehl.",
       "Solver-Prüfung: Konvergiert mit Ordnung {2,02|solver} gegen die exakte analytische Reihenlösung.",
     ],
@@ -157,7 +157,7 @@ export const PROJECT_BODY_DE: Readonly<Record<ProjectSlug, ProjectBodyDe>> = {
       {
         label: "Aliasing-Diagnose",
         detail:
-          "Wird das Abtastfenster zu eng gewählt, deckt sich der gemessene Fehler mit der Vorhersage für periodischen FFT-Überlauf, sodass die Gültigkeitsgrenzen analytisch bekannt sind.",
+          "Der gemessene Überlauf-Fehler deckt sich bis an die exakte Grenze mit der Vorhersage für periodische FFTs: Wird die halbe Fensterbreite von {3,39|verification} auf {2,26|verification} und {1,70|verification} Strahlradien verengt, steigt der Fehler gegenüber einem isolierten Strahl von {9,93e-6|verification} auf {5,97e-3|verification} und {5,66e-2|verification} (entsprechend der Randamplitude). Für ein vollbandiges Zufallsphasenfeld springt der Fehler an der kritischen Übertragungsdistanz z_c = {40,4 mm|verification} von {3,18 %|verification} bei halbem z_c auf {33,5 %|verification} bei z_c ({9,77 %|verification} der Leistung verlassen das Fenster) und {177 %|verification} bei doppeltem z_c.",
       },
       {
         label: "Aufbau des inversen Entwurfs",
@@ -176,7 +176,7 @@ export const PROJECT_BODY_DE: Readonly<Record<ProjectSlug, ProjectBodyDe>> = {
       "Nur CPU; der GPU-Durchsatz wurde nicht gemessen.",
     ],
     reproduceNote:
-      "Die CI rechnet jeden Fall bei jedem Push neu und bricht ab, falls README und Ergebnisdateien voneinander abweichen.",
+      "Festgeschrieben auf Commit {67acc882|commit}. Die CI rechnet jeden Fall bei jedem Push neu und bricht ab, falls README und Ergebnisdateien voneinander abweichen.",
   },
 
   "cancel-before-synthesis": {
@@ -231,12 +231,12 @@ export const PROJECT_BODY_DE: Readonly<Record<ProjectSlug, ProjectBodyDe>> = {
       {
         label: "Angriffsmatrix",
         detail:
-          "{3 Mandanten|isolation} mit je {3 Rollen|isolation} greifen alle Datensätze der jeweils anderen Mandanten über List-, Get-, Update-, Delete- und Chat-Routen mit gefälschten Headern an, darunter absichtlich fehlerhafte Endpunkte ohne ORM-Filter oder mit rohem SQL.",
+          "{3 Mandanten|isolation} mit je {3 Rollen|isolation} ({9|isolation} Aufrufer) greifen die anderen {2|isolation} Mandanten an ({2|isolation} Datensätze je Mandant, {4|isolation} fremde Datensätze je Aufrufer): {72|isolation} mandantenübergreifende Leseversuche ({4|isolation} Listen-/Übersichtsrouten mal {9|isolation} Aufrufer plus {1|isolation} Abruf per ID mal {9|isolation} Aufrufer mal {4|isolation} fremde Datensätze) und {180|isolation} mandantenübergreifende Schreibversuche ({4|isolation} datensatzbezogene Routen mal {36|isolation} plus {2|isolation} mandantenbezogene Routen mal {18|isolation}), insgesamt {252|isolation} Angriffe ({108|isolation} über fünf absichtlich fehlerhafte Endpunkte), neben {45 von 45|isolation} regulären Eigenmandanten-Kontrollen.",
       },
       {
         label: "Schutz-Konfigurationen",
         detail:
-          "Vier Setups gegen dieselbe Matrix mit {252|isolation} Versuchen: ORM-Filter plus Row-Level Security (ausgeliefert), nur Row-Level Security, nur ORM-Filter sowie keines von beidem (Kontrolllauf, der sicherstellt, dass {72 von 72|isolation} ungeschützte Lesezugriffe durchgehen).",
+          "Vier Setups gegen dieselbe Matrix mit {252|isolation} Versuchen: ORM-Filter plus Row-Level Security (ausgeliefert), nur Row-Level Security, nur ORM-Filter sowie keines von beidem (ungeschützter Testlauf, in dem alle {72 von 72|isolation} fremden Leseversuche und {126 von 180|isolation} fremden Schreibversuche durchgehen, insgesamt {198|isolation} Lecks, während RBAC und ignorierte gefälschte Header die übrigen {54|isolation} Schreibversuche blocken; alle {45 von 45|isolation} Eigenmandanten-Kontrollen bestehen in jedem Setup).",
       },
       {
         label: "Durchsetzung in der Datenbank",
@@ -246,12 +246,12 @@ export const PROJECT_BODY_DE: Readonly<Record<ProjectSlug, ProjectBodyDe>> = {
       {
         label: "Authentifizierung & Latenz",
         detail:
-          "Ungültige Tokens werden in der CI gegen einen laufenden Keycloak-Container getestet (abgelaufen, falscher Aussteller, falsche Zielgruppe, alg=none, fehlender Mandant, veränderter Payload, rotierter Signaturschlüssel). Der Mehraufwand vergleicht denselben Endpunkt mit und ohne Schutz über je {3.000|overhead} Anfragen.",
+          "{13|tokens} ungültige, unberechtigte oder manipulierte Token-Testfälle über {8|tokens} Ablehnungskategorien (abgelaufen, unbekannter/falscher Aussteller/rotierter Schlüssel, falsche Zielgruppe/ID-Token, manipulierte Signatur/Payload, unzulässiger Algorithmus alg=none/HS256, fehlender Mandant, fehlendes Token sowie gültiges Token ohne Rolle) plus {5|tokens} gültige Kontroll-Tokens werden in der CI gegen einen laufenden Keycloak-Container geprüft. Der Mehraufwand vergleicht denselben Endpunkt mit und ohne Schutz über je {3.000|overhead} Anfragen.",
       },
     ],
     results: [
-      "Mandantentrennung ({252|isolation} Versuche): {0|isolation} kamen mit Filter plus Row-Level Security oder mit Row-Level Security allein durch, {108|isolation} sickerten bei reinem ORM-Filter durch (alle über die fehlerhaften Endpunkte) und {198|isolation} ohne Schutz.",
-      "Token-Prüfung (Keycloak live): {13 von 13|tokens} ungültige oder manipulierte Tokens wurden abgewiesen.",
+      "Mandantentrennung ({252|isolation} Versuche: {72|isolation} Lese- und {180|isolation} Schreibversuche): {0|isolation} kamen mit Filter plus Row-Level Security oder mit Row-Level Security allein durch, {108|isolation} sickerten bei reinem ORM-Filter durch ({18|isolation} Lese- und {90|isolation} Schreibversuche, alle {108 von 108|isolation} über die fehlerhaften Endpunkte) und {198|isolation} ohne Schutz ({72 von 72|isolation} ungeschützte Leseversuche plus {126 von 180|isolation} Schreibversuche, einschließlich aller {108|isolation} fehlerhaften Endpunkt-Versuche).",
+      "Token-Prüfung (Keycloak live): {13 von 13|tokens} ungültige oder manipulierte Token-Fälle über {8|tokens} Fehlerkategorien abgewiesen ({5 von 5|tokens} gültige Kontroll-Tokens akzeptiert).",
       "Latenz-Mehraufwand: {0,61 ms|overhead} im Median (p50) pro Anfrage.",
     ],
     limits: [
@@ -323,7 +323,7 @@ export const PROJECT_BODY_DE: Readonly<Record<ProjectSlug, ProjectBodyDe>> = {
       {
         label: "Standard-Regelwerk",
         detail:
-          "Erlaubt höchstens {1 Punkt|policy} Genauigkeitsverlust zum Signifikanzniveau {0,05|policy}, verlangt mindestens die {1,2-fache|policy} Geschwindigkeit und begrenzt den Spitzen-Arbeitsspeicher auf {4 GB|policy} (Tempo und Speicher liefern nur freigeben oder zurückhalten).",
+          "Erlaubt höchstens {1 Punkt|policy} Genauigkeitsverlust ({10,3|q4Data} Nettofragen von {1.034|q4Data}) zum Signifikanzniveau {0,05|policy}, verlangt mindestens die {1,2-fache|policy} Token-Geschwindigkeit und setzt eine konfigurierte Speicher-Obergrenze von {4 GB|policy} (die gemessenen Spitzenwerte liegen deutlich darunter bei {1,56 bis 2,08 GB|speedData} für die quantisierten Kandidaten und {3,53 GB|speedData} für f16; Tempo und Speicher liefern nur freigeben oder zurückhalten).",
       },
       {
         label: "Prüfung",
@@ -332,7 +332,7 @@ export const PROJECT_BODY_DE: Readonly<Record<ProjectSlug, ProjectBodyDe>> = {
       },
     ],
     results: [
-      "Urteil für q4_k_m (zurückhalten): {59 verlorene und 26 gewonnene Fragen|q4Data} gegenüber f16 ({p = 0,00045|statsTests}), womit die Grenze von {1 Punkt|policy} selbst bei {2,6-facher|speedData} Geschwindigkeit gerissen wird.",
+      "Urteil für q4_k_m (zurückhalten): {59 verlorene und 26 gewonnene Fragen|q4Data} gegenüber f16 aus {1.034|q4Data} Spider-Dev-Fragen ({33|q4Data} netto verloren, {3,2 Punkte|q4Data}, {p = 0,00045|statsTests}), womit die Grenze von {1 Punkt|policy} ({10,3|q4Data} Fragen) gerissen wird, obwohl die Erzeugung {2,60-mal|speedData} schneller läuft ({20,45 gegenüber 7,86 Tokens/s|speedData}) und bei {2,03 GB|speedData} Spitzen-RAM unter der Grenze von {4 GB|policy} bleibt.",
       "Urteile für q8_0 und q5_k_m: q8_0 wird freigegeben; q5_k_m liefert nicht entscheidbar, weil {34|statsTests} abweichende Fragen noch immer einen Verlust von {1 Punkt|policy} verbergen könnten.",
       "Erkennbare Verlustschwellen: Der kleinste Nettoverlust, den der Vorzeichentest melden kann, liegt bei {9, 14 und 21 Fragen|statsTests} für q8_0, q5_k_m und q4_k_m.",
       "Testsuite: {134 Tests|ci} laufen in der CI grün ({118 Backend-Tests und 16 Frontend-Tests|ci}).",
@@ -534,14 +534,14 @@ export const PROJECT_BODY_DE: Readonly<Record<ProjectSlug, ProjectBodyDe>> = {
       },
     ],
     results: [
-      "Blackwell (RTX PRO 6000, {1.598 GB/s|blackwell} theoretisch, {1.530 GB/s|blackwell} reine Leseobergrenze): {1.030 bis 1.289 GB/s|blackwell} bei Batch {1|blackwell} ({2,91- bis 3,57-mal|blackwell} schneller als fp16-cuBLAS bei {1.301 bis 1.435 GB/s|blackwell}), bleibt bis Batch {8|blackwell} {1,28- bis 1,53-mal|blackwell} vorn, mit einer p10-bis-p90-Streuung unter {5,9 %|blackwell} über {96|blackwell} gemessene Konfigurationen ({28 bis 48 °C|blackwell}).",
-      "Numerische Genauigkeit gegen PyTorch tinygemm: Hält den Durchsatz von bfloat16-tinygemm ({1.018 bis 1.347 GB/s|blackwell}) bei {10-mal|blackwell} kleinerem maximalem relativem Fehler gegen float64 ({2,16e-04 gegenüber 2,14e-03|blackwell}).",
-      "Turing (Tesla T4, {320 GB/s|t4} theoretisch, {269 GB/s|t4} reines Lesen, {48 bis 62 °C|t4}): {182 bis 199 GB/s|t4} im Median ({2,78- bis 2,99-mal|t4} über fp16-cuBLAS, bis zu {259 GB/s|t4} vor der {70 W|t4}-Leistungsgrenze der Karte), während naives Dequantisieren plus cuBLAS auf {19 bis 20 GB/s|t4} einbricht ({0,29- bis 0,30-mal|t4}).",
-      "Ampere-Laptop (RTX 3050): Spitzenwiederholungen erreichen {155 bis 169 GB/s|laptop} bei einer Leseobergrenze von {167 GB/s|laptop}, während thermisches Drosseln bei {65 bis 88 °C|laptop} die Streuung bis auf {113 %|laptop} aufweitete.",
+      "Blackwell (RTX PRO 6000, {1.598 GB/s|blackwell} theoretisch, {1.530 GB/s|blackwell} reine Leseobergrenze): {1.030 bis 1.289 GB/s|blackwell} effektive DRAM-Bandbreite bei Batch {1|blackwell} ({2,91- bis 3,57-fache|blackwell} Verkürzung der Laufzeit gegenüber fp16-cuBLAS bei {1.301 bis 1.435 GB/s|blackwell}, von {63,3 auf 21,7 µs|blackwell} am unteren Ende und von {95,9 auf 26,9 µs|blackwell} auf {8192 × 8192|blackwell}, weil 4-Bit fast {4-mal|blackwell} weniger Bytes liest), bleibt bei Batch {8|blackwell} {1,28- bis 1,53-mal|blackwell} vorn ({20,1 gegenüber 25,7 µs|blackwell} bis {64,3 gegenüber 98,3 µs|blackwell}), mit einer p10-bis-p90-Streuung unter {5,9 %|blackwell} über {96|blackwell} gemessene Konfigurationen ({28 bis 48 °C|blackwell}).",
+      "Numerische Genauigkeit gegen PyTorch tinygemm: Hält den Durchsatz von bfloat16-tinygemm ({1.018 bis 1.347 GB/s|blackwell}) bei {9,9-mal|blackwell} kleinerem maximalem relativem Fehler gegen float64 ({2,16e-04 gegenüber 2,14e-03|blackwell}).",
+      "Turing (Tesla T4, {320 GB/s|t4} theoretisch, {269 GB/s|t4} reines Lesen, {48 bis 62 °C|t4}): {182 bis 199 GB/s|t4} im Median ({2,78- bis 2,99-mal|t4} schneller als fp16-cuBLAS bei {253 bis 259 GB/s|t4}, {125,6 gegenüber 348,6 µs|t4} bis {173,7 gegenüber 519,2 µs|t4}, bis zu {259 GB/s|t4} in den schnellsten Wiederholungen vor der {70 W|t4}-Leistungsgrenze), während naives Dequantisieren plus cuBLAS auf {19 bis 20 GB/s|t4} einbricht ({0,29- bis 0,30-mal|t4}: {1.790,2 gegenüber 519,2 µs|t4} und {438,2 gegenüber 132,7 µs|t4}).",
+      "Ampere-Laptop (RTX 3050, {176 GB/s|laptop} theoretisch, reiner Lese-Kernel {167 GB/s|laptop} im Median und {168 GB/s|laptop} Bestwert): Der fusionierte Kernel erreichte bei Batch {1|laptop} im Median {63 bis 107 GB/s|laptop}, während seine jeweils schnellste ungedrosselte Einzelwiederholung {155 bis 169 GB/s|laptop} erreichte (Spitzenwert knapp über dem dauerhaften Lese-Median, weiter unter dem {176 GB/s|laptop}-DRAM-Maximum), da thermisches Drosseln bei {65 bis 88 °C|laptop} die Streuung bis auf {113 %|laptop} aufweitete.",
       "Verifikation: {144|blackwell} Korrektheitsprüfungen bestehen auf Blackwell und Ampere ({112|t4} auf T4), bei {0|ci} Register-Spills in der CI.",
     ],
     limits: [
-      "Der Kernel nutzt FP32-CUDA-Kerne statt Tensor Cores: Sobald die Batch-Größe auf Blackwell über {8|blackwell} (oder auf T4 über {4|t4}) steigt, überholt Tensor-Core-fp16-cuBLAS ihn ({0,50- bis 0,69-mal|blackwell} bei Batch {16|blackwell}); ab dort ist ein Tensor-Core-W4A16-Kernel wie Marlin nötig.",
+      "Der Kernel nutzt FP32-CUDA-Kerne statt Tensor Cores: Sobald die Batch-Größe auf Blackwell über {8|blackwell} (oder auf T4 über {4|t4}) steigt, überholt Tensor-Core-fp16-cuBLAS ihn ({0,50- bis 0,69-mal|blackwell} bei Batch {16|blackwell}: {51,6 gegenüber 25,9 µs|blackwell} auf {4096 × 4096|blackwell} bis {142,1 gegenüber 98,3 µs|blackwell} auf {8192 × 8192|blackwell}); ab dort ist ein Tensor-Core-W4A16-Kernel wie Marlin nötig.",
       "Die Schichten werden isoliert auf synthetischen normalverteilten Gewichten gemessen: Die Kernel-Geschwindigkeit hängt nur von Tensorform und Speicherverkehr ab, während echte LLM-Ausreißerkanäle aktivierungsabhängige Skalierung brauchen, um die Modellqualität zu halten.",
     ],
     reproduceNote:

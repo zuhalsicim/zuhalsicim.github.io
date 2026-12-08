@@ -44,11 +44,11 @@ export const PROJECT_BODY_TR: Readonly<Record<ProjectSlug, ProjectBodyTr>> = {
       "En iyi LLM tutarlılığı: çıplak yükün {1,519|trial} olan resmi direncine karşılık Claude Fable {3|board} denemenin tamamında sıkı biçimde kümelendi ({1,1035|board}, {1,1038|board} ve {1,1057|board}, direncin {%27|board} kadarını ortadan kaldırarak).",
       "Tek deneme gürültüsü ve araç kullanımı: Grok 4.7 ilk denemesinde {1,115|board} puan aldı (genel ikincilik) ama tekrarlarda {1,320|board} ve {1,169|board} elde etti (genel dokuzunculuk). Web araması ve kod çalıştırmalı Grok 4.7 Heavy, düz metindeki {1,169|board} değerine karşı {1,173|board} medyanında kaldı.",
       "Referanslar ve hile kontrolü: kör rastgele arama {23|board} tasarımcı arasında on altıncı oldu ({10|board} deneme, medyan {1,236|board}). CMA-ES, {2.048|curse} alıştırma çalıştırması sonunda resmi hakemle {0,988|curse} sıra korelasyonuyla {1,093|curse} resmi dirence ulaştı ve en iyi sekiz çalıştırmalık LLM denemelerini {512 ile 1.024|curse} çalıştırma arasında geçti.",
-      "Fizik benchmark'ı ve GPU'lar arası tutarlılık: düşük Reynolds sayısında silindir direnci {5,594|channel} ve kaldırma kuvveti {0,0104|channel}; girdap kopmasında tepe direnci {3,251|channel}, tepe kaldırma kuvveti {0,992|channel} ve Strouhal sayısı {0,302|channel} çıktı. {36|refereeT4} resmi deneme değerinin tamamı farklı GPU'larda virgülden sonra dört basamağa kadar birebir tekrarlandı ve tarayıcıdaki WebGPU çıplak yükte Python Warp ile örtüştü ({1,5583 ve 1,558|trial}).",
+      "Fizik benchmark'ı ve GPU'lar arası tutarlılık: Schaefer ve Turek 2D-1 ile 2D-2 referans aralıklarına karşı kararlı Re {20|channel} rejiminde silindir sürüklenmesi {5,594|channel} (referans {5,57 ile 5,59|channel}) ve kaldırma kuvveti {0,0104|channel} (referans {0,0104 ile 0,0110|channel}); girdap kopmasında (Re {100|channel}) tepe sürüklenmesi {3,251|channel} (referans {3,22 ile 3,24|channel}), tepe kaldırma kuvveti {0,992|channel} (referans {0,99 ile 1,01|channel}) ve Strouhal sayısı {0,302|channel} (referans {0,295 ile 0,305|channel}) çıktı. {36|refereeT4} resmi deneme değerinin tamamı farklı GPU'larda virgülden sonra dört basamağa kadar birebir tekrarlandı ve tarayıcıdaki WebGPU çıplak yükte Python Warp ile örtüştü ({1,5583 ve 1,558|trial}).",
       "İşlem hızı: dizüstü RTX 3050 üzerinde saniyede {746 milyon|referee} hücre güncellemesi (CPU'nun {27 katı|referee}) ve Tesla T4 üzerinde {16|refereeT4}'lık batch'lerle saniyede {2.455 milyon|refereeT4} hücre güncellemesi.",
     ],
     limits: [
-      "Kararlı silindir sürüklenmesi ve tepe sürüklenme, repoda atıf yapılan Schaefer ve Turek aralıklarının hemen üzerinde kalıyor. Kaldırma kuvveti, tepe kaldırma kuvveti ve Strouhal sayısı bu aralıkların içinde yer alıyor.",
+      "Kararlı silindir sürüklenmesi ({5,594|channel} ve {5,57 ile 5,59|channel}) ile tepe sürüklenme ({3,251|channel} ve {3,22 ile 3,24|channel}), Schaefer ve Turek 2D-1 ve 2D-2 aralıklarının hemen üzerinde kalıyor. Kaldırma kuvveti ({0,0104|channel}), tepe kaldırma kuvveti ({0,992|channel}) ve Strouhal sayısı ({0,302|channel}) bu aralıkların içinde yer alıyor.",
       "Tek bir aerodinamik görev ve model yolu başına en fazla beş deneme var; tasarım kutusunun neredeyse tamamını kaplayan yüksek profiller, {623 yanıtın 94'ünde|board} kaba alıştırma çalıştırmasını kararsızlaştırdı.",
       "Sınava girişteki beş farklı yol (sağlayıcı API uç noktaları, Kaggle, masaüstü ajan dosyaları ve sohbet uygulaması) tasarımcılara farklı düşünme bütçeleri veriyor; bu yüzden her satır modeli tam olarak o yoldan sunulduğu haliyle sıralıyor.",
     ],
@@ -125,7 +125,7 @@ export const PROJECT_BODY_TR: Readonly<Record<ProjectSlug, ProjectBodyTr>> = {
       },
     ],
     results: [
-      "Doğruluk ve hız (float32, yayına alındı): {%0,055|evaluation} ortalama soğuma süresi hatası ({%95 aralığı %0,052 ile %0,058 arası|evaluation}), solver'a kıyasla {0,271 ms ve 0,342 s|speed} ile tek iş parçacığında {1.266 kat|speed} hızlanma ve {1.000 testten yalnızca 1|evaluation} fizik kontrolü ihlali.",
+      "Doğruluk ve hız (float32, yayına alındı): {%0,055|evaluation} ortalama soğuma süresi hatası ({%95 aralığı %0,052 ile %0,058 arası|evaluation}), solver'a kıyasla {0,2705 ms ve 342,4 ms|speed} ({0,3424 s|speed}) ile tek iş parçacığında {1.266 kat|speed} hızlanma ve {1.000 testten yalnızca 1|evaluation} fizik kontrolü ihlali.",
       "Kapının yakaladığı quantization hatası: int8 kopya iki doğruluk eşiğini de geçtiği halde {1.000 testten 749|evaluation} tanesinde fizik kontrolünden kaldı ve engellendi; yetersiz eğitilmiş hızlı varyant ise {1.000 testten 1.000|evaluation} tanesinde kaldı. int8 hatalarının {677|evaluation} tanesi en serin noktanın duvar yüzeyinden uzaklaşması, {272|evaluation} tanesi sıcaklık sınırları ve enerji dengesi {6|evaluation} kez bozuluyor.",
       "Solver doğrulaması: kesin analitik seri çözüme {2,02|solver} mertebesinde yakınsıyor.",
     ],
@@ -157,7 +157,7 @@ export const PROJECT_BODY_TR: Readonly<Record<ProjectSlug, ProjectBodyTr>> = {
       {
         label: "Aliasing tanısı",
         detail:
-          "Örnekleme penceresi fazla daraltıldığında ölçülen hata periyodik FFT taşma (wrap-around) öngörüleriyle örtüşüyor; böylece bozulma sınırları analitik olarak biliniyor.",
+          "Ölçülen taşma (wrap-around) hatası tam sınıra kadar periyodik FFT öngörüleriyle örtüşüyor: örnekleme penceresi yarı genişliğini {3,39|verification} ışın yarıçapından {2,26|verification} ve {1,70|verification} düzeyine daraltmak izole ışın hatasını {9,93e-6|verification} düzeyinden {5,97e-3|verification} ve {5,66e-2|verification} düzeyine çıkarıyor (pencere kenar genliğiyle birebir uyumlu); tam bantlı rastgele fazlı alanda ise hata, kritik transfer fonksiyonu mesafesi z_c = {40,4 mm|verification} sınırında yarım z_c'deki {%3,18|verification} değerinden z_c'de {%33,5|verification} (gücün {%9,77|verification} kadarı pencere dışına taşar) ve iki kat z_c'de {%177|verification} değerine sıçrıyor.",
       },
       {
         label: "Ters tasarım kurulumu",
@@ -176,7 +176,7 @@ export const PROJECT_BODY_TR: Readonly<Record<ProjectSlug, ProjectBodyTr>> = {
       "Yalnızca CPU üzerinde çalışıldı; GPU işlem hızı ölçülmedi.",
     ],
     reproduceNote:
-      "CI her push işleminde tüm senaryoları yeniden hesaplar; README ile sonuç dosyaları uyuşmazsa derleme başarısız olur.",
+      "{67acc882|commit} commit'ine sabitlenmiştir. CI her push işleminde tüm senaryoları yeniden hesaplar; README ile sonuç dosyaları uyuşmazsa derleme başarısız olur.",
   },
 
   "cancel-before-synthesis": {
@@ -231,12 +231,12 @@ export const PROJECT_BODY_TR: Readonly<Record<ProjectSlug, ProjectBodyTr>> = {
       {
         label: "Saldırı matrisi",
         detail:
-          "Her biri {3 role|isolation} sahip {3 kiracı|isolation}, ORM filtresini devre dışı bırakan veya ham SQL çalıştıran kasten hatalı uç noktalar da dahil olmak üzere listeleme, okuma, güncelleme, silme ve sahte başlıklı sohbet rotalarında diğer tüm kiracıların kayıtlarına saldırıyor.",
+          "Her biri {3 role|isolation} sahip {3 kiracı|isolation} ({9|isolation} çağırıcı), diğer {2|isolation} kiracıya saldırıyor (kiracı başına {2|isolation} kayıt, çağırıcı başına {4|isolation} yabancı kayıt): {72|isolation} kiracılar arası okuma ({4|isolation} liste/özet rotası çarpı {9|isolation} çağırıcı artı {1|isolation} kimlikten okuma rotası çarpı {9|isolation} çağırıcı çarpı {4|isolation} yabancı kayıt) ve {180|isolation} kiracılar arası yazma ({4|isolation} kayıt bazlı rota çarpı {36|isolation} artı {2|isolation} kiracı bazlı rota çarpı {18|isolation}), toplam {252|isolation} kiracılar arası deneme (beş kasten hatalı uç nokta üzerinden {108|isolation} deneme), ayrıca {45 kendi kiracısı kontrolünden 45'i|isolation}.",
       },
       {
         label: "Savunma yapılandırmaları",
         detail:
-          "Aynı {252|isolation} denemelik matrise karşı dört kurulum test edildi: ORM filtresi ve RLS birlikte (yayına alınan), yalnızca RLS, yalnızca ORM filtresi ve ikisinin de olmadığı kontrol kurulumu (korumasız {72 okumanın 72'sinin|isolation} geçtiğini doğrulamak için).",
+          "Aynı {252|isolation} denemelik matrise karşı dört kurulum test edildi: ORM filtresi ve RLS birlikte (yayına alınan), yalnızca RLS, yalnızca ORM filtresi ve ikisinin de olmadığı korumasız kurulum (bu kontrol kurulumunda {72 kiracılar arası okumanın 72'si|isolation} ve {180 yazmanın 126'sı|isolation} geçerek toplam {198|isolation} sızıntı oluştururken RBAC ve yok sayılan sahte başlıklar kalan {54|isolation} yazmayı engeller; her kurulumda {45 kendi kiracısı kontrolünden 45'i|isolation} geçer).",
       },
       {
         label: "Veritabanı katmanında zorlama",
@@ -246,12 +246,12 @@ export const PROJECT_BODY_TR: Readonly<Record<ProjectSlug, ProjectBodyTr>> = {
       {
         label: "Kimlik doğrulama ve gecikme ölçümü",
         detail:
-          "Geçersiz token'lar CI içinde canlı bir Keycloak konteynerine karşı test ediliyor (süresi dolmuş, yanlış issuer, yanlış audience, alg=none, eksik kiracı, kurcalanmış payload, döndürülmüş imzalama anahtarı). Ek yük ise aynı uç noktanın koruma açık ve kapalı halleri arasında her biri {3.000|overhead} istek üzerinden karşılaştırılıyor.",
+          "{8|tokens} reddetme kategorisine yayılan {13|tokens} geçersiz, yetkisiz veya kurcalanmış token test vakası (süresi dolmuş, bilinmeyen/yanlış issuer/döndürülmüş anahtar, yanlış audience/ID token, kurcalanmış imza/payload, desteklenmeyen algoritma alg=none/HS256, eksik kiracı, eksik token ve rolü olmayan geçerli token) ile {5|tokens} geçerli kontrol token'ı CI içinde canlı bir Keycloak konteynerine karşı test ediliyor. Ek yük ise aynı uç noktanın koruma açık ve kapalı halleri arasında her biri {3.000|overhead} istek üzerinden karşılaştırılıyor.",
       },
     ],
     results: [
-      "Kiracılar arası izolasyon ({252|isolation} deneme): filtre ve RLS birlikteyken ya da yalnızca RLS varken {0|isolation} deneme başarılı oldu; yalnızca ORM filtresiyle {108|isolation} sızıntı yaşandı (tamamı hatalı uç noktalardan) ve ikisi de yokken {198|isolation} sızıntı oldu.",
-      "Token reddi (canlı Keycloak): geçersiz veya kurcalanmış {13 token'ın 13'ü|tokens} reddedildi.",
+      "Kiracılar arası izolasyon ({252|isolation} deneme: {72|isolation} okuma ve {180|isolation} yazma): filtre ve RLS birlikteyken ya da yalnızca RLS varken {0|isolation} deneme başarılı oldu; yalnızca ORM filtresiyle {108|isolation} sızıntı yaşandı ({18|isolation} okuma ve {90|isolation} yazma, {108'in 108'i|isolation} de hatalı uç noktalardan) ve ikisi de yokken {198|isolation} sızıntı oldu ({72 korumasız okumanın 72'si|isolation} artı {180 yazmanın 126'sı|isolation}, {108|isolation} hatalı uç nokta denemesinin tamamı dahil).",
+      "Token reddi (canlı Keycloak): {8|tokens} hata kategorisi boyunca geçersiz veya kurcalanmış {13 token vakasının 13'ü|tokens} reddedildi ({5 geçerli kontrol token'ının 5'i|tokens} kabul edildi).",
       "İstek gecikmesi ek yükü: istek başına eklenen medyan (p50) gecikme {0,61 ms|overhead}.",
     ],
     limits: [
@@ -323,7 +323,7 @@ export const PROJECT_BODY_TR: Readonly<Record<ProjectSlug, ProjectBodyTr>> = {
       {
         label: "Varsayılan politika",
         detail:
-          "{0,05|policy} anlamlılık düzeyinde en fazla {1 puan|policy} doğruluk kaybına izin verir, en az {1,2 kat|policy} hız şartı arar ve tepe belleği {4 GB|policy} ile sınırlar (hız ve bellek yalnızca yayına al ya da beklet sonucu üretir).",
+          "{0,05|policy} anlamlılık düzeyinde en fazla {1 puan|policy} doğruluk kaybına ({1.034|q4Data} soruda {10,3|q4Data} net soru) izin verir, en az {1,2 kat|policy} token hızı şartı arar ve yapılandırılmış tepe bellek tavanını {4 GB|policy} olarak belirler (ölçülen tepe bellekler bunun çok altında kalarak quantized adaylarda {1,56 ile 2,08 GB|speedData} ve f16'da {3,53 GB|speedData} düzeyindedir; hız ve bellek yalnızca yayına al ya da beklet sonucu üretir).",
       },
       {
         label: "Doğrulama",
@@ -332,7 +332,7 @@ export const PROJECT_BODY_TR: Readonly<Record<ProjectSlug, ProjectBodyTr>> = {
       },
     ],
     results: [
-      "q4_k_m kararı (beklet): f16'ya karşı {59 soru kaybedildi, 26 soru kazanıldı|q4Data} ({p = 0,00045|statsTests}); hız {2,6 kat|speedData} olmasına rağmen {1 puanlık|policy} sınırı aşıyor.",
+      "q4_k_m kararı (beklet): {1.034|q4Data} Spider dev sorusunda f16'ya karşı {59 soru kaybedildi, 26 soru kazanıldı|q4Data} ({33|q4Data} net kayıp, {3,2 puan|q4Data}, {p = 0,00045|statsTests}); üretim {2,60 kat|speedData} daha hızlı çalışmasına ({7,86'ya karşı 20,45 token/s|speedData}) ve {2,03 GB|speedData} tepe bellekle {4 GB|policy} tavanının altında kalmasına rağmen {1 puanlık|policy} ({10,3|q4Data} soruluk) sınırı aşıyor.",
       "q8_0 ve q5_k_m kararları: q8_0 yayına alınıyor; q5_k_m ise farklı yanıt verilen {34|statsTests} soru içinde {1 puan|policy} düzeyinde bir gerileme gizlenebileceği için karar verilemez dönüyor.",
       "Yakalanabilir kayıp eşikleri: işaret testinin yakalayabildiği en küçük net kayıp q8_0, q5_k_m ve q4_k_m için sırasıyla {9, 14 ve 21 soru|statsTests}.",
       "Test paketi: CI'da {134 test|ci} geçiyor ({118 backend testi ve 16 frontend testi|ci}).",
@@ -534,14 +534,14 @@ export const PROJECT_BODY_TR: Readonly<Record<ProjectSlug, ProjectBodyTr>> = {
       },
     ],
     results: [
-      "Blackwell (RTX PRO 6000, {1.598 GB/s|blackwell} tepe, {1.530 GB/s|blackwell} düz okuma tavanı): batch {1|blackwell} düzeyinde {1.030 ile 1.289 GB/s|blackwell} ({1.301 ile 1.435 GB/s|blackwell} düzeyindeki fp16 cuBLAS'tan {2,91 ile 3,57 kat|blackwell} daha hızlı), batch {8|blackwell} düzeyine kadar {1,28 ile 1,53 kat|blackwell} önde kalıyor; zamanlanan {96|blackwell} yapılandırmada ({28 ile 48 C|blackwell}) p10 ile p90 yayılımı {%5,9|blackwell} altında.",
-      "PyTorch tinygemm karşısında sayısal doğruluk: bfloat16 tinygemm işlem hızını yakalarken ({1.018 ile 1.347 GB/s|blackwell}) float64'e göre en kötü durum göreli hatasını {10 kat|blackwell} düşürüyor ({2,16e-04 ve 2,14e-03|blackwell}).",
-      "Turing (Tesla T4, {320 GB/s|t4} tepe, {269 GB/s|t4} düz okuma, {48 ile 62 C|t4}): {182 ile 199 GB/s|t4} medyan (fp16 cuBLAS'a göre {2,78 ile 2,99 kat|t4}, {70 W|t4} kart güç sınırına takılmadan önce {259 GB/s|t4} tepe), oysa önce dequantize edip sonra cuBLAS çağıran basit yol {19 ile 20 GB/s|t4} düzeyine düşüyor ({0,29 ile 0,30 kat|t4}).",
-      "Ampere dizüstü (RTX 3050): en iyi tekrarlar {167 GB/s|laptop} okuma tavanına karşı {155 ile 169 GB/s|laptop} gördü, ancak {65 ile 88 C|laptop} termal kısıtlama yayılımı {%113|laptop} düzeyine kadar genişletti.",
+      "Blackwell (RTX PRO 6000, {1.598 GB/s|blackwell} tepe, {1.530 GB/s|blackwell} düz okuma tavanı): batch {1|blackwell} düzeyinde {1.030 ile 1.289 GB/s|blackwell} etkin DRAM bant genişliği ({1.301 ile 1.435 GB/s|blackwell} düzeyindeki fp16 cuBLAS'a karşı {2,91 ile 3,57 kat|blackwell} duvar saati gecikme hızlanması; 4-bit neredeyse {4 kat|blackwell} daha az bayt okuduğu için medyan süreyi alt uçta {63,3 µs'den 21,7 µs'ye|blackwell} ve {8192 × 8192|blackwell} üzerinde {95,9 µs'den 26,9 µs'ye|blackwell} indirir), batch {8|blackwell} düzeyinde {1,28 ile 1,53 kat|blackwell} önde kalıyor ({20,1 ve 25,7 µs|blackwell} ile {64,3 ve 98,3 µs|blackwell}); zamanlanan {96|blackwell} yapılandırmada ({28 ile 48 C|blackwell}) p10 ile p90 yayılımı {%5,9|blackwell} altında.",
+      "PyTorch tinygemm karşısında sayısal doğruluk: bfloat16 tinygemm işlem hızını yakalarken ({1.018 ile 1.347 GB/s|blackwell}) float64'e göre en kötü durum göreli hatasını {9,9 kat|blackwell} düşürüyor ({2,16e-04 ve 2,14e-03|blackwell}).",
+      "Turing (Tesla T4, {320 GB/s|t4} tepe, {269 GB/s|t4} düz okuma, {48 ile 62 C|t4}): {182 ile 199 GB/s|t4} medyan ({253 ile 259 GB/s|t4} düzeyindeki fp16 cuBLAS'tan {2,78 ile 2,99 kat|t4} hızlı, {125,6 ve 348,6 µs|t4} ile {173,7 ve 519,2 µs|t4}; {70 W|t4} kart güç sınırına takılmadan önce en hızlı tekrarlarda {259 GB/s|t4}), oysa önce dequantize edip sonra cuBLAS çağıran basit yol {19 ile 20 GB/s|t4} düzeyine düşüyor ({0,29 ile 0,30 kat|t4}: {1.790,2 ve 519,2 µs|t4} ile {438,2 ve 132,7 µs|t4}).",
+      "Ampere dizüstü (RTX 3050, {176 GB/s|laptop} teorik tepe, düz okuma kernel'ı medyan {167 GB/s|laptop} ve en iyi {168 GB/s|laptop}): birleştirilmiş kernel batch {1|laptop} düzeyinde medyanda {63 ile 107 GB/s|laptop} verirken her boyutun kısıtlanmamış en hızlı tek tekrarı {155 ile 169 GB/s|laptop} değerine ulaştı (anlık tepe, sürekli düz okuma medyanının hafif üzerinde ve {176 GB/s|laptop} DRAM tavanının altında), zira {65 ile 88 C|laptop} termal kısıtlama yayılımı {%113|laptop} düzeyine kadar genişletti.",
       "Doğrulama: Blackwell ve Ampere üzerinde {144|blackwell} doğruluk kontrolü (T4 üzerinde {112|t4}) geçti; CI'da {0|ci} register spill görüldü.",
     ],
     limits: [
-      "Kernel, Tensor Core'lar yerine FP32 CUDA çekirdeklerini kullanıyor: batch boyutu Blackwell'de {8|blackwell} (T4'te {4|t4}) üzerine çıkınca Tensor Core destekli fp16 cuBLAS öne geçiyor (batch {16|blackwell} düzeyinde {0,50 ile 0,69 kat|blackwell}); o noktada Marlin gibi bir Tensor Core W4A16 kernel'ı gerekiyor.",
+      "Kernel, Tensor Core'lar yerine FP32 CUDA çekirdeklerini kullanıyor: batch boyutu Blackwell'de {8|blackwell} (T4'te {4|t4}) üzerine çıkınca Tensor Core destekli fp16 cuBLAS öne geçiyor (batch {16|blackwell} düzeyinde {0,50 ile 0,69 kat|blackwell}: {4096 × 4096|blackwell} üzerinde {51,6 ve 25,9 µs|blackwell} ile {8192 × 8192|blackwell} üzerinde {142,1 ve 98,3 µs|blackwell}); o noktada Marlin gibi bir Tensor Core W4A16 kernel'ı gerekiyor.",
       "Katmanlar sentetik normal dağılımlı ağırlıklarla izole biçimde zamanlandı: kernel hızı yalnızca tensör boyutuna ve bellek trafiğine bağlıdır, oysa gerçek LLM aykırı (outlier) kanalları model kalitesini korumak için aktivasyon duyarlı ölçekleme gerektirir.",
     ],
     reproduceNote:

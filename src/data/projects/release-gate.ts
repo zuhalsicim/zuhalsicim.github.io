@@ -44,7 +44,7 @@ export const releaseGate: Project = {
     {
       label: "Default policy",
       detail:
-        "Allows at most {1 point|policy} of accuracy loss at significance level {0.05|policy}, requires at least {1.2 times|policy} speed, and caps peak memory at {4 GB|policy} (speed and memory yield ship or hold only).",
+        "Allows at most {1 point|policy} of accuracy loss ({10.3|q4Data} net questions out of {1,034|q4Data}) at significance level {0.05|policy}, requires at least {1.2 times|policy} token speed, and sets a configured peak-memory ceiling of {4 GB|policy} (measured peaks stay well below it at {1.56 to 2.08 GB|speedData} across quantized candidates and {3.53 GB|speedData} for f16; speed and memory yield ship or hold only).",
     },
     {
       label: "Verification",
@@ -53,7 +53,7 @@ export const releaseGate: Project = {
     },
   ],
   results: [
-    "Verdict on q4_k_m (hold): {59 questions lost and 26 gained|q4Data} against f16 ({p = 0.00045|statsTests}), exceeding the {1-point|policy} limit even at {2.6 times|speedData} the speed.",
+    "Verdict on q4_k_m (hold): {59 questions lost and 26 gained|q4Data} against f16 out of {1,034|q4Data} Spider dev questions ({33|q4Data} net lost, {3.2 points|q4Data}, {p = 0.00045|statsTests}), exceeding the {1-point|policy} ({10.3|q4Data}-question) limit even though generation runs {2.60 times|speedData} faster ({20.45 against 7.86 tokens/s|speedData}) and peaks at {2.03 GB|speedData} under the {4 GB|policy} ceiling.",
     "Verdicts on q8_0 and q5_k_m: q8_0 ships; q5_k_m returns cannot tell because {34|statsTests} differing questions could still hide a {1 point|policy} regression.",
     "Detectable-loss thresholds: the smallest net loss the sign test can flag is {9, 14 and 21 questions|statsTests} for q8_0, q5_k_m and q4_k_m respectively.",
     "Test suite: {134 tests|ci} pass in CI ({118 backend tests and 16 frontend tests|ci}).",

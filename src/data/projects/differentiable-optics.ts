@@ -40,7 +40,7 @@ export const differentiableOptics: Project = {
     {
       label: "Aliasing diagnosis",
       detail:
-        "When the sampling window is narrowed too far, measured error matches periodic FFT wrap-around predictions so failure boundaries are analytically understood.",
+        "Measured wrap-around error matches periodic FFT predictions down to the exact boundary: narrowing the window half-width from {3.39|verification} to {2.26|verification} and {1.70|verification} beam radii raises isolated-beam error from {9.93e-6|verification} to {5.97e-3|verification} and {5.66e-2|verification} (matching edge amplitude), while full-band random-phase error spikes at the critical transfer-function distance z_c = {40.4 mm|verification} from {3.18 %|verification} at half z_c to {33.5 %|verification} at z_c ({9.77 %|verification} power leaving the window) and {177 %|verification} at twice z_c.",
     },
     {
       label: "Inverse-design setup",
@@ -65,7 +65,7 @@ export const differentiableOptics: Project = {
       "python -m scripts.run_design",
       "python scripts/make_tables.py",
     ],
-    note: "CI recomputes every case on each push and fails if the README and the result files disagree.",
+    note: "Pinned at commit {67acc882|commit}. CI recomputes every case on each push and fails if the README and the result files disagree.",
   },
   sources: {
     verification: pinned(repo, commit, "results/verification.json"),

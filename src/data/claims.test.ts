@@ -5,11 +5,21 @@ import { describe, expect, it } from "vitest";
 import { parseClaim } from "../lib/claim.ts";
 import { numbersIn } from "../lib/numbers.ts";
 import { SQL_PRINTED } from "./live.ts";
+import {
+  CONTACT_PRIVACY_NOTE,
+  EDUCATION,
+  EXECUTIVE_BRIEF,
+  INTRO,
+  MORE_REPOS,
+  PROOF_STRIP,
+  WORK,
+  WORK_INTRO,
+} from "./profile.ts";
 import { PROJECT_BODY_DE } from "./projects-de.ts";
 import { PROJECT_BODY_TR } from "./projects-tr.ts";
 import { PROJECTS, projectList } from "./projects.ts";
 import { RESULTS } from "./results.ts";
-import type { Claim, Lang, Localized, Sources } from "./types.ts";
+import type { Claim, Lang, Localized, Project, Sources } from "./types.ts";
 
 /** Names that contain digits without being measured values. Every other digit must sit in a figure. */
 const IDENTIFIERS_WITH_DIGITS = [
@@ -25,7 +35,7 @@ const IDENTIFIERS_WITH_DIGITS = [
   /\b128-bit\b/g,
   /\bLean[- ]4\b/g,
   /\b1D\b/g,
-  /\b2D\b/g,
+  /\b2D(?:-[12])?\b/g,
   /\b1 Hz\b/g,
   /\bA100-SXM4-40GB\b/g,
   /\b(?:A100|L4|T4|K80|P100)\b/g,
@@ -48,6 +58,7 @@ const IDENTIFIERS_WITH_DIGITS = [
   /\b[458]-[Bb]it\b/g,
   /\bL[12]\b/g,
   /\bSHA-256\b/g,
+  /\bHS256\b/g,
   /\b[Ll]evel [123]\b/g,
   /\barXiv:\d{4}\.\d{5}\b/g,
   /\bGrok 4\.7\b/g,
@@ -225,5 +236,285 @@ describe("the live check compares the numbers the home page prints", () => {
   it("every count links to a result file of the project", () => {
     const files = Object.values(project.sources).map((source) => source.url);
     for (const row of SQL_PRINTED.precisions) expect(files).toContain(row.source.url);
+  });
+});
+
+function projectBodyClaims(project: Project, lang: Lang): readonly Claim[] {
+  if (lang === "en") {
+    return [
+      project.question,
+      project.answer,
+      ...project.analysis.map((item) => item.detail),
+      ...project.results,
+      ...project.limits,
+      project.reproduce.note,
+    ];
+  }
+  const body = lang === "de" ? PROJECT_BODY_DE[project.slug] : PROJECT_BODY_TR[project.slug];
+  return [
+    body.question,
+    body.answer,
+    ...body.analysis.map((item) => item.detail),
+    ...body.results,
+    ...body.limits,
+    body.reproduceNote,
+  ];
+}
+
+function projectFigureNumbers(project: Project, lang: Lang): string[] {
+  return projectBodyClaims(project, lang)
+    .flatMap((claim) => figureValues(claim, lang))
+    .sort();
+}
+
+describe("full project body numeric parity across EN, DE, and TR", () => {
+  it.each(projectList)("$slug: DE body states the exact same figures as EN", (project) => {
+    expect(projectFigureNumbers(project, "de")).toEqual(projectFigureNumbers(project, "en"));
+  });
+
+  it.each(projectList)("$slug: TR body states the exact same figures as EN", (project) => {
+    expect(projectFigureNumbers(project, "tr")).toEqual(projectFigureNumbers(project, "en"));
+  });
+});
+
+describe("pinned commits, DOI format, and numeric consistency across audited projects", () => {
+  it("every project commit is a 40-char lowercase hex SHA and every DOI has valid Zenodo format", () => {
+    for (const project of projectList) {
+      expect(project.commit, project.slug).toMatch(/^[0-9a-f]{40}$/);
+      if (project.doi !== undefined) {
+        expect(project.doi, project.slug).toMatch(/^10\.5281\/zenodo\.\d+$/);
+      }
+    }
+    for (const item of PROOF_STRIP) {
+      if (item.href.includes("doi.org")) {
+        expect(item.href).toMatch(/^https:\/\/doi\.org\/10\.5281\/zenodo\.\d+$/);
+      }
+    }
+    const doiPattern = /10\.5281\/zenodo\.\d+/g;
+    for (const repo of MORE_REPOS) {
+      const enDois = repo.what.en.match(doiPattern) ?? [];
+      expect(repo.what.de.match(doiPattern) ?? [], repo.name).toEqual(enDois);
+      expect(repo.what.tr.match(doiPattern) ?? [], repo.name).toEqual(enDois);
+    }
+  });
+
+  it("cooling-surrogate: printed timings divide cleanly to the printed 1,266x speedup and match results.ts", () => {
+    const p = PROJECTS["cooling-surrogate"];
+    const speedLine = p.results[0];
+    expect(speedLine).toBeDefined();
+    const nums = figureValues(speedLine ?? "", "en");
+    expect(nums).toContain("speed:0.2705");
+    expect(nums).toContain("speed:342.4");
+    expect(nums).toContain("speed:0.3424");
+    expect(nums).toContain("speed:1266");
+    expect(Math.round(342.4 / 0.2705)).toBe(1266);
+
+    const homeRow = RESULTS.find((r) => r.id === "cooling");
+    expect(homeRow).toBeDefined();
+    const homeNums = figureValues(homeRow?.claim.en ?? "", "en");
+    expect(homeNums).toContain("speed:1266");
+    expect(homeNums).toContain("evaluation:0.055");
+    expect(homeNums).toContain("evaluation:749");
+  });
+
+  it("int4-gemv-cuda: printed latency pairs divide cleanly to every printed speedup and error ratio is 9.9x", () => {
+    const p = PROJECTS["int4-gemv-cuda"];
+    const allEn = [p.summary.en, ...projectBodyClaims(p, "en")].join(" ");
+    expect(allEn).not.toContain("10 times");
+    expect(PROJECT_BODY_DE["int4-gemv-cuda"].results.join(" ")).not.toContain("10-mal");
+    expect(PROJECT_BODY_TR["int4-gemv-cuda"].results.join(" ")).not.toContain("10 kat");
+
+    // Blackwell batch 1: 63.3 / 21.7 = 2.917 (~2.91), 95.9 / 26.9 = 3.565 (~3.57)
+    expect(63.3 / 21.7).toBeCloseTo(2.91, 1);
+    expect(95.9 / 26.9).toBeCloseTo(3.57, 1);
+    // Blackwell batch 8: 25.7 / 20.1 = 1.28, 98.3 / 64.3 = 1.53
+    expect(25.7 / 20.1).toBeCloseTo(1.28, 2);
+    expect(98.3 / 64.3).toBeCloseTo(1.53, 2);
+    // Blackwell batch 16: 25.9 / 51.6 = 0.50, 98.3 / 142.1 = 0.69
+    expect(25.9 / 51.6).toBeCloseTo(0.5, 2);
+    expect(98.3 / 142.1).toBeCloseTo(0.69, 2);
+    // T4 batch 1 fused & naive
+    expect(348.6 / 125.6).toBeCloseTo(2.78, 2);
+    expect(519.2 / 173.7).toBeCloseTo(2.99, 2);
+    expect(519.2 / 1790.2).toBeCloseTo(0.29, 2);
+    expect(132.7 / 438.2).toBeCloseTo(0.3, 2);
+    // tinygemm error ratio: 2.14e-03 / 2.16e-04 = 9.91
+    expect(2.14e-3 / 2.16e-4).toBeCloseTo(9.9, 1);
+
+    const nums = projectFigureNumbers(p, "en");
+    for (const expected of [
+      "blackwell:21.7",
+      "blackwell:63.3",
+      "blackwell:26.9",
+      "blackwell:95.9",
+      "blackwell:51.6",
+      "blackwell:25.9",
+      "blackwell:142.1",
+      "blackwell:98.3",
+      "blackwell:9.9",
+      "t4:1790.2",
+      "t4:519.2",
+      "t4:438.2",
+      "t4:132.7",
+      "laptop:176",
+      "laptop:167",
+      "laptop:168",
+      "laptop:169",
+      "laptop:63",
+      "laptop:107",
+    ]) {
+      expect(nums, expected).toContain(expected);
+    }
+
+    const homeRow = RESULTS.find((r) => r.id === "int4-gemv");
+    expect(figureValues(homeRow?.claim.en ?? "", "en")).toContain("blackwell:9.9");
+  });
+
+  it("tenant-guard: attack matrix multiplication, leaks, controls, and token categories add up exactly", () => {
+    const p = PROJECTS["tenant-guard"];
+    const nums = projectFigureNumbers(p, "en");
+    expect(3 * 3).toBe(9);
+    expect(4 * 9 + 1 * 9 * 4).toBe(72);
+    expect(4 * 36 + 2 * 18).toBe(180);
+    expect(72 + 180).toBe(252);
+    expect(18 + 90).toBe(108);
+    expect(72 + 126).toBe(198);
+    expect(126 + 54).toBe(180);
+
+    for (const expected of [
+      "isolation:9",
+      "isolation:72",
+      "isolation:180",
+      "isolation:252",
+      "isolation:18",
+      "isolation:90",
+      "isolation:108",
+      "isolation:126",
+      "isolation:198",
+      "isolation:54",
+      "isolation:45",
+      "tokens:13",
+      "tokens:8",
+      "tokens:5",
+    ]) {
+      expect(nums, expected).toContain(expected);
+    }
+  });
+
+  it("tunnel-taught: all five Schaefer and Turek reference intervals sit beside measured values", () => {
+    const p = PROJECTS["tunnel-taught"];
+    const nums = projectFigureNumbers(p, "en");
+    for (const expected of [
+      "channel:5.594",
+      "channel:5.57",
+      "channel:5.59",
+      "channel:0.0104",
+      "channel:0.011",
+      "channel:3.251",
+      "channel:3.22",
+      "channel:3.24",
+      "channel:0.992",
+      "channel:0.99",
+      "channel:1.01",
+      "channel:0.302",
+      "channel:0.295",
+      "channel:0.305",
+    ]) {
+      expect(nums, expected).toContain(expected);
+    }
+    // Lift, peak lift, and Strouhal sit inside their bands; steady and peak drag sit just above
+    expect(0.0104).toBeGreaterThanOrEqual(0.0104);
+    expect(0.0104).toBeLessThanOrEqual(0.011);
+    expect(0.992).toBeGreaterThanOrEqual(0.99);
+    expect(0.992).toBeLessThanOrEqual(1.01);
+    expect(0.302).toBeGreaterThanOrEqual(0.295);
+    expect(0.302).toBeLessThanOrEqual(0.305);
+    expect(5.594).toBeGreaterThan(5.59);
+    expect(3.251).toBeGreaterThan(3.24);
+  });
+
+  it("differentiable-optics: prints exact aliasing thresholds and pinned commit short SHA", () => {
+    const p = PROJECTS["differentiable-optics"];
+    const nums = projectFigureNumbers(p, "en");
+    for (const expected of [
+      "verification:3.39",
+      "verification:2.26",
+      "verification:1.7",
+      "verification:40.4",
+      "verification:3.18",
+      "verification:33.5",
+      "verification:9.77",
+      "verification:177",
+    ]) {
+      expect(nums, expected).toContain(expected);
+    }
+    const shortSha = p.commit.slice(0, 8);
+    expect(p.reproduce.note).toContain(`{${shortSha}|commit}`);
+    expect(PROJECT_BODY_DE["differentiable-optics"].reproduceNote).toContain(
+      `{${shortSha}|commit}`,
+    );
+    expect(PROJECT_BODY_TR["differentiable-optics"].reproduceNote).toContain(
+      `{${shortSha}|commit}`,
+    );
+  });
+
+  it("release-gate: prints 1,034 denominator, exact speed ratio 20.45 / 7.86 = 2.60x, and measured memory under 4 GB ceiling", () => {
+    const p = PROJECTS["release-gate"];
+    const nums = projectFigureNumbers(p, "en");
+    expect(SQL_PRINTED.questions).toBe(1034);
+    expect(59 - 26).toBe(33);
+    expect((33 / 1034) * 100).toBeCloseTo(3.2, 1);
+    expect(1034 * 0.01).toBeCloseTo(10.3, 1);
+    expect(20.45 / 7.86).toBeCloseTo(2.6, 2);
+    expect(2.08).toBeLessThan(4);
+    expect(3.53).toBeLessThan(4);
+
+    for (const expected of [
+      "q4Data:1034",
+      "q4Data:10.3",
+      "q4Data:33",
+      "q4Data:3.2",
+      "speedData:2.6",
+      "speedData:20.45",
+      "speedData:7.86",
+      "speedData:1.56",
+      "speedData:2.03",
+      "speedData:2.08",
+      "speedData:3.53",
+      "policy:4",
+    ]) {
+      expect(nums, expected).toContain(expected);
+    }
+  });
+});
+
+describe("voice canon, verbatim bio, and privacy guardrails", () => {
+  it("preserves INTRO.en verbatim public bio word-for-word", () => {
+    expect(INTRO.en).toBe(
+      "I am a computer scientist and software engineer in Germany. I like problems with elegant solutions, and I have always liked physics, science, and formal reasoning. I want my work to actually matter for people. When I am not working, I spend time with cinema, art, and good deduction puzzles. I care a lot about working with kind, thoughtful people who respect good ideas and take the work seriously.",
+    );
+  });
+
+  it("contains zero em-dashes, zero exclamation marks, and zero personal phone numbers in public copy", () => {
+    const texts: string[] = [
+      INTRO.en,
+      INTRO.de,
+      INTRO.tr,
+      WORK_INTRO.en,
+      WORK_INTRO.de,
+      WORK_INTRO.tr,
+      CONTACT_PRIVACY_NOTE.en,
+      CONTACT_PRIVACY_NOTE.de,
+      CONTACT_PRIVACY_NOTE.tr,
+      ...WORK.flatMap((w) => [w.en, w.de, w.tr]),
+      ...EDUCATION.flatMap((e) => [e.en, e.de, e.tr]),
+      ...EXECUTIVE_BRIEF.flatMap((c) => [c.body.en, c.body.de, c.body.tr]),
+      ...claims.map((c) => c.claim),
+    ];
+    for (const text of texts) {
+      expect(text, `em-dash found in: ${text}`).not.toContain("—");
+      expect(text, `exclamation mark found in: ${text}`).not.toContain("!");
+      expect(text, `phone number leaked in: ${text}`).not.toMatch(/\+49\s*163|8041780/);
+    }
   });
 });

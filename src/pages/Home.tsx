@@ -12,6 +12,7 @@ import { RuleSection } from "../components/RuleSection.tsx";
 import { PR_STATES_CHECKED, PULL_REQUESTS, type PullRequest } from "../data/open-source.ts";
 import { ARTICLES, DEMOS } from "../data/pending.ts";
 import {
+  CONTACT_PRIVACY_NOTE,
   EDUCATION,
   INTRO,
   MORE_REPOS,
@@ -244,6 +245,7 @@ export function Home({ lang }: { lang: Lang }) {
                 {t.downloadCv}
               </a>
             </p>
+            <p className="note">{CONTACT_PRIVACY_NOTE[lang]}</p>
           </div>
         </div>
       </section>
