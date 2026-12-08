@@ -14,7 +14,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-07";
+export const PR_STATES_CHECKED = "2026-12-08";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -39,6 +39,30 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Uses rhs3 instead of rhs2 in stage 4 of fluid.incompressible_rk4; with rhs2 the step was only third-order in time (measured order 3.05, now 4.06), and a new test checks the order.",
       de: "Nutzt in Stufe 4 von fluid.incompressible_rk4 rhs3 statt rhs2; mit rhs2 war der Schritt in der Zeit nur dritter Ordnung (gemessene Ordnung 3,05, jetzt 4,06), ein neuer Test prüft die Ordnung.",
       tr: "fluid.incompressible_rk4 fonksiyonunun 4. aşamasında rhs2 yerine rhs3 kullanır; rhs2 ile adım zamanda yalnızca üçüncü mertebedeydi (ölçülen mertebe 3,05, şimdi 4,06) ve yeni bir test bu mertebeyi doğruluyor.",
+    },
+  },
+  {
+    repo: "raytrax",
+    number: 110,
+    url: "https://github.com/proximafusion/raytrax/pull/110",
+    state: "merged",
+    merged: "2026-12-08",
+    what: {
+      en: "Avoids power-series blowup in jv_jax and jv_series_q at large arguments for plasma ray-tracing Bessel evaluations.",
+      de: "Vermeidet das Aufschaukeln der Potenzreihe in jv_jax und jv_series_q bei großen Argumenten für Bessel-Auswertungen im Plasma-Raytracing.",
+      tr: "Plazma ray-tracing Bessel hesaplamaları için büyük argümanlarda jv_jax ve jv_series_q içindeki kuvvet serisi patlamasını önler.",
+    },
+  },
+  {
+    repo: "pyopencl",
+    number: 947,
+    url: "https://github.com/inducer/pyopencl/pull/947",
+    state: "merged",
+    merged: "2026-12-08",
+    what: {
+      en: "Adds exact token-matched Platform.has_extension and Device.has_extension helpers so OpenCL extension checks do not false-match prefixes or substrings.",
+      de: "Ergänzt exakte, tokenbasierte Helfer Platform.has_extension und Device.has_extension, damit Prüfungen auf OpenCL-Erweiterungen keine Präfix- oder Teilstring-Fehltreffer erzeugen.",
+      tr: "OpenCL eklenti kontrollerinin ön ek veya alt dize çakışmasıyla yanlış eşleşmemesi için tam token eşleşmeli Platform.has_extension ve Device.has_extension yardımcılarını ekler.",
     },
   },
   {
@@ -133,14 +157,80 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
-    repo: "raytrax",
-    number: 110,
-    url: "https://github.com/proximafusion/raytrax/pull/110",
+    repo: "jax",
+    number: 43265,
+    url: "https://github.com/jax-ml/jax/pull/43265",
     state: "open",
     what: {
-      en: "Avoids power-series blowup in jv_jax and jv_series_q at large arguments for plasma ray-tracing Bessel evaluations.",
-      de: "Vermeidet das Aufschaukeln der Potenzreihe in jv_jax und jv_series_q bei großen Argumenten für Bessel-Auswertungen im Plasma-Raytracing.",
-      tr: "Plazma ray-tracing Bessel hesaplamaları için büyük argümanlarda jv_jax ve jv_series_q içindeki kuvvet serisi patlamasını önler.",
+      en: "Fixes cancellation and pole-gradient instabilities in jax.scipy.special.sph_harm_y.",
+      de: "Behebt Auslöschung und Pol-Gradienten-Instabilitäten in jax.scipy.special.sph_harm_y.",
+      tr: "jax.scipy.special.sph_harm_y içindeki sadeleşme ve kutup gradyanı kararsızlıklarını düzeltir.",
+    },
+  },
+  {
+    repo: "qiskit",
+    number: 17750,
+    url: "https://github.com/Qiskit/qiskit/pull/17750",
+    state: "open",
+    what: {
+      en: "Runs InverseCancellation inside level 2 and 3 optimization loops so newly adjacent multi-qubit inverse pairs cancel.",
+      de: "Führt InverseCancellation in den Optimierungsschleifen der Stufen 2 und 3 aus, damit neu benachbarte Mehrqubit-Inverspaare sich aufheben.",
+      tr: "Yeni komşu hale gelen çok kübitli ters kapı çiftlerinin sadeleşmesi için Seviye 2 ve 3 optimizasyon döngülerinde InverseCancellation çalıştırır.",
+    },
+  },
+  {
+    repo: "earthkit-data",
+    number: 1247,
+    url: "https://github.com/ecmwf/earthkit-data/pull/1247",
+    state: "open",
+    what: {
+      en: "Maps Mercator true-scale latitude keyword arguments cleanly for Cartopy projections.",
+      de: "Ordnet Mercator-Breitengrad-Argumente für wahre Skalierung sauber auf Cartopy-Projektionen zu.",
+      tr: "Cartopy projeksiyonları için Mercator gerçek ölçek enlem argümanlarını doğru şekilde eşler.",
+    },
+  },
+  {
+    repo: "mathlib4",
+    number: 47065,
+    url: "https://github.com/leanprover-community/mathlib4/pull/47065",
+    state: "open",
+    what: {
+      en: "Generalizes Differentiable*.div and div_const lemmas in Analysis/Calculus.",
+      de: "Verallgemeinert die Lemmata Differentiable*.div und div_const in Analysis/Calculus.",
+      tr: "Analysis/Calculus altındaki Differentiable*.div ve div_const lemmalarını genelleştirir.",
+    },
+  },
+  {
+    repo: "tipbox",
+    number: 26,
+    url: "https://github.com/juannat7/tipbox/pull/26",
+    state: "open",
+    what: {
+      en: "Adds the Ritchie 2023 3-bus power-grid rate-induced tipping model (r_power_grid).",
+      de: "Fügt das 3-Bus-Stromnetz-Modell nach Ritchie 2023 für rateninduziertes Kippen (r_power_grid) hinzu.",
+      tr: "Ritchie 2023 3 baralı elektrik şebekesi hız kaynaklı devrilme modelini (r_power_grid) ekler.",
+    },
+  },
+  {
+    repo: "CausalDynamics",
+    number: 7,
+    url: "https://github.com/kausable/CausalDynamics/pull/7",
+    state: "open",
+    what: {
+      en: "Fixes solve_random_systems so it integrates the selected models and returns matching system names.",
+      de: "Behebt solve_random_systems, sodass die ausgewählten Modelle integriert und passende Systemnamen zurückgegeben werden.",
+      tr: "solve_random_systems fonksiyonunu seçilen modelleri entegre edip eşleşen sistem adlarını döndürecek şekilde düzeltir.",
+    },
+  },
+  {
+    repo: "trlc",
+    number: 322,
+    url: "https://github.com/bmw-software-engineering/trlc/pull/322",
+    state: "open",
+    what: {
+      en: "Adds a non_optional_recursion linter check for recursive requirement types.",
+      de: "Ergänzt eine Linter-Prüfung non_optional_recursion für rekursive Anforderungstypen.",
+      tr: "Özyinelemeli gereksinim tipleri için non_optional_recursion linter kontrolünü ekler.",
     },
   },
   {
@@ -226,9 +316,9 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     url: "https://github.com/ggml-org/llama.cpp/pull/33624",
     state: "open",
     what: {
-      en: "Uses non-negative Euclidean modulo in circular GGML_OP_PAD coordinate wrapping across CUDA, CPU, Vulkan, Metal and WebGPU so padding larger than a tensor dimension wraps into [0, size) instead of reading out of bounds.",
-      de: "Nutzt nicht-negatives euklidisches Modulo beim zirkulären GGML_OP_PAD-Wrapping in CUDA, CPU, Vulkan, Metal und WebGPU, sodass Padding größer als die Tensor-Dimension nach [0, size) wrappt statt außerhalb des Speichers zu lesen.",
-      tr: "CUDA, CPU, Vulkan, Metal ve WebGPU'da dairesel GGML_OP_PAD koordinat sarmalamasında negatif olmayan Öklid modülü kullanır; böylece tensör boyutundan büyük padding bellek dışından okumak yerine [0, size) aralığına sarılır.",
+      en: "Uses non-negative Euclidean modulo in circular GGML_OP_PAD coordinate wrapping across CUDA, CPU, Vulkan, Metal and WebGPU so padding larger than a tensor dimension wraps into [0, size) instead of reading out of bounds (Vulkan approved).",
+      de: "Nutzt nicht-negatives euklidisches Modulo beim zirkulären GGML_OP_PAD-Wrapping in CUDA, CPU, Vulkan, Metal und WebGPU, sodass Padding größer als die Tensor-Dimension nach [0, size) wrappt statt außerhalb des Speichers zu lesen (Vulkan approved).",
+      tr: "CUDA, CPU, Vulkan, Metal ve WebGPU'da dairesel GGML_OP_PAD koordinat sarmalamasında negatif olmayan Öklid modülü kullanır; böylece tensör boyutundan büyük padding bellek dışından okumak yerine [0, size) aralığına sarılır (Vulkan onaylandı).",
     },
   },
   {

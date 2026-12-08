@@ -165,13 +165,13 @@ export const ALTERNATE_NAMES = ["Zuhal Sicim", "Zuhal Sicim Karadavut", ...HANDL
 
 /** One sentence about me for machines: the Person record and llms.txt both use it. */
 export const ABOUT =
-  "Computer scientist and software engineer in Marburg, Germany (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), working on AI for Science, numerical reliability, formal verification, and security-by-design systems, with fixes merged into SciPy, PhiFlow (TUM), solver-benchmark, ClickHouse mcp-clickhouse, and llama.cpp.";
+  "Computer scientist and software engineer in Marburg, Germany (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), working on AI for Science, numerical reliability, formal verification, and security-by-design systems, with fixes merged into SciPy, PhiFlow (TUM), raytrax (Proxima Fusion), pyopencl, solver-benchmark, ClickHouse mcp-clickhouse, and llama.cpp.";
 
 export const ABOUT_DE =
-  "Informatikerin und Softwareentwicklerin in Marburg (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), Schwerpunkt AI for Science, numerische Zuverlässigkeit, formale Verifikation und Security-by-Design-Systeme, mit in SciPy, PhiFlow (TUM), solver-benchmark, ClickHouse mcp-clickhouse und llama.cpp gemergten Fixes.";
+  "Informatikerin und Softwareentwicklerin in Marburg (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), Schwerpunkt AI for Science, numerische Zuverlässigkeit, formale Verifikation und Security-by-Design-Systeme, mit in SciPy, PhiFlow (TUM), raytrax (Proxima Fusion), pyopencl, solver-benchmark, ClickHouse mcp-clickhouse und llama.cpp gemergten Fixes.";
 
 export const ABOUT_TR =
-  "Marburg, Almanya'da yaşayan bilgisayar bilimci ve yazılım mühendisi (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU); AI for Science, nümerik güvenilirlik, formel doğrulama ve security-by-design sistemler üzerine çalışıyor; SciPy, PhiFlow (TUM), solver-benchmark, ClickHouse mcp-clickhouse ve llama.cpp'ye merge edilen düzeltmeleri bulunuyor.";
+  "Marburg, Almanya'da yaşayan bilgisayar bilimci ve yazılım mühendisi (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU); AI for Science, nümerik güvenilirlik, formel doğrulama ve security-by-design sistemler üzerine çalışıyor; SciPy, PhiFlow (TUM), raytrax (Proxima Fusion), pyopencl, solver-benchmark, ClickHouse mcp-clickhouse ve llama.cpp'ye merge edilen düzeltmeleri bulunuyor.";
 
 export const ROLE: Localized<string> = {
   en: "Computer Scientist & Software Engineer: AI for Science, numerical solvers, formal verification",
@@ -224,6 +224,24 @@ export const PROOF_STRIP: readonly ProofBadge[] = [
       tr: "Merge edildi: PhiFlow #219",
     },
     href: "https://github.com/tum-pbs/PhiFlow/pull/219",
+    merged: true,
+  },
+  {
+    label: {
+      en: "Merged: raytrax #110",
+      de: "Gemerged: raytrax #110",
+      tr: "Merge edildi: raytrax #110",
+    },
+    href: "https://github.com/proximafusion/raytrax/pull/110",
+    merged: true,
+  },
+  {
+    label: {
+      en: "Merged: pyopencl #947",
+      de: "Gemerged: pyopencl #947",
+      tr: "Merge edildi: pyopencl #947",
+    },
+    href: "https://github.com/inducer/pyopencl/pull/947",
     merged: true,
   },
   {
@@ -282,15 +300,15 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       tr: "Upstream açık kaynak",
     },
     body: {
-      en: "5 merged fixes in SciPy (#26906), PhiFlow (#219, TUM), solver-benchmark (#691), ClickHouse mcp-clickhouse (#275), and llama.cpp (#33312), plus open solver PRs in NVIDIA/warp.",
-      de: "5 gemergte Fixes in SciPy (#26906), PhiFlow (#219, TU München), solver-benchmark (#691), ClickHouse mcp-clickhouse (#275) und llama.cpp (#33312) sowie offene Solver-PRs in NVIDIA/warp.",
-      tr: "SciPy (#26906), PhiFlow (#219, TUM), solver-benchmark (#691), ClickHouse mcp-clickhouse (#275) ve llama.cpp (#33312) repolarında merge edilen 5 düzeltme, ayrıca NVIDIA/warp'ta açık solver PR'ları.",
+      en: "7 merged fixes in SciPy (#26906), PhiFlow (#219, TUM), raytrax (#110, Proxima Fusion), pyopencl (#947), solver-benchmark (#691), ClickHouse mcp-clickhouse (#275), and llama.cpp (#33312), plus open solver PRs in NVIDIA/warp, JAX, and Qiskit.",
+      de: "7 gemergte Fixes in SciPy (#26906), PhiFlow (#219, TU München), raytrax (#110, Proxima Fusion), pyopencl (#947), solver-benchmark (#691), ClickHouse mcp-clickhouse (#275) und llama.cpp (#33312) sowie offene Solver-PRs in NVIDIA/warp, JAX und Qiskit.",
+      tr: "SciPy (#26906), PhiFlow (#219, TUM), raytrax (#110, Proxima Fusion), pyopencl (#947), solver-benchmark (#691), ClickHouse mcp-clickhouse (#275) ve llama.cpp (#33312) repolarında merge edilen 7 düzeltme, ayrıca NVIDIA/warp, JAX ve Qiskit içinde açık solver PR'ları.",
     },
     href: "#open-source",
     linkLabel: {
-      en: "All 19 pull requests",
-      de: "Alle 19 Pull Requests",
-      tr: "Tüm pull request'ler",
+      en: "All 38 pull requests",
+      de: "Alle 38 Pull Requests",
+      tr: "Tüm 38 pull request",
     },
   },
   {

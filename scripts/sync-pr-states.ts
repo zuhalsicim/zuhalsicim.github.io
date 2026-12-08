@@ -33,6 +33,7 @@ function renderOpenSource(today: string, pulls: readonly PullRequest[]): string 
       "    what: {",
       `      en: ${JSON.stringify(pull.what.en)},`,
       `      de: ${JSON.stringify(pull.what.de)},`,
+      `      tr: ${JSON.stringify(pull.what.tr)},`,
       "    },",
       "  },",
     );
