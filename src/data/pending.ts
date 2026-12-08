@@ -10,7 +10,8 @@ import type { Localized, ProjectSlug } from "./types.ts";
  */
 export interface Demo {
   readonly space: string;
-  readonly project: ProjectSlug;
+  readonly project?: ProjectSlug;
+  readonly repo?: string;
   readonly live: boolean;
   readonly what: Localized<string>;
 }
@@ -24,6 +25,26 @@ export const DEMOS: readonly Demo[] = [
       en: "Interactive WebGPU labs for finite-state computation (reversible HppGas, shifted float32, rational Buckingham-Pi, coronagraph & power) alongside 55 Lean 4 theorems and technical write-up.",
       de: "Interaktive WebGPU-Experimente zu endlichen Zuständen (reversibles HppGas, verschobenes float32, rationales Buckingham-Pi, Koronograf & Teststärke) samt 55 Lean-4-Sätzen und technischer Ausarbeitung.",
       tr: "Sonlu durumlu hesaplama için etkileşimli WebGPU laboratuvarları (tersinir HppGas, kaydırılmış float32, rasyonel Buckingham-Pi, koronagraf ve istatistiksel güç), 55 Lean 4 teoremi ve teknik yazı.",
+    },
+  },
+  {
+    space: "ZuhalSicim/tunnel-taught-desk",
+    project: "tunnel-taught",
+    live: true,
+    what: {
+      en: "Interactive aerodynamic design desk backed by the 2D lattice-Boltzmann wind tunnel: test custom fairings and compare drag rankings live.",
+      de: "Interaktiver Aerodynamik-Arbeitsplatz auf Basis des 2D-Lattice-Boltzmann-Windkanals: eigene Verkleidungen testen und Widerstandsrankings live vergleichen.",
+      tr: "2D lattice-Boltzmann rüzgar tüneliyle çalışan etkileşimli aerodinamik tasarım masası: kendi profillerinizi test edin ve sürüklenme sıralamalarını canlı karşılaştırın.",
+    },
+  },
+  {
+    space: "ZuhalSicim/esm2-precision-explorer",
+    repo: "esm2-precision-audit",
+    live: true,
+    what: {
+      en: "Inspect layer-by-layer quantization sensitivity in Meta ESM-2 8M and 35M protein language models and compare perplexity drift against contact prediction collapse.",
+      de: "Schichtweise Quantisierungsempfindlichkeit von Meta ESM-2 8M und 35M erkunden und Perplexity-Drift direkt mit dem Einbruch der Kontaktvorhersage vergleichen.",
+      tr: "Meta ESM-2 8M ve 35M protein dil modellerinde katman bazlı quantization duyarlılığını inceleyin ve perplexity kaymasını kontakt tahmini çöküşüyle karşılaştırın.",
     },
   },
   {

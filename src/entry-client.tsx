@@ -4,7 +4,9 @@
 import { StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { isIslandName, ISLANDS } from "./islands.tsx";
+import { enhanceCopyEmail } from "./lib/copy-email.ts";
 import { enhanceFigures } from "./lib/count-up.ts";
+import { enhanceProjectFilters } from "./lib/project-filter.ts";
 import { enhanceReveals } from "./lib/reveal.ts";
 import "./styles/site.css";
 
@@ -31,6 +33,8 @@ if (root?.firstElementChild) {
   hydrateIslands();
   enhanceFigures();
   enhanceReveals();
+  enhanceProjectFilters();
+  enhanceCopyEmail();
 } else if (import.meta.env.DEV) {
   // The dev server sends the empty template, so the whole page renders in the browser there.
   void import("./dev.tsx").then(({ renderForDevelopment }) => {

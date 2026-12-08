@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Zuhal Karadavut
+
+const RESET_MS = 2000;
+
+/**
+ * Progressive-enhancement 1-click copy handler for inline email copy buttons.
+ * With JavaScript disabled, buttons carrying `.needs-js` stay hidden while the mailto link works.
+ */
+export function enhanceCopyEmail(): void {
+  const buttons = document.querySelectorAll<HTMLButtonElement>("button[data-copy-email]");
+  for (const button of buttons) {
+    let timer = 0;
+    button.addEventListener("click", () => {
+      const address = button.dataset.copyEmail;
+      if (!address) return;
+      const idleLabel = button.dataset.label ?? button.textContent;
+      const copiedLabel = button.dataset.copied ?? idleLabel;
+      const clipboard = navigator.clipboard as Clipboard | undefined;
+      if (!clipboard) return;
+      void clipboard.writeText(address).then(
+        () => {
+          button.textContent = copiedLabel;
+          button.classList.add("is-copied");
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            button.textContent = idleLabel;
+            button.classList.remove("is-copied");
+          }, RESET_MS);
+        },
+        () => undefined,
+      );
+    });
+  }
+}

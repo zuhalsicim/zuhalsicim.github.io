@@ -41,8 +41,19 @@ export function AliasPage({ slug }: { slug: AliasSlug }) {
               {t.turkishPortfolio}
             </a>
           </li>
-          <li>
+          <li className="contact-email">
             <a href={`mailto:${PERSON.email}`}>{PERSON.email}</a>
+            <button
+              type="button"
+              className="copy-email needs-js"
+              data-copy-email={PERSON.email}
+              data-label={t.copyEmailShort}
+              data-copied={t.copiedShort}
+              aria-label={t.copyEmail}
+              title={t.copyEmail}
+            >
+              {t.copyEmailShort}
+            </button>
           </li>
           <ProfileItems />
         </ul>

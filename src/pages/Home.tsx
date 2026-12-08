@@ -23,8 +23,8 @@ import {
   WORK_NOTE,
   cvFor,
 } from "../data/profile.ts";
-import { projectList } from "../data/projects.ts";
-import type { Lang, Project } from "../data/types.ts";
+import { PROJECT_TOPICS, projectList } from "../data/projects.ts";
+import type { Lang, Project, ProjectTopic } from "../data/types.ts";
 import { STRINGS, formatDate } from "../i18n.ts";
 
 function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
@@ -33,7 +33,7 @@ function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
     lang === "en" ? `/projects/${project.slug}/` : `/${lang}/projects/${project.slug}/`;
   const projectHrefLang = lang;
   return (
-    <li className="card reveal">
+    <li className="card reveal" data-topic={PROJECT_TOPICS[project.slug]}>
       <a className="card-visual" href={projectHref} aria-hidden="true" tabIndex={-1}>
         <ProjectVisual slug={project.slug} badge={project.badge[lang]} />
       </a>
@@ -64,6 +64,28 @@ export function Home({ lang }: { lang: Lang }) {
   const liveDemos = DEMOS.filter((demo) => demo.live);
   const projectPrefix = lang === "en" ? "/projects" : `/${lang}/projects`;
   const neeLabel = lang === "de" ? "geb." : lang === "tr" ? "doğ." : "née";
+  const filterTopics: readonly {
+    readonly key: "all" | ProjectTopic;
+    readonly label: string;
+    readonly count: number;
+  }[] = [
+    { key: "all", label: t.filterAll, count: projectList.length },
+    {
+      key: "science",
+      label: t.filterScience,
+      count: projectList.filter((project) => PROJECT_TOPICS[project.slug] === "science").length,
+    },
+    {
+      key: "formal-data",
+      label: t.filterFormalData,
+      count: projectList.filter((project) => PROJECT_TOPICS[project.slug] === "formal-data").length,
+    },
+    {
+      key: "systems",
+      label: t.filterSystems,
+      count: projectList.filter((project) => PROJECT_TOPICS[project.slug] === "systems").length,
+    },
+  ];
   return (
     <Layout lang={lang} languages={{ en: "/", de: "/de/", tr: "/tr/" }}>
       <Island name="automaton" lang={lang} />
@@ -85,8 +107,19 @@ export function Home({ lang }: { lang: Lang }) {
         <ProofStrip lang={lang} />
         <p className="lede">{INTRO[lang]}</p>
         <ul className="contact">
-          <li>
+          <li className="contact-email">
             <a href={`mailto:${PERSON.email}`}>{PERSON.email}</a>
+            <button
+              type="button"
+              className="copy-email needs-js"
+              data-copy-email={PERSON.email}
+              data-label={t.copyEmailShort}
+              data-copied={t.copiedShort}
+              aria-label={t.copyEmail}
+              title={t.copyEmail}
+            >
+              {t.copyEmailShort}
+            </button>
           </li>
           <ProfileItems />
           <li>
@@ -101,6 +134,24 @@ export function Home({ lang }: { lang: Lang }) {
 
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">{t.projects}</h2>
+        <div
+          className="project-filters needs-js"
+          role="group"
+          aria-label={t.filterProjectsLabel}
+          data-project-filters=""
+        >
+          {filterTopics.map((topic) => (
+            <button
+              key={topic.key}
+              type="button"
+              className="filter-pill"
+              data-filter={topic.key}
+              aria-pressed={topic.key === "all" ? "true" : "false"}
+            >
+              {topic.label} <span className="filter-count">{topic.count}</span>
+            </button>
+          ))}
+        </div>
         {(["science", "llm"] as const).map((area) => (
           <div key={area} className="area">
             <h3>{area === "llm" ? t.areaLlm : t.areaScience}</h3>
@@ -122,7 +173,12 @@ export function Home({ lang }: { lang: Lang }) {
             {liveDemos.map((demo) => (
               <li key={demo.space}>
                 <a href={`https://huggingface.co/spaces/${demo.space}`}>{demo.space}</a>:{" "}
-                {demo.what[lang]} <a href={`${projectPrefix}/${demo.project}/`}>{t.projectPage}</a>
+                {demo.what[lang]}{" "}
+                {demo.project ? (
+                  <a href={`${projectPrefix}/${demo.project}/`}>{t.projectPage}</a>
+                ) : demo.repo ? (
+                  <a href={`https://github.com/zuhalsicim/${demo.repo}`}>{t.code}</a>
+                ) : null}
               </li>
             ))}
           </ul>

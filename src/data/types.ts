@@ -68,16 +68,18 @@ export const PROJECT_SLUGS = [
   "differentiable-optics",
   "cancel-before-synthesis",
   "tenant-guard",
-  "sql-under-compression",
   "release-gate",
-  "how-many-questions",
   "table-aware-chunking",
-  "gpu-fleet-scheduling",
+  "how-many-questions",
+  "sql-under-compression",
   "spec-decode-under-load",
   "int4-gemv-cuda",
+  "gpu-fleet-scheduling",
 ] as const;
 
 export type ProjectSlug = (typeof PROJECT_SLUGS)[number];
+
+export type ProjectTopic = "science" | "formal-data" | "systems";
 
 interface AnalysisPoint {
   readonly label: string;

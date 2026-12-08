@@ -14,22 +14,38 @@ import { sqlUnderCompression } from "./projects/sql-under-compression.ts";
 import { tableAwareChunking } from "./projects/table-aware-chunking.ts";
 import { tenantGuard } from "./projects/tenant-guard.ts";
 import { tunnelTaught } from "./projects/tunnel-taught.ts";
-import { PROJECT_SLUGS, type Project, type ProjectSlug } from "./types.ts";
+import { PROJECT_SLUGS, type Project, type ProjectSlug, type ProjectTopic } from "./types.ts";
 
 export const PROJECTS: Readonly<Record<ProjectSlug, Project>> = {
   "tunnel-taught": tunnelTaught,
-  "spec-decode-under-load": specDecodeUnderLoad,
-  "sql-under-compression": sqlUnderCompression,
-  "release-gate": releaseGate,
-  "how-many-questions": howManyQuestions,
-  "table-aware-chunking": tableAwareChunking,
-  "tenant-guard": tenantGuard,
-  "int4-gemv-cuda": int4GemvCuda,
-  "gpu-fleet-scheduling": gpuFleetScheduling,
-  "cooling-surrogate": coolingSurrogate,
   "mixed-precision-stencils": mixedPrecisionStencils,
+  "cooling-surrogate": coolingSurrogate,
   "differentiable-optics": differentiableOptics,
   "cancel-before-synthesis": cancelBeforeSynthesis,
+  "tenant-guard": tenantGuard,
+  "release-gate": releaseGate,
+  "table-aware-chunking": tableAwareChunking,
+  "how-many-questions": howManyQuestions,
+  "sql-under-compression": sqlUnderCompression,
+  "spec-decode-under-load": specDecodeUnderLoad,
+  "int4-gemv-cuda": int4GemvCuda,
+  "gpu-fleet-scheduling": gpuFleetScheduling,
+};
+
+export const PROJECT_TOPICS: Readonly<Record<ProjectSlug, ProjectTopic>> = {
+  "tunnel-taught": "science",
+  "mixed-precision-stencils": "science",
+  "cooling-surrogate": "science",
+  "differentiable-optics": "science",
+  "cancel-before-synthesis": "science",
+  "tenant-guard": "formal-data",
+  "release-gate": "systems",
+  "table-aware-chunking": "formal-data",
+  "how-many-questions": "formal-data",
+  "sql-under-compression": "formal-data",
+  "spec-decode-under-load": "systems",
+  "int4-gemv-cuda": "systems",
+  "gpu-fleet-scheduling": "systems",
 };
 
 export const projectList: readonly Project[] = PROJECT_SLUGS.map((slug) => PROJECTS[slug]);

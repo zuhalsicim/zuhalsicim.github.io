@@ -4,7 +4,9 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App.tsx";
+import { enhanceCopyEmail } from "./lib/copy-email.ts";
 import { enhanceFigures } from "./lib/count-up.ts";
+import { enhanceProjectFilters } from "./lib/project-filter.ts";
 import { enhanceReveals } from "./lib/reveal.ts";
 import { resolve } from "./routes.ts";
 
@@ -22,5 +24,7 @@ export function renderForDevelopment(): void {
   requestAnimationFrame(() => {
     enhanceFigures();
     enhanceReveals();
+    enhanceProjectFilters();
+    enhanceCopyEmail();
   });
 }

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Zuhal Karadavut
 
+import { PULL_REQUESTS } from "./open-source.ts";
 import type { Lang, Localized } from "./types.ts";
 
 export const PERSON = {
@@ -120,7 +121,7 @@ const PROFILE_LIST = [
     id: "pypi",
     label: "PyPI",
     href: "https://pypi.org/user/zuhalsicim/",
-    published: "4 packages",
+    published: "5 packages",
     sameAs: true,
     printed: false,
   },
@@ -194,6 +195,30 @@ export interface ProofBadge {
 export const PROOF_STRIP: readonly ProofBadge[] = [
   {
     label: {
+      en: "sciml-precision-audit · PyPI & DOI",
+      de: "sciml-precision-audit · PyPI & DOI",
+      tr: "sciml-precision-audit · PyPI & DOI",
+    },
+    href: "https://doi.org/10.5281/zenodo.24952426",
+  },
+  {
+    label: {
+      en: "ESM-2 Precision Audit · DOI",
+      de: "ESM-2-Präzisions-Audit · DOI",
+      tr: "ESM-2 Precision Denetimi · DOI",
+    },
+    href: "https://doi.org/10.5281/zenodo.24952003",
+  },
+  {
+    label: {
+      en: "SQL Rewrite Scorecard · Lean 4 & DOI",
+      de: "SQL-Rewrite-Scorecard · Lean 4 & DOI",
+      tr: "SQL Rewrite Scorecard · Lean 4 & DOI",
+    },
+    href: "https://doi.org/10.5281/zenodo.24952532",
+  },
+  {
+    label: {
       en: "Tunnel-Taught · WebGPU Fluid Solver",
       de: "Tunnel-Taught · WebGPU-Strömungssolver",
       tr: "Tunnel-Taught · WebGPU Akışkan Solverı",
@@ -264,6 +289,9 @@ export const PROOF_STRIP: readonly ProofBadge[] = [
   },
 ];
 
+const MERGED_PR_COUNT = PULL_REQUESTS.filter((pr) => pr.state === "merged").length;
+const TOTAL_PR_COUNT = PULL_REQUESTS.length;
+
 export interface BriefCard {
   readonly id: string;
   readonly heading: Localized<string>;
@@ -300,15 +328,15 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       tr: "Upstream açık kaynak",
     },
     body: {
-      en: "7 merged fixes in SciPy (#26906), PhiFlow (#219, TUM), raytrax (#110, Proxima Fusion), pyopencl (#947), solver-benchmark (#691), ClickHouse mcp-clickhouse (#275), and llama.cpp (#33312), plus open solver PRs in NVIDIA/warp, JAX, and Qiskit.",
-      de: "7 gemergte Fixes in SciPy (#26906), PhiFlow (#219, TU München), raytrax (#110, Proxima Fusion), pyopencl (#947), solver-benchmark (#691), ClickHouse mcp-clickhouse (#275) und llama.cpp (#33312) sowie offene Solver-PRs in NVIDIA/warp, JAX und Qiskit.",
-      tr: "SciPy (#26906), PhiFlow (#219, TUM), raytrax (#110, Proxima Fusion), pyopencl (#947), solver-benchmark (#691), ClickHouse mcp-clickhouse (#275) ve llama.cpp (#33312) repolarında merge edilen 7 düzeltme, ayrıca NVIDIA/warp, JAX ve Qiskit içinde açık solver PR'ları.",
+      en: `${String(MERGED_PR_COUNT)} merged fixes in SciPy (#26906), PhiFlow (#219, TUM), raytrax (#110, Proxima Fusion), pyopencl (#947), solver-benchmark (#691), ClickHouse mcp-clickhouse (#275), and llama.cpp (#33312), plus open PRs in JAX, Lean 4 Mathlib, and NVIDIA/warp.`,
+      de: `${String(MERGED_PR_COUNT)} gemergte Fixes in SciPy (#26906), PhiFlow (#219, TU München), raytrax (#110, Proxima Fusion), pyopencl (#947), solver-benchmark (#691), ClickHouse mcp-clickhouse (#275) und llama.cpp (#33312) sowie offene PRs in JAX, Lean 4 Mathlib und NVIDIA/warp.`,
+      tr: `SciPy (#26906), PhiFlow (#219, TUM), raytrax (#110, Proxima Fusion), pyopencl (#947), solver-benchmark (#691), ClickHouse mcp-clickhouse (#275) ve llama.cpp (#33312) repolarında merge edilen ${String(MERGED_PR_COUNT)} düzeltme, ayrıca JAX, Lean 4 Mathlib ve NVIDIA/warp'ta açık PR'lar.`,
     },
     href: "#open-source",
     linkLabel: {
-      en: "All 38 pull requests",
-      de: "Alle 38 Pull Requests",
-      tr: "Tüm 38 pull request",
+      en: `All ${String(TOTAL_PR_COUNT)} pull requests`,
+      de: `Alle ${String(TOTAL_PR_COUNT)} Pull Requests`,
+      tr: `Tüm ${String(TOTAL_PR_COUNT)} pull request`,
     },
   },
   {
@@ -319,9 +347,9 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       tr: "Seçili bağımsız çalışmalar",
     },
     body: {
-      en: "Built a 2D lattice-Boltzmann fluid solver on NVIDIA Warp and WebGPU (Tunnel-Taught) and paired constructive Lean 4 proofs with a bit-parallel Rust engine (Scientia Finita). Isolated a float32 precision drop in a diffusion stencil on a 288 K background and added a physics-check gate to a neural thermal surrogate.",
-      de: "Entwicklung eines 2D-Lattice-Boltzmann-Strömungssolvers auf NVIDIA Warp und WebGPU (Tunnel-Taught) sowie konstruktiver Lean-4-Beweise mit einer bitparallelen Rust-Engine (Scientia Finita). Isolierung eines float32-Genauigkeitsverlusts in einer Diffusionsschablone auf einem 288-K-Hintergrund sowie ein Physik-Check-Gate für ein neuronales thermisches Surrogat.",
-      tr: "NVIDIA Warp ve WebGPU üzerinde 2D lattice-Boltzmann akışkan solverı geliştirdim (Tunnel-Taught) ve yapıcı Lean 4 ispatlarını bit-paralel bir Rust motoruyla birleştirdim (Scientia Finita). 288 K arka planlı bir difüzyon stencil'inde float32 hassasiyet kaybını izole ettim ve bir nöral termal surrogate'e fizik kontrol kapısı ekledim.",
+      en: "Published sciml-precision-audit (PyPI v0.2.1, DOI 10.5281/zenodo.24952426), an ESM-2 protein language model precision audit (DOI 10.5281/zenodo.24952003), and a Lean 4 SQL rewrite scorecard verified against SQLite3, DuckDB, and sqlglot (DOI 10.5281/zenodo.24952532). Built a 2D lattice-Boltzmann fluid solver on NVIDIA Warp and WebGPU (Tunnel-Taught) and paired constructive Lean 4 proofs with a bit-parallel Rust engine (Scientia Finita).",
+      de: "Veröffentlichte sciml-precision-audit (PyPI v0.2.1, DOI 10.5281/zenodo.24952426), ein Präzisions-Audit von ESM-2-Proteinsprachmodellen (DOI 10.5281/zenodo.24952003) und eine Lean-4-SQL-Rewrite-Scorecard, geprüft gegen SQLite3, DuckDB und sqlglot (DOI 10.5281/zenodo.24952532). Entwickelte zudem einen 2D-Lattice-Boltzmann-Strömungssolver auf NVIDIA Warp und WebGPU (Tunnel-Taught) sowie konstruktive Lean-4-Beweise mit bitparalleler Rust-Engine (Scientia Finita).",
+      tr: "sciml-precision-audit (PyPI v0.2.1, DOI 10.5281/zenodo.24952426), bir ESM-2 protein dil modeli precision denetimi (DOI 10.5281/zenodo.24952003) ve SQLite3, DuckDB ile sqlglot üzerinde doğrulanan bir Lean 4 SQL rewrite scorecard çalışması (DOI 10.5281/zenodo.24952532) yayımladım. Ayrıca NVIDIA Warp ve WebGPU üzerinde 2D lattice-Boltzmann akışkan solverı (Tunnel-Taught) ve yapıcı Lean 4 ispatlarını bit-paralel bir Rust motoruyla birleştiren Scientia Finita'yı geliştirdim.",
     },
     href: "#projects",
     linkLabel: { en: "All projects", de: "Alle Projekte", tr: "Tüm projeler" },
@@ -372,9 +400,9 @@ export const WORK: readonly Localized<string>[] = [
     tr: "Tek başıma bir chunking algoritması tasarladım. Belgeleri uzunluğa göre değil yapıya göre böldüğü için tablolar ve listeler bütün kalıyor, retrieval yanıtları da belirgin biçimde iyileşti. Şu an production ortamında çalışıyor.",
   },
   {
-    en: "I serve quantized open models with vLLM on GPUs in Kubernetes (OpenShift), chose and set up how they are made smaller, and operate parts of the cluster. Data stays in-house and there is no cost per request. When GPU memory ran out under load, I found the cause in the traces and fixed it.",
-    de: "Ich betreibe quantisierte offene Modelle mit vLLM auf GPUs in Kubernetes (OpenShift), habe ausgewählt und eingerichtet, wie sie verkleinert werden, und betreue Teile des Clusters. Die Daten bleiben im Haus, und es gibt keine Kosten pro Anfrage. Als unter Last der GPU-Speicher ausging, habe ich die Ursache in den Traces gefunden und behoben.",
-    tr: "Kubernetes (OpenShift) içindeki GPU'larda vLLM ile quantized açık modelleri servis ediyorum, küçültme yöntemlerini seçip kurdum ve cluster'ın bir bölümünü işletiyorum. Veriler kurum içinde kalıyor ve istek başına ek maliyet oluşmuyor. Yük altında GPU belleği tükendiğinde nedeni trace kayıtlarından bulup düzelttim.",
+    en: "I operate parts of our Kubernetes (OpenShift) cluster and run self-hosted open models in-house so sensitive data stays inside our infrastructure without per-request API billing. When memory ran out under production load, I traced the failure in the cluster logs and fixed the root cause.",
+    de: "Ich betreue Teile unseres Kubernetes-Clusters (OpenShift) und betreibe offene Modelle im eigenen Haus, sodass sensible Daten in unserer Infrastruktur bleiben und keine Kosten pro Anfrage entstehen. Als unter Produktivlast der Speicher ausging, habe ich die Ursache in den Traces gefunden und behoben.",
+    tr: "Kubernetes (OpenShift) cluster'ımızın bir bölümünü işletiyor ve hassas verilerin kendi altyapımızda kalması ve istek başına API maliyeti oluşmaması için açık modelleri kurum içinde barındırıyorum. Production yükü altında bellek tükendiğinde sorunu trace kayıtlarından bulup kök nedenini düzelttim.",
   },
   {
     en: "For a web app that turns scanned tables into data, I chose the architecture and built the AI backend and middleware. It is in use at customers: values are no longer typed off scans, and there are fewer mistakes.",
