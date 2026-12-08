@@ -316,9 +316,9 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       tr: "Eğitim & diller",
     },
     body: {
-      en: "B.Sc. Computer Science at Philipps-Universität Marburg (clinical Text-to-SQL thesis on MIMIC-IV, PhysioNet credentialed), top 0.5 % in YKS. German C2 (DSH-3), English C1, Turkish native.",
-      de: "B.Sc. Informatik an der Philipps-Universität Marburg (klinisches Text-to-SQL auf MIMIC-IV, PhysioNet-zugelassen), Top 0,5 % im YKS. Deutsch C2 (DSH-3), Englisch C1, Türkisch Muttersprache.",
-      tr: "Philipps-Universität Marburg Bilgisayar Bilimleri lisans (MIMIC-IV üzerinde klinik Text-to-SQL tezi, PhysioNet yetkili araştırmacı), YKS'de ilk %0,5. Almanca C2 (DSH-3), İngilizce C1, Türkçe anadil.",
+      en: "B.Sc. Computer Science at Philipps-Universität Marburg (clinical Text-to-SQL thesis on MIMIC-IV, PhysioNet credentialed), prior Electrical Engineering studies at Turkish-German University in Istanbul, top 0.5 % in YKS. German C2 (DSH-3), English C1, Turkish native.",
+      de: "B.Sc. Informatik an der Philipps-Universität Marburg (klinisches Text-to-SQL auf MIMIC-IV, PhysioNet-zugelassen), vorheriges Elektrotechnikstudium an der Türkisch-Deutschen Universität in Istanbul, Top 0,5 % im YKS. Deutsch C2 (DSH-3), Englisch C1, Türkisch Muttersprache.",
+      tr: "Philipps-Universität Marburg Bilgisayar Bilimleri lisans (MIMIC-IV üzerinde klinik Text-to-SQL tezi, PhysioNet yetkili araştırmacı), öncesinde Türk-Alman Üniversitesi (İstanbul) Elektrik Mühendisliği eğitimi, YKS'de ilk %0,5. Almanca C2 (DSH-3), İngilizce C1, Türkçe anadil.",
     },
     href: "#education",
     linkLabel: { en: "Education & CV", de: "Ausbildung & Lebenslauf", tr: "Eğitim & CV" },
@@ -525,6 +525,11 @@ export const EDUCATION: readonly Localized<string>[] = [
     en: "B.Sc. Computer Science, Philipps-Universität Marburg, 2022 to 2025. Thesis on text-to-SQL for clinical data.",
     de: "B.Sc. Informatik, Philipps-Universität Marburg, 2022 bis 2025. Abschlussarbeit zu Text-to-SQL für klinische Daten.",
     tr: "Bilgisayar Bilimleri Lisans (B.Sc.), Philipps-Universität Marburg, 2022 ile 2025. Klinik veriler için Text-to-SQL üzerine bitirme tezi.",
+  },
+  {
+    en: "Electrical Engineering studies (German-taught), Turkish-German University (Türkisch-Deutsche Universität), Istanbul, 2019 to 2022.",
+    de: "Studium der Elektrotechnik (deutschsprachig), Türkisch-Deutsche Universität, Istanbul, 2019 bis 2022.",
+    tr: "Elektrik Mühendisliği eğitimi (Almanca), Türk-Alman Üniversitesi, İstanbul, 2019 ile 2022.",
   },
   {
     en: "Top 0.5 % in Turkey's national university entrance exam (YKS 2019).",

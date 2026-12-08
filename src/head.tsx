@@ -53,7 +53,10 @@ function personLd(lang: Lang) {
     url: `${SITE_URL}/`,
     email: `mailto:${PERSON.email}`,
     address: { "@type": "PostalAddress", addressLocality: "Marburg", addressCountry: "DE" },
-    alumniOf: { "@type": "CollegeOrUniversity", name: "Philipps-Universität Marburg" },
+    alumniOf: [
+      { "@type": "CollegeOrUniversity", name: "Philipps-Universität Marburg" },
+      { "@type": "CollegeOrUniversity", name: "Türkisch-Deutsche Universität" },
+    ],
     knowsLanguage: ["de", "en", "tr"],
     knowsAbout: [
       "AI for Science",
