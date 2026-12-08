@@ -34,11 +34,29 @@ function ProfileItem({ id, href, text, screenOnly }: ItemProps) {
   );
 }
 
-/** Every profile, as items of a contact list, in the order of PROFILES. */
-export function ProfileItems() {
+const PRIMARY_PROFILE_IDS: ReadonlySet<ProfileId> = new Set([
+  "github",
+  "linkedin",
+  "orcid",
+  "huggingface",
+  "pypi",
+]);
+
+/** Profiles as items of a contact list, optionally filtered to primary hero or secondary footer links. */
+export function ProfileItems({
+  group = "all",
+}: {
+  readonly group?: "all" | "primary" | "secondary";
+}) {
+  const list =
+    group === "primary"
+      ? PROFILES.filter((profile) => PRIMARY_PROFILE_IDS.has(profile.id))
+      : group === "secondary"
+        ? PROFILES.filter((profile) => !PRIMARY_PROFILE_IDS.has(profile.id))
+        : PROFILES;
   return (
     <>
-      {PROFILES.map((profile) => (
+      {list.map((profile) => (
         <ProfileItem
           key={profile.id}
           id={profile.id}

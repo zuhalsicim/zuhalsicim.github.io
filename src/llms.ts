@@ -104,6 +104,7 @@ export function llmsTxt(): string {
         `${link(`${slug} (Turkish)`, `${SITE_URL}/tr/notes/${slug}/`)}: Turkish edition of the engineering note`,
     ),
     `${link("Tunnel-Taught, the browser wind tunnel", `${SITE_URL}/tunnel-taught/`)}: draw a fairing and measure its drag`,
+    `${link("Dynamics Release Gate, live Ritchie 2023 power-grid simulator", `${SITE_URL}/dynamics-release-gate/`)}: interactive browser RK4 power-grid tipping simulator, TipBox early-warning ROC gate, and CausalDynamics context-budget harness`,
     `${link("Why Float32 Eats Small Updates", `${SITE_URL}/float32/`)}: interactive IEEE-754 number-line microscope and live 1D diffusion race`,
     `${link("SQL Three-Valued Logic and Lean 4 Rewrite Guard", `${SITE_URL}/sql-null/`)}: interactive Kleene 3VL sandbox paired with machine-checked Lean 4 proofs`,
     `${link("Five Bugs 655 Ordinary LLM Answers Found in My Physics Reward", `${SITE_URL}/five-judge-bugs/`)}: illustrated catalog of five Judge v1 failure modes in tunnel-taught`,

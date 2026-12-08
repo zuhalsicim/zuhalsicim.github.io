@@ -166,13 +166,13 @@ export const ALTERNATE_NAMES = ["Zuhal Sicim", "Zuhal Sicim Karadavut", ...HANDL
 
 /** One sentence about me for machines: the Person record and llms.txt both use it. */
 export const ABOUT =
-  "Computer scientist and software engineer in Marburg, Germany (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), working on AI for Science, numerical reliability, formal verification, and security-by-design systems, with fixes merged into SciPy, PhiFlow (TUM), raytrax (Proxima Fusion), pyopencl, solver-benchmark, ClickHouse mcp-clickhouse, and llama.cpp.";
+  "Computer scientist and software engineer in Marburg, Germany (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), working on AI for Science, numerical reliability, formal verification, and security-by-design systems, with fixes merged into SciPy, PhiFlow (TUM), raytrax (Proxima Fusion), pyopencl, solver-benchmark, and ClickHouse mcp-clickhouse.";
 
 export const ABOUT_DE =
-  "Informatikerin und Softwareentwicklerin in Marburg (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), Schwerpunkt AI for Science, numerische Zuverlässigkeit, formale Verifikation und Security-by-Design-Systeme, mit in SciPy, PhiFlow (TUM), raytrax (Proxima Fusion), pyopencl, solver-benchmark, ClickHouse mcp-clickhouse und llama.cpp gemergten Fixes.";
+  "Informatikerin und Softwareentwicklerin in Marburg (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), Schwerpunkt AI for Science, numerische Zuverlässigkeit, formale Verifikation und Security-by-Design-Systeme, mit in SciPy, PhiFlow (TUM), raytrax (Proxima Fusion), pyopencl, solver-benchmark und ClickHouse mcp-clickhouse gemergten Fixes.";
 
 export const ABOUT_TR =
-  "Marburg, Almanya'da yaşayan bilgisayar bilimci ve yazılım mühendisi (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU); AI for Science, nümerik güvenilirlik, formel doğrulama ve security-by-design sistemler üzerine çalışıyor; SciPy, PhiFlow (TUM), raytrax (Proxima Fusion), pyopencl, solver-benchmark, ClickHouse mcp-clickhouse ve llama.cpp'ye merge edilen düzeltmeleri bulunuyor.";
+  "Marburg, Almanya'da yaşayan bilgisayar bilimci ve yazılım mühendisi (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU); AI for Science, nümerik güvenilirlik, formel doğrulama ve security-by-design sistemler üzerine çalışıyor; SciPy, PhiFlow (TUM), raytrax (Proxima Fusion), pyopencl, solver-benchmark ve ClickHouse mcp-clickhouse repolarına merge edilen düzeltmeleri bulunuyor.";
 
 export const ROLE: Localized<string> = {
   en: "Computer Scientist & Software Engineer: AI for Science, numerical solvers, formal verification",
@@ -181,9 +181,9 @@ export const ROLE: Localized<string> = {
 };
 
 export const PLACE: Localized<string> = {
-  en: "Marburg, Germany · Research Engineering, Scientific Software & Applied AI",
-  de: "Marburg, Deutschland · Research Engineering, wissenschaftliche Software & angewandte KI",
-  tr: "Marburg, Almanya · Research Engineering, Bilimsel Yazılım & Uygulamalı AI",
+  en: "Marburg, Germany · Full German work authorization (no sponsorship required)",
+  de: "Marburg, Deutschland · Volle Arbeitserlaubnis in Deutschland (kein Visums-Sponsoring nötig)",
+  tr: "Marburg, Almanya · Almanya'da tam çalışma izni (vize sponsorluğu gerekmez)",
 };
 
 export interface ProofBadge {
@@ -195,35 +195,19 @@ export interface ProofBadge {
 export const PROOF_STRIP: readonly ProofBadge[] = [
   {
     label: {
-      en: "sciml-precision-audit · PyPI & DOI",
-      de: "sciml-precision-audit · PyPI & DOI",
-      tr: "sciml-precision-audit · PyPI & DOI",
-    },
-    href: "https://doi.org/10.5281/zenodo.24952426",
-  },
-  {
-    label: {
-      en: "ESM-2 Precision Audit · DOI",
-      de: "ESM-2-Präzisions-Audit · DOI",
-      tr: "ESM-2 Precision Denetimi · DOI",
-    },
-    href: "https://doi.org/10.5281/zenodo.24952003",
-  },
-  {
-    label: {
-      en: "SQL Rewrite Scorecard · Lean 4 & DOI",
-      de: "SQL-Rewrite-Scorecard · Lean 4 & DOI",
-      tr: "SQL Rewrite Scorecard · Lean 4 & DOI",
-    },
-    href: "https://doi.org/10.5281/zenodo.24952532",
-  },
-  {
-    label: {
-      en: "Tunnel-Taught · WebGPU Fluid Solver",
-      de: "Tunnel-Taught · WebGPU-Strömungssolver",
-      tr: "Tunnel-Taught · WebGPU Akışkan Solverı",
+      en: "Tunnel-Taught · WebGPU Fluid",
+      de: "Tunnel-Taught · WebGPU-Strömung",
+      tr: "Tunnel-Taught · WebGPU Akışkan",
     },
     href: "https://zuhalsicimkaradavut.com/tunnel-taught/",
+  },
+  {
+    label: {
+      en: "Dynamics Release Gate · Live RK4",
+      de: "Dynamics Release Gate · Live-RK4",
+      tr: "Dynamics Release Gate · Canlı RK4",
+    },
+    href: "https://zuhalsicimkaradavut.com/dynamics-release-gate/",
   },
   {
     label: {
@@ -232,6 +216,14 @@ export const PROOF_STRIP: readonly ProofBadge[] = [
       tr: "Scientia Finita · Lean 4 & WebGPU",
     },
     href: "https://scientia-finita.github.io/",
+  },
+  {
+    label: {
+      en: "sciml-precision-audit · PyPI & DOI",
+      de: "sciml-precision-audit · PyPI & DOI",
+      tr: "sciml-precision-audit · PyPI & DOI",
+    },
+    href: "https://doi.org/10.5281/zenodo.24952426",
   },
   {
     label: {
@@ -260,36 +252,10 @@ export const PROOF_STRIP: readonly ProofBadge[] = [
     href: "https://github.com/proximafusion/raytrax/pull/110",
     merged: true,
   },
-  {
-    label: {
-      en: "Merged: pyopencl #947",
-      de: "Gemerged: pyopencl #947",
-      tr: "Merge edildi: pyopencl #947",
-    },
-    href: "https://github.com/inducer/pyopencl/pull/947",
-    merged: true,
-  },
-  {
-    label: {
-      en: "Merged: solver-benchmark #691",
-      de: "Gemerged: solver-benchmark #691",
-      tr: "Merge edildi: solver-benchmark #691",
-    },
-    href: "https://github.com/open-energy-transition/solver-benchmark/pull/691",
-    merged: true,
-  },
-  {
-    label: {
-      en: "Merged: ClickHouse #275",
-      de: "Gemerged: ClickHouse #275",
-      tr: "Merge edildi: ClickHouse #275",
-    },
-    href: "https://github.com/ClickHouse/mcp-clickhouse/pull/275",
-    merged: true,
-  },
 ];
 
 const MERGED_PR_COUNT = PULL_REQUESTS.filter((pr) => pr.state === "merged").length;
+const OPEN_PR_COUNT = PULL_REQUESTS.filter((pr) => pr.state === "open").length;
 const TOTAL_PR_COUNT = PULL_REQUESTS.length;
 
 export interface BriefCard {
@@ -330,15 +296,15 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       tr: "Upstream açık kaynak",
     },
     body: {
-      en: `${String(MERGED_PR_COUNT)} merged fixes in SciPy (#26906), PhiFlow (#219, TUM), raytrax (#110, Proxima Fusion), pyopencl (#947), solver-benchmark (#691), ClickHouse mcp-clickhouse (#275), and llama.cpp (#33312), plus open PRs in JAX, Lean 4 Mathlib, and NVIDIA/warp.`,
-      de: `${String(MERGED_PR_COUNT)} gemergte Fixes in SciPy (#26906), PhiFlow (#219, TU München), raytrax (#110, Proxima Fusion), pyopencl (#947), solver-benchmark (#691), ClickHouse mcp-clickhouse (#275) und llama.cpp (#33312) sowie offene PRs in JAX, Lean 4 Mathlib und NVIDIA/warp.`,
-      tr: `SciPy (#26906), PhiFlow (#219, TUM), raytrax (#110, Proxima Fusion), pyopencl (#947), solver-benchmark (#691), ClickHouse mcp-clickhouse (#275) ve llama.cpp (#33312) repolarında merge edilen ${String(MERGED_PR_COUNT)} düzeltme, ayrıca JAX, Lean 4 Mathlib ve NVIDIA/warp'ta açık PR'lar.`,
+      en: `${String(MERGED_PR_COUNT)} merged fixes (SciPy #26906, PhiFlow #219, raytrax #110, pyopencl #947, solver-benchmark #691, ClickHouse #275, llama.cpp #33312) and ${String(OPEN_PR_COUNT)} open PRs across JAX, Diffrax, NVIDIA/warp, Lean 4 Mathlib, TipBox, and CausalDynamics.`,
+      de: `${String(MERGED_PR_COUNT)} gemergte Fixes (SciPy #26906, PhiFlow #219, raytrax #110, pyopencl #947, solver-benchmark #691, ClickHouse #275, llama.cpp #33312) und ${String(OPEN_PR_COUNT)} offene PRs in JAX, Diffrax, NVIDIA/warp, Lean 4 Mathlib, TipBox und CausalDynamics.`,
+      tr: `${String(MERGED_PR_COUNT)} merge edilmiş düzeltme (SciPy #26906, PhiFlow #219, raytrax #110, pyopencl #947, solver-benchmark #691, ClickHouse #275, llama.cpp #33312) ve JAX, Diffrax, NVIDIA/warp, Lean 4 Mathlib, TipBox ile CausalDynamics repolarında ${String(OPEN_PR_COUNT)} açık PR.`,
     },
     href: "#open-source",
     linkLabel: {
-      en: `All ${String(TOTAL_PR_COUNT)} pull requests`,
-      de: `Alle ${String(TOTAL_PR_COUNT)} Pull Requests`,
-      tr: `Tüm ${String(TOTAL_PR_COUNT)} pull request`,
+      en: `All ${String(TOTAL_PR_COUNT)} pull requests (${String(MERGED_PR_COUNT)} merged, ${String(OPEN_PR_COUNT)} open)`,
+      de: `Alle ${String(TOTAL_PR_COUNT)} Pull Requests (${String(MERGED_PR_COUNT)} gemerged, ${String(OPEN_PR_COUNT)} offen)`,
+      tr: `Tüm ${String(TOTAL_PR_COUNT)} pull request (${String(MERGED_PR_COUNT)} merge, ${String(OPEN_PR_COUNT)} açık)`,
     },
   },
   {
@@ -430,6 +396,14 @@ export interface MoreRepo {
 }
 
 export const MORE_REPOS: readonly MoreRepo[] = [
+  {
+    name: "dynamics-release-gate",
+    what: {
+      en: "Calibrated three-state capability release gate (SHIP, HOLD, INSUFFICIENT_POWER) for dynamical systems with a live browser-side Ritchie et al. (2023) 3-bus power-grid RK4 simulator, TipBox early-warning ROC bounds, and a CausalDynamics context-budget harness (live at zuhalsicimkaradavut.com/dynamics-release-gate/).",
+      de: "Kalibriertes dreistufiges Release-Gate (SHIP, HOLD, INSUFFICIENT_POWER) für dynamische Systeme mit einem Live-RK4-Simulator des 3-Bus-Stromnetzes nach Ritchie et al. (2023) im Browser, TipBox-Frühwarn-ROC-Grenzen und einem CausalDynamics-Kontextbudget-Harness (live unter zuhalsicimkaradavut.com/dynamics-release-gate/).",
+      tr: "Dinamik sistemler için kalibre edilmiş üç durumlu yetenek kapısı (SHIP, HOLD, INSUFFICIENT_POWER): tarayıcıda canlı çalışan Ritchie et al. (2023) 3 baralı elektrik şebekesi RK4 simülatörü, TipBox erken uyarı ROC sınırları ve CausalDynamics bağlam-bütçe testi (canlı: zuhalsicimkaradavut.com/dynamics-release-gate/).",
+    },
+  },
   {
     name: "sciml-precision-audit",
     what: {

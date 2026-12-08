@@ -6,6 +6,7 @@ import { PERSON } from "../data/profile.ts";
 import type { Lang } from "../data/types.ts";
 import { STRINGS, formatDate } from "../i18n.ts";
 import { Island } from "./Island.tsx";
+import { ProfileItems } from "./ProfileLinks.tsx";
 
 /** The date the content was last checked against its sources. */
 export const UPDATED = "2026-12-08";
@@ -74,6 +75,9 @@ export function Layout({ lang, languages, children }: Props) {
           <a href="/zuhalkaradavut/">zuhalkaradavut</a> ·{" "}
           <a href="/zuhalsicimkaradavut/">zuhalsicimkaradavut</a>
         </p>
+        <ul className="contact">
+          <ProfileItems group="secondary" />
+        </ul>
         <p>
           {t.updated} {formatDate(UPDATED, lang)}. <a href={SITE_REPO}>{t.siteSource}</a>
         </p>

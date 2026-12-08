@@ -33,9 +33,9 @@ const FLAGSHIP_SLUGS: readonly ProjectSlug[] = [
   "tunnel-taught",
   "mixed-precision-stencils",
   "cooling-surrogate",
+  "differentiable-optics",
   "tenant-guard",
-  "release-gate",
-  "table-aware-chunking",
+  "cancel-before-synthesis",
 ];
 
 const FLAGSHIP_SET = new Set<ProjectSlug>(FLAGSHIP_SLUGS);
@@ -47,7 +47,7 @@ const ORDERED_PROJECTS: readonly Project[] = [
   ...projectList.filter((project) => !FLAGSHIP_SET.has(project.slug)),
 ];
 
-const FEATURED_REPO_COUNT = 3;
+const FEATURED_REPO_COUNT = 4;
 
 function ProjectCard({
   project,
@@ -209,7 +209,7 @@ export function Home({ lang }: { lang: Lang }) {
         <ProofStrip lang={lang} showCv={false} />
 
         <ul className="contact">
-          <ProfileItems />
+          <ProfileItems group="primary" />
         </ul>
       </section>
 
