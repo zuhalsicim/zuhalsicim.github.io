@@ -53,7 +53,7 @@ export const TECH_CHIPS: readonly TechChip[] = [
   { id: "linux", label: "Linux / Bash", query: "linux", group: "languages", badge: "work" },
   { id: "matlab", label: "MATLAB", query: "matlab", group: "languages" },
 
-  // SciML, Physics & Bio (12)
+  // SciML, Physics & Bio (15)
   { id: "numpy", label: "NumPy", query: "numpy", group: "sciml" },
   { id: "scipy", label: "SciPy", query: "scipy", group: "sciml", badge: "merged" },
   { id: "pytorch", label: "PyTorch", query: "pytorch", group: "sciml" },
@@ -62,6 +62,8 @@ export const TECH_CHIPS: readonly TechChip[] = [
   { id: "webgpu", label: "WebGPU", query: "webgpu", group: "sciml" },
   { id: "opencl", label: "OpenCL", query: "opencl", group: "sciml", badge: "merged" },
   { id: "pandas", label: "Pandas", query: "pandas", group: "sciml", badge: "work" },
+  { id: "linalg", label: "Linear Algebra / FFT", query: "fft", group: "sciml" },
+  { id: "rl", label: "RL / GRPO", query: "grpo", group: "sciml" },
   { id: "qiskit", label: "Qiskit", query: "qiskit", group: "sciml" },
   { id: "pennylane", label: "PennyLane", query: "pennylane", group: "sciml" },
   { id: "mimic", label: "MIMIC-IV", query: "mimic-iv", group: "sciml" },
@@ -77,10 +79,11 @@ export const TECH_CHIPS: readonly TechChip[] = [
   { id: "opensearch", label: "OpenSearch", query: "opensearch", group: "data", badge: "work" },
   { id: "sqlalchemy", label: "SQLAlchemy", query: "sqlalchemy", group: "data", badge: "work" },
   { id: "alembic", label: "Alembic", query: "alembic", group: "data", badge: "work" },
+  { id: "etl", label: "Data Pipelines / ETL", query: "etl", group: "data", badge: "work" },
   { id: "mcp", label: "MCP", query: "mcp", group: "data", badge: "merged" },
 
-  // Backend, Cloud & CI (11)
-  { id: "fastapi", label: "FastAPI", query: "fastapi", group: "cloud", badge: "work" },
+  // Backend, Cloud & CI (12)
+  { id: "fastapi", label: "FastAPI / REST", query: "fastapi", group: "cloud", badge: "work" },
   { id: "pydantic", label: "Pydantic", query: "pydantic", group: "cloud", badge: "work" },
   { id: "docker", label: "Docker", query: "docker", group: "cloud", badge: "work" },
   { id: "kubernetes", label: "Kubernetes", query: "kubernetes", group: "cloud", badge: "work" },
@@ -89,13 +92,14 @@ export const TECH_CHIPS: readonly TechChip[] = [
   { id: "aws", label: "AWS", query: "aws", group: "cloud", badge: "work" },
   { id: "temporal", label: "Temporal", query: "temporal", group: "cloud" },
   { id: "otel", label: "OpenTelemetry", query: "opentelemetry", group: "cloud", badge: "work" },
-  { id: "github", label: "Git / Actions", query: "git", group: "cloud", badge: "work" },
+  { id: "github", label: "CI/CD · GitHub Actions", query: "git", group: "cloud", badge: "work" },
   { id: "pytest", label: "pytest", query: "pytest", group: "cloud", badge: "work" },
 
-  // Security & Web (6)
+  // Security & Web (7)
   { id: "keycloak", label: "Keycloak", query: "keycloak", group: "security", badge: "merged" },
   { id: "oidc", label: "OIDC / JWT", query: "oidc", group: "security" },
   { id: "rls", label: "PostgreSQL RLS", query: "rls", group: "security" },
+  { id: "ast", label: "Static Analysis / AST", query: "ast", group: "security" },
   { id: "react", label: "React 19", query: "react", group: "security" },
   { id: "playwright", label: "Playwright", query: "playwright", group: "security" },
   { id: "angular", label: "Angular", query: "angular", group: "security", badge: "scoped" },
@@ -737,6 +741,59 @@ function TechLogo({ id }: { readonly id: string }) {
             stroke="#D65348"
             strokeWidth="1.4"
           />
+        </svg>
+      );
+    case "linalg":
+      return (
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+          <path
+            d="M2.5 10c2-6 4-6 5 0s3 6 5 0 3-6 5 0"
+            stroke="#0284C7"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+    case "rl":
+      return (
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+          <path
+            d="M4 14l4-4 3 2.5 5-6.5"
+            stroke="#16A34A"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M13 6h3v3"
+            stroke="#16A34A"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case "etl":
+      return (
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+          <rect x="2.5" y="4" width="4" height="12" rx="1" stroke="#0891B2" strokeWidth="1.4" />
+          <rect x="13.5" y="4" width="4" height="12" rx="1" stroke="#0891B2" strokeWidth="1.4" />
+          <path
+            d="M6.5 10h7m-2-2.2L13.5 10l-2 2.2"
+            stroke="#0891B2"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case "ast":
+      return (
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+          <circle cx="10" cy="4.5" r="2" stroke="#7C3AED" strokeWidth="1.5" />
+          <circle cx="5.2" cy="14.5" r="2" stroke="#7C3AED" strokeWidth="1.5" />
+          <circle cx="14.8" cy="14.5" r="2" stroke="#7C3AED" strokeWidth="1.5" />
+          <path d="M9.1 6.3L6.1 12.7M10.9 6.3l3 6.4" stroke="#7C3AED" strokeWidth="1.4" />
         </svg>
       );
     case "angular":

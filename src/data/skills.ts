@@ -218,7 +218,8 @@ export const SKILLS: readonly SkillItem[] = [
       de: "Wellenoptik-Propagation auf 8,43e-16 in float64, Gradienten-Phasenmasken-Design, Bessel-Stabilität im Fusions-Raytracing und Polstellen-Gradienten.",
       tr: "float64'te 8,43e-16 hassasiyetli dalga optiği yayılımı, gradyan faz maskesi tasarımı, füzyon ışın izlemede Bessel kararlılığı ve özel fonksiyon kutup gradyanları.",
     },
-    keywords: "jax autodiff differentiable optics wave physics raytrax proxima fusion bessel",
+    keywords:
+      "jax autodiff differentiable optics wave physics fft signal processing linear algebra raytrax proxima fusion bessel",
     proofs: [
       {
         label: "raytrax #110",
@@ -274,7 +275,8 @@ export const SKILLS: readonly SkillItem[] = [
       de: "2D-Lattice-Boltzmann-Windkanal auf NVIDIA Warp und Browser-WebGPU, validiert gegen Schaefer-und-Turek-Bänder; exaktes OpenCL-Extension-Matching; CUDA-Graph-Mesh-Fixes.",
       tr: "Schaefer & Turek kıstaslarına göre doğrulanan NVIDIA Warp ve tarayıcı WebGPU 2D lattice-Boltzmann rüzgar tüneli; kesin OpenCL uzantı eşleme; CUDA-graph mesh düzeltmeleri.",
     },
-    keywords: "nvidia warp webgpu opencl pyopencl lbm cfd fluid wind tunnel aerotransformer",
+    keywords:
+      "nvidia warp webgpu opencl pyopencl lbm cfd fluid wind tunnel reinforcement learning grpo sft policy gradient scientific visualization aerotransformer",
     proofs: [
       { label: "pyopencl #947", url: "https://github.com/inducer/pyopencl/pull/947", merged: true },
       { label: "Live Wind Tunnel", url: "https://zuhalsicimkaradavut.com/tunnel-taught/" },
@@ -299,7 +301,8 @@ export const SKILLS: readonly SkillItem[] = [
       de: "Neuronales thermisches Surrogat (0,055 % Fehler, 0,2705 ms vs. 0,3424 s = 1.266x) hinter einem Physik-Gate, das ein int8-Modell blockierte (749 von 1.000 Physikchecks verfehlt).",
       tr: "Doğruluk testini geçip 1.000 vakanın 749'unda fizik kontrollerinden kalan int8 kopyasını engelleyen fizik kapısı arkasında yapay sinir ağı termal vekil modeli (%0,055 hata, 1.266x hız).",
     },
-    keywords: "pytorch surrogate cooling conservation gate int8 quantization mcp sim-tools",
+    keywords:
+      "pytorch deep learning neural network surrogate cooling conservation gate int8 quantization mcp sim-tools",
     proofs: [
       { label: "cooling-surrogate (DOI)", url: "https://doi.org/10.5281/zenodo.24948715" },
       { label: "cooling-surrogate", url: "https://github.com/zuhalsicim/cooling-surrogate" },
@@ -322,7 +325,8 @@ export const SKILLS: readonly SkillItem[] = [
       de: "Winkelarme 2D-Radon-Rekonstruktion (FBP, SIRT, Chambolle-Pock-TV mit Morozov-Konsistenz-Gate) sowie ECMWF-Mercator-Projektionsfixes.",
       tr: "Seyrek açılı 2D Radon geri çatımı (Morozov tutarlılık kapılı FBP, SIRT, Chambolle-Pock TV) ve ECMWF Mercator projeksiyon düzeltmeleri.",
     },
-    keywords: "inverse problem tomography radon fbp sirt chambolle pock ecmwf earthkit climate",
+    keywords:
+      "inverse problem medical imaging tomography radon fbp fft signal processing sirt chambolle pock ecmwf earthkit climate",
     proofs: [
       { label: "sparse-tomography-lab (DOI)", url: "https://doi.org/10.5281/zenodo.24948707" },
       {
@@ -457,7 +461,7 @@ export const SKILLS: readonly SkillItem[] = [
       tr: "0 sorry ile 80 yapıcı Lean 4 teoremi (Scientia Finita'da 55 + SQLite3, DuckDB ve sqlglot ile doğrulanan üç değerli SQL mantığında 25) ve upstream Mathlib PR'ı.",
     },
     keywords:
-      "lean 4 mathlib formal proof theorem verification sql 3vl kleene null sqlite duckdb sqlglot",
+      "lean 4 mathlib formal proof theorem verification static analysis ast sql 3vl kleene null sqlite duckdb sqlglot",
     proofs: [
       { label: "Scientia Finita (DOI)", url: "https://doi.org/10.5281/zenodo.24733980" },
       { label: "SQL Scorecard (DOI)", url: "https://doi.org/10.5281/zenodo.24952532" },
@@ -572,7 +576,8 @@ export const SKILLS: readonly SkillItem[] = [
       de: "13 von 13 ungültigen JWTs gegen Live-Keycloak abgewiesen (inkl. Schlüsselrotation und alg=none); freigegebene Rust-Symlink-Härtung; mehrsprachige DSGVO-Maskierung; SHA-256-CSP.",
       tr: "Canlı Keycloak karşısında 13/13 geçersiz/oynanmış JWT reddi (anahtar döndürme ve alg=none dahil); onaylı Rust sembolik bağ sertleştirmesi; çok dilli GDPR PII maskeleme; SHA-256 CSP.",
     },
-    keywords: "oidc keycloak jwt rbac security gdpr pii masking sonarsource csp trusted types",
+    keywords:
+      "oidc keycloak jwt rbac security static analysis ast gdpr pii masking sonarsource csp trusted types",
     proofs: [
       { label: "tenant-guard", url: "https://github.com/zuhalsicim/tenant-guard" },
       {
@@ -608,7 +613,8 @@ export const SKILLS: readonly SkillItem[] = [
       de: "Hauptsprache: tägliche produktive Async-FastAPI-Dienste, Pydantic, SQLAlchemy, Alembic-Migrationen, Docling, Pandas, pytest-Suiten, Code-Reviews und 6 gemergte Python-Upstream-PRs.",
       tr: "Ana dil: günlük production async FastAPI servisleri, Pydantic, SQLAlchemy, Alembic geçişleri, Docling, Pandas, pytest test mimarisi, kod incelemeleri ve 6 merge edilen Python PR'ı.",
     },
-    keywords: "python fastapi pydantic sqlalchemy alembic pytest docling pandas async pypi",
+    keywords:
+      "python fastapi rest api microservices pydantic sqlalchemy alembic etl data pipelines pytest ci/cd docling pandas async pypi",
     proofs: [
       { label: "results-api (99.55% cov)", url: "https://github.com/zuhalsicim/results-api" },
       { label: "PyPI Packages", url: "https://pypi.org/user/zuhalsicim/" },
