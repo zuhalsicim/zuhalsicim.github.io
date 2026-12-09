@@ -78,6 +78,7 @@ export function sitemap(): string {
   const staticExplorables = [
     "/llms.txt",
     "/tunnel-taught/",
+    "/dynamics-release-gate/",
     "/float32/",
     "/sql-null/",
     "/five-judge-bugs/",

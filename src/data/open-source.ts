@@ -14,7 +14,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-08";
+export const PR_STATES_CHECKED = "2026-12-09";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -102,6 +102,17 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
+    repo: "cpython",
+    number: 163371,
+    url: "https://github.com/python/cpython/pull/163371",
+    state: "open",
+    what: {
+      en: "Prevents OverflowError on far-from-data inputs in statistics.kde logistic and sigmoid kernels and eliminates left-tail catastrophic cancellation in the logistic CDF.",
+      de: "Verhindert OverflowError bei weit entfernten Eingaben in den logistic- und sigmoid-Kernen von statistics.kde und beseitigt Auslöschung im linken Rand der logistic-Verteilungsfunktion.",
+      tr: "statistics.kde içindeki logistic ve sigmoid çekirdeklerinde veriden uzak girdilerde oluşan OverflowError hatasını önler ve logistic CDF sol kuyruğundaki sadeleşme kaybını giderir.",
+    },
+  },
+  {
     repo: "NVIDIA/warp",
     number: 2527,
     url: "https://github.com/NVIDIA/warp/pull/2527",
@@ -176,6 +187,17 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Runs InverseCancellation inside level 2 and 3 optimization loops so newly adjacent multi-qubit inverse pairs cancel.",
       de: "Führt InverseCancellation in den Optimierungsschleifen der Stufen 2 und 3 aus, damit neu benachbarte Mehrqubit-Inverspaare sich aufheben.",
       tr: "Yeni komşu hale gelen çok kübitli ters kapı çiftlerinin sadeleşmesi için Seviye 2 ve 3 optimizasyon döngülerinde InverseCancellation çalıştırır.",
+    },
+  },
+  {
+    repo: "qiskit",
+    number: 17753,
+    url: "https://github.com/Qiskit/qiskit/pull/17753",
+    state: "open",
+    what: {
+      en: "Runs InverseCancellation before generate_unroll_3q in DefaultInitPassManager so adjacent multi-qubit inverse gates cancel prior to 3-qubit unrolling.",
+      de: "Führt InverseCancellation im DefaultInitPassManager vor generate_unroll_3q aus, damit benachbarte Mehrqubit-Inversgatter vor dem 3-Qubit-Unrolling gekürzt werden.",
+      tr: "DefaultInitPassManager içinde InverseCancellation geçişini generate_unroll_3q öncesinde çalıştırarak bitişik çok kübitli ters kapıların 3-kübit açılımından önce sadeleşmesini sağlar.",
     },
   },
   {

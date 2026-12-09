@@ -92,6 +92,12 @@ if (!home.includes(`https://bsky.app/profile/${did}"`)) {
   problems.push(".well-known/atproto-did: the home page must link the Bluesky profile by this DID");
 }
 
+const INDEXNOW_KEY = "3801a2be2e30ff0f830967e776b7c207";
+const indexNow = (await readFile(join(DIST, `${INDEXNOW_KEY}.txt`), "utf8").catch(() => "")).trim();
+if (indexNow !== INDEXNOW_KEY) {
+  problems.push(`${INDEXNOW_KEY}.txt: must hold the exact 32-char IndexNow verification key`);
+}
+
 if (problems.length > 0) {
   console.error(problems.join("\n"));
   process.exit(1);

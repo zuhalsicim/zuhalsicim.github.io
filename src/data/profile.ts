@@ -128,8 +128,8 @@ const PROFILE_LIST = [
   {
     id: "marketplace",
     label: "GitHub Marketplace",
-    href: "https://github.com/marketplace/actions/release-gate-for-model-evals",
-    published: "release-gate@v1",
+    href: "https://github.com/marketplace/actions/sciml-precision-audit-gate",
+    published: "4 actions",
     sameAs: false,
     printed: false,
   },
@@ -146,6 +146,54 @@ const PROFILE_LIST = [
 export type ProfileId = (typeof PROFILE_LIST)[number]["id"];
 
 export const PROFILES: readonly (Profile & { readonly id: ProfileId })[] = PROFILE_LIST;
+
+export interface PublishedTool {
+  readonly icon: ProfileId;
+  readonly label: string;
+  readonly href: string;
+  readonly summary: string;
+}
+
+/** Live packages and GitHub Actions shown in the open-source section and llms.txt. */
+export const PUBLISHED_TOOLS: readonly PublishedTool[] = [
+  {
+    icon: "pypi",
+    label: "PyPI (5 packages)",
+    href: "https://pypi.org/user/zuhalsicim/",
+    summary:
+      "sciml-precision-audit, sim-tools-mcp, how-many-questions, table-aware-chunking, resumable-eval",
+  },
+  {
+    icon: "marketplace",
+    label: "SciML Precision Audit Gate",
+    href: "https://github.com/marketplace/actions/sciml-precision-audit-gate",
+    summary: "GitHub Action checking quantized scientific ML models against physical invariants",
+  },
+  {
+    icon: "marketplace",
+    label: "SQL 3VL Rewrite Guard",
+    href: "https://github.com/marketplace/actions/sql-3vl-rewrite-guard",
+    summary: "GitHub Action verifying SQL rewrites against Lean 4 three-valued logic proofs",
+  },
+  {
+    icon: "marketplace",
+    label: "Float Underflow Audit Gate",
+    href: "https://github.com/marketplace/actions/float-underflow-audit-gate",
+    summary: "GitHub Action detecting float32 small-update rounding loss on large backgrounds",
+  },
+  {
+    icon: "marketplace",
+    label: "Release Gate for Model Evals",
+    href: "https://github.com/marketplace/actions/release-gate-for-model-evals",
+    summary: "GitHub Action running exact paired sign-test release gates for model evaluations",
+  },
+  {
+    icon: "mcpRegistry",
+    label: "Official MCP Registry (sim-tools-mcp)",
+    href: "https://registry.modelcontextprotocol.io/v0.1/servers?search=sim-tools-mcp",
+    summary: "MCP server pairing a finite-volume thermal solver with a physics-gated surrogate",
+  },
+];
 
 export function cvFor(lang: Lang): string {
   return lang === "de" ? PERSON.cvDe : PERSON.cv;
@@ -296,9 +344,9 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       tr: "Upstream açık kaynak",
     },
     body: {
-      en: `${String(MERGED_PR_COUNT)} merged fixes (SciPy #26906, PhiFlow #219, raytrax #110, pyopencl #947, solver-benchmark #691, ClickHouse #275, llama.cpp #33312) and ${String(OPEN_PR_COUNT)} open PRs across JAX, Diffrax, NVIDIA/warp, Lean 4 Mathlib, TipBox, and CausalDynamics.`,
-      de: `${String(MERGED_PR_COUNT)} gemergte Fixes (SciPy #26906, PhiFlow #219, raytrax #110, pyopencl #947, solver-benchmark #691, ClickHouse #275, llama.cpp #33312) und ${String(OPEN_PR_COUNT)} offene PRs in JAX, Diffrax, NVIDIA/warp, Lean 4 Mathlib, TipBox und CausalDynamics.`,
-      tr: `${String(MERGED_PR_COUNT)} merge edilmiş düzeltme (SciPy #26906, PhiFlow #219, raytrax #110, pyopencl #947, solver-benchmark #691, ClickHouse #275, llama.cpp #33312) ve JAX, Diffrax, NVIDIA/warp, Lean 4 Mathlib, TipBox ile CausalDynamics repolarında ${String(OPEN_PR_COUNT)} açık PR.`,
+      en: `${String(MERGED_PR_COUNT)} merged fixes (SciPy #26906, PhiFlow #219, raytrax #110, pyopencl #947, solver-benchmark #691, ClickHouse #275, llama.cpp #33312) and ${String(OPEN_PR_COUNT)} open PRs across CPython, JAX, Diffrax, NVIDIA/warp, Qiskit, Lean 4 Mathlib, TipBox, and CausalDynamics.`,
+      de: `${String(MERGED_PR_COUNT)} gemergte Fixes (SciPy #26906, PhiFlow #219, raytrax #110, pyopencl #947, solver-benchmark #691, ClickHouse #275, llama.cpp #33312) und ${String(OPEN_PR_COUNT)} offene PRs in CPython, JAX, Diffrax, NVIDIA/warp, Qiskit, Lean 4 Mathlib, TipBox und CausalDynamics.`,
+      tr: `${String(MERGED_PR_COUNT)} merge edilmiş düzeltme (SciPy #26906, PhiFlow #219, raytrax #110, pyopencl #947, solver-benchmark #691, ClickHouse #275, llama.cpp #33312) ve CPython, JAX, Diffrax, NVIDIA/warp, Qiskit, Lean 4 Mathlib, TipBox ile CausalDynamics repolarında ${String(OPEN_PR_COUNT)} açık PR.`,
     },
     href: "#open-source",
     linkLabel: {
@@ -315,9 +363,9 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       tr: "Seçili bağımsız çalışmalar",
     },
     body: {
-      en: "Published sciml-precision-audit (PyPI v0.2.1, DOI 10.5281/zenodo.24952426), an ESM-2 protein language model precision audit (DOI 10.5281/zenodo.24952003), and a Lean 4 SQL rewrite scorecard verified against SQLite3, DuckDB, and sqlglot (DOI 10.5281/zenodo.24952532). Built a 2D lattice-Boltzmann fluid solver on NVIDIA Warp and WebGPU (Tunnel-Taught) and paired constructive Lean 4 proofs with a bit-parallel Rust engine (Scientia Finita).",
-      de: "Veröffentlichte sciml-precision-audit (PyPI v0.2.1, DOI 10.5281/zenodo.24952426), ein Präzisions-Audit von ESM-2-Proteinsprachmodellen (DOI 10.5281/zenodo.24952003) und eine Lean-4-SQL-Rewrite-Scorecard, geprüft gegen SQLite3, DuckDB und sqlglot (DOI 10.5281/zenodo.24952532). Entwickelte zudem einen 2D-Lattice-Boltzmann-Strömungssolver auf NVIDIA Warp und WebGPU (Tunnel-Taught) sowie konstruktive Lean-4-Beweise mit bitparalleler Rust-Engine (Scientia Finita).",
-      tr: "sciml-precision-audit (PyPI v0.2.1, DOI 10.5281/zenodo.24952426), bir ESM-2 protein dil modeli precision denetimi (DOI 10.5281/zenodo.24952003) ve SQLite3, DuckDB ile sqlglot üzerinde doğrulanan bir Lean 4 SQL rewrite scorecard çalışması (DOI 10.5281/zenodo.24952532) yayımladım. Ayrıca NVIDIA Warp ve WebGPU üzerinde 2D lattice-Boltzmann akışkan solverı (Tunnel-Taught) ve yapıcı Lean 4 ispatlarını bit-paralel bir Rust motoruyla birleştiren Scientia Finita'yı geliştirdim.",
+      en: "Published sciml-precision-audit (PyPI v0.2.2, DOI 10.5281/zenodo.24952426), four GitHub Marketplace verification actions, an ESM-2 protein language model precision audit (DOI 10.5281/zenodo.24952003), and a Lean 4 SQL rewrite scorecard verified against SQLite3, DuckDB, and sqlglot (DOI 10.5281/zenodo.24952532). Built a 2D lattice-Boltzmann fluid solver on NVIDIA Warp and WebGPU (Tunnel-Taught) and paired constructive Lean 4 proofs with a bit-parallel Rust engine (Scientia Finita).",
+      de: "Veröffentlichte sciml-precision-audit (PyPI v0.2.2, DOI 10.5281/zenodo.24952426), vier GitHub-Marketplace-Prüf-Actions, ein Präzisions-Audit von ESM-2-Proteinsprachmodellen (DOI 10.5281/zenodo.24952003) und eine Lean-4-SQL-Rewrite-Scorecard, geprüft gegen SQLite3, DuckDB und sqlglot (DOI 10.5281/zenodo.24952532). Entwickelte zudem einen 2D-Lattice-Boltzmann-Strömungssolver auf NVIDIA Warp und WebGPU (Tunnel-Taught) sowie konstruktive Lean-4-Beweise mit bitparalleler Rust-Engine (Scientia Finita).",
+      tr: "sciml-precision-audit (PyPI v0.2.2, DOI 10.5281/zenodo.24952426), dört GitHub Marketplace doğrulama action'ı, bir ESM-2 protein dil modeli precision denetimi (DOI 10.5281/zenodo.24952003) ve SQLite3, DuckDB ile sqlglot üzerinde doğrulanan bir Lean 4 SQL rewrite scorecard çalışması (DOI 10.5281/zenodo.24952532) yayımladım. Ayrıca NVIDIA Warp ve WebGPU üzerinde 2D lattice-Boltzmann akışkan solverı (Tunnel-Taught) ve yapıcı Lean 4 ispatlarını bit-paralel bir Rust motoruyla birleştiren Scientia Finita'yı geliştirdim.",
     },
     href: "#projects",
     linkLabel: { en: "All projects", de: "Alle Projekte", tr: "Tüm projeler" },

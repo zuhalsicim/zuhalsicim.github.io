@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Zuhal Karadavut
 
-import { PROFILES, type ProfileId } from "../data/profile.ts";
+import { PROFILES, PUBLISHED_TOOLS, type ProfileId } from "../data/profile.ts";
 import { LOGOS } from "./logos.ts";
 
 interface ItemProps {
@@ -69,21 +69,19 @@ export function ProfileItems({
   );
 }
 
-/** The profiles I published something on, each followed by what it is. */
+/** Published packages, GitHub Marketplace actions, and MCP listings shown in the open-source section. */
 export function PublishedItems() {
   return (
     <>
-      {PROFILES.map((profile) =>
-        profile.published === undefined ? null : (
-          <ProfileItem
-            key={profile.id}
-            id={profile.id}
-            href={profile.href}
-            text={`${profile.label} (${profile.published})`}
-            screenOnly={false}
-          />
-        ),
-      )}
+      {PUBLISHED_TOOLS.map((tool) => (
+        <ProfileItem
+          key={tool.href}
+          id={tool.icon}
+          href={tool.href}
+          text={tool.label}
+          screenOnly={false}
+        />
+      ))}
     </>
   );
 }

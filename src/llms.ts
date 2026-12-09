@@ -15,6 +15,7 @@ import {
   PERSON,
   PLACE,
   PROFILES,
+  PUBLISHED_TOOLS,
   USERNAMES,
   WORK,
   WORK_INTRO,
@@ -71,6 +72,10 @@ export function llmsTxt(): string {
     const state = pr.merged ? `merged on ${formatDate(pr.merged, "en")}` : "open";
     return `${link(`${pr.repo} #${String(pr.number)}`, pr.url)}: ${state}. ${pr.what.en}`;
   });
+
+  const published = PUBLISHED_TOOLS.map(
+    (tool) => `${link(tool.label, tool.href)}: ${tool.summary}`,
+  );
 
   const profiles = [
     ...PROFILES.map((profile) => {
@@ -141,6 +146,7 @@ export function llmsTxt(): string {
     ...section("Live demos on Hugging Face", demos),
     ...section("Writing", writing),
     ...section("Open-source contributions", pullRequests),
+    ...section("Published packages and GitHub Actions", published),
     ...section("Profiles and contact", profiles),
     ...section("Optional", more),
   ].join("\n");
