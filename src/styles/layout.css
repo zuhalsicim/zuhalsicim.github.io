@@ -59,6 +59,28 @@ main .playground {
   view-transition-name: wordmark;
 }
 
+.topbar-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.62rem;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  background: var(--bg-2);
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.25;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.topbar-link:hover,
+.topbar-link:focus-visible,
+.topbar-link[aria-current="page"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .tools {
   margin-left: auto;
   display: inline-flex;

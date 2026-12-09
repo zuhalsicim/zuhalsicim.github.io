@@ -9,6 +9,7 @@ import { ProfileItems, PublishedItems } from "../components/ProfileLinks.tsx";
 import { ProjectVisual } from "../components/ProjectVisual.tsx";
 import { ProofStrip } from "../components/ProofAndBrief.tsx";
 import { RuleSection } from "../components/RuleSection.tsx";
+import { TechLogoWall } from "../components/TechLogoWall.tsx";
 import { PR_STATES_CHECKED, PULL_REQUESTS, type PullRequest } from "../data/open-source.ts";
 import { ARTICLES, DEMOS } from "../data/pending.ts";
 import {
@@ -26,6 +27,7 @@ import {
   cvFor,
 } from "../data/profile.ts";
 import { PROJECT_TOPICS, projectList } from "../data/projects.ts";
+import { SKILL_DOMAINS, SKILLS } from "../data/skills.ts";
 import type { Lang, Project, ProjectSlug, ProjectTopic } from "../data/types.ts";
 import { STRINGS, formatDate } from "../i18n.ts";
 
@@ -141,6 +143,11 @@ export function Home({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
   const liveDemos = DEMOS.filter((demo) => demo.live);
   const projectPrefix = lang === "en" ? "/projects" : `/${lang}/projects`;
+  const skillsHref = lang === "en" ? "/skills/" : `/${lang}/skills/`;
+  const totalSkillProofs = SKILLS.reduce((sum, skill) => sum + skill.proofs.length, 0);
+  const skillsCtaLabel = t.skillsHomeCta
+    .replace("{areas}", String(SKILLS.length))
+    .replace("{proofs}", String(totalSkillProofs));
   const neeLabel = lang === "de" ? "geb." : lang === "tr" ? "doğ." : "née";
   const mergedPrs = PULL_REQUESTS.filter((pr) => pr.state === "merged");
   const openPrs = PULL_REQUESTS.filter((pr) => pr.state === "open");
@@ -247,7 +254,7 @@ export function Home({ lang }: { lang: Lang }) {
               <h4>{t.stackHeading}</h4>
               <p>{STACK_SUMMARY[lang]}</p>
               <p className="card-links">
-                <a href={lang === "en" ? "/skills/" : `/${lang}/skills/`}>{t.skillsAtlasLink} →</a>
+                <a href={skillsHref}>{t.skillsAtlasLink} →</a>
               </p>
             </div>
             <p className="background-cv">
@@ -258,6 +265,34 @@ export function Home({ lang }: { lang: Lang }) {
             <p className="note">{CONTACT_PRIVACY_NOTE[lang]}</p>
           </div>
         </div>
+      </section>
+
+      <section
+        id="skills"
+        className="section-surface home-skills"
+        aria-labelledby="skills-home-title"
+      >
+        <h2 id="skills-home-title">{t.skillsHomeTitle}</h2>
+        <p className="section-lede">{t.skillsHomeLead}</p>
+        <ul className="home-skill-domains">
+          {SKILL_DOMAINS.map((domain) => {
+            const count = SKILLS.filter((skill) => skill.domain === domain.id).length;
+            return (
+              <li key={domain.id}>
+                <a className="pill" href={`${skillsHref}?domain=${encodeURIComponent(domain.id)}`}>
+                  <span>{domain.shortLabel[lang]}</span>
+                  <span className="filter-count">{count}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        <TechLogoWall lang={lang} embedded chipHrefBase={skillsHref} />
+        <p className="home-skills-footer">
+          <a className="btn-secondary" href={skillsHref}>
+            {skillsCtaLabel} <span aria-hidden="true">→</span>
+          </a>
+        </p>
       </section>
 
       {liveDemos.length > 0 && (

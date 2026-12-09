@@ -26,6 +26,11 @@ export function ProofStrip({
           </li>
         ))}
         <li>
+          <a className="pill pill-accent" href={`${baseHref}#skills`}>
+            {t.skillsPill}
+          </a>
+        </li>
+        <li>
           <a className="pill" href={`${baseHref}#demos`}>
             {t.demosShort}
           </a>

@@ -30,6 +30,8 @@ interface Props {
 export function Layout({ lang, languages, children }: Props) {
   const t = STRINGS[lang];
   const home = lang === "en" ? "/" : `/${lang}/`;
+  const skillsHref = lang === "en" ? "/skills/" : `/${lang}/skills/`;
+  const isSkills = languages.en === "/skills/";
   return (
     <>
       <a className="skip" href="#main">
@@ -39,6 +41,9 @@ export function Layout({ lang, languages, children }: Props) {
         <Island name="sidebar" lang={lang} />
         <a className="wordmark" href={home}>
           {PERSON.name}
+        </a>
+        <a className="topbar-link" href={skillsHref} aria-current={isSkills ? "page" : undefined}>
+          {t.skillsNav}
         </a>
         <nav className="tools" aria-label={t.language}>
           {LANG_ORDER.map((code, index) => (

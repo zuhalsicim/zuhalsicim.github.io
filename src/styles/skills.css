@@ -145,6 +145,7 @@ main .skills-page {
   font-family: var(--mono);
   font-size: 0.77rem;
   line-height: 1.25;
+  text-decoration: none;
   cursor: pointer;
   transition:
     border-color 0.15s ease,
@@ -624,10 +625,32 @@ main .skills-page {
   margin-right: 0.25rem;
 }
 
+.tech-wall-embedded {
+  margin-top: 1rem;
+  padding: 1.15rem 1.25rem;
+  background: var(--surface);
+}
+
+.home-skill-domains {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.55rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.9rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+
+.home-skills-footer {
+  margin: 1.25rem 0 0;
+}
+
 @media (max-width: 38rem) {
   .skills-header,
   .skills-coverage,
-  .skills-controls {
+  .skills-controls,
+  .tech-wall-embedded {
     padding: 1.1rem;
   }
 }

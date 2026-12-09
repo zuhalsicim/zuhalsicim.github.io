@@ -2,15 +2,18 @@
 // Copyright (c) 2026 Zuhal Karadavut
 
 import { render } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
 import { TECH_CHIPS } from "../components/TechLogoWall.tsx";
 import { SKILLS } from "../data/skills.ts";
+import { Home } from "../pages/Home.tsx";
 import { SkillsPage } from "../pages/SkillsPage.tsx";
 import { enhanceSkillsAtlas } from "./skills-filter.ts";
 
 describe("enhanceSkillsAtlas", () => {
   afterEach(() => {
     document.body.innerHTML = "";
+    window.history.replaceState({}, "", "/");
   });
 
   it("filters by domain tab, coverage bar toggle, provenance tag, and search query", () => {
@@ -89,5 +92,42 @@ describe("enhanceSkillsAtlas", () => {
       btn?.click();
       expect(visibleCards()).toHaveLength(SKILLS.length);
     }
+  });
+
+  it("pre-filters from URL ?q= and ?domain= query parameters", () => {
+    window.history.replaceState({}, "", "/skills/?q=jax");
+    const { container, unmount } = render(<SkillsPage lang="en" />);
+    enhanceSkillsAtlas();
+
+    const visibleCards = () =>
+      [...container.querySelectorAll<HTMLElement>("[data-skill-card]")].filter((c) => !c.hidden);
+
+    expect(visibleCards().length).toBeGreaterThan(0);
+    expect(visibleCards().length).toBeLessThan(SKILLS.length);
+    const search = container.querySelector<HTMLInputElement>("[data-skills-search]");
+    expect(search?.value).toBe("jax");
+    const jaxChip = container.querySelector<HTMLButtonElement>('button[data-tech-chip="jax"]');
+    expect(jaxChip?.getAttribute("aria-pressed")).toBe("true");
+    unmount();
+
+    window.history.replaceState({}, "", "/skills/?domain=bio");
+    const second = render(<SkillsPage lang="en" />);
+    enhanceSkillsAtlas();
+    const visibleBio = [
+      ...second.container.querySelectorAll<HTMLElement>("[data-skill-card]"),
+    ].filter((c) => !c.hidden);
+    expect(visibleBio).toHaveLength(SKILLS.filter((s) => s.domain === "bio").length);
+  });
+
+  it("renders the inline #skills technology wall and topbar link directly on the main Home page", () => {
+    document.body.innerHTML = renderToStaticMarkup(<Home lang="en" />);
+    const topbarSkills = document.querySelector<HTMLAnchorElement>("header.topbar a.topbar-link");
+    expect(topbarSkills?.getAttribute("href")).toBe("/skills/");
+
+    const section = document.querySelector<HTMLElement>("section#skills");
+    expect(section).not.toBeNull();
+    const chipLinks = section?.querySelectorAll<HTMLAnchorElement>("a.tech-chip") ?? [];
+    expect(chipLinks.length).toBe(TECH_CHIPS.length);
+    expect(chipLinks[0]?.getAttribute("href")).toMatch(/^\/skills\/\?q=/);
   });
 });

@@ -7,6 +7,12 @@ const en = {
   skip: "Skip to content",
   home: "Home",
   skillsNav: "Skills & proofs",
+  skillsPill: "Skills & 72 tools",
+  skillsHomeTitle: "Skills & technology stack",
+  skillsHomeLead:
+    "Every logo links directly to its verified pull requests, repositories, DOIs, or production work in the interactive atlas. A green dot marks a merged upstream pull request.",
+  skillsHomeCta:
+    "Explore full interactive skills & proof atlas ({areas} areas, {proofs} direct proofs)",
   skillsAtlasLink: "Open visual skills & proof atlas",
   menuOpen: "Open navigation menu",
   menuClose: "Close navigation menu",
@@ -105,6 +111,12 @@ const de: Strings = {
   skip: "Zum Inhalt springen",
   home: "Startseite",
   skillsNav: "Kompetenzen",
+  skillsPill: "72 Tools & Nachweise",
+  skillsHomeTitle: "Kompetenzen & Technologie-Stack",
+  skillsHomeLead:
+    "Jedes Logo verlinkt direkt auf die geprüften Pull Requests, Repositories, DOIs oder Produktivprojekte im interaktiven Atlas. Ein grüner Punkt markiert einen gemergten Upstream-PR.",
+  skillsHomeCta:
+    "Interaktiven Kompetenzen- & Nachweis-Atlas öffnen ({areas} Felder, {proofs} direkte Nachweise)",
   skillsAtlasLink: "Kompetenzen- & Nachweis-Atlas öffnen",
   menuOpen: "Navigationsmenü öffnen",
   menuClose: "Navigationsmenü schließen",
@@ -201,6 +213,12 @@ const tr: Strings = {
   skip: "İçeriğe geç",
   home: "Ana sayfa",
   skillsNav: "Beceriler & kanıtlar",
+  skillsPill: "72 araç ve kanıt",
+  skillsHomeTitle: "Beceriler ve teknoloji yığını",
+  skillsHomeLead:
+    "Her logo, etkileşimli atlastaki doğrulanmış pull request, repo, DOI veya production çalışmalarına doğrudan bağlanır. Yeşil nokta merge edilen bir upstream PR'ı gösterir.",
+  skillsHomeCta:
+    "Tam etkileşimli beceri ve kanıt atlasını aç ({areas} alan, {proofs} doğrudan kanıt)",
   skillsAtlasLink: "Görsel beceri ve kanıt atlasını aç",
   menuOpen: "Gezinme menüsünü aç",
   menuClose: "Gezinme menüsünü kapat",
