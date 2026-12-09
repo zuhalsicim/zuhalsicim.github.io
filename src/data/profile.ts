@@ -303,6 +303,7 @@ export const PROOF_STRIP: readonly ProofBadge[] = [
 ];
 
 const MERGED_PR_COUNT = PULL_REQUESTS.filter((pr) => pr.state === "merged").length;
+const APPROVED_PR_COUNT = PULL_REQUESTS.filter((pr) => pr.state === "open" && pr.approved).length;
 const OPEN_PR_COUNT = PULL_REQUESTS.filter((pr) => pr.state === "open").length;
 const TOTAL_PR_COUNT = PULL_REQUESTS.length;
 
@@ -344,15 +345,15 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       tr: "Upstream açık kaynak",
     },
     body: {
-      en: `${String(MERGED_PR_COUNT)} merged fixes (SciPy #26906, PhiFlow #219, raytrax #110, pyopencl #947, solver-benchmark #691, ClickHouse #275, llama.cpp #33312) and ${String(OPEN_PR_COUNT)} open PRs across CPython, JAX, Diffrax, NVIDIA/warp, Qiskit, Lean 4 Mathlib, TipBox, and CausalDynamics.`,
-      de: `${String(MERGED_PR_COUNT)} gemergte Fixes (SciPy #26906, PhiFlow #219, raytrax #110, pyopencl #947, solver-benchmark #691, ClickHouse #275, llama.cpp #33312) und ${String(OPEN_PR_COUNT)} offene PRs in CPython, JAX, Diffrax, NVIDIA/warp, Qiskit, Lean 4 Mathlib, TipBox und CausalDynamics.`,
-      tr: `${String(MERGED_PR_COUNT)} merge edilmiş düzeltme (SciPy #26906, PhiFlow #219, raytrax #110, pyopencl #947, solver-benchmark #691, ClickHouse #275, llama.cpp #33312) ve CPython, JAX, Diffrax, NVIDIA/warp, Qiskit, Lean 4 Mathlib, TipBox ile CausalDynamics repolarında ${String(OPEN_PR_COUNT)} açık PR.`,
+      en: `${String(MERGED_PR_COUNT)} merged fixes (SciPy #26906, PhiFlow #219, raytrax #110, pyopencl #947, solver-benchmark #691, ClickHouse #275, and 1 additional fix) and ${String(OPEN_PR_COUNT)} open PRs (${String(APPROVED_PR_COUNT)} approved, including SonarSource #83) across CPython #163371, Qiskit #17750/#17753, JAX, Diffrax, NVIDIA/warp, Lean 4 Mathlib, TipBox, and CausalDynamics.`,
+      de: `${String(MERGED_PR_COUNT)} gemergte Fixes (SciPy #26906, PhiFlow #219, raytrax #110, pyopencl #947, solver-benchmark #691, ClickHouse #275 und 1 weiterer Fix) sowie ${String(OPEN_PR_COUNT)} offene PRs (${String(APPROVED_PR_COUNT)} approved, darunter SonarSource #83) in CPython #163371, Qiskit #17750/#17753, JAX, Diffrax, NVIDIA/warp, Lean 4 Mathlib, TipBox und CausalDynamics.`,
+      tr: `${String(MERGED_PR_COUNT)} merge edilmiş düzeltme (SciPy #26906, PhiFlow #219, raytrax #110, pyopencl #947, solver-benchmark #691, ClickHouse #275 ve 1 ek düzeltme) ile CPython #163371, Qiskit #17750/#17753, JAX, Diffrax, NVIDIA/warp, Lean 4 Mathlib, TipBox ve CausalDynamics repolarında ${String(OPEN_PR_COUNT)} açık PR (${String(APPROVED_PR_COUNT)} onaylı, SonarSource #83 dahil).`,
     },
     href: "#open-source",
     linkLabel: {
-      en: `All ${String(TOTAL_PR_COUNT)} pull requests (${String(MERGED_PR_COUNT)} merged, ${String(OPEN_PR_COUNT)} open)`,
-      de: `Alle ${String(TOTAL_PR_COUNT)} Pull Requests (${String(MERGED_PR_COUNT)} gemerged, ${String(OPEN_PR_COUNT)} offen)`,
-      tr: `Tüm ${String(TOTAL_PR_COUNT)} pull request (${String(MERGED_PR_COUNT)} merge, ${String(OPEN_PR_COUNT)} açık)`,
+      en: `All ${String(TOTAL_PR_COUNT)} pull requests (${String(MERGED_PR_COUNT)} merged, ${String(APPROVED_PR_COUNT)} approved, ${String(OPEN_PR_COUNT)} open)`,
+      de: `Alle ${String(TOTAL_PR_COUNT)} Pull Requests (${String(MERGED_PR_COUNT)} gemerged, ${String(APPROVED_PR_COUNT)} approved, ${String(OPEN_PR_COUNT)} offen)`,
+      tr: `Tüm ${String(TOTAL_PR_COUNT)} pull request (${String(MERGED_PR_COUNT)} merge, ${String(APPROVED_PR_COUNT)} onaylı, ${String(OPEN_PR_COUNT)} açık)`,
     },
   },
   {
@@ -505,9 +506,9 @@ export const MORE_REPOS: readonly MoreRepo[] = [
   {
     name: "esm2-precision-audit",
     what: {
-      en: "Controlled precision audit of Meta ESM-2 8M and 35M protein language models (DOI 10.5281/zenodo.24952003) isolating a 241-parameter contact_head bottleneck and a sub-1% fp32 guard.",
-      de: "Kontrolliertes Präzisions-Audit von Meta ESM-2 8M und 35M (DOI 10.5281/zenodo.24952003), das einen 241-Parameter-contact_head-Engpass und einen Sub-1-%-fp32-Guard isoliert.",
-      tr: "Meta ESM-2 8M ve 35M protein dil modellerinin kontrollü precision denetimi (DOI 10.5281/zenodo.24952003): 241 parametrelik bir contact_head darboğazını ve %1 altı bir fp32 korumasını izole ediyor.",
+      en: "Controlled precision audit of Meta ESM-2 8M and 35M protein language models (v1.1.0, DOI 10.5281/zenodo.24952003) isolating a 241-parameter contact_head bottleneck, a sub-1% fp32 guard, and a protein geometry audit gate.",
+      de: "Kontrolliertes Präzisions-Audit von Meta ESM-2 8M und 35M (v1.1.0, DOI 10.5281/zenodo.24952003), das einen 241-Parameter-contact_head-Engpass, einen Sub-1-%-fp32-Guard und ein Proteingeometrie-Audit-Gate isoliert.",
+      tr: "Meta ESM-2 8M ve 35M protein dil modellerinin kontrollü precision denetimi (v1.1.0, DOI 10.5281/zenodo.24952003): 241 parametrelik contact_head darboğazı, %1 altı fp32 koruması ve protein geometrisi denetim kapısı.",
     },
   },
   {
@@ -521,9 +522,9 @@ export const MORE_REPOS: readonly MoreRepo[] = [
   {
     name: "sparse-tomography-lab",
     what: {
-      en: "Sparse-angle 2D Radon tomography benchmark (DOI 10.5281/zenodo.24948707) comparing filtered back-projection, SIRT, and Chambolle-Pock total-variation reconstruction under noise with a measurement-consistency gate.",
-      de: "Benchmark für spärliche 2D-Radon-Tomographie (DOI 10.5281/zenodo.24948707): Vergleich von gefilterter Rückprojektion, SIRT und Chambolle-Pock-TV-Rekonstruktion unter Rauschen samt Messkonsistenz-Gate.",
-      tr: "Seyrek açılı 2D Radon tomografi benchmark'ı (DOI 10.5281/zenodo.24948707): gürültü altında filtered back-projection, SIRT ve Chambolle-Pock total-variation rekonstrüksiyonunu ölçüm tutarlılığı kapısıyla karşılaştırıyor.",
+      en: "Sparse-angle 2D Radon tomography benchmark (v1.1.0, DOI 10.5281/zenodo.24948707) comparing filtered back-projection, SIRT, and Chambolle-Pock total-variation reconstruction under noise with a forward-model sinogram residual gate and thin-SVD null-space audit.",
+      de: "Benchmark für spärliche 2D-Radon-Tomographie (v1.1.0, DOI 10.5281/zenodo.24948707): Vergleich von gefilterter Rückprojektion, SIRT und Chambolle-Pock-TV-Rekonstruktion unter Rauschen mit Vorwärtsmodell-Sinogramm-Residuum-Gate und Thin-SVD-Nullraum-Audit.",
+      tr: "Seyrek açılı 2D Radon tomografi benchmark'ı (v1.1.0, DOI 10.5281/zenodo.24948707): gürültü altında filtered back-projection, SIRT ve Chambolle-Pock total-variation rekonstrüksiyonunu ileri model sinogram kalıntı kapısı ve thin-SVD sıfır uzayı denetimiyle karşılaştırıyor.",
     },
   },
   {

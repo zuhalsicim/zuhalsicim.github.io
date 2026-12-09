@@ -4,6 +4,7 @@
 import { Layout } from "../components/Layout.tsx";
 import { SkillIcon } from "../components/SkillIcon.tsx";
 import { TechLogoWall } from "../components/TechLogoWall.tsx";
+import { PULL_REQUESTS } from "../data/open-source.ts";
 import {
   PROVENANCE_LABELS,
   PROVENANCE_ORDER,
@@ -20,6 +21,7 @@ interface SkillsCopy {
   readonly lead: string;
   readonly kpiMerged: string;
   readonly kpiOpen: string;
+  readonly kpiOpenValue: string;
   readonly kpiLean: string;
   readonly kpiDois: string;
   readonly kpiProofs: string;
@@ -45,11 +47,12 @@ interface SkillsCopy {
 const COPY: Readonly<Record<Lang, SkillsCopy>> = {
   en: {
     backHome: "Back to portfolio",
-    kicker: "Verified inventory · 8 Dec 2026",
+    kicker: "Verified inventory · 9 Dec 2026",
     title: "Skills & proof atlas",
     lead: "Every technical skill paired directly with its upstream pull requests, Zenodo DOIs, live browser simulators, thesis code, or production work.",
     kpiMerged: "Merged upstream PRs",
-    kpiOpen: "Open code PRs",
+    kpiOpen: "Open upstream PRs",
+    kpiOpenValue: "{open} ({approved} approved)",
     kpiLean: "Lean 4 theorems",
     kpiDois: "Zenodo DOIs",
     kpiProofs: "Direct proof links",
@@ -74,11 +77,12 @@ const COPY: Readonly<Record<Lang, SkillsCopy>> = {
   },
   de: {
     backHome: "Zurück zum Portfolio",
-    kicker: "Geprüfte Übersicht · 8. Dez. 2026",
+    kicker: "Geprüfte Übersicht · 9. Dez. 2026",
     title: "Kompetenzen & Nachweise",
     lead: "Jede technische Kompetenz direkt verknüpft mit gemergten Upstream-PRs, Zenodo-DOIs, interaktiven Browser-Simulatoren, Thesis-Code oder Produktivarbeit.",
     kpiMerged: "Gemergte Upstream-PRs",
-    kpiOpen: "Offene Code-PRs",
+    kpiOpen: "Offene Upstream-PRs",
+    kpiOpenValue: "{open} ({approved} approved)",
     kpiLean: "Lean-4-Theoreme",
     kpiDois: "Zenodo-DOIs",
     kpiProofs: "Direkte Nachweis-Links",
@@ -103,11 +107,12 @@ const COPY: Readonly<Record<Lang, SkillsCopy>> = {
   },
   tr: {
     backHome: "Portfolyoya dön",
-    kicker: "Doğrulanmış envanter · 8 Ara 2026",
+    kicker: "Doğrulanmış envanter · 9 Ara 2026",
     title: "Beceriler ve kanıt atlası",
     lead: "Her teknik beceri, doğrudan ilgili upstream pull request, Zenodo DOI, canlı tarayıcı simülatörü, tez kodu veya production deneyimi ile eşleştirilmiştir.",
     kpiMerged: "Merge edilen PR",
-    kpiOpen: "Açık kod PR'ı",
+    kpiOpen: "Açık upstream PR",
+    kpiOpenValue: "{open} ({approved} onaylı)",
     kpiLean: "Lean 4 teoremi",
     kpiDois: "Zenodo DOI",
     kpiProofs: "Doğrudan kanıt bağlantısı",
@@ -141,6 +146,9 @@ export function SkillsPage({ lang }: { readonly lang: Lang }) {
   const c = COPY[lang];
   const home = lang === "en" ? "/" : `/${lang}/`;
   const totalProofLinks = SKILLS.reduce((sum, skill) => sum + skill.proofs.length, 0);
+  const mergedPrCount = PULL_REQUESTS.filter((pr) => pr.state === "merged").length;
+  const openPrCount = PULL_REQUESTS.filter((pr) => pr.state === "open").length;
+  const approvedPrCount = PULL_REQUESTS.filter((pr) => pr.state === "open" && pr.approved).length;
 
   const domainStats = SKILL_DOMAINS.map((domain) => {
     const matching = SKILLS.filter((skill) => skill.domain === domain.id);
@@ -168,11 +176,15 @@ export function SkillsPage({ lang }: { readonly lang: Lang }) {
           <dl className="skills-kpis">
             <div className="skills-kpi">
               <dt>{c.kpiMerged}</dt>
-              <dd className="skills-kpi-ok">7</dd>
+              <dd className="skills-kpi-ok">{mergedPrCount}</dd>
             </div>
             <div className="skills-kpi">
               <dt>{c.kpiOpen}</dt>
-              <dd>31</dd>
+              <dd>
+                {c.kpiOpenValue
+                  .replace("{open}", String(openPrCount))
+                  .replace("{approved}", String(approvedPrCount))}
+              </dd>
             </div>
             <div className="skills-kpi">
               <dt>{c.kpiLean}</dt>

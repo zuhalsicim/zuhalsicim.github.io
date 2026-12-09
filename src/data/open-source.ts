@@ -8,6 +8,8 @@ export interface PullRequest {
   readonly number: number;
   readonly url: string;
   readonly state: "merged" | "open";
+  /** True when a maintainer has approved an open pull request. */
+  readonly approved?: true;
   /** ISO date, set for merged pull requests. */
   readonly merged?: string;
   readonly what: Localized<string>;
@@ -293,6 +295,7 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     number: 83,
     url: "https://github.com/SonarSource/sonar-scanner-cargo/pull/83",
     state: "open",
+    approved: true,
     what: {
       en: "Hardens archive extraction against leaf-symlink overwrites and entry-order symlink escape chains (approved).",
       de: "Härtet die Archiv-Entpackung gegen Überschreiben über Blatt-Symlinks und reihenfolgeunabhängige Symlink-Ausbruchsketten (approved).",
@@ -337,6 +340,7 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     number: 33624,
     url: "https://github.com/ggml-org/llama.cpp/pull/33624",
     state: "open",
+    approved: true,
     what: {
       en: "Uses non-negative Euclidean modulo in circular GGML_OP_PAD coordinate wrapping across CUDA, CPU, Vulkan, Metal and WebGPU so padding larger than a tensor dimension wraps into [0, size) instead of reading out of bounds (Vulkan approved).",
       de: "Nutzt nicht-negatives euklidisches Modulo beim zirkulären GGML_OP_PAD-Wrapping in CUDA, CPU, Vulkan, Metal und WebGPU, sodass Padding größer als die Tensor-Dimension nach [0, size) wrappt statt außerhalb des Speichers zu lesen (Vulkan approved).",
@@ -462,6 +466,17 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: 'Formats float64 values as plain numbers, so unquoted numbers in a v0.7 Kraftfile reach Kconfig instead of "%!s(float64=128)".',
       de: 'Formatiert float64-Werte als einfache Zahlen, damit Zahlen ohne Anführungszeichen in einem Kraftfile v0.7 als Zahl in Kconfig ankommen statt als "%!s(float64=128)".',
       tr: 'float64 değerlerini düz sayı olarak biçimlendirir; böylece v0.7 Kraftfile içindeki tırnaksız sayılar Kconfig\'e "%!s(float64=128)" yerine sayı olarak ulaşır.',
+    },
+  },
+  {
+    repo: "awesome-mcp-servers",
+    number: 21572,
+    url: "https://github.com/punkpeye/awesome-mcp-servers/pull/21572",
+    state: "open",
+    what: {
+      en: "Adds sim-tools-mcp (physics-gated thermal solver and surrogate MCP server) under Research.",
+      de: "Ergänzt sim-tools-mcp (physikgeprüfter thermischer Solver- und Surrogat-MCP-Server) im Bereich Research.",
+      tr: "sim-tools-mcp (fizik kapılı termal çözücü ve vekil model MCP sunucusu) sunucusunu Research bölümüne ekler.",
     },
   },
 ];

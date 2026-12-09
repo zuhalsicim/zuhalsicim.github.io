@@ -293,6 +293,7 @@ export const SKILLS: readonly SkillItem[] = [
     proofs: [
       { label: "SciPy #26906", url: "https://github.com/scipy/scipy/pull/26906", merged: true },
       { label: "PhiFlow #219", url: "https://github.com/tum-pbs/PhiFlow/pull/219", merged: true },
+      { label: "CPython #163371", url: "https://github.com/python/cpython/pull/163371" },
       { label: "PhiFlow #222", url: "https://github.com/tum-pbs/PhiFlow/pull/222" },
       { label: "PhiFlow #223", url: "https://github.com/tum-pbs/PhiFlow/pull/223" },
       { label: "diffrax #811", url: "https://github.com/patrick-kidger/diffrax/pull/811" },
@@ -366,9 +367,9 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "grid",
     prov: ["open", "repo", "academic"],
     summary: {
-      en: "Ritchie et al. (2023) 3-bus power-grid R-tipping in JAX and browser TypeScript RK4, 250-trajectory early-warning ROC gate, and CausalDynamics confounder audits (0.548 vs 0.701 AUROC).",
-      de: "Ritchie et al. (2023) 3-Bus-Stromnetz-R-Tipping in JAX und Browser-TypeScript-RK4, 250-Trajektorien-ROC-Gate und CausalDynamics-Confounder-Audits (0,548 vs. 0,701 AUROC).",
-      tr: "JAX ve tarayıcı TypeScript RK4 üzerinde Ritchie et al. (2023) 3-bara güç şebekesi R-devrilme modeli, 250 yörüngeli ROC kapısı ve CausalDynamics karıştırıcı denetimleri (0,548 vs 0,701 AUROC).",
+      en: "Ritchie et al. (2023) 3-bus power-grid R-tipping in JAX and browser TypeScript RK4, 250-trajectory early-warning ROC gate, symplectic vs RK4 energy-drift diagnostic (v1.1.0), and CausalDynamics confounder audits (0.548 vs 0.701 AUROC).",
+      de: "Ritchie et al. (2023) 3-Bus-Stromnetz-R-Tipping in JAX und Browser-TypeScript-RK4, 250-Trajektorien-ROC-Gate, Symplektisch-gegen-RK4-Energiedrift-Diagnose (v1.1.0) und CausalDynamics-Confounder-Audits (0,548 vs. 0,701 AUROC).",
+      tr: "JAX ve tarayıcı TypeScript RK4 üzerinde Ritchie et al. (2023) 3-bara güç şebekesi R-devrilme modeli, 250 yörüngeli ROC kapısı, simplektik-RK4 enerji sapması tanısı (v1.1.0) ve CausalDynamics karıştırıcı denetimleri (0,548 vs 0,701 AUROC).",
     },
     keywords: "kausable causaldynamics tipbox power grid ritchie tipping rk4 auroc scm",
     proofs: [
@@ -445,9 +446,9 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "optics",
     prov: ["repo", "open"],
     summary: {
-      en: "Sparse-angle 2D Radon reconstruction (FBP, SIRT, Chambolle-Pock TV with Morozov consistency gate) and ECMWF Mercator bounding-box fixes.",
-      de: "Winkelarme 2D-Radon-Rekonstruktion (FBP, SIRT, Chambolle-Pock-TV mit Morozov-Konsistenz-Gate) sowie ECMWF-Mercator-Projektionsfixes.",
-      tr: "Seyrek açılı 2D Radon geri çatımı (Morozov tutarlılık kapılı FBP, SIRT, Chambolle-Pock TV) ve ECMWF Mercator projeksiyon düzeltmeleri.",
+      en: "Sparse-angle 2D Radon reconstruction (v1.1.0: FBP, SIRT, Chambolle-Pock TV with forward-model sinogram residual gate and thin-SVD null-space audit) and ECMWF Mercator bounding-box fixes.",
+      de: "Winkelarme 2D-Radon-Rekonstruktion (v1.1.0: FBP, SIRT, Chambolle-Pock-TV mit Vorwärtsmodell-Sinogramm-Residuum-Gate und Thin-SVD-Nullraum-Audit) sowie ECMWF-Mercator-Projektionsfixes.",
+      tr: "Seyrek açılı 2D Radon geri çatımı (v1.1.0: ileri model sinogram kalıntı kapısı ve thin-SVD sıfır uzayı denetimli FBP, SIRT, Chambolle-Pock TV) ve ECMWF Mercator projeksiyon düzeltmeleri.",
     },
     keywords:
       "inverse problem medical imaging tomography radon fbp fft signal processing sirt chambolle pock ecmwf earthkit climate",
@@ -511,6 +512,7 @@ export const SKILLS: readonly SkillItem[] = [
         url: "https://github.com/zuhalsicim/cancel-before-synthesis",
       },
       { label: "Qiskit #17750", url: "https://github.com/Qiskit/qiskit/pull/17750" },
+      { label: "Qiskit #17753", url: "https://github.com/Qiskit/qiskit/pull/17753" },
       { label: "quantum-vs-classical", url: "https://github.com/zuhalsicim/quantum-vs-classical" },
     ],
   },
@@ -548,9 +550,9 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "bio",
     prov: ["repo", "open"],
     summary: {
-      en: "Isolated a 241-parameter contact_head bottleneck in Meta ESM-2 (8M & 35M) where 2% perplexity drift hid contact collapse; added precursor m/z validation in InstaDeep winnow.",
-      de: "Isolierte einen 241-Parameter-contact_head-Engpass in Meta ESM-2 (8M & 35M), bei dem 2 % Perplexitätsdrift den Kontakt-Kollaps verbarg; Precursor-m/z-Prüfung in InstaDeep winnow.",
-      tr: "Meta ESM-2 (8M ve 35M) içinde %2 perplexity sapmasının temas çöküşünü gizlediği 241 parametrelik contact_head darboğazını buldu; InstaDeep winnow için öncül m/z doğrulaması ekledi.",
+      en: "Isolated a 241-parameter contact_head bottleneck in Meta ESM-2 (8M & 35M) where 2% perplexity drift hid contact collapse with a v1.1.0 protein geometry audit gate; added precursor m/z validation in InstaDeep winnow.",
+      de: "Isolierte einen 241-Parameter-contact_head-Engpass in Meta ESM-2 (8M & 35M), bei dem 2 % Perplexitätsdrift den Kontakt-Kollaps verbarg, samt v1.1.0-Proteingeometrie-Audit-Gate; Precursor-m/z-Prüfung in InstaDeep winnow.",
+      tr: "Meta ESM-2 (8M ve 35M) içinde %2 perplexity sapmasının temas çöküşünü gizlediği 241 parametrelik contact_head darboğazını v1.1.0 protein geometrisi denetim kapısıyla izole etti; InstaDeep winnow için öncül m/z doğrulaması ekledi.",
     },
     keywords:
       "esm2 pytorch protein language model proteomics instadeep winnow mztab mgf contact head",
@@ -587,7 +589,7 @@ export const SKILLS: readonly SkillItem[] = [
     keywords:
       "lean 4 mathlib formal proof theorem verification static analysis ast sql 3vl kleene null sqlite duckdb sqlglot",
     proofs: [
-      { label: "Scientia Finita (DOI)", url: "https://doi.org/10.5281/zenodo.24733980" },
+      { label: "Scientia Finita (DOI)", url: "https://doi.org/10.5281/zenodo.24733979" },
       { label: "SQL Scorecard (DOI)", url: "https://doi.org/10.5281/zenodo.24952532" },
       { label: "lean4-sql-rewrite-guard", url: "https://doi.org/10.5281/zenodo.24948711" },
       { label: "SQL 3VL Sandbox", url: "https://zuhalsicimkaradavut.com/sql-null/" },
@@ -609,9 +611,9 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "postgres",
     prov: ["work", "own", "repo", "academic"],
     summary: {
-      en: "Daily production PostgreSQL (alongside MongoDB, Redis, OpenSearch); enforced database-layer RLS blocking 252 of 252 cross-tenant attacks (72 reads, 180 writes) vs 108 ORM-only leaks.",
-      de: "Täglicher Produktiveinsatz von PostgreSQL (neben MongoDB, Redis, OpenSearch); Datenbank-RLS blockiert 252 von 252 Cross-Tenant-Angriffen (72 Reads, 180 Writes) vs. 108 ORM-Lecks.",
-      tr: "Günlük production PostgreSQL (MongoDB, Redis, OpenSearch ile); veritabanı katmanında RLS ile 252/252 kiracılar arası saldırıyı engeller (yalnızca ORM filtresiyle 108 sızıntıya karşı).",
+      en: "Daily production PostgreSQL (alongside MongoDB, Redis, OpenSearch); enforced database-layer RLS and a v1.1.0 Postgres RLS migration guard blocking 252 of 252 cross-tenant attacks (72 reads, 180 writes) vs 108 ORM-only leaks.",
+      de: "Täglicher Produktiveinsatz von PostgreSQL (neben MongoDB, Redis, OpenSearch); Datenbank-RLS samt v1.1.0-Postgres-RLS-Migrations-Guard blockiert 252 von 252 Cross-Tenant-Angriffen (72 Reads, 180 Writes) vs. 108 ORM-Lecks.",
+      tr: "Günlük production PostgreSQL (MongoDB, Redis, OpenSearch ile); veritabanı katmanında RLS ve v1.1.0 Postgres RLS migrasyon korumasıyla 252/252 kiracılar arası saldırıyı engeller (yalnızca ORM filtresiyle 108 sızıntıya karşı).",
     },
     keywords:
       "postgresql postgres sql rls row level security mongodb redis opensearch multi tenant",
@@ -649,8 +651,8 @@ export const SKILLS: readonly SkillItem[] = [
         url: "https://registry.modelcontextprotocol.io/v0.1/servers?search=sim-tools-mcp",
       },
       {
-        label: "supabase-mcp #676",
-        url: "https://github.com/supabase-community/supabase-mcp/pull/676",
+        label: "supabase/mcp #676",
+        url: "https://github.com/supabase/mcp/pull/676",
       },
     ],
   },
@@ -710,7 +712,7 @@ export const SKILLS: readonly SkillItem[] = [
         merged: true,
       },
       {
-        label: "sonar-scanner-cargo #83",
+        label: "sonar-scanner-cargo #83 (approved)",
         url: "https://github.com/SonarSource/sonar-scanner-cargo/pull/83",
       },
       { label: "masking-roundtrip", url: "https://github.com/zuhalsicim/masking-roundtrip" },
@@ -744,6 +746,7 @@ export const SKILLS: readonly SkillItem[] = [
       { label: "PyPI Packages", url: "https://pypi.org/user/zuhalsicim/" },
       { label: "SciPy #26906", url: "https://github.com/scipy/scipy/pull/26906", merged: true },
       { label: "PhiFlow #219", url: "https://github.com/tum-pbs/PhiFlow/pull/219", merged: true },
+      { label: "CPython #163371", url: "https://github.com/python/cpython/pull/163371" },
     ],
   },
   {
@@ -877,7 +880,7 @@ export const SKILLS: readonly SkillItem[] = [
     proofs: [
       { label: "Scientia-finita/automata", url: "https://github.com/Scientia-finita/automata" },
       {
-        label: "sonar-scanner-cargo #83",
+        label: "sonar-scanner-cargo #83 (approved)",
         url: "https://github.com/SonarSource/sonar-scanner-cargo/pull/83",
       },
       {
@@ -1083,7 +1086,7 @@ export const SKILLS: readonly SkillItem[] = [
         label: "spec-decode-under-load",
         url: "https://github.com/zuhalsicim/spec-decode-under-load",
       },
-      { label: "sql-under-compression (DOI)", url: "https://doi.org/10.5281/zenodo.24711639" },
+      { label: "sql-under-compression (DOI)", url: "https://doi.org/10.5281/zenodo.24711638" },
       { label: "table-aware-chunking", url: "https://github.com/zuhalsicim/table-aware-chunking" },
       {
         label: "transformers #51462",

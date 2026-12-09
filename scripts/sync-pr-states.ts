@@ -26,6 +26,9 @@ function renderOpenSource(today: string, pulls: readonly PullRequest[]): string 
       `    url: ${JSON.stringify(pull.url)},`,
       `    state: ${JSON.stringify(pull.state)},`,
     ];
+    if (pull.approved) {
+      lines.push("    approved: true,");
+    }
     if (pull.merged !== undefined) {
       lines.push(`    merged: ${JSON.stringify(pull.merged)},`);
     }
@@ -51,6 +54,8 @@ function renderOpenSource(today: string, pulls: readonly PullRequest[]): string 
     "  readonly number: number;",
     "  readonly url: string;",
     '  readonly state: "merged" | "open";',
+    "  /** True when a maintainer has approved an open pull request. */",
+    "  readonly approved?: true;",
     "  /** ISO date, set for merged pull requests. */",
     "  readonly merged?: string;",
     "  readonly what: Localized<string>;",
@@ -105,7 +110,14 @@ for (const pull of PULL_REQUESTS) {
   if (pull.state === "merged") continue;
   const merged = mergedDates.get(pull.url);
   if (merged !== undefined) {
-    newlyMerged.push({ ...pull, state: "merged", merged });
+    newlyMerged.push({
+      repo: pull.repo,
+      number: pull.number,
+      url: pull.url,
+      state: "merged",
+      merged,
+      what: pull.what,
+    });
   } else {
     stillOpen.push(pull);
   }

@@ -122,7 +122,11 @@ function PrTable({
             <td>{pr.what[lang]}</td>
             <td>
               <span className={`state state-${pr.state}`}>
-                {pr.state === "merged" ? t.merged : t.open}
+                {pr.state === "merged"
+                  ? t.merged
+                  : pr.approved
+                    ? `${t.open} · ${t.approved}`
+                    : t.open}
               </span>
               {pr.merged && <span className="state-date">{formatDate(pr.merged, lang)}</span>}
             </td>
@@ -140,6 +144,7 @@ export function Home({ lang }: { lang: Lang }) {
   const neeLabel = lang === "de" ? "geb." : lang === "tr" ? "doğ." : "née";
   const mergedPrs = PULL_REQUESTS.filter((pr) => pr.state === "merged");
   const openPrs = PULL_REQUESTS.filter((pr) => pr.state === "open");
+  const approvedPrs = openPrs.filter((pr) => pr.approved);
   const featuredRepos = MORE_REPOS.slice(0, FEATURED_REPO_COUNT);
   const secondaryRepos = MORE_REPOS.slice(FEATURED_REPO_COUNT);
 
@@ -337,7 +342,11 @@ export function Home({ lang }: { lang: Lang }) {
       <section id="open-source" aria-labelledby="oss-title">
         <h2 id="oss-title">{t.openSource}</h2>
         <p className="section-lede">
-          {t.checkedOn} {formatDate(PR_STATES_CHECKED, lang)}.
+          {t.prSummary
+            .replace("{merged}", String(mergedPrs.length))
+            .replace("{approved}", String(approvedPrs.length))
+            .replace("{open}", String(openPrs.length))}{" "}
+          · {t.checkedOn} {formatDate(PR_STATES_CHECKED, lang)}.
         </p>
         <ul className="contact oss-published">
           <PublishedItems />
@@ -345,7 +354,11 @@ export function Home({ lang }: { lang: Lang }) {
         <PrTable rows={mergedPrs} lang={lang} reveal />
         {openPrs.length > 0 && (
           <details className="oss-more">
-            <summary>{t.showOpenPrs.replace("{count}", String(openPrs.length))}</summary>
+            <summary>
+              {t.showOpenPrs
+                .replace("{count}", String(openPrs.length))
+                .replace("{approved}", String(approvedPrs.length))}
+            </summary>
             <div className="oss-more-body">
               <PrTable rows={openPrs} lang={lang} />
             </div>

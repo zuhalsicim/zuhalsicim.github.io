@@ -69,7 +69,11 @@ export function llmsTxt(): string {
   );
 
   const pullRequests = PULL_REQUESTS.map((pr) => {
-    const state = pr.merged ? `merged on ${formatDate(pr.merged, "en")}` : "open";
+    const state = pr.merged
+      ? `merged on ${formatDate(pr.merged, "en")}`
+      : pr.approved
+        ? "open (approved)"
+        : "open";
     return `${link(`${pr.repo} #${String(pr.number)}`, pr.url)}: ${state}. ${pr.what.en}`;
   });
 
