@@ -49,7 +49,7 @@ export const TECH_CHIPS: readonly TechChip[] = [
   { id: "lean4", label: "Lean 4 / Z3", query: "z3", group: "languages" },
   { id: "cuda", label: "CUDA", query: "cuda", group: "languages" },
   { id: "java", label: "Java", query: "java", group: "languages" },
-  { id: "go", label: "Go", query: "golang", group: "languages", badge: "scoped" },
+  { id: "go", label: "Go", query: "golang", group: "languages" },
   { id: "linux", label: "Linux / Bash", query: "linux", group: "languages", badge: "work" },
   { id: "matlab", label: "MATLAB", query: "matlab", group: "languages" },
 
@@ -68,6 +68,11 @@ export const TECH_CHIPS: readonly TechChip[] = [
   { id: "xarray", label: "xarray / NetCDF4", query: "netcdf", group: "sciml" },
   { id: "zarr", label: "Zarr / HDF5", query: "zarr", group: "sciml" },
   { id: "biopython", label: "Biopython / FASTA", query: "biopython", group: "sciml" },
+  { id: "rdkit", label: "RDKit / EGNN", query: "rdkit", group: "sciml" },
+  { id: "snakemake", label: "Snakemake / AnnData", query: "snakemake", group: "sciml" },
+  { id: "dicom", label: "DICOM / NIfTI / ITK", query: "dicom", group: "sciml" },
+  { id: "opencv", label: "OpenCV / 3D Vision", query: "opencv", group: "sciml", badge: "work" },
+  { id: "dask", label: "Dask / DDP", query: "dask", group: "sciml" },
   { id: "pandas", label: "Pandas", query: "pandas", group: "sciml", badge: "work" },
   { id: "linalg", label: "Linear Algebra / FFT", query: "fft", group: "sciml" },
   { id: "rl", label: "RL / GRPO", query: "grpo", group: "sciml" },
@@ -100,6 +105,9 @@ export const TECH_CHIPS: readonly TechChip[] = [
   { id: "helm", label: "Helm", query: "helm", group: "cloud", badge: "work" },
   { id: "aws", label: "AWS", query: "aws", group: "cloud", badge: "work" },
   { id: "temporal", label: "Temporal", query: "temporal", group: "cloud" },
+  { id: "airflow", label: "Airflow", query: "airflow", group: "cloud", badge: "work" },
+  { id: "mlflow", label: "MLflow", query: "mlflow", group: "cloud", badge: "work" },
+  { id: "terraform", label: "Terraform", query: "terraform", group: "cloud", badge: "work" },
   { id: "otel", label: "OpenTelemetry / Prom", query: "prometheus", group: "cloud", badge: "work" },
   { id: "github", label: "CI/CD · GitHub Actions", query: "git", group: "cloud", badge: "work" },
   { id: "pytest", label: "pytest / GTest", query: "pytest", group: "cloud", badge: "work" },
@@ -926,6 +934,93 @@ function TechLogo({ id }: { readonly id: string }) {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
+        </svg>
+      );
+    case "rdkit":
+      return (
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+          <polygon
+            points="10,2.5 16.5,6.2 16.5,13.8 10,17.5 3.5,13.8 3.5,6.2"
+            stroke="#059669"
+            strokeWidth="1.5"
+            fill="#059669"
+            fillOpacity="0.14"
+          />
+          <circle cx="10" cy="10" r="2.3" stroke="#059669" strokeWidth="1.4" />
+        </svg>
+      );
+    case "snakemake":
+      return (
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+          <path
+            d="M4 14.5c0-3 3-3 6-4.5s6-1.5 6-4.5"
+            stroke="#16A34A"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+          />
+          <circle cx="4" cy="14.5" r="1.6" fill="#16A34A" />
+          <circle cx="16" cy="5.5" r="1.6" fill="#16A34A" />
+        </svg>
+      );
+    case "dicom":
+      return (
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+          <rect x="2.5" y="3" width="15" height="14" rx="2" stroke="#0284C7" strokeWidth="1.5" />
+          <circle cx="10" cy="10" r="4" stroke="#0284C7" strokeWidth="1.4" />
+          <path d="M10 6v8M6 10h8" stroke="#0284C7" strokeWidth="1.1" />
+        </svg>
+      );
+    case "opencv":
+      return (
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+          <circle cx="10" cy="6" r="3" stroke="#DC2626" strokeWidth="1.7" />
+          <circle cx="6.2" cy="13.2" r="3" stroke="#16A34A" strokeWidth="1.7" />
+          <circle cx="13.8" cy="13.2" r="3" stroke="#2563EB" strokeWidth="1.7" />
+        </svg>
+      );
+    case "dask":
+      return (
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+          <path
+            d="M3.5 14L9 4.5M8.5 15.5L14 6M13 15.5L17 8.5"
+            stroke="#D97706"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+    case "airflow":
+      return (
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+          <path
+            d="M10 10L4 4l1 6 5 0Zm0 0l6-6-6 1 0 5Zm0 0l6 6-1-6-5 0Zm0 0l-6 6 6-1 0-5Z"
+            fill="#017CEE"
+            fillOpacity="0.24"
+            stroke="#017CEE"
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case "mlflow":
+      return (
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="7" stroke="#0194E2" strokeWidth="1.5" />
+          <path
+            d="M6.5 13V7.5l3.5 3 3.5-3V13"
+            stroke="#0194E2"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case "terraform":
+      return (
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+          <polygon points="3,4 7.8,6.8 7.8,12 3,9.2" fill="#7B42BC" />
+          <polygon points="8.6,7.2 13.4,10 13.4,15.2 8.6,12.4" fill="#7B42BC" />
+          <polygon points="14.2,4 17.6,6 17.6,10.5 14.2,8.5" fill="#7B42BC" opacity="0.72" />
         </svg>
       );
     case "angular":

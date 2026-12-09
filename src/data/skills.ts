@@ -149,6 +149,68 @@ export const PROVENANCE_ORDER: readonly ProvenanceId[] = [
 
 export const SKILLS: readonly SkillItem[] = [
   {
+    id: "geo-med-vision-3d",
+    name: {
+      en: "3D Medical Imaging (DICOM, NIfTI, SimpleITK) & Geometric Vision (OpenCV, Bundle Adjustment, ICP)",
+      de: "3D-Medizinbildgebung (DICOM, NIfTI, SimpleITK) & 3D-Vision (OpenCV, Bundle Adjustment, ICP)",
+      tr: "3D Tıbbi Görüntüleme (DICOM, NIfTI, SimpleITK) ve Geometrik Görü (OpenCV, Bundle Adjustment, ICP)",
+    },
+    domain: "bio",
+    icon: "optics",
+    prov: ["repo", "work"],
+    summary: {
+      en: "Bit-exact DICOM and NIfTI round-trip, SimpleITK rigid 3D registration (Dice 0.402 to 0.990), 3D U-Net anisotropic-spacing audit (0.926 vs 0.680 Dice), OpenCV Brown-Conrady calibration (0.34 px), PnP-RANSAC (70/70 inliers), sparse LM bundle adjustment (22.08 to 0.395 px), and SVD Kabsch/ICP.",
+      de: "Bitgenauer DICOM-/NIfTI-Roundtrip, SimpleITK-3D-Registrierung (Dice 0,402 auf 0,990), 3D-U-Net-Audit zu anisotropen Voxeln (0,926 vs. 0,680 Dice), OpenCV-Kalibrierung (0,34 px), PnP-RANSAC (70/70 Inlier), Sparse-LM-Bundle-Adjustment (22,08 auf 0,395 px) und ICP.",
+      tr: "Bit-kesin DICOM/NIfTI aktarımı, SimpleITK 3D hizalama (Dice 0,402'den 0,990'a), 3D U-Net anizotropik voksel denetimi, OpenCV kalibrasyonu (0,34 px), PnP-RANSAC, seyrek LM bundle adjustment (22,08'den 0,395 px'e) ve ICP.",
+    },
+    keywords:
+      "dicom nifti nibabel pydicom simpleitk monai 3d medical imaging segmentation registration opencv computer vision stereo calibration pnp ransac bundle adjustment icp point cloud kabsch",
+    proofs: [{ label: "geo-med-vision", url: "https://github.com/zuhalsicim/geo-med-vision" }],
+  },
+  {
+    id: "mol-equivariant-bio",
+    name: {
+      en: "RDKit 3D Conformers, E(3)-Equivariant GNNs, AnnData & Snakemake",
+      de: "RDKit-3D-Konformere, E(3)-äquivariante GNNs, AnnData & Snakemake",
+      tr: "RDKit 3D Konformerleri, E(3)-Eşdeğişir GNN, AnnData ve Snakemake",
+    },
+    domain: "bio",
+    icon: "bio",
+    prov: ["repo"],
+    summary: {
+      en: "72 RDKit MMFF-converged 3D conformers, E(3)-equivariant GNN verified to 2.98e-7 energy invariance and 2.62e-6 dipole equivariance (8.1x lower rotated MAE than raw-coordinate GNN), AnnData single-cell QC (15/15 perturbation markers, batch R2 0.983 to 0.0), orchestrated in Snakemake.",
+      de: "72 RDKit-MMFF-3D-Konformere, E(3)-äquivariantes GNN mit 2,98e-7 Energie-Invarianz und 2,62e-6 Dipol-Äquivarianz (8,1x kleinerer Rotations-MAE), AnnData-Single-Cell-QC (15/15 Marker, Batch-R2 0,983 auf 0,0) in Snakemake.",
+      tr: "72 RDKit MMFF 3D konformeri, 2,98e-7 enerji değişmezliği ve 2,62e-6 dipol eşdeğişirliği doğrulanan E(3)-GNN (8,1x düşük rotasyon hatası), AnnData tek hücre QC ve Snakemake iş akışı.",
+    },
+    keywords:
+      "rdkit cheminformatics conformers egnn equivariant gnn graph neural network geometric deep learning anndata single-cell scrna h5ad snakemake bioinformatics workflow",
+    proofs: [
+      {
+        label: "mol-equivariant-pipeline",
+        url: "https://github.com/zuhalsicim/mol-equivariant-pipeline",
+      },
+    ],
+  },
+  {
+    id: "dist-sciml-ddp-jax-go",
+    name: {
+      en: "Distributed Training (PyTorch DDP, JAX Sharding), Dask, MLflow, Go & Terraform",
+      de: "Verteiltes Training (PyTorch DDP, JAX Sharding), Dask, MLflow, Go & Terraform",
+      tr: "Dağıtık Eğitim (PyTorch DDP, JAX Sharding), Dask, MLflow, Go ve Terraform",
+    },
+    domain: "science",
+    icon: "warp",
+    prov: ["repo", "work"],
+    summary: {
+      en: "2-rank PyTorch DDP Burgers PDE surrogate (0.0 rank drift vs 4.86x misconfigured degradation), 4-device JAX SPMD Mesh sharding (0.0 forward/grad diff), Dask parallel sweep (1.39e-17 diff), MLflow tracking, race-checked Go worker pool, and validated Terraform AWS Batch/S3 IaC.",
+      de: "2-Rank-PyTorch-DDP-Burgers-Surrogat (0,0 Rank-Drift vs. 4,86x Fehler bei Fehlkonfiguration), 4-Device-JAX-SPMD-Mesh (0,0 Diff), Dask-Sweep (1,39e-17 Diff), MLflow-Tracking, Race-geprüfter Go-Worker-Pool und validiertes Terraform-AWS-Batch-IaC.",
+      tr: "2-rank PyTorch DDP Burgers PDE modeli (0,0 rank sapması), 4-cihaz JAX SPMD Mesh sharding (0,0 fark), Dask paralel tarama, MLflow takibi, yarış-testli Go işçi havuzu ve doğrulanmış Terraform IaC.",
+    },
+    keywords:
+      "distributed training pytorch ddp gloo jax sharding spmd mesh dask ray mlflow experiment tracking airflow golang go concurrency worker pool terraform iac aws batch",
+    proofs: [{ label: "dist-sciml-lab", url: "https://github.com/zuhalsicim/dist-sciml-lab" }],
+  },
+  {
     id: "fem-pinn-uq-bo",
     name: {
       en: "FEM Mesh Convergence, Zernike Optics, PINN/ONNX & Conformal UQ",
@@ -856,20 +918,22 @@ export const SKILLS: readonly SkillItem[] = [
   {
     id: "go-angular-scoped",
     name: {
-      en: "Go (Open-Source Patch) & Angular (Small Project)",
-      de: "Go (Open-Source-Patch) & Angular (Kleines Projekt)",
-      tr: "Go (Açık Kaynak Yaması) ve Angular (Küçük Proje)",
+      en: "Go Concurrency & Angular Visualization",
+      de: "Go-Nebenläufigkeit & Angular-Visualisierung",
+      tr: "Go Eşzamanlılık ve Angular Görselleştirme",
     },
     domain: "engineering",
     icon: "go",
-    prov: ["open", "repo"],
+    prov: ["repo", "open"],
     summary: {
-      en: "Scoped experience: Go Kconfig float-formatting patch in Unikraft kraftkit, and an Angular + ECharts battery-fade visualization app.",
-      de: "Klar abgegrenzte Praxis: Go-Kconfig-Gleitkomma-Patch in Unikraft kraftkit sowie eine Angular-und-ECharts-App zur Batteriealterung.",
-      tr: "Kapsamı net deneyim: Unikraft kraftkit içinde Go Kconfig kayan nokta yaması ve Angular + ECharts batarya bozunumu görselleştirme uygulaması.",
+      en: "Compiled Go concurrent worker pool with context timeouts, retry/backoff, and `go test -race` in dist-sciml-lab, plus a Unikraft kraftkit Go patch and an Angular + ECharts battery-fade app.",
+      de: "Kompilierter Go-Worker-Pool mit Kontext-Timeouts, Retry/Backoff und `go test -race` in dist-sciml-lab, plus ein Unikraft-kraftkit-Go-Patch sowie eine Angular-und-ECharts-App zur Batteriealterung.",
+      tr: "dist-sciml-lab içinde context zaman aşımlı ve `go test -race` doğrulamalı Go işçi havuzu, Unikraft kraftkit Go yaması ve Angular + ECharts batarya bozunumu uygulaması.",
     },
-    keywords: "go golang unikraft kraftkit angular echarts battery",
+    keywords:
+      "go golang goroutines concurrency worker pool unikraft kraftkit angular echarts battery",
     proofs: [
+      { label: "dist-sciml-lab (Go)", url: "https://github.com/zuhalsicim/dist-sciml-lab" },
       { label: "kraftkit #2993 (Go)", url: "https://github.com/unikraft/kraftkit/pull/2993" },
       {
         label: "battery-fade-explorer",

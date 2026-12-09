@@ -229,9 +229,9 @@ export const ROLE: Localized<string> = {
 };
 
 export const PLACE: Localized<string> = {
-  en: "Marburg, Germany · Full German work authorization (no sponsorship required)",
-  de: "Marburg, Deutschland · Volle Arbeitserlaubnis in Deutschland (kein Visums-Sponsoring nötig)",
-  tr: "Marburg, Almanya · Almanya'da tam çalışma izni (vize sponsorluğu gerekmez)",
+  en: "Marburg, Germany · Full German work authorization (no sponsorship required) · Available early 2027 by agreement",
+  de: "Marburg, Deutschland · Volle Arbeitserlaubnis in Deutschland (kein Visums-Sponsoring nötig) · Verfügbar Anfang 2027 nach Absprache",
+  tr: "Marburg, Almanya · Almanya'da tam çalışma izni (vize sponsorluğu gerekmez) · 2027 başı itibarıyla anlaşmalı başlangıç",
 };
 
 export interface ProofBadge {
@@ -378,9 +378,9 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       tr: "Eğitim & diller",
     },
     body: {
-      en: "B.Sc. Computer Science at Philipps-Universität Marburg (clinical Text-to-SQL thesis on MIMIC-IV, PhysioNet credentialed), prior Electrical Engineering studies at Turkish-German University in Istanbul, top 0.5 % in YKS. German C2 (DSH-3), English C1, Turkish native. Authorized to work full-time in Germany (EU Blue Card eligible).",
-      de: "B.Sc. Informatik an der Philipps-Universität Marburg (klinisches Text-to-SQL auf MIMIC-IV, PhysioNet-zugelassen), vorheriges Elektrotechnikstudium an der Türkisch-Deutschen Universität in Istanbul, Top 0,5 % im YKS. Deutsch C2 (DSH-3), Englisch C1, Türkisch Muttersprache. Arbeitsberechtigung für Vollzeitstellen in Deutschland vorhanden (EU Blue Card fähig).",
-      tr: "Philipps-Universität Marburg Bilgisayar Bilimleri lisans (MIMIC-IV üzerinde klinik Text-to-SQL tezi, PhysioNet yetkili araştırmacı), öncesinde Türk-Alman Üniversitesi (İstanbul) Elektrik Mühendisliği eğitimi, YKS'de ilk %0,5. Almanca C2 (DSH-3), İngilizce C1, Türkçe anadil. Almanya'da tam zamanlı çalışma yetkisine sahip (EU Blue Card uygunluğu).",
+      en: "B.Sc. Computer Science at Philipps-Universität Marburg (clinical Text-to-SQL thesis on MIMIC-IV, PhysioNet credentialed), prior Electrical Engineering studies at Turkish-German University in Istanbul, top 0.5 % in YKS. German C2 (DSH-3), English C1, Turkish native. Authorized to work full-time in Germany (EU Blue Card eligible); available early 2027 by agreement.",
+      de: "B.Sc. Informatik an der Philipps-Universität Marburg (klinisches Text-to-SQL auf MIMIC-IV, PhysioNet-zugelassen), vorheriges Elektrotechnikstudium an der Türkisch-Deutschen Universität in Istanbul, Top 0,5 % im YKS. Deutsch C2 (DSH-3), Englisch C1, Türkisch Muttersprache. Arbeitsberechtigung für Vollzeitstellen in Deutschland vorhanden (EU Blue Card fähig); verfügbar Anfang 2027 nach Absprache.",
+      tr: "Philipps-Universität Marburg Bilgisayar Bilimleri lisans (MIMIC-IV üzerinde klinik Text-to-SQL tezi, PhysioNet yetkili araştırmacı), öncesinde Türk-Alman Üniversitesi (İstanbul) Elektrik Mühendisliği eğitimi, YKS'de ilk %0,5. Almanca C2 (DSH-3), İngilizce C1, Türkçe anadil. Almanya'da tam zamanlı çalışma yetkisine sahip (EU Blue Card uygunluğu); 2027 başı itibarıyla anlaşmalı başlangıç.",
     },
     href: "#education",
     linkLabel: { en: "Education & CV", de: "Ausbildung & Lebenslauf", tr: "Eğitim & CV" },
@@ -445,6 +445,46 @@ export interface MoreRepo {
 }
 
 export const MORE_REPOS: readonly MoreRepo[] = [
+  {
+    name: "inverse-uq-bench",
+    what: {
+      en: "C++20, OpenMP, GoogleTest, and nanobind 2D P1 FEM solver (L2 order 1.999, H1 0.999) and Zernike Levenberg-Marquardt wavefront inverter paired with PyTorch PINN/ONNX parity (2.98e-7), Split Conformal UQ (recovering coarse-to-fine coverage from 8.3% to 96.7%), GP Bayesian Optimization, CF-1.8 xarray/NetCDF4/Zarr/HDF5 archives, and Slurm/MPI scripts.",
+      de: "C++20-, OpenMP-, GoogleTest- und nanobind-2D-P1-FEM-Solver (L2-Ordnung 1,999, H1 0,999) samt Zernike-Levenberg-Marquardt-Wellenfrontinversion, PyTorch-PINN/ONNX-Parität (2,98e-7), Split-Conformal-UQ (Abdeckung 8,3 % auf 96,7 %), GP-Bayes-Optimierung, CF-1.8-xarray/NetCDF4/Zarr/HDF5-Archiven und Slurm/MPI-Skripten.",
+      tr: "C++20, OpenMP, GoogleTest ve nanobind 2D P1 FEM çözücü (L2 1,999, H1 0,999) ve Zernike Levenberg-Marquardt ters çözücüsü; PyTorch PINN/ONNX paritesi (2,98e-7), Split Conformal UQ (%8,3'ten %96,7'ye), GP Bayes optimizasyonu ve CF-1.8 xarray/NetCDF4/Zarr/HDF5 arşivleri.",
+    },
+  },
+  {
+    name: "verified-bio-ledger",
+    what: {
+      en: "Zero-unsafe Rust biological sequence QC and columnar range filter verified by 4 Kani bounded model-checking proofs and 3 Z3 SMT theorems (plus an explicit off-by-one counterexample), served over Protobuf/gRPC with Biopython FASTA QC, PyArrow/Parquet row-group pruning, DuckDB cross-checks, OpenTelemetry spans, and Prometheus metrics.",
+      de: "Unsafe-freier Rust-Sequenz-QC- und Bereichsfilter mit 4 Kani-Bounded-Model-Checking-Beweisen und 3 Z3-SMT-Theoremen (samt Gegenbeispiel), angebunden über Protobuf/gRPC mit Biopython-FASTA-QC, PyArrow/Parquet-Pruning, DuckDB-Gegenprüfung, OpenTelemetry-Spans und Prometheus-Metriken.",
+      tr: "4 Kani sınırlı model denetimi ispatı ve 3 Z3 SMT teoremiyle doğrulanan güvenli Rust biyolojik dizi kalite kontrolü ve sütun filtresi; Biopython FASTA, PyArrow/Parquet, DuckDB, Protobuf/gRPC, OpenTelemetry ve Prometheus entegrasyonuyla.",
+    },
+  },
+  {
+    name: "geo-med-vision",
+    what: {
+      en: "Bit-exact DICOM and NIfTI 3D volume verification, SimpleITK rigid registration (Dice 0.402 to 0.990), 3D U-Net anisotropic-spacing failure audit (0.926 vs 0.680 Dice), OpenCV Brown-Conrady calibration (0.34 px), PnP-RANSAC (70/70 inliers), sparse LM bundle adjustment (22.08 to 0.395 px), and SVD Kabsch/ICP point-cloud registration.",
+      de: "Bitgenauer DICOM- und NIfTI-3D-Roundtrip, SimpleITK-Registrierung (Dice 0,402 auf 0,990), 3D-U-Net-Audit zu anisotropen Voxeln (0,926 vs. 0,680 Dice), OpenCV-Kalibrierung (0,34 px), PnP-RANSAC (70/70 Inlier), Sparse-LM-Bundle-Adjustment (22,08 auf 0,395 px) und Kabsch/ICP-Punktwolkenregistrierung.",
+      tr: "Bit-kesin DICOM/NIfTI 3D hacim doğrulaması, SimpleITK rijit hizalama (Dice 0,402'den 0,990'a), 3D U-Net anizotropik voksel denetimi, OpenCV kalibrasyonu (0,34 px), PnP-RANSAC, seyrek LM bundle adjustment (22,08'den 0,395 px'e) ve Kabsch/ICP.",
+    },
+  },
+  {
+    name: "mol-equivariant-pipeline",
+    what: {
+      en: "72 RDKit MMFF-converged 3D organic conformers, an E(3)-equivariant GNN verified to 2.98e-7 energy invariance and 2.62e-6 dipole equivariance (8.1x lower rotated error than a raw-coordinate GNN), and an AnnData single-cell perturbation QC ledger (15/15 markers, batch R2 0.983 to 0.0) orchestrated end-to-end in Snakemake.",
+      de: "72 RDKit-MMFF-3D-Konformere, ein E(3)-äquivariantes GNN mit 2,98e-7 Energie-Invarianz und 2,62e-6 Dipol-Äquivarianz (8,1x geringerer Rotationsfehler) sowie ein AnnData-Single-Cell-QC-Ledger (15/15 Marker, Batch-R2 0,983 auf 0,0), vollständig orchestriert in Snakemake.",
+      tr: "72 RDKit MMFF 3D organik konformeri, 2,98e-7 enerji değişmezliği ve 2,62e-6 dipol eşdeğişirliği doğrulanan E(3)-eşdeğişir GNN (8,1x düşük rotasyon hatası) ve Snakemake ile orkestre edilen AnnData tek hücre QC boru hattı.",
+    },
+  },
+  {
+    name: "dist-sciml-lab",
+    what: {
+      en: "2-rank PyTorch DDP Burgers PDE surrogate (0.0 rank drift vs 4.86x misconfigured degradation), 4-device JAX SPMD Mesh sharding (0.0 forward and gradient diff), Dask parallel trajectory sweep (1.39e-17 diff), MLflow round-trip tracking, a race-checked Go worker pool, and validated Terraform AWS Batch/S3 infrastructure.",
+      de: "2-Rank-PyTorch-DDP-Burgers-PDE-Surrogat (0,0 Rank-Drift vs. 4,86x Verschlechterung bei Fehlkonfiguration), 4-Device-JAX-SPMD-Mesh-Sharding (0,0 Vorwärts- und Gradientendiff), Dask-Sweep (1,39e-17 Diff), MLflow-Tracking, Race-geprüfter Go-Worker-Pool und validiertes Terraform-AWS-Batch/S3-IaC.",
+      tr: "2-rank PyTorch DDP Burgers PDE modeli (0,0 rank sapması, hatalı yapılandırmada 4,86x bozulma), 4-cihaz JAX SPMD Mesh sharding (0,0 fark), Dask paralel tarama (1,39e-17 fark), MLflow takibi, Go işçi havuzu ve doğrulanmış Terraform IaC.",
+    },
+  },
   {
     name: "dynamics-release-gate",
     liveUrl: "https://zuhalsicimkaradavut.com/dynamics-release-gate/",
@@ -619,9 +659,9 @@ export const EDUCATION: readonly Localized<string>[] = [
     tr: "Almanca C2 (DSH-3; lisans eğitimimi Almanca tamamladım), İngilizce C1, Türkçe anadil.",
   },
   {
-    en: "Authorized to work full-time in Germany (EU Blue Card eligible).",
-    de: "Arbeitsberechtigung für Vollzeitstellen in Deutschland vorhanden (EU Blue Card fähig).",
-    tr: "Almanya'da tam zamanlı çalışma yetkisine sahip (EU Blue Card uygunluğu).",
+    en: "Authorized to work full-time in Germany (EU Blue Card eligible); notice period 2 months (available early 2027 by agreement).",
+    de: "Arbeitsberechtigung für Vollzeitstellen in Deutschland vorhanden (EU Blue Card fähig); Kündigungsfrist 2 Monate (verfügbar Anfang 2027 nach Absprache).",
+    tr: "Almanya'da tam zamanlı çalışma yetkisine sahip (EU Blue Card uygunluğu); ihbar süresi 2 ay (2027 başı itibarıyla anlaşmalı başlangıç).",
   },
 ];
 
