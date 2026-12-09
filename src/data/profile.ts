@@ -223,15 +223,15 @@ export const ABOUT_TR =
   "Marburg, Almanya'da yaşayan bilgisayar bilimci ve yazılım mühendisi (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU); AI for Science, nümerik güvenilirlik, formel doğrulama ve security-by-design sistemler üzerine çalışıyor; SciPy, PhiFlow (TUM), raytrax (Proxima Fusion), pyopencl, solver-benchmark ve ClickHouse mcp-clickhouse repolarına merge edilen düzeltmeleri bulunuyor.";
 
 export const ROLE: Localized<string> = {
-  en: "Computer Scientist & Software Engineer: AI for Science, numerical solvers, formal verification",
-  de: "Informatikerin & Softwareentwicklerin: AI for Science, numerische Solver, formale Verifikation",
-  tr: "Bilgisayar Bilimci & Yazılım Mühendisi: AI for Science, nümerik solverlar, formel doğrulama",
+  en: "Software Engineer & Computer Scientist: Python Backend Systems, AI for Science & Formal Verification",
+  de: "Softwareentwicklerin & Informatikerin: Python-Backend-Systeme, AI for Science & formale Verifikation",
+  tr: "Yazılım Mühendisi & Bilgisayar Bilimci: Python Backend Sistemleri, AI for Science & Formel Doğrulama",
 };
 
 export const PLACE: Localized<string> = {
-  en: "Marburg, Germany · Full German work authorization (no sponsorship required) · Available early 2027 by agreement",
-  de: "Marburg, Deutschland · Volle Arbeitserlaubnis in Deutschland (kein Visums-Sponsoring nötig) · Verfügbar Anfang 2027 nach Absprache",
-  tr: "Marburg, Almanya · Almanya'da tam çalışma izni (vize sponsorluğu gerekmez) · 2027 başı itibarıyla anlaşmalı başlangıç",
+  en: "Marburg, Germany · Full German work authorization (EU Blue Card, no sponsorship) · Available early 2027 by agreement · German C2 (DSH-3), English C1",
+  de: "Marburg, Deutschland · Volle Arbeitserlaubnis in Deutschland (EU Blue Card, kein Sponsoring) · Verfügbar Anfang 2027 nach Absprache · Deutsch C2 (DSH-3), Englisch C1",
+  tr: "Marburg, Almanya · Almanya'da tam çalışma izni (EU Blue Card, sponsorluk gerekmez) · 2027 başı itibarıyla anlaşmalı başlangıç · Almanca C2 (DSH-3), İngilizce C1",
 };
 
 export interface ProofBadge {
