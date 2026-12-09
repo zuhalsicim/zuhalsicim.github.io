@@ -129,7 +129,7 @@ const PROFILE_LIST = [
     id: "marketplace",
     label: "GitHub Marketplace",
     href: "https://github.com/marketplace/actions/sciml-precision-audit-gate",
-    published: "4 actions",
+    published: "7 actions",
     sameAs: false,
     printed: false,
   },
@@ -186,6 +186,26 @@ export const PUBLISHED_TOOLS: readonly PublishedTool[] = [
     label: "Release Gate for Model Evals",
     href: "https://github.com/marketplace/actions/release-gate-for-model-evals",
     summary: "GitHub Action running exact paired sign-test release gates for model evaluations",
+  },
+  {
+    icon: "marketplace",
+    label: "Physics Conservation Audit Gate",
+    href: "https://github.com/marketplace/actions/physics-conservation-audit-gate",
+    summary:
+      "GitHub Action blocking quantized thermal surrogates that violate physical conservation laws",
+  },
+  {
+    icon: "marketplace",
+    label: "Protein Geometry Audit Gate",
+    href: "https://github.com/marketplace/actions/protein-geometry-audit-gate",
+    summary:
+      "GitHub Action auditing protein language model quantization against residue contact geometry",
+  },
+  {
+    icon: "marketplace",
+    label: "Postgres RLS Migration Guard",
+    href: "https://github.com/marketplace/actions/postgres-rls-migration-guard",
+    summary: "GitHub Action auditing PostgreSQL migration SQL for row-level security policies",
   },
   {
     icon: "mcpRegistry",
@@ -364,9 +384,9 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       tr: "Seçili bağımsız çalışmalar",
     },
     body: {
-      en: "Published sciml-precision-audit (PyPI v0.2.2, DOI 10.5281/zenodo.24952426), four GitHub Marketplace verification actions, an ESM-2 protein language model precision audit (DOI 10.5281/zenodo.24952003), and a Lean 4 SQL rewrite scorecard verified against SQLite3, DuckDB, and sqlglot (DOI 10.5281/zenodo.24952532). Built a 2D lattice-Boltzmann fluid solver on NVIDIA Warp and WebGPU (Tunnel-Taught) and paired constructive Lean 4 proofs with a bit-parallel Rust engine (Scientia Finita).",
-      de: "Veröffentlichte sciml-precision-audit (PyPI v0.2.2, DOI 10.5281/zenodo.24952426), vier GitHub-Marketplace-Prüf-Actions, ein Präzisions-Audit von ESM-2-Proteinsprachmodellen (DOI 10.5281/zenodo.24952003) und eine Lean-4-SQL-Rewrite-Scorecard, geprüft gegen SQLite3, DuckDB und sqlglot (DOI 10.5281/zenodo.24952532). Entwickelte zudem einen 2D-Lattice-Boltzmann-Strömungssolver auf NVIDIA Warp und WebGPU (Tunnel-Taught) sowie konstruktive Lean-4-Beweise mit bitparalleler Rust-Engine (Scientia Finita).",
-      tr: "sciml-precision-audit (PyPI v0.2.2, DOI 10.5281/zenodo.24952426), dört GitHub Marketplace doğrulama action'ı, bir ESM-2 protein dil modeli precision denetimi (DOI 10.5281/zenodo.24952003) ve SQLite3, DuckDB ile sqlglot üzerinde doğrulanan bir Lean 4 SQL rewrite scorecard çalışması (DOI 10.5281/zenodo.24952532) yayımladım. Ayrıca NVIDIA Warp ve WebGPU üzerinde 2D lattice-Boltzmann akışkan solverı (Tunnel-Taught) ve yapıcı Lean 4 ispatlarını bit-paralel bir Rust motoruyla birleştiren Scientia Finita'yı geliştirdim.",
+      en: "Published sciml-precision-audit (PyPI v0.2.2, DOI 10.5281/zenodo.24952426) and the SciML Precision Workbench, seven GitHub Marketplace verification actions, an ESM-2 protein language model precision audit (DOI 10.5281/zenodo.24952003), and a Lean 4 SQL rewrite scorecard verified against SQLite3, DuckDB, and sqlglot (DOI 10.5281/zenodo.24952532). Built a 2D lattice-Boltzmann fluid solver on NVIDIA Warp and WebGPU (Tunnel-Taught) and paired constructive Lean 4 proofs with a bit-parallel Rust engine (Scientia Finita).",
+      de: "Veröffentlichte sciml-precision-audit (PyPI v0.2.2, DOI 10.5281/zenodo.24952426) und die SciML Precision Workbench, sieben GitHub-Marketplace-Prüf-Actions, ein Präzisions-Audit von ESM-2-Proteinsprachmodellen (DOI 10.5281/zenodo.24952003) und eine Lean-4-SQL-Rewrite-Scorecard, geprüft gegen SQLite3, DuckDB und sqlglot (DOI 10.5281/zenodo.24952532). Entwickelte zudem einen 2D-Lattice-Boltzmann-Strömungssolver auf NVIDIA Warp und WebGPU (Tunnel-Taught) sowie konstruktive Lean-4-Beweise mit bitparalleler Rust-Engine (Scientia Finita).",
+      tr: "sciml-precision-audit (PyPI v0.2.2, DOI 10.5281/zenodo.24952426) ile SciML Precision Workbench'i, yedi GitHub Marketplace doğrulama action'ını, bir ESM-2 protein dil modeli precision denetimini (DOI 10.5281/zenodo.24952003) ve SQLite3, DuckDB ile sqlglot üzerinde doğrulanan bir Lean 4 SQL rewrite scorecard çalışmasını (DOI 10.5281/zenodo.24952532) yayımladım. Ayrıca NVIDIA Warp ve WebGPU üzerinde 2D lattice-Boltzmann akışkan solverı (Tunnel-Taught) ve yapıcı Lean 4 ispatlarını bit-paralel bir Rust motoruyla birleştiren Scientia Finita'yı geliştirdim.",
     },
     href: "#projects",
     linkLabel: { en: "All projects", de: "Alle Projekte", tr: "Tüm projeler" },
@@ -497,10 +517,11 @@ export const MORE_REPOS: readonly MoreRepo[] = [
   },
   {
     name: "sciml-precision-audit",
+    liveUrl: "https://huggingface.co/spaces/ZuhalSicim/sciml-precision-workbench",
     what: {
-      en: "PyTorch numerical invariant auditing, layer-group quantization attribution, and selective fp32 guards (DOI 10.5281/zenodo.24952426; companion 5-domain preprint DOI 10.5281/zenodo.24952062).",
-      de: "PyTorch-Paket für numerische Invarianten-Audits, Layer-Group-Quantisierungs-Attribution und selektive fp32-Guards (DOI 10.5281/zenodo.24952426; begleitendes 5-Domain-Preprint DOI 10.5281/zenodo.24952062).",
-      tr: "PyTorch için nümerik değişmez denetimi, katman grubu bazlı quantization etki analizi ve seçici fp32 korumaları (DOI 10.5281/zenodo.24952426; eşlik eden 5 alanlı preprint DOI 10.5281/zenodo.24952062).",
+      en: "PyTorch numerical invariant auditing, layer-group quantization attribution, and selective fp32 guards (DOI 10.5281/zenodo.24952426; companion 5-domain preprint DOI 10.5281/zenodo.24952062; interactive Gradio 5 workbench on Hugging Face Spaces).",
+      de: "PyTorch-Paket für numerische Invarianten-Audits, Layer-Group-Quantisierungs-Attribution und selektive fp32-Guards (DOI 10.5281/zenodo.24952426; begleitendes 5-Domain-Preprint DOI 10.5281/zenodo.24952062; interaktive Gradio-5-Workbench auf Hugging Face Spaces).",
+      tr: "PyTorch için nümerik değişmez denetimi, katman grubu bazlı quantization etki analizi ve seçici fp32 korumaları (DOI 10.5281/zenodo.24952426; eşlik eden 5 alanlı preprint DOI 10.5281/zenodo.24952062; Hugging Face Spaces üzerinde etkileşimli Gradio 5 çalışma ortamı).",
     },
   },
   {

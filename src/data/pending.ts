@@ -18,6 +18,16 @@ export interface Demo {
 
 export const DEMOS: readonly Demo[] = [
   {
+    space: "ZuhalSicim/sciml-precision-workbench",
+    repo: "sciml-precision-audit",
+    live: true,
+    what: {
+      en: "Interactive Gradio 5 workbench built on sciml-precision-audit 0.2.2 with five tabs: surrogate quantization and selective fp32 guards, climate stencil underflow, symplectic vs RK4 orbital drift, live ESM-2 8M audit, and a custom CSV/JSON release gate.",
+      de: "Interaktive Gradio-5-Workbench auf Basis von sciml-precision-audit 0.2.2 mit fünf Reitern: Surrogat-Quantisierung und selektiver fp32-Guard, Klimastencil-Underflow, symplektische vs. RK4-Bahndrift, Live-Audit von ESM-2 8M und ein eigenes CSV/JSON-Release-Gate.",
+      tr: "sciml-precision-audit 0.2.2 üzerine kurulu beş sekmeli etkileşimli Gradio 5 çalışma ortamı: vekil model quantization ve seçici fp32 koruması, iklim şablonu underflow analizi, simplektik ve RK4 yörünge kayması, canlı ESM-2 8M denetimi ve özel CSV/JSON sürüm kapısı.",
+    },
+  },
+  {
     space: "ZuhalSicim/scientia-finita",
     project: "mixed-precision-stencils",
     live: true,

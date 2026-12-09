@@ -322,6 +322,18 @@ export const SKILLS: readonly SkillItem[] = [
         url: "https://github.com/zuhalsicim/mixed-precision-stencils",
       },
       { label: "sciml-precision-audit (DOI)", url: "https://doi.org/10.5281/zenodo.24952426" },
+      {
+        label: "SciML Precision Workbench",
+        url: "https://huggingface.co/spaces/ZuhalSicim/sciml-precision-workbench",
+      },
+      {
+        label: "SciML Precision Audit Gate",
+        url: "https://github.com/marketplace/actions/sciml-precision-audit-gate",
+      },
+      {
+        label: "Float Underflow Audit Gate",
+        url: "https://github.com/marketplace/actions/float-underflow-audit-gate",
+      },
       { label: "5-Domain Preprint (DOI)", url: "https://doi.org/10.5281/zenodo.24952062" },
       { label: "NVIDIA/warp #2485", url: "https://github.com/NVIDIA/warp/pull/2485" },
       { label: "GHG Audit Note", url: "/notes/ghg-precision-audit/" },
@@ -432,6 +444,10 @@ export const SKILLS: readonly SkillItem[] = [
       { label: "cooling-surrogate (DOI)", url: "https://doi.org/10.5281/zenodo.24948715" },
       { label: "cooling-surrogate", url: "https://github.com/zuhalsicim/cooling-surrogate" },
       { label: "Live HF Space", url: "https://huggingface.co/spaces/ZuhalSicim/cooling-surrogate" },
+      {
+        label: "Physics Conservation Audit Gate",
+        url: "https://github.com/marketplace/actions/physics-conservation-audit-gate",
+      },
       { label: "sim-tools-mcp", url: "https://github.com/zuhalsicim/sim-tools-mcp" },
     ],
   },
@@ -566,6 +582,10 @@ export const SKILLS: readonly SkillItem[] = [
         label: "ESM-2 Audit Post",
         url: "https://zuhalsicimkaradavut.com/blog/esm2-precision-audit/",
       },
+      {
+        label: "Protein Geometry Audit Gate",
+        url: "https://github.com/marketplace/actions/protein-geometry-audit-gate",
+      },
       { label: "winnow #318", url: "https://github.com/instadeepai/winnow/pull/318" },
     ],
   },
@@ -592,6 +612,10 @@ export const SKILLS: readonly SkillItem[] = [
       { label: "Scientia Finita (DOI)", url: "https://doi.org/10.5281/zenodo.24733979" },
       { label: "SQL Scorecard (DOI)", url: "https://doi.org/10.5281/zenodo.24952532" },
       { label: "lean4-sql-rewrite-guard", url: "https://doi.org/10.5281/zenodo.24948711" },
+      {
+        label: "SQL 3VL Rewrite Guard",
+        url: "https://github.com/marketplace/actions/sql-3vl-rewrite-guard",
+      },
       { label: "SQL 3VL Sandbox", url: "https://zuhalsicimkaradavut.com/sql-null/" },
       {
         label: "mathlib4 #47065",
@@ -619,6 +643,10 @@ export const SKILLS: readonly SkillItem[] = [
       "postgresql postgres sql rls row level security mongodb redis opensearch multi tenant",
     proofs: [
       { label: "tenant-guard", url: "https://github.com/zuhalsicim/tenant-guard" },
+      {
+        label: "Postgres RLS Migration Guard",
+        url: "https://github.com/marketplace/actions/postgres-rls-migration-guard",
+      },
       { label: "Case Study", url: "/projects/tenant-guard/" },
       { label: "Text-2-SQL Thesis", url: "https://github.com/zuhalsicim/Text-2-SQL" },
     ],
@@ -676,7 +704,7 @@ export const SKILLS: readonly SkillItem[] = [
       { label: "release-gate (134 tests)", url: "https://github.com/zuhalsicim/release-gate" },
       { label: "how-many-questions (DOI)", url: "https://doi.org/10.5281/zenodo.24711637" },
       {
-        label: "GitHub Action",
+        label: "Release Gate for Model Evals",
         url: "https://github.com/marketplace/actions/release-gate-for-model-evals",
       },
       {
@@ -900,11 +928,12 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "linux",
     prov: ["work", "repo", "open"],
     summary: {
-      en: "Daily Linux/Bash diagnostics, Git rebase/bisect and upstream maintenance, LaTeX & Zenodo publishing (10 DOIs, CITATION.cff), binary/audio/scientific format parsers, and Python packaging.",
-      de: "Tägliche Linux-/Bash-Diagnose, Git-Rebase/-Bisect und Upstream-Pflege, LaTeX- & Zenodo-Publikationen (10 DOIs, CITATION.cff), Binär-/Audio-Parser und Python-Packaging.",
-      tr: "Günlük Linux/Bash tanı, Git rebase/bisect ve upstream bakımı, LaTeX & Zenodo yayını (10 DOI, CITATION.cff), ikili/ses formatı ayrıştırıcıları ve Python paketleme.",
+      en: "Daily Linux/Bash diagnostics, Git rebase/bisect and upstream maintenance, LaTeX & Zenodo publishing (10 DOIs, CITATION.cff), 7 live GitHub Marketplace verification actions, binary/audio/scientific format parsers, and Python packaging.",
+      de: "Tägliche Linux-/Bash-Diagnose, Git-Rebase/-Bisect und Upstream-Pflege, LaTeX- & Zenodo-Publikationen (10 DOIs, CITATION.cff), 7 live GitHub-Marketplace-Prüf-Actions, Binär-/Audio-Parser und Python-Packaging.",
+      tr: "Günlük Linux/Bash tanı, Git rebase/bisect ve upstream bakımı, LaTeX & Zenodo yayını (10 DOI, CITATION.cff), 7 canlı GitHub Marketplace doğrulama action'ı, ikili/ses formatı ayrıştırıcıları ve Python paketleme.",
     },
-    keywords: "linux bash git latex zenodo doi orcid wav pcm24 parselmouth trlc bmw packaging",
+    keywords:
+      "linux bash git github actions marketplace latex zenodo doi orcid wav pcm24 parselmouth trlc bmw packaging",
     proofs: [
       {
         label: "mistral-common #529",
