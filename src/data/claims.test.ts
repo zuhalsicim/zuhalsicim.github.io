@@ -509,6 +509,7 @@ describe("voice canon, verbatim bio, and privacy guardrails", () => {
       ...WORK.flatMap((w) => [w.en, w.de, w.tr]),
       ...EDUCATION.flatMap((e) => [e.en, e.de, e.tr]),
       ...EXECUTIVE_BRIEF.flatMap((c) => [c.body.en, c.body.de, c.body.tr]),
+      ...MORE_REPOS.flatMap((r) => [r.what.en, r.what.de, r.what.tr]),
       ...claims.map((c) => c.claim),
     ];
     for (const text of texts) {

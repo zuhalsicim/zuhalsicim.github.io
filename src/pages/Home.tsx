@@ -390,6 +390,12 @@ export function Home({ lang }: { lang: Lang }) {
             <li key={repo.name}>
               <a href={`https://github.com/zuhalsicim/${repo.name}`}>{repo.name}</a>:{" "}
               {repo.what[lang]}
+              {repo.liveUrl && (
+                <>
+                  {" "}
+                  <a href={repo.liveUrl}>{t.tryDemo}</a>.
+                </>
+              )}
             </li>
           ))}
         </ul>
@@ -401,6 +407,12 @@ export function Home({ lang }: { lang: Lang }) {
                 <li key={repo.name}>
                   <a href={`https://github.com/zuhalsicim/${repo.name}`}>{repo.name}</a>:{" "}
                   {repo.what[lang]}
+                  {repo.liveUrl && (
+                    <>
+                      {" "}
+                      <a href={repo.liveUrl}>{t.tryDemo}</a>.
+                    </>
+                  )}
                 </li>
               ))}
             </ul>
