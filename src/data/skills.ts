@@ -148,6 +148,68 @@ export const PROVENANCE_ORDER: readonly ProvenanceId[] = [
 ];
 
 export const SKILLS: readonly SkillItem[] = [
+  {
+    id: "fem-pinn-uq-bo",
+    name: {
+      en: "FEM Mesh Convergence, Zernike Optics, PINN/ONNX & Conformal UQ",
+      de: "FEM-Gitterkonvergenz, Zernike-Optik, PINN/ONNX & Konforme UQ",
+      tr: "FEM Ağ Yakınsaması, Zernike Optiği, PINN/ONNX ve Konformal UQ",
+    },
+    domain: "science",
+    icon: "surrogate",
+    prov: ["repo"],
+    summary: {
+      en: "C++20 + OpenMP + GoogleTest + nanobind 2D FEM solver (L2 order 1.999, H1 0.999), Noll Zernike Levenberg-Marquardt wavefront inversion, PINN/ONNX parity (2.98e-7), Split Conformal UQ recovering coverage from 8.3% to 96.7%, and GP Bayesian Optimization (3.2x tighter error).",
+      de: "C++20-/OpenMP-/GoogleTest-/nanobind-2D-FEM-Solver (L2-Ordnung 1,999, H1 0,999), Zernike-Levenberg-Marquardt-Wellenfrontinversion, PINN/ONNX-Parität (2,98e-7), Split-Conformal-UQ (8,3 % auf 96,7 %) und GP-Bayes-Optimierung.",
+      tr: "C++20 + OpenMP + GoogleTest + nanobind 2D FEM çözücü (L2 mertebe 1,999, H1 0,999), Zernike Levenberg-Marquardt dalga cephesi ters çözümü, PINN/ONNX uyumu (2,98e-7), Konformal UQ (%8,3'ten %96,7'ye) ve GP Bayes optimizasyonu.",
+    },
+    keywords:
+      "fem finite element pinn onnx onnxruntime scikit-learn sklearn uq uncertainty quantification conformal gaussian process bayesian optimization zernike levenberg marquardt cmake nanobind openmp slurm hpc c++20",
+    proofs: [{ label: "inverse-uq-bench", url: "https://github.com/zuhalsicim/inverse-uq-bench" }],
+  },
+  {
+    id: "cf-scientific-data-formats",
+    name: {
+      en: "CF-1.8 Scientific Arrays & Bioinformatics Data Pipelines",
+      de: "CF-1.8-Wissenschaftsformate & Bioinformatik-Datenpipelines",
+      tr: "CF-1.8 Bilimsel Diziler ve Biyoinformatik Veri Boru Hatları",
+    },
+    domain: "bio",
+    icon: "bio",
+    prov: ["repo"],
+    summary: {
+      en: "Bit-exact float64 CF-1.8 archives across xarray, NetCDF4, Zarr, and HDF5 plus Biopython FASTA QC and PyArrow/Parquet row-group pruning verified against DuckDB SQL.",
+      de: "Bitgenaue float64-CF-1.8-Archive mit xarray, NetCDF4, Zarr und HDF5 sowie Biopython-FASTA-QC und PyArrow/Parquet-Row-Group-Pruning gegen DuckDB-SQL geprüft.",
+      tr: "xarray, NetCDF4, Zarr ve HDF5 üzerinde bit-kesin float64 CF-1.8 arşivleri ile DuckDB SQL'e karşı doğrulanan Biopython FASTA kalite kontrolü ve PyArrow/Parquet satır grubu budaması.",
+    },
+    keywords:
+      "xarray netcdf netcdf4 zarr hdf5 parquet pyarrow duckdb biopython fasta etl data pipeline",
+    proofs: [
+      { label: "inverse-uq-bench", url: "https://github.com/zuhalsicim/inverse-uq-bench" },
+      { label: "verified-bio-ledger", url: "https://github.com/zuhalsicim/verified-bio-ledger" },
+    ],
+  },
+  {
+    id: "kani-z3-grpc-observability",
+    name: {
+      en: "Kani Rust Proofs, Z3 SMT Verification & gRPC / Prometheus",
+      de: "Kani-Rust-Beweise, Z3-SMT-Verifikation & gRPC / Prometheus",
+      tr: "Kani Rust Kanıtları, Z3 SMT Doğrulaması ve gRPC / Prometheus",
+    },
+    domain: "formal",
+    icon: "lean",
+    prov: ["repo"],
+    summary: {
+      en: "Zero-unsafe Rust biological QC and columnar range filter verified with 4 Kani bounded model-checking proofs, 3 Z3 SMT soundness theorems plus counterexample refutation, and a gRPC/Protobuf service with OpenTelemetry and Prometheus metrics.",
+      de: "Unsafe-freier Rust-Kern mit 4 Kani-Bounded-Model-Checking-Beweisen, 3 Z3-SMT-Korrektheitstheoremen samt Gegenbeispiel sowie gRPC/Protobuf-Dienst mit OpenTelemetry-Spans und Prometheus-Metriken.",
+      tr: "4 Kani sınırlı model denetimi kanıtı, 3 Z3 SMT sağlamlık teoremi + karşıt örnek çürütmesi ve OpenTelemetry ile Prometheus metrikli gRPC/Protobuf servisiyle doğrulanan güvenli Rust çekirdeği.",
+    },
+    keywords:
+      "kani rust formal verification z3 smt solver grpc protobuf prometheus opentelemetry observability parquet duckdb",
+    proofs: [
+      { label: "verified-bio-ledger", url: "https://github.com/zuhalsicim/verified-bio-ledger" },
+    ],
+  },
   // AI FOR SCIENCE & NUMERICS
   {
     id: "ode-pde-solvers",
