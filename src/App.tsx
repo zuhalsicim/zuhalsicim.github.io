@@ -6,12 +6,15 @@ import { Home } from "./pages/Home.tsx";
 import { NotePage } from "./pages/NotePage.tsx";
 import { NotFound } from "./pages/NotFound.tsx";
 import { ProjectPage } from "./pages/ProjectPage.tsx";
+import { SkillsPage } from "./pages/SkillsPage.tsx";
 import type { Route } from "./routes.ts";
 
 export function App({ route }: { route: Route }) {
   switch (route.page) {
     case "home":
       return <Home lang={route.lang} />;
+    case "skills":
+      return <SkillsPage lang={route.lang} />;
     case "project":
       return <ProjectPage slug={route.slug} lang={route.lang} />;
     case "note":

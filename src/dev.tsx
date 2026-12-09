@@ -8,6 +8,7 @@ import { enhanceCopyEmail } from "./lib/copy-email.ts";
 import { enhanceFigures } from "./lib/count-up.ts";
 import { enhanceProjectFilters } from "./lib/project-filter.ts";
 import { enhanceReveals } from "./lib/reveal.ts";
+import { enhanceSkillsAtlas } from "./lib/skills-filter.ts";
 import { resolve } from "./routes.ts";
 
 /** Only for `npm run dev`: built pages are prerendered and never load this module. */
@@ -23,6 +24,7 @@ export function renderForDevelopment(): void {
   );
   requestAnimationFrame(() => {
     enhanceProjectFilters();
+    enhanceSkillsAtlas();
     enhanceFigures();
     enhanceReveals();
     enhanceCopyEmail();

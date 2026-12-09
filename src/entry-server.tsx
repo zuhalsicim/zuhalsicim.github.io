@@ -53,6 +53,12 @@ export function sitemap(): string {
           `<xhtml:link rel="alternate" hreflang="de" href="${SITE_URL}/de/"/>`,
           `<xhtml:link rel="alternate" hreflang="tr" href="${SITE_URL}/tr/"/>`,
         ].join("");
+      } else if (route.page === "skills") {
+        alternates = [
+          `<xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/skills/"/>`,
+          `<xhtml:link rel="alternate" hreflang="de" href="${SITE_URL}/de/skills/"/>`,
+          `<xhtml:link rel="alternate" hreflang="tr" href="${SITE_URL}/tr/skills/"/>`,
+        ].join("");
       } else if (route.page === "project") {
         alternates = [
           `<xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/projects/${route.slug}/"/>`,

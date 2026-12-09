@@ -15,6 +15,7 @@ export type NoteSlug = (typeof NOTE_SLUGS)[number];
 
 export type Route =
   | { readonly page: "home"; readonly lang: Lang }
+  | { readonly page: "skills"; readonly lang: Lang }
   | { readonly page: "project"; readonly slug: ProjectSlug; readonly lang: Lang }
   | { readonly page: "note"; readonly slug: NoteSlug; readonly lang: Lang }
   | { readonly page: "alias"; readonly slug: AliasSlug }
@@ -24,6 +25,9 @@ export const ROUTES: readonly Route[] = [
   { page: "home", lang: "en" },
   { page: "home", lang: "de" },
   { page: "home", lang: "tr" },
+  { page: "skills", lang: "en" },
+  { page: "skills", lang: "de" },
+  { page: "skills", lang: "tr" },
   ...PROJECT_SLUGS.map((slug) => ({ page: "project" as const, slug, lang: "en" as const })),
   ...PROJECT_SLUGS.map((slug) => ({ page: "project" as const, slug, lang: "de" as const })),
   ...PROJECT_SLUGS.map((slug) => ({ page: "project" as const, slug, lang: "tr" as const })),
@@ -38,6 +42,8 @@ export function pathOf(route: Route): string {
   switch (route.page) {
     case "home":
       return route.lang === "en" ? "/" : `/${route.lang}/`;
+    case "skills":
+      return route.lang === "en" ? "/skills/" : `/${route.lang}/skills/`;
     case "project":
       return route.lang === "en"
         ? `/projects/${route.slug}/`
@@ -52,7 +58,12 @@ export function pathOf(route: Route): string {
 }
 
 export function langOf(route: Route): Lang {
-  if (route.page === "home" || route.page === "project" || route.page === "note") {
+  if (
+    route.page === "home" ||
+    route.page === "skills" ||
+    route.page === "project" ||
+    route.page === "note"
+  ) {
     return route.lang;
   }
   return "en";

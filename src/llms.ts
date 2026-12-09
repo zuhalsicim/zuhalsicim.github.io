@@ -85,6 +85,9 @@ export function llmsTxt(): string {
   ];
 
   const more = [
+    `${link("Skills & proof atlas", `${SITE_URL}/skills/`)}: interactive visual index of every skill paired with merged PRs, Zenodo DOIs, and live simulators`,
+    `${link("Skills & proof atlas (German)", `${SITE_URL}/de/skills/`)}: German edition of the skills and proof atlas`,
+    `${link("Skills & proof atlas (Turkish)", `${SITE_URL}/tr/skills/`)}: Turkish edition of the skills and proof atlas`,
     `${link("The home page in German", `${SITE_URL}/de/`)}: the same results, in German`,
     `${link("The home page in Turkish", `${SITE_URL}/tr/`)}: the same results, in Turkish`,
     ...projectList.map(

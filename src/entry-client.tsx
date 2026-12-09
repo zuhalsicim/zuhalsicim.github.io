@@ -8,6 +8,7 @@ import { enhanceCopyEmail } from "./lib/copy-email.ts";
 import { enhanceFigures } from "./lib/count-up.ts";
 import { enhanceProjectFilters } from "./lib/project-filter.ts";
 import { enhanceReveals } from "./lib/reveal.ts";
+import { enhanceSkillsAtlas } from "./lib/skills-filter.ts";
 import "./styles/site.css";
 
 function hydrateIslands(): void {
@@ -32,6 +33,7 @@ const root = document.getElementById("root");
 if (root?.firstElementChild) {
   hydrateIslands();
   enhanceProjectFilters();
+  enhanceSkillsAtlas();
   enhanceFigures();
   enhanceReveals();
   enhanceCopyEmail();

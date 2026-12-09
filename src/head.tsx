@@ -60,29 +60,73 @@ function personLd(lang: Lang) {
     knowsLanguage: ["de", "en", "tr"],
     knowsAbout: [
       "AI for Science",
+      "Scientific Machine Learning",
       "Scientific computing",
       "Numerical simulation",
+      "Numerical analysis",
+      "Computational physics",
       "Differential equations",
+      "ODE and PDE solvers",
+      "Floating-point precision",
       "Inverse problems",
+      "Computational imaging",
+      "Differentiable optics",
       "Dynamical systems",
+      "Tipping points",
+      "Causal discovery",
       "Computational biology",
+      "Clinical databases (MIMIC-IV)",
+      "Protein language models",
+      "Proteomics data integrity",
       "Formal verification",
-      "Security-by-design",
       "Lean 4",
-      "NVIDIA Warp",
-      "WebGPU",
-      "Rust",
+      "Security-by-design",
+      "Row-Level Security",
+      "OIDC and Keycloak",
       "Python",
+      "SQL",
+      "TypeScript",
+      "C++",
+      "Rust",
+      "CUDA",
+      "Java",
+      "MATLAB",
+      "NumPy",
+      "SciPy",
       "PyTorch",
       "JAX",
+      "NVIDIA Warp",
+      "WebGPU",
+      "OpenCL",
+      "Pandas",
+      "Qiskit",
+      "PennyLane",
       "PostgreSQL",
+      "SQLite",
+      "DuckDB",
+      "ClickHouse",
+      "MongoDB",
+      "Redis",
+      "OpenSearch",
+      "SQLAlchemy",
+      "Alembic",
       "FastAPI",
+      "Pydantic",
+      "Docker",
       "Kubernetes",
+      "OpenShift",
+      "Helm",
+      "Amazon Web Services (AWS)",
+      "Temporal",
+      "OpenTelemetry",
+      "pytest",
+      "GitHub Actions",
+      "Model Context Protocol (MCP)",
       "Statistics for model comparison",
-      "Model Context Protocol",
-      "CUDA",
-      "TypeScript",
       "React",
+      "Playwright",
+      "Electrical Engineering",
+      "Control theory",
     ],
     sameAs: PROFILES.filter((profile) => profile.sameAs).map((profile) => profile.href),
   };
@@ -132,6 +176,40 @@ function metaFor(route: Route): PageMeta {
             index: true,
             jsonLd: profilePageLd("de"),
           };
+    case "skills": {
+      const meta = {
+        en: {
+          title: "Skills & proof atlas | Zuhal Karadavut",
+          description:
+            "Interactive skills and proof atlas of Zuhal Karadavut: every scientific computing, formal verification, database security, and engineering skill linked directly to merged PRs, DOIs, and live simulators.",
+        },
+        de: {
+          title: "Kompetenzen & Nachweise | Zuhal Karadavut",
+          description:
+            "Interaktiver Kompetenzen- und Nachweis-Atlas von Zuhal Karadavut: jede Kompetenz in numerischem Rechnen, formaler Verifikation, Datenbanksicherheit und Engineering mit direkten Links zu PRs, DOIs und Demos.",
+        },
+        tr: {
+          title: "Beceriler ve kanıt atlası | Zuhal Karadavut",
+          description:
+            "Zuhal Karadavut'un etkileşimli beceri ve kanıt atlası: bilimsel hesaplama, formel doğrulama, veritabanı güvenliği ve yazılım mühendisliği becerilerinin doğrudan PR, DOI ve canlı demo bağlantıları.",
+        },
+      }[route.lang];
+      return {
+        title: meta.title,
+        description: meta.description,
+        lang: route.lang,
+        index: true,
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          inLanguage: route.lang,
+          name: meta.title,
+          description: meta.description,
+          url: `${SITE_URL}${pathOf(route)}`,
+          about: { "@type": "Person", "@id": PERSON_ID, name: PERSON.name, url: `${SITE_URL}/` },
+        },
+      };
+    }
     case "project": {
       const project = PROJECTS[route.slug];
       const finding = project.hook[route.lang];
@@ -312,10 +390,11 @@ export function Head({ route }: { route: Route }) {
   const url = `${SITE_URL}${pathOf(route)}`;
   const canonical = meta.canonicalUrl ?? url;
   const isHome = route.page === "home";
+  const isSkills = route.page === "skills";
   const isProject = route.page === "project";
   const isNote = route.page === "note";
   const alternateLocales: readonly string[] =
-    isHome || isProject || isNote
+    isHome || isSkills || isProject || isNote
       ? (["en", "de", "tr"] as const)
           .filter((code) => code !== meta.lang)
           .map((code) => OG_LOCALE[code])
@@ -331,6 +410,14 @@ export function Head({ route }: { route: Route }) {
       {isHome && <link rel="alternate" hrefLang="de" href={`${SITE_URL}/de/`} />}
       {isHome && <link rel="alternate" hrefLang="tr" href={`${SITE_URL}/tr/`} />}
       {isHome && <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/`} />}
+      {isSkills && (
+        <>
+          <link rel="alternate" hrefLang="en" href={`${SITE_URL}/skills/`} />
+          <link rel="alternate" hrefLang="de" href={`${SITE_URL}/de/skills/`} />
+          <link rel="alternate" hrefLang="tr" href={`${SITE_URL}/tr/skills/`} />
+          <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/skills/`} />
+        </>
+      )}
       {isProject && (
         <>
           <link rel="alternate" hrefLang="en" href={`${SITE_URL}/projects/${route.slug}/`} />

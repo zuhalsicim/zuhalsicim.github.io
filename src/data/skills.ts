@@ -1,0 +1,962 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Zuhal Karadavut
+
+import type { Lang } from "./types.ts";
+
+export type SkillDomainId =
+  "science" | "bio" | "formal" | "security" | "engineering" | "foundations" | "secondary";
+
+export type ProvenanceId = "merged" | "work" | "own" | "open" | "repo" | "academic";
+
+export type SkillIconId =
+  | "scipy"
+  | "float"
+  | "jax"
+  | "grid"
+  | "warp"
+  | "surrogate"
+  | "optics"
+  | "stats"
+  | "quantum"
+  | "clinical"
+  | "bio"
+  | "lean"
+  | "postgres"
+  | "mcp"
+  | "security"
+  | "python"
+  | "fastapi"
+  | "k8s"
+  | "aws"
+  | "temporal"
+  | "ts"
+  | "rust"
+  | "linux"
+  | "go"
+  | "ee"
+  | "cs"
+  | "network"
+  | "java"
+  | "cpp"
+  | "gpu";
+
+interface SkillProofLink {
+  readonly label: string;
+  readonly url: string;
+  readonly merged?: boolean;
+}
+
+interface SkillItem {
+  readonly id: string;
+  readonly name: Readonly<Record<Lang, string>>;
+  readonly domain: SkillDomainId;
+  readonly icon: SkillIconId;
+  readonly prov: readonly ProvenanceId[];
+  readonly summary: Readonly<Record<Lang, string>>;
+  readonly keywords: string;
+  readonly proofs: readonly SkillProofLink[];
+}
+
+interface SkillDomainMeta {
+  readonly id: SkillDomainId;
+  readonly label: Readonly<Record<Lang, string>>;
+  readonly shortLabel: Readonly<Record<Lang, string>>;
+}
+
+export const SKILL_DOMAINS: readonly SkillDomainMeta[] = [
+  {
+    id: "science",
+    label: {
+      en: "AI for Science & Numerics",
+      de: "AI for Science & Numerik",
+      tr: "AI for Science & Nümerik",
+    },
+    shortLabel: { en: "Science & Numerics", de: "Wissenschaft & Numerik", tr: "Bilim & Nümerik" },
+  },
+  {
+    id: "bio",
+    label: {
+      en: "Computational Bio & Clinical",
+      de: "Computational Bio & Klinik",
+      tr: "Hesaplamalı Biyo & Klinik",
+    },
+    shortLabel: { en: "CompBio & Clinical", de: "CompBio & Klinik", tr: "CompBio & Klinik" },
+  },
+  {
+    id: "formal",
+    label: {
+      en: "Formal Methods & Databases",
+      de: "Formale Methoden & Datenbanken",
+      tr: "Formel Yöntemler & Veritabanı",
+    },
+    shortLabel: { en: "Formal & Data", de: "Formal & Daten", tr: "Formel & Veri" },
+  },
+  {
+    id: "security",
+    label: {
+      en: "Security & Privacy",
+      de: "Sicherheit & Datenschutz",
+      tr: "Güvenlik & Gizlilik",
+    },
+    shortLabel: { en: "Security", de: "Sicherheit", tr: "Güvenlik" },
+  },
+  {
+    id: "engineering",
+    label: {
+      en: "Backend, Cloud & Web",
+      de: "Backend, Cloud & Web",
+      tr: "Backend, Bulut & Web",
+    },
+    shortLabel: { en: "Backend & Cloud", de: "Backend & Cloud", tr: "Backend & Bulut" },
+  },
+  {
+    id: "foundations",
+    label: {
+      en: "EE / CS & Solo Builds",
+      de: "ET / Informatik & Eigenprojekte",
+      tr: "EE / CS & Bireysel Projeler",
+    },
+    shortLabel: { en: "EE / CS & Builds", de: "ET / CS & Projekte", tr: "EE / CS & Projeler" },
+  },
+  {
+    id: "secondary",
+    label: {
+      en: "Low-Level GPU & Earlier Systems",
+      de: "Low-Level GPU & frühere Systeme",
+      tr: "Düşük Seviye GPU & Önceki Sistemler",
+    },
+    shortLabel: { en: "GPU & Earlier", de: "GPU & Früheres", tr: "GPU & Öncekiler" },
+  },
+];
+
+export const PROVENANCE_LABELS: Readonly<Record<ProvenanceId, Readonly<Record<Lang, string>>>> = {
+  merged: { en: "Merged PR", de: "Gemergter PR", tr: "Merge PR" },
+  work: { en: "Production", de: "Produktivbetrieb", tr: "Production" },
+  own: { en: "Solo / Thesis", de: "Eigenarbeit / Thesis", tr: "Bireysel / Tez" },
+  open: { en: "Open PR", de: "Offener PR", tr: "Açık PR" },
+  repo: { en: "Repo / DOI", de: "Repo / DOI", tr: "Repo / DOI" },
+  academic: { en: "Academic", de: "Studium", tr: "Akademik" },
+};
+
+export const PROVENANCE_ORDER: readonly ProvenanceId[] = [
+  "merged",
+  "work",
+  "own",
+  "open",
+  "repo",
+  "academic",
+];
+
+export const SKILLS: readonly SkillItem[] = [
+  // AI FOR SCIENCE & NUMERICS
+  {
+    id: "ode-pde-solvers",
+    name: {
+      en: "ODE / PDE Solvers & Convergence Analysis",
+      de: "ODE-/PDE-Solver & Konvergenzanalyse",
+      tr: "ODE / PDE Çözücüler ve Yakınsama Analizi",
+    },
+    domain: "science",
+    icon: "scipy",
+    prov: ["merged", "open", "repo", "academic"],
+    summary: {
+      en: "Diagnoses convergence-order and boundary bugs in mature integrators (RK4, Crank-Nicolson, leapfrog, adaptive step-size controllers).",
+      de: "Diagnose von Konvergenzordnungs- und Randfehlern in etablierten Integratoren (RK4, Crank-Nicolson, Leapfrog, adaptive Schrittweitensteuerung).",
+      tr: "Yerleşik integratörlerde (RK4, Crank-Nicolson, leapfrog, uyarlamalı adım denetleyicileri) yakınsama mertebesi ve sınır hatalarını tespit eder ve düzeltir.",
+    },
+    keywords:
+      "scipy numpy pytorch odeint phiflow rk4 diffrax pde ode convergence integrator solver numerical",
+    proofs: [
+      { label: "SciPy #26906", url: "https://github.com/scipy/scipy/pull/26906", merged: true },
+      { label: "PhiFlow #219", url: "https://github.com/tum-pbs/PhiFlow/pull/219", merged: true },
+      { label: "PhiFlow #222", url: "https://github.com/tum-pbs/PhiFlow/pull/222" },
+      { label: "PhiFlow #223", url: "https://github.com/tum-pbs/PhiFlow/pull/223" },
+      { label: "diffrax #811", url: "https://github.com/patrick-kidger/diffrax/pull/811" },
+      { label: "Live RK4 Gate", url: "https://zuhalsicimkaradavut.com/dynamics-release-gate/" },
+    ],
+  },
+  {
+    id: "floating-point-precision",
+    name: {
+      en: "Floating-Point & Mixed-Precision Auditing",
+      de: "Gleitkomma- & Mixed-Precision-Audits",
+      tr: "Kayan Nokta ve Karma Duyarlılık Denetimi",
+    },
+    domain: "science",
+    icon: "float",
+    prov: ["repo", "open", "academic"],
+    summary: {
+      en: "Isolates IEEE-754 rounding stalls on large backgrounds (84.5% of 0.01 K updates lost on 288 K in float32) and restores float64 reference accuracy via perturbation storage.",
+      de: "Isoliert IEEE-754-Rundungsverluste auf großem Hintergrund (84,5 % der 0,01-K-Updates gehen bei 288 K in float32 verloren) und stellt float64-Referenzgenauigkeit per Störungsspeicherung wieder her.",
+      tr: "Büyük arka plan değerlerinde IEEE-754 yuvarlama kayıplarını izole eder (288 K üzerinde 0,01 K güncellemelerinin %84,5'i float32'de kaybolur) ve pertürbasyon saklama ile float64 doğruluğunu geri kazandırır.",
+    },
+    keywords: "ieee 754 float32 float64 ulp mixed precision stencil rounding warp ghg co2 climate",
+    proofs: [
+      {
+        label: "mixed-precision-stencils",
+        url: "https://github.com/zuhalsicim/mixed-precision-stencils",
+      },
+      { label: "sciml-precision-audit (DOI)", url: "https://doi.org/10.5281/zenodo.24952426" },
+      { label: "5-Domain Preprint (DOI)", url: "https://doi.org/10.5281/zenodo.24952062" },
+      { label: "NVIDIA/warp #2485", url: "https://github.com/NVIDIA/warp/pull/2485" },
+      { label: "GHG Audit Note", url: "/notes/ghg-precision-audit/" },
+      { label: "Float32 Explorable", url: "https://zuhalsicimkaradavut.com/float32/" },
+    ],
+  },
+  {
+    id: "jax-differentiable-optics",
+    name: {
+      en: "JAX & Differentiable Physics / Optics",
+      de: "JAX & differenzierbare Physik / Optik",
+      tr: "JAX ve Türevlenebilir Fizik / Optik",
+    },
+    domain: "science",
+    icon: "jax",
+    prov: ["merged", "open", "repo", "academic"],
+    summary: {
+      en: "Wave-optics propagation accurate to 8.43e-16 in float64, gradient phase-mask optimization, fusion ray-tracing Bessel stability, and special-function pole gradients.",
+      de: "Wellenoptik-Propagation auf 8,43e-16 in float64, Gradienten-Phasenmasken-Design, Bessel-Stabilität im Fusions-Raytracing und Polstellen-Gradienten.",
+      tr: "float64'te 8,43e-16 hassasiyetli dalga optiği yayılımı, gradyan faz maskesi tasarımı, füzyon ışın izlemede Bessel kararlılığı ve özel fonksiyon kutup gradyanları.",
+    },
+    keywords: "jax autodiff differentiable optics wave physics raytrax proxima fusion bessel",
+    proofs: [
+      {
+        label: "raytrax #110",
+        url: "https://github.com/proximafusion/raytrax/pull/110",
+        merged: true,
+      },
+      { label: "differentiable-optics (DOI)", url: "https://doi.org/10.5281/zenodo.24948713" },
+      { label: "jax #43265", url: "https://github.com/jax-ml/jax/pull/43265" },
+      { label: "tipbox #26", url: "https://github.com/juannat7/tipbox/pull/26" },
+    ],
+  },
+  {
+    id: "dynamical-systems-tipping",
+    name: {
+      en: "Dynamical Systems, Tipping Points & Causal Discovery",
+      de: "Dynamische Systeme, Kipppunkte & Kausale Entdeckung",
+      tr: "Dinamik Sistemler, Devrilme Noktaları ve Nedensel Keşif",
+    },
+    domain: "science",
+    icon: "grid",
+    prov: ["open", "repo", "academic"],
+    summary: {
+      en: "Ritchie et al. (2023) 3-bus power-grid R-tipping in JAX and browser TypeScript RK4, 250-trajectory early-warning ROC gate, and CausalDynamics confounder audits (0.548 vs 0.701 AUROC).",
+      de: "Ritchie et al. (2023) 3-Bus-Stromnetz-R-Tipping in JAX und Browser-TypeScript-RK4, 250-Trajektorien-ROC-Gate und CausalDynamics-Confounder-Audits (0,548 vs. 0,701 AUROC).",
+      tr: "JAX ve tarayıcı TypeScript RK4 üzerinde Ritchie et al. (2023) 3-bara güç şebekesi R-devrilme modeli, 250 yörüngeli ROC kapısı ve CausalDynamics karıştırıcı denetimleri (0,548 vs 0,701 AUROC).",
+    },
+    keywords: "kausable causaldynamics tipbox power grid ritchie tipping rk4 auroc scm",
+    proofs: [
+      {
+        label: "Live Power-Grid Simulator",
+        url: "https://zuhalsicimkaradavut.com/dynamics-release-gate/",
+      },
+      {
+        label: "dynamics-release-gate",
+        url: "https://github.com/zuhalsicim/dynamics-release-gate",
+      },
+      { label: "CausalDynamics #7", url: "https://github.com/kausable/CausalDynamics/pull/7" },
+      { label: "tipbox #26", url: "https://github.com/juannat7/tipbox/pull/26" },
+    ],
+  },
+  {
+    id: "gpu-cfd-warp-webgpu",
+    name: {
+      en: "GPU CFD & Physics Simulation (Warp, WebGPU, OpenCL)",
+      de: "GPU-CFD & Physiksimulation (Warp, WebGPU, OpenCL)",
+      tr: "GPU CFD ve Fizik Simülasyonu (Warp, WebGPU, OpenCL)",
+    },
+    domain: "science",
+    icon: "warp",
+    prov: ["merged", "open", "repo"],
+    summary: {
+      en: "2D lattice-Boltzmann wind tunnel on NVIDIA Warp and browser WebGPU validated against Schaefer & Turek bands; exact OpenCL extension matching; CUDA-graph mesh fixes.",
+      de: "2D-Lattice-Boltzmann-Windkanal auf NVIDIA Warp und Browser-WebGPU, validiert gegen Schaefer-und-Turek-Bänder; exaktes OpenCL-Extension-Matching; CUDA-Graph-Mesh-Fixes.",
+      tr: "Schaefer & Turek kıstaslarına göre doğrulanan NVIDIA Warp ve tarayıcı WebGPU 2D lattice-Boltzmann rüzgar tüneli; kesin OpenCL uzantı eşleme; CUDA-graph mesh düzeltmeleri.",
+    },
+    keywords: "nvidia warp webgpu opencl pyopencl lbm cfd fluid wind tunnel aerotransformer",
+    proofs: [
+      { label: "pyopencl #947", url: "https://github.com/inducer/pyopencl/pull/947", merged: true },
+      { label: "Live Wind Tunnel", url: "https://zuhalsicimkaradavut.com/tunnel-taught/" },
+      { label: "tunnel-taught (DOI)", url: "https://doi.org/10.5281/zenodo.24893080" },
+      { label: "NVIDIA/warp #2527", url: "https://github.com/NVIDIA/warp/pull/2527" },
+      { label: "NVIDIA/warp #2504", url: "https://github.com/NVIDIA/warp/pull/2504" },
+      { label: "AeroTransformer #1", url: "https://github.com/tum-pbs/AeroTransformer/pull/1" },
+    ],
+  },
+  {
+    id: "physics-surrogates",
+    name: {
+      en: "Physics Surrogates & Conservation-Law Gates",
+      de: "Physik-Surrogate & Erhaltungssatz-Gates",
+      tr: "Fizik Vekil Modelleri ve Korunum Yasası Kapıları",
+    },
+    domain: "science",
+    icon: "surrogate",
+    prov: ["repo"],
+    summary: {
+      en: "Neural thermal surrogate (0.055% error, 0.2705 ms vs 0.3424 s = 1,266x speedup) behind a physics gate that blocked an int8 model failing physical checks on 749 of 1,000 cases.",
+      de: "Neuronales thermisches Surrogat (0,055 % Fehler, 0,2705 ms vs. 0,3424 s = 1.266x) hinter einem Physik-Gate, das ein int8-Modell blockierte (749 von 1.000 Physikchecks verfehlt).",
+      tr: "Doğruluk testini geçip 1.000 vakanın 749'unda fizik kontrollerinden kalan int8 kopyasını engelleyen fizik kapısı arkasında yapay sinir ağı termal vekil modeli (%0,055 hata, 1.266x hız).",
+    },
+    keywords: "pytorch surrogate cooling conservation gate int8 quantization mcp sim-tools",
+    proofs: [
+      { label: "cooling-surrogate (DOI)", url: "https://doi.org/10.5281/zenodo.24948715" },
+      { label: "cooling-surrogate", url: "https://github.com/zuhalsicim/cooling-surrogate" },
+      { label: "Live HF Space", url: "https://huggingface.co/spaces/ZuhalSicim/cooling-surrogate" },
+      { label: "sim-tools-mcp", url: "https://github.com/zuhalsicim/sim-tools-mcp" },
+    ],
+  },
+  {
+    id: "inverse-problems-tomography",
+    name: {
+      en: "Inverse Problems, Tomography & Climate Geodata",
+      de: "Inverse Probleme, Tomographie & Klimadaten",
+      tr: "Ters Problemler, Tomografi ve İklim Verisi",
+    },
+    domain: "science",
+    icon: "optics",
+    prov: ["repo", "open"],
+    summary: {
+      en: "Sparse-angle 2D Radon reconstruction (FBP, SIRT, Chambolle-Pock TV with Morozov consistency gate) and ECMWF Mercator bounding-box fixes.",
+      de: "Winkelarme 2D-Radon-Rekonstruktion (FBP, SIRT, Chambolle-Pock-TV mit Morozov-Konsistenz-Gate) sowie ECMWF-Mercator-Projektionsfixes.",
+      tr: "Seyrek açılı 2D Radon geri çatımı (Morozov tutarlılık kapılı FBP, SIRT, Chambolle-Pock TV) ve ECMWF Mercator projeksiyon düzeltmeleri.",
+    },
+    keywords: "inverse problem tomography radon fbp sirt chambolle pock ecmwf earthkit climate",
+    proofs: [
+      { label: "sparse-tomography-lab (DOI)", url: "https://doi.org/10.5281/zenodo.24948707" },
+      {
+        label: "sparse-tomography-lab",
+        url: "https://github.com/zuhalsicim/sparse-tomography-lab",
+      },
+      { label: "earthkit-data #1247", url: "https://github.com/ecmwf/earthkit-data/pull/1247" },
+    ],
+  },
+  {
+    id: "energy-queueing-benchmarks",
+    name: {
+      en: "Energy Benchmarks, Battery Fade & Queueing Theory",
+      de: "Energie-Benchmarks, Batteriealterung & Warteschlangentheorie",
+      tr: "Enerji Kıstasları, Batarya Bozunumu ve Kuyruk Teorisi",
+    },
+    domain: "science",
+    icon: "stats",
+    prov: ["merged", "repo", "academic"],
+    summary: {
+      en: "Open-energy solver benchmark fix, NASA battery end-of-life fade estimation, and 6,742-GPU Alibaba trace simulator validated against M/M/1, M/M/c, and M/D/1 queues.",
+      de: "Korrektur im Open-Energy-Solver-Benchmark, NASA-Batterie-Lebensdauerschätzung und 6.742-GPU-Trace-Simulator gegen M/M/1-, M/M/c- und M/D/1-Warteschlangen validiert.",
+      tr: "Açık enerji çözücü kıstası düzeltmesi, NASA batarya ömür sonu tahmini ve M/M/1, M/M/c, M/D/1 kuyruklarına göre doğrulanan 6.742 GPU'lu Alibaba iz simülatörü.",
+    },
+    keywords: "energy solver benchmark nasa battery fade queueing erlang gpu scheduling",
+    proofs: [
+      {
+        label: "solver-benchmark #691",
+        url: "https://github.com/open-energy-transition/solver-benchmark/pull/691",
+        merged: true,
+      },
+      {
+        label: "battery-fade-explorer",
+        url: "https://github.com/zuhalsicim/battery-fade-explorer",
+      },
+      { label: "gpu-fleet-scheduling", url: "https://github.com/zuhalsicim/gpu-fleet-scheduling" },
+    ],
+  },
+  {
+    id: "quantum-circuits",
+    name: {
+      en: "Quantum Circuit Optimization (Qiskit, PennyLane)",
+      de: "Quantenkreis-Optimierung (Qiskit, PennyLane)",
+      tr: "Kuantum Devre Optimizasyonu (Qiskit, PennyLane)",
+    },
+    domain: "science",
+    icon: "quantum",
+    prov: ["repo", "open"],
+    summary: {
+      en: "Exact pre-synthesis inverse cancellation pass evaluated across 209 MQT Bench circuits and lowered conditionals, plus paired negative-result quantum ML study.",
+      de: "Exakter Pre-Synthesis-Inverse-Cancellation-Pass über 209 MQT-Bench-Schaltkreise und bedingte Operationen sowie gepaarte Nullergebnis-Studie zu Quantum ML.",
+      tr: "209 MQT Bench devresinde ve koşullu bloklarda değerlendirilen sentez öncesi kesin ters-iptal geçişi ile eşleştirilmiş negatif sonuçlu kuantum ML çalışması.",
+    },
+    keywords: "qiskit pennylane quantum circuit transpiler optimization mqt bench",
+    proofs: [
+      {
+        label: "cancel-before-synthesis",
+        url: "https://github.com/zuhalsicim/cancel-before-synthesis",
+      },
+      { label: "Qiskit #17750", url: "https://github.com/Qiskit/qiskit/pull/17750" },
+      { label: "quantum-vs-classical", url: "https://github.com/zuhalsicim/quantum-vs-classical" },
+    ],
+  },
+
+  // COMPBIO & CLINICAL
+  {
+    id: "clinical-mimic-iv",
+    name: {
+      en: "Clinical Databases & Biomedical Governance (MIMIC-IV)",
+      de: "Klinische Datenbanken & Biomedizinische Daten (MIMIC-IV)",
+      tr: "Klinik Veritabanları ve Biyomedikal Veri Yönetişimi (MIMIC-IV)",
+    },
+    domain: "bio",
+    icon: "clinical",
+    prov: ["own", "academic"],
+    summary: {
+      en: "PhysioNet credentialed researcher; B.Sc. thesis on 1,163 clinical Text-to-SQL EHRSQL questions over MIMIC-IV with schema grounding and leakage control.",
+      de: "PhysioNet-akkreditierte Forscherin; Bachelorarbeit zu 1.163 klinischen Text-to-SQL-EHRSQL-Fragen auf MIMIC-IV mit Schema-Grounding und Leakage-Kontrolle.",
+      tr: "PhysioNet yetkili araştırmacı; şema temellendirme ve veri sızıntısı kontrolü ile MIMIC-IV üzerinde 1.163 klinik Text-to-SQL EHRSQL sorusunu kapsayan lisans tezi.",
+    },
+    keywords: "mimic-iv physionet ehrsql clinical biomedical hospital sql thesis",
+    proofs: [
+      { label: "Text-2-SQL Thesis", url: "https://github.com/zuhalsicim/Text-2-SQL" },
+      { label: "Education Profile", url: "/#education" },
+    ],
+  },
+  {
+    id: "protein-lm-proteomics",
+    name: {
+      en: "Protein Language Models & Proteomics Integrity",
+      de: "Protein-Sprachmodelle & Proteomik-Datenintegrität",
+      tr: "Protein Dil Modelleri ve Proteomik Veri Bütünlüğü",
+    },
+    domain: "bio",
+    icon: "bio",
+    prov: ["repo", "open"],
+    summary: {
+      en: "Isolated a 241-parameter contact_head bottleneck in Meta ESM-2 (8M & 35M) where 2% perplexity drift hid contact collapse; added precursor m/z validation in InstaDeep winnow.",
+      de: "Isolierte einen 241-Parameter-contact_head-Engpass in Meta ESM-2 (8M & 35M), bei dem 2 % Perplexitätsdrift den Kontakt-Kollaps verbarg; Precursor-m/z-Prüfung in InstaDeep winnow.",
+      tr: "Meta ESM-2 (8M ve 35M) içinde %2 perplexity sapmasının temas çöküşünü gizlediği 241 parametrelik contact_head darboğazını buldu; InstaDeep winnow için öncül m/z doğrulaması ekledi.",
+    },
+    keywords: "esm2 pytorch protein language model proteomics instadeep winnow mztab mgf contact head",
+    proofs: [
+      { label: "esm2-precision-audit (DOI)", url: "https://doi.org/10.5281/zenodo.24952003" },
+      {
+        label: "ESM-2 Live Space",
+        url: "https://huggingface.co/spaces/ZuhalSicim/esm2-precision-explorer",
+      },
+      {
+        label: "ESM-2 Audit Post",
+        url: "https://zuhalsicimkaradavut.com/blog/esm2-precision-audit/",
+      },
+      { label: "winnow #318", url: "https://github.com/instadeepai/winnow/pull/318" },
+    ],
+  },
+
+  // FORMAL & DATABASES
+  {
+    id: "lean4-formal-verification",
+    name: {
+      en: "Lean 4 Formal Verification & Mathlib",
+      de: "Formale Verifikation in Lean 4 & Mathlib",
+      tr: "Lean 4 Formel Doğrulama ve Mathlib",
+    },
+    domain: "formal",
+    icon: "lean",
+    prov: ["repo", "open", "academic"],
+    summary: {
+      en: "80 constructive Lean 4 theorems with 0 sorry (55 in Scientia Finita + 25 on SQL three-valued logic rewrites checked against SQLite3, DuckDB, and sqlglot), plus upstream Mathlib PR.",
+      de: "80 konstruktive Lean-4-Theoreme ohne sorry (55 in Scientia Finita + 25 zu dreiwertigen SQL-Rewrites gegen SQLite3, DuckDB und sqlglot) sowie Upstream-Mathlib-PR.",
+      tr: "0 sorry ile 80 yapıcı Lean 4 teoremi (Scientia Finita'da 55 + SQLite3, DuckDB ve sqlglot ile doğrulanan üç değerli SQL mantığında 25) ve upstream Mathlib PR'ı.",
+    },
+    keywords:
+      "lean 4 mathlib formal proof theorem verification sql 3vl kleene null sqlite duckdb sqlglot",
+    proofs: [
+      { label: "Scientia Finita (DOI)", url: "https://doi.org/10.5281/zenodo.24733980" },
+      { label: "SQL Scorecard (DOI)", url: "https://doi.org/10.5281/zenodo.24952532" },
+      { label: "lean4-sql-rewrite-guard", url: "https://doi.org/10.5281/zenodo.24948711" },
+      { label: "SQL 3VL Sandbox", url: "https://zuhalsicimkaradavut.com/sql-null/" },
+      {
+        label: "mathlib4 #47065",
+        url: "https://github.com/leanprover-community/mathlib4/pull/47065",
+      },
+      { label: "sqlglot #9542 (fixed)", url: "https://github.com/tobymao/sqlglot/issues/9542" },
+    ],
+  },
+  {
+    id: "postgresql-rls",
+    name: {
+      en: "PostgreSQL, SQL & Row-Level Security Isolation",
+      de: "PostgreSQL, SQL & Row-Level-Security-Isolation",
+      tr: "PostgreSQL, SQL ve Satır Düzeyinde Güvenlik (RLS)",
+    },
+    domain: "formal",
+    icon: "postgres",
+    prov: ["work", "own", "repo", "academic"],
+    summary: {
+      en: "Daily production PostgreSQL (alongside MongoDB, Redis, OpenSearch); enforced database-layer RLS blocking 252 of 252 cross-tenant attacks (72 reads, 180 writes) vs 108 ORM-only leaks.",
+      de: "Täglicher Produktiveinsatz von PostgreSQL (neben MongoDB, Redis, OpenSearch); Datenbank-RLS blockiert 252 von 252 Cross-Tenant-Angriffen (72 Reads, 180 Writes) vs. 108 ORM-Lecks.",
+      tr: "Günlük production PostgreSQL (MongoDB, Redis, OpenSearch ile); veritabanı katmanında RLS ile 252/252 kiracılar arası saldırıyı engeller (yalnızca ORM filtresiyle 108 sızıntıya karşı).",
+    },
+    keywords:
+      "postgresql postgres sql rls row level security mongodb redis opensearch multi tenant",
+    proofs: [
+      { label: "tenant-guard", url: "https://github.com/zuhalsicim/tenant-guard" },
+      { label: "Case Study", url: "/projects/tenant-guard/" },
+      { label: "Text-2-SQL Thesis", url: "https://github.com/zuhalsicim/Text-2-SQL" },
+    ],
+  },
+  {
+    id: "mcp-tool-grounding",
+    name: {
+      en: "Model Context Protocol (MCP) & Schema Grounding",
+      de: "Model Context Protocol (MCP) & Schema-Grounding",
+      tr: "Model Context Protocol (MCP) ve Şema Temellendirme",
+    },
+    domain: "formal",
+    icon: "mcp",
+    prov: ["work", "merged", "open", "repo"],
+    summary: {
+      en: "Production citation-grounded MCP tools; merged Keycloak auth into ClickHouse mcp-clickhouse; physics-guarded MCP surrogate server answering 0 of 694 calls outside its domain.",
+      de: "Produktive quellenfundierte MCP-Tools; gemergte Keycloak-Auth in ClickHouse mcp-clickhouse; physikgeprüfter MCP-Surrogat-Server ohne einzige unsichere Antwort in 694 Aufrufen.",
+      tr: "Kaynak doğrulamalı production MCP araçları; ClickHouse mcp-clickhouse'a merge edilen Keycloak kimlik doğrulaması; 694 çağrıda 0 kapsam dışı yanıt veren fizik kapılı MCP sunucusu.",
+    },
+    keywords: "mcp model context protocol clickhouse supabase keycloak grounding tool",
+    proofs: [
+      {
+        label: "mcp-clickhouse #275",
+        url: "https://github.com/ClickHouse/mcp-clickhouse/pull/275",
+        merged: true,
+      },
+      { label: "sim-tools-mcp", url: "https://github.com/zuhalsicim/sim-tools-mcp" },
+      {
+        label: "MCP Registry",
+        url: "https://registry.modelcontextprotocol.io/v0.1/servers?search=sim-tools-mcp",
+      },
+      {
+        label: "supabase-mcp #676",
+        url: "https://github.com/supabase-community/supabase-mcp/pull/676",
+      },
+    ],
+  },
+  {
+    id: "paired-statistics-gates",
+    name: {
+      en: "Paired Statistics, Power Analysis & Release Gates",
+      de: "Gepaarte Statistik, Power-Analyse & Release-Gates",
+      tr: "Eşleştirilmiş İstatistik, Güç Analizi ve Sürüm Kapıları",
+    },
+    domain: "formal",
+    icon: "stats",
+    prov: ["repo", "work", "academic"],
+    summary: {
+      en: "Three-state calibrated decisions (ship / hold / cannot tell) using exact paired sign tests, power curves (200 questions = 26.9% power vs 668 = 80%), and stratified bootstrap intervals.",
+      de: "Dreiwertige kalibrierte Entscheidungen (ship / hold / cannot tell) mit exaktem gepaartem Vorzeichentest, Power-Kurven (200 Fragen = 26,9 % vs. 668 = 80 %) und Bootstrap-Intervallen.",
+      tr: "Kesin eşleştirilmiş işaret testleri, güç eğrileri (200 soru = %26,9 güç, 668 soru = %80) ve katmanlı bootstrap aralıkları ile üç durumlu sürüm kararları.",
+    },
+    keywords: "statistics sign test mcnemar bootstrap power analysis release gate calibration ci",
+    proofs: [
+      { label: "release-gate (134 tests)", url: "https://github.com/zuhalsicim/release-gate" },
+      { label: "how-many-questions (DOI)", url: "https://doi.org/10.5281/zenodo.24711637" },
+      {
+        label: "GitHub Action",
+        url: "https://github.com/marketplace/actions/release-gate-for-model-evals",
+      },
+      {
+        label: "dynamics-release-gate",
+        url: "https://zuhalsicimkaradavut.com/dynamics-release-gate/",
+      },
+    ],
+  },
+
+  // SECURITY & PRIVACY
+  {
+    id: "security-oidc-hardening",
+    name: {
+      en: "OIDC / Keycloak Auth, Privacy & Supply-Chain Hardening",
+      de: "OIDC / Keycloak-Auth, Datenschutz & Supply-Chain-Härtung",
+      tr: "OIDC / Keycloak, Gizlilik ve Tedarik Zinciri Güvenliği",
+    },
+    domain: "security",
+    icon: "security",
+    prov: ["merged", "open", "repo", "work"],
+    summary: {
+      en: "13 of 13 invalid/tampered JWTs rejected against live Keycloak (including key rotation and alg=none); approved Rust symlink hardening; multilingual GDPR PII masking; SHA-256 CSP + Trusted Types.",
+      de: "13 von 13 ungültigen JWTs gegen Live-Keycloak abgewiesen (inkl. Schlüsselrotation und alg=none); freigegebene Rust-Symlink-Härtung; mehrsprachige DSGVO-Maskierung; SHA-256-CSP.",
+      tr: "Canlı Keycloak karşısında 13/13 geçersiz/oynanmış JWT reddi (anahtar döndürme ve alg=none dahil); onaylı Rust sembolik bağ sertleştirmesi; çok dilli GDPR PII maskeleme; SHA-256 CSP.",
+    },
+    keywords: "oidc keycloak jwt rbac security gdpr pii masking sonarsource csp trusted types",
+    proofs: [
+      { label: "tenant-guard", url: "https://github.com/zuhalsicim/tenant-guard" },
+      {
+        label: "mcp-clickhouse #275",
+        url: "https://github.com/ClickHouse/mcp-clickhouse/pull/275",
+        merged: true,
+      },
+      {
+        label: "sonar-scanner-cargo #83",
+        url: "https://github.com/SonarSource/sonar-scanner-cargo/pull/83",
+      },
+      { label: "masking-roundtrip", url: "https://github.com/zuhalsicim/masking-roundtrip" },
+      {
+        label: "restatedev/sdk-python #327",
+        url: "https://github.com/restatedev/sdk-python/pull/327",
+      },
+    ],
+  },
+
+  // BACKEND, CLOUD & WEB
+  {
+    id: "python-production",
+    name: {
+      en: "Python Production Backend (Async, FastAPI, SQLAlchemy, Alembic)",
+      de: "Python-Produktiv-Backend (Async, FastAPI, SQLAlchemy, Alembic)",
+      tr: "Python Production Backend (Async, FastAPI, SQLAlchemy, Alembic)",
+    },
+    domain: "engineering",
+    icon: "python",
+    prov: ["work", "own", "merged", "repo"],
+    summary: {
+      en: "Main language: daily production async FastAPI services, Pydantic, SQLAlchemy, Alembic migrations, Docling, Pandas, pytest suites, code reviews, and 6 merged Python upstream PRs.",
+      de: "Hauptsprache: tägliche produktive Async-FastAPI-Dienste, Pydantic, SQLAlchemy, Alembic-Migrationen, Docling, Pandas, pytest-Suiten, Code-Reviews und 6 gemergte Python-Upstream-PRs.",
+      tr: "Ana dil: günlük production async FastAPI servisleri, Pydantic, SQLAlchemy, Alembic geçişleri, Docling, Pandas, pytest test mimarisi, kod incelemeleri ve 6 merge edilen Python PR'ı.",
+    },
+    keywords: "python fastapi pydantic sqlalchemy alembic pytest docling pandas async pypi",
+    proofs: [
+      { label: "results-api (99.55% cov)", url: "https://github.com/zuhalsicim/results-api" },
+      { label: "PyPI Packages", url: "https://pypi.org/user/zuhalsicim/" },
+      { label: "SciPy #26906", url: "https://github.com/scipy/scipy/pull/26906", merged: true },
+      { label: "PhiFlow #219", url: "https://github.com/tum-pbs/PhiFlow/pull/219", merged: true },
+    ],
+  },
+  {
+    id: "fastapi-observability",
+    name: {
+      en: "REST APIs, OCR Middleware & Observability (OpenTelemetry)",
+      de: "REST-APIs, OCR-Middleware & Observability (OpenTelemetry)",
+      tr: "REST API, OCR Ara Katmanı ve Gözlemlenebilirlik (OpenTelemetry)",
+    },
+    domain: "engineering",
+    icon: "fastapi",
+    prov: ["work", "repo", "open"],
+    summary: {
+      en: "Production AI and OCR middleware services, structured JSON logging, OpenTelemetry tracing, and upstream Langfuse span-exception fixes.",
+      de: "Produktive KI- und OCR-Middleware-Dienste, strukturiertes JSON-Logging, OpenTelemetry-Tracing und Upstream-Fixes für Langfuse-Span-Ausnahmen.",
+      tr: "Production AI ve OCR ara katman servisleri, yapılandırılmış JSON günlükleme, OpenTelemetry izleme ve upstream Langfuse span-istisna düzeltmeleri.",
+    },
+    keywords: "fastapi rest api ocr middleware opentelemetry tracing langfuse logging",
+    proofs: [
+      { label: "results-api", url: "https://github.com/zuhalsicim/results-api" },
+      { label: "tenant-guard", url: "https://github.com/zuhalsicim/tenant-guard" },
+      {
+        label: "langfuse-python #2175",
+        url: "https://github.com/langfuse/langfuse-python/pull/2175",
+      },
+      {
+        label: "langfuse-python #2176",
+        url: "https://github.com/langfuse/langfuse-python/pull/2176",
+      },
+    ],
+  },
+  {
+    id: "kubernetes-openshift-docker",
+    name: {
+      en: "Kubernetes / OpenShift, Helm & Docker Containers",
+      de: "Kubernetes / OpenShift, Helm & Docker-Container",
+      tr: "Kubernetes / OpenShift, Helm ve Docker Konteynerleri",
+    },
+    domain: "engineering",
+    icon: "k8s",
+    prov: ["work", "repo"],
+    summary: {
+      en: "Operates OpenShift workloads, debugs pod and GPU OOM failures via cluster logs, writes multi-stage Dockerfiles, Helm charts verified in kind CI, and Compose integration stacks.",
+      de: "Betrieb auf OpenShift, Debugging von Pod- und GPU-OOM-Fehlern in Cluster-Logs, Multi-Stage-Dockerfiles, in kind-CI getestete Helm-Charts und Docker-Compose-Stacks.",
+      tr: "OpenShift iş yükü işletimi, küme günlüklerinde pod/GPU OOM hata ayıklama, çok aşamalı Dockerfile, kind CI'da test edilen Helm şablonları ve Compose yığınları.",
+    },
+    keywords: "kubernetes k8s openshift oc kubectl helm docker compose kind oom containers",
+    proofs: [
+      { label: "results-api (Helm in kind)", url: "https://github.com/zuhalsicim/results-api" },
+      { label: "tenant-guard (Compose)", url: "https://github.com/zuhalsicim/tenant-guard" },
+      { label: "release-gate (Compose CI)", url: "https://github.com/zuhalsicim/release-gate" },
+    ],
+  },
+  {
+    id: "aws-cloud",
+    name: {
+      en: "AWS Cloud Services (S3, Lambda, ECS, Batch, Bedrock/SageMaker)",
+      de: "AWS-Cloud-Dienste (S3, Lambda, ECS, Batch, Bedrock/SageMaker)",
+      tr: "AWS Bulut Servisleri (S3, Lambda, ECS, Batch, Bedrock/SageMaker)",
+    },
+    domain: "engineering",
+    icon: "aws",
+    prov: ["work"],
+    summary: {
+      en: "Hands-on production AWS infrastructure, storage, serverless functions, and batch compute workflows in a full-time software engineering role.",
+      de: "Praktische Erfahrung mit produktiver AWS-Infrastruktur, Storage, Serverless-Funktionen und Batch-Compute-Workflows in Vollzeit-Softwareentwicklung.",
+      tr: "Tam zamanlı yazılım mühendisliği rolünde uygulamalı production AWS altyapısı, depolama, sunucusuz işlevler ve toplu hesaplama akışları.",
+    },
+    keywords: "aws amazon s3 lambda ecs batch bedrock sagemaker cloud infrastructure",
+    proofs: [{ label: "Production Work", url: "/#work" }],
+  },
+  {
+    id: "temporal-workflows",
+    name: {
+      en: "Durable Workflows (Temporal)",
+      de: "Ausfallsichere Workflows (Temporal)",
+      tr: "Dayanıklı İş Akışları (Temporal)",
+    },
+    domain: "engineering",
+    icon: "temporal",
+    prov: ["repo"],
+    summary: {
+      en: "Crash-resilient evaluation workflow with retries, fallback models, and budget caps: worker killed after 400 of 1,034 questions in CI finishes bit-identical.",
+      de: "Absturzsicherer Evaluations-Workflow mit Retries, Fallback und Budgetgrenze: ein nach 400 von 1.034 Fragen beendeter Worker liefert in CI ein bit-identisches Ergebnis.",
+      tr: "Yeniden deneme, yedek model ve bütçe sınırıyla kesintiye dayanıklı iş akışı: CI'da 1.034 sorunun 400'ünden sonra sonlandırılan worker bit düzeyinde özdeş tamamlar.",
+    },
+    keywords: "temporal durable workflow retry crash recovery resumable eval",
+    proofs: [{ label: "resumable-eval", url: "https://github.com/zuhalsicim/resumable-eval" }],
+  },
+  {
+    id: "typescript-react-a11y",
+    name: {
+      en: "TypeScript, React 19, Accessibility & CI Verification",
+      de: "TypeScript, React 19, Barrierefreiheit & CI-Verifikation",
+      tr: "TypeScript, React 19, Erişilebilirlik ve CI Doğrulaması",
+    },
+    domain: "engineering",
+    icon: "ts",
+    prov: ["repo", "open"],
+    summary: {
+      en: "Strict TypeScript, React 19 SSR/prerendered trilingual site (1,485 Vitest tests including 1,328 automated claim checks, Playwright a11y, Lighthouse, strict CSP), browser RK4 simulator, and Outlook .msg parser fixes.",
+      de: "Striktes TypeScript, dreisprachige React-19-SSR-Site (1.485 Vitest-Tests inkl. 1.328 Claim-Checks, Playwright-A11y, Lighthouse, strikte CSP), Browser-RK4-Simulator und Outlook-.msg-Fixes.",
+      tr: "Katı TypeScript, üç dilli React 19 SSR sitesi (1.328 otomatik iddia testi dahil 1.485 Vitest testi, Playwright erişilebilirlik, Lighthouse, katı CSP), tarayıcı RK4 simülatörü ve Outlook .msg düzeltmeleri.",
+    },
+    keywords: "typescript react 19 vite vitest playwright axe accessibility lighthouse oxmsg",
+    proofs: [
+      { label: "zuhalsicim.github.io", url: "https://github.com/zuhalsicim/zuhalsicim.github.io" },
+      {
+        label: "dynamics-release-gate",
+        url: "https://github.com/zuhalsicim/dynamics-release-gate",
+      },
+      { label: "tutao/oxmsg #11", url: "https://github.com/tutao/oxmsg/pull/11" },
+    ],
+  },
+  {
+    id: "rust-swar-security",
+    name: {
+      en: "Rust (Bit-Parallel Simulation & Archive Security)",
+      de: "Rust (Bitparallele Simulation & Archiv-Sicherheit)",
+      tr: "Rust (Bit-Paralel Simülasyon ve Arşiv Güvenliği)",
+    },
+    domain: "engineering",
+    icon: "rust",
+    prov: ["repo", "open"],
+    summary: {
+      en: "Safe bit-parallel SWAR reversible cellular automaton running at 182.11 Gcells/s with 0.0 bits loss, plus approved Cargo archive-extraction symlink hardening.",
+      de: "Sicherer bitparalleler SWAR-Zellularautomat mit 182,11 Gcells/s ohne Informationsverlust sowie freigegebene Cargo-Symlink-Härtung beim Entpacken.",
+      tr: "0,0 bit kayıpla 182,11 Gcells/s hızında çalışan güvenli bit-paralel SWAR tersinir hücresel otomat ve onaylı Cargo arşiv çıkarma güvenlik sertleştirmesi.",
+    },
+    keywords: "rust swar bit parallel cellular automata scientia finita cargo sonarsource restate",
+    proofs: [
+      { label: "Scientia-finita/automata", url: "https://github.com/Scientia-finita/automata" },
+      {
+        label: "sonar-scanner-cargo #83",
+        url: "https://github.com/SonarSource/sonar-scanner-cargo/pull/83",
+      },
+      {
+        label: "restatedev/sdk-python #327",
+        url: "https://github.com/restatedev/sdk-python/pull/327",
+      },
+    ],
+  },
+  {
+    id: "linux-git-publishing",
+    name: {
+      en: "Linux, Git, Format Parsers & Reproducible Publishing",
+      de: "Linux, Git, Format-Parser & Reproduzierbares Publizieren",
+      tr: "Linux, Git, Format Ayrıştırıcıları ve Tekrarlanabilir Yayın",
+    },
+    domain: "engineering",
+    icon: "linux",
+    prov: ["work", "repo", "open"],
+    summary: {
+      en: "Daily Linux/Bash diagnostics, Git rebase/bisect and upstream maintenance, LaTeX & Zenodo publishing (10 DOIs, CITATION.cff), binary/audio/scientific format parsers, and Python packaging.",
+      de: "Tägliche Linux-/Bash-Diagnose, Git-Rebase/-Bisect und Upstream-Pflege, LaTeX- & Zenodo-Publikationen (10 DOIs, CITATION.cff), Binär-/Audio-Parser und Python-Packaging.",
+      tr: "Günlük Linux/Bash tanı, Git rebase/bisect ve upstream bakımı, LaTeX & Zenodo yayını (10 DOI, CITATION.cff), ikili/ses formatı ayrıştırıcıları ve Python paketleme.",
+    },
+    keywords: "linux bash git latex zenodo doi orcid wav pcm24 parselmouth trlc bmw packaging",
+    proofs: [
+      {
+        label: "mistral-common #529",
+        url: "https://github.com/mistralai/mistral-common/pull/529",
+      },
+      { label: "parselmouth #105", url: "https://github.com/prefix-dev/parselmouth/pull/105" },
+      {
+        label: "trlc #322 (BMW)",
+        url: "https://github.com/bmw-software-engineering/trlc/pull/322",
+      },
+      { label: "ORCID Record", url: "https://orcid.org/0009-0008-0228-3282" },
+    ],
+  },
+  {
+    id: "go-angular-scoped",
+    name: {
+      en: "Go (Open-Source Patch) & Angular (Small Project)",
+      de: "Go (Open-Source-Patch) & Angular (Kleines Projekt)",
+      tr: "Go (Açık Kaynak Yaması) ve Angular (Küçük Proje)",
+    },
+    domain: "engineering",
+    icon: "go",
+    prov: ["open", "repo"],
+    summary: {
+      en: "Scoped experience: Go Kconfig float-formatting patch in Unikraft kraftkit, and an Angular + ECharts battery-fade visualization app.",
+      de: "Klar abgegrenzte Praxis: Go-Kconfig-Gleitkomma-Patch in Unikraft kraftkit sowie eine Angular-und-ECharts-App zur Batteriealterung.",
+      tr: "Kapsamı net deneyim: Unikraft kraftkit içinde Go Kconfig kayan nokta yaması ve Angular + ECharts batarya bozunumu görselleştirme uygulaması.",
+    },
+    keywords: "go golang unikraft kraftkit angular echarts battery",
+    proofs: [
+      { label: "kraftkit #2993 (Go)", url: "https://github.com/unikraft/kraftkit/pull/2993" },
+      {
+        label: "battery-fade-explorer",
+        url: "https://github.com/zuhalsicim/battery-fade-explorer",
+      },
+    ],
+  },
+
+  // FOUNDATIONS & SOLO BUILDS
+  {
+    id: "ee-tdu",
+    name: {
+      en: "Electrical Engineering Foundations (TDU Istanbul, 2019-2022)",
+      de: "Grundlagen Elektrotechnik (TDU Istanbul, 2019-2022)",
+      tr: "Elektrik-Elektronik Mühendisliği Temelleri (TAÜ İstanbul, 2019-2022)",
+    },
+    domain: "foundations",
+    icon: "ee",
+    prov: ["academic", "own"],
+    summary: {
+      en: "3 years German-taught Electrical Engineering: circuits, power systems, electronics labs, control theory, differential equations, linear algebra, electromagnetics, physics, optics, embedded C & MATLAB.",
+      de: "3 Jahre deutschsprachige Elektrotechnik: Schaltungen, Energiesysteme, Elektroniklabore, Regelungstechnik, Differentialgleichungen, lineare Algebra, Elektromagnetik, Optik, Embedded C & MATLAB.",
+      tr: "3 yıl Almanca Elektrik-Elektronik Mühendisliği: devreler, güç sistemleri, elektronik laboratuvarları, kontrol teorisi, diferansiyel denklemler, doğrusal cebir, elektromanyetik, optik, gömülü C ve MATLAB.",
+    },
+    keywords:
+      "electrical engineering tdu circuits power systems control theory electromagnetics optics embedded c matlab simulink",
+    proofs: [
+      { label: "Education Profile", url: "/#education" },
+      { label: "Power Grid (tipbox #26)", url: "https://github.com/juannat7/tipbox/pull/26" },
+      {
+        label: "differentiable-optics",
+        url: "https://github.com/zuhalsicim/differentiable-optics",
+      },
+    ],
+  },
+  {
+    id: "cs-marburg",
+    name: {
+      en: "Computer Science & Math Foundations (Marburg, 2022-2025)",
+      de: "Informatik- & Mathematik-Grundlagen (Marburg, 2022-2025)",
+      tr: "Bilgisayar Bilimleri ve Matematik Temelleri (Marburg, 2022-2025)",
+    },
+    domain: "foundations",
+    icon: "cs",
+    prov: ["academic", "own"],
+    summary: {
+      en: "B.Sc. Computer Science (taught in German): formal languages & automata, computability & logic, algorithms & graph theory, OS & concurrency, TCP/IP networks, relational DBs & ACID, numerical analysis, probability. YKS 2019 top 0.5%.",
+      de: "B.Sc. Informatik (deutschsprachig): formale Sprachen & Automaten, Berechenbarkeit & Logik, Algorithmen & Graphentheorie, Betriebssysteme & Nebenläufigkeit, TCP/IP-Netze, relationale DBs & ACID, Numerik, Stochastik. YKS 2019 Top 0,5 %.",
+      tr: "Bilgisayar Bilimleri Lisansı (Almanca): biçimsel diller ve otomatlar, hesaplanabilirlik ve mantık, algoritmalar ve çizge teorisi, işletim sistemleri, TCP/IP ağları, ilişkisel veritabanları ve ACID, nümerik analiz, olasılık. YKS 2019 ilk %0,5.",
+    },
+    keywords:
+      "marburg computer science formal languages automata algorithms graph theory os concurrency networks acid numerical analysis yks",
+    proofs: [
+      { label: "Education Profile", url: "/#education" },
+      { label: "Text-2-SQL Thesis", url: "https://github.com/zuhalsicim/Text-2-SQL" },
+    ],
+  },
+  {
+    id: "solo-networking-cv-pm",
+    name: {
+      en: "TCP/IP Networking, Process Mining & Computer Vision Builds",
+      de: "TCP/IP-Netzwerke, Process Mining & Computer-Vision-Projekte",
+      tr: "TCP/IP Ağ Programlama, Süreç Madenciliği ve Bilgisayarlı Görü",
+    },
+    domain: "foundations",
+    icon: "network",
+    prov: ["own"],
+    summary: {
+      en: "Hands-on engineering builds: flight-simulator TCP/IP client/server socket protocol, Arqestra process-mining project (event-log analysis & process-graph discovery), and Kaggle CNN image model.",
+      de: "Eigene Praxisprojekte: Flugsimulator-TCP/IP-Client/Server-Socket-Protokoll, Arqestra-Process-Mining-Projekt (Event-Log-Analyse & Prozessgraphen) sowie Kaggle-CNN-Bildmodell.",
+      tr: "Uygulamalı projeler: uçuş simülatörü TCP/IP istemci/sunucu soket protokolü, Arqestra süreç madenciliği projesi (olay günlüğü analizi ve süreç çizgesi keşfi) ve Kaggle CNN görüntü modeli.",
+    },
+    keywords: "tcp ip socket networking flight simulator arqestra process mining kaggle cnn vision",
+    proofs: [
+      { label: "Kaggle Profile", url: "https://www.kaggle.com/zuhalsicim" },
+      { label: "GitHub Profile", url: "https://github.com/zuhalsicim" },
+    ],
+  },
+  {
+    id: "java-godot-algorithms",
+    name: {
+      en: "Java & Godot / Game AI (Algorithms & Matching)",
+      de: "Java & Godot / Spiel-KI (Algorithmen & Matching)",
+      tr: "Java ve Godot / Oyun Yapay Zekası (Algoritmalar ve Eşleştirme)",
+    },
+    domain: "foundations",
+    icon: "java",
+    prov: ["own"],
+    summary: {
+      en: "Spinfood Java constraint-matching algorithm and Swing UI (237 registrations into 152 pairs and 144 groups) plus ChessMania Godot/GDScript 4-mode chess with minimax AI.",
+      de: "Spinfood Java-Matching-Algorithmus und Swing-UI (237 Anmeldungen in 152 Paare und 144 Gruppen) sowie ChessMania in Godot/GDScript mit vier Schachmodi und Minimax-KI.",
+      tr: "Spinfood Java kısıt eşleştirme algoritması ve Swing arayüzü (237 kayıttan 152 çift ve 144 grup) ile minimax yapay zekalı 4 modlu Godot/GDScript ChessMania.",
+    },
+    keywords: "java swing spinfood matching algorithm godot gdscript chessmania minimax ai",
+    proofs: [
+      { label: "Spinfood (Java)", url: "https://github.com/zuhalsicim/Spinfood" },
+      { label: "ChessMania (Godot)", url: "https://github.com/zuhalsicim/ChessMania" },
+    ],
+  },
+
+  // LOW-LEVEL GPU & EARLIER SYSTEMS
+  {
+    id: "cpp-llvm-cuda",
+    name: {
+      en: "C / C++, LLVM & CUDA Kernels",
+      de: "C / C++, LLVM & CUDA-Kernel",
+      tr: "C / C++, LLVM ve CUDA Çekirdekleri",
+    },
+    domain: "secondary",
+    icon: "cpp",
+    prov: ["own", "merged", "open", "repo"],
+    summary: {
+      en: "C since 2019; hand-written 4-bit CUDA GEMV kernel (26.9 vs 95.9 us at batch 1 on Blackwell, 9.9x lower worst-case error vs tinygemm); LLVM 24 plugin-arg fix; ggml circular pad modulo fix.",
+      de: "C seit 2019; handgeschriebener 4-Bit-CUDA-GEMV-Kernel (26,9 vs. 95,9 us bei Batch 1 auf Blackwell, 9,9x geringerer Maximalfehler vs. tinygemm); LLVM-24-Plugin-Fix; ggml-Circular-Pad-Fix.",
+      tr: "2019'dan beri C; elle yazılmış 4-bit CUDA GEMV çekirdeği (Blackwell batch 1'de 26,9 vs 95,9 us, tinygemm'e karşı 9,9x düşük en kötü durum hatası); LLVM 24 eklenti ve ggml düzeltmeleri.",
+    },
+    keywords: "c c++ cuda llvm gemv llama.cpp ggml docc vulkan gpu kernel",
+    proofs: [
+      { label: "int4-gemv-cuda", url: "https://github.com/zuhalsicim/int4-gemv-cuda" },
+      {
+        label: "llama.cpp #33312",
+        url: "https://github.com/ggml-org/llama.cpp/pull/33312",
+        merged: true,
+      },
+      { label: "llama.cpp #33624", url: "https://github.com/ggml-org/llama.cpp/pull/33624" },
+      { label: "docc #1314 (LLVM 24)", url: "https://github.com/daisytuner/docc/pull/1314" },
+    ],
+  },
+  {
+    id: "earlier-llm-systems",
+    name: {
+      en: "Quantization, Retrieval & Serving Benchmarks (Earlier Studies)",
+      de: "Quantisierung, Retrieval & Serving-Benchmarks (frühere Studien)",
+      tr: "Kuantizasyon, Erişim ve Servis Kıstasları (Önceki Çalışmalar)",
+    },
+    domain: "secondary",
+    icon: "gpu",
+    prov: ["work", "repo", "open"],
+    summary: {
+      en: "Earlier measured systems studies: 82 A100 vLLM EAGLE-3 runs, Spider 1,034-question quantization sign test, FinQA table-aware chunking (+11.7 recall@5), and MXFP4 GGUF loader patch.",
+      de: "Frühere Messstudien: 82 A100-vLLM-EAGLE-3-Läufe, Spider-Quantisierungs-Vorzeichentest über 1.034 Fragen, FinQA-Tabellen-Chunking (+11,7 Recall@5) und MXFP4-GGUF-Loader-Patch.",
+      tr: "Önceki ölçümlü sistem çalışmaları: 82 A100 vLLM EAGLE-3 koşusu, 1.034 soruluk Spider kuantizasyon işaret testi, FinQA tablo duyarlı parçalama (+11,7 recall@5) ve MXFP4 GGUF yaması.",
+    },
+    keywords: "vllm eagle quantization spider finqa chunking transformers gguf serving",
+    proofs: [
+      {
+        label: "spec-decode-under-load",
+        url: "https://github.com/zuhalsicim/spec-decode-under-load",
+      },
+      { label: "sql-under-compression (DOI)", url: "https://doi.org/10.5281/zenodo.24711639" },
+      { label: "table-aware-chunking", url: "https://github.com/zuhalsicim/table-aware-chunking" },
+      {
+        label: "transformers #51462",
+        url: "https://github.com/huggingface/transformers/pull/51462",
+      },
+      { label: "vLLM #70680", url: "https://github.com/vllm-project/vllm/pull/70680" },
+    ],
+  },
+];

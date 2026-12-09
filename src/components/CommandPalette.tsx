@@ -23,6 +23,7 @@ function go(href: string): () => void {
 function itemsFor(lang: Lang): Item[] {
   const t = STRINGS[lang];
   const home = lang === "en" ? "/" : `/${lang}/`;
+  const skillsHref = lang === "en" ? "/skills/" : `/${lang}/skills/`;
   const projectPrefix = lang === "en" ? "/projects" : `/${lang}/projects`;
   const sections = [
     ["playground", t.playgroundNav],
@@ -46,6 +47,13 @@ function itemsFor(lang: Lang): Item[] {
           : `${id} section abschnitt bölüm`,
       run: go(`${home}#${id}`),
     })),
+    {
+      id: "page-skills",
+      group: t.groupSections,
+      label: t.skillsNav,
+      keywords: "skills proofs atlas stack kompetenzen beceriler",
+      run: go(skillsHref),
+    },
     ...PROJECT_SLUGS.map((slug) => ({
       id: `project-${slug}`,
       group: t.groupProjects,

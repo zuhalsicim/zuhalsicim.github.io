@@ -17,9 +17,11 @@ interface NavItem {
 function itemsFor(lang: Lang): readonly NavItem[] {
   const t = STRINGS[lang];
   const home = lang === "en" ? "/" : `/${lang}/`;
+  const skillsHref = lang === "en" ? "/skills/" : `/${lang}/skills/`;
   const hasLiveDemos = DEMOS.some((demo) => demo.live);
   const items: NavItem[] = [
     { id: "home", label: t.home, href: home },
+    { id: "skills", label: t.skillsNav, href: skillsHref },
     {
       id: "playground",
       label: t.playgroundNav,
@@ -55,6 +57,13 @@ function itemsFor(lang: Lang): readonly NavItem[] {
 function detectActiveId(items: readonly NavItem[]): string {
   if (typeof window === "undefined") return "home";
   const path = window.location.pathname;
+  if (
+    path.startsWith("/skills") ||
+    path.startsWith("/de/skills") ||
+    path.startsWith("/tr/skills")
+  ) {
+    return "skills";
+  }
   if (
     path.startsWith("/projects/") ||
     path.startsWith("/de/projects/") ||

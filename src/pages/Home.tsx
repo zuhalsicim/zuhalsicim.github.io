@@ -241,6 +241,9 @@ export function Home({ lang }: { lang: Lang }) {
             <div className="stack-box">
               <h4>{t.stackHeading}</h4>
               <p>{STACK_SUMMARY[lang]}</p>
+              <p className="card-links">
+                <a href={lang === "en" ? "/skills/" : `/${lang}/skills/`}>{t.skillsAtlasLink} →</a>
+              </p>
             </div>
             <p className="background-cv">
               <a className="btn-secondary" href={cvFor(lang)}>

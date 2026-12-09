@@ -6,6 +6,8 @@ import type { Lang } from "./data/types.ts";
 const en = {
   skip: "Skip to content",
   home: "Home",
+  skillsNav: "Skills & proofs",
+  skillsAtlasLink: "Open visual skills & proof atlas",
   menuOpen: "Open navigation menu",
   menuClose: "Close navigation menu",
   menuLabel: "Navigation",
@@ -100,6 +102,8 @@ export type Strings = Readonly<Record<keyof typeof en, string>>;
 const de: Strings = {
   skip: "Zum Inhalt springen",
   home: "Startseite",
+  skillsNav: "Kompetenzen",
+  skillsAtlasLink: "Kompetenzen- & Nachweis-Atlas öffnen",
   menuOpen: "Navigationsmenü öffnen",
   menuClose: "Navigationsmenü schließen",
   menuLabel: "Navigation",
@@ -192,6 +196,8 @@ const de: Strings = {
 const tr: Strings = {
   skip: "İçeriğe geç",
   home: "Ana sayfa",
+  skillsNav: "Beceriler & kanıtlar",
+  skillsAtlasLink: "Görsel beceri ve kanıt atlasını aç",
   menuOpen: "Gezinme menüsünü aç",
   menuClose: "Gezinme menüsünü kapat",
   menuLabel: "Gezinme",
