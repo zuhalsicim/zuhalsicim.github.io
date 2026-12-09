@@ -424,7 +424,8 @@ export const SKILLS: readonly SkillItem[] = [
       de: "Isolierte einen 241-Parameter-contact_head-Engpass in Meta ESM-2 (8M & 35M), bei dem 2 % Perplexitätsdrift den Kontakt-Kollaps verbarg; Precursor-m/z-Prüfung in InstaDeep winnow.",
       tr: "Meta ESM-2 (8M ve 35M) içinde %2 perplexity sapmasının temas çöküşünü gizlediği 241 parametrelik contact_head darboğazını buldu; InstaDeep winnow için öncül m/z doğrulaması ekledi.",
     },
-    keywords: "esm2 pytorch protein language model proteomics instadeep winnow mztab mgf contact head",
+    keywords:
+      "esm2 pytorch protein language model proteomics instadeep winnow mztab mgf contact head",
     proofs: [
       { label: "esm2-precision-audit (DOI)", url: "https://doi.org/10.5281/zenodo.24952003" },
       {
