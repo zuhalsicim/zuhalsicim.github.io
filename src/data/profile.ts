@@ -118,6 +118,13 @@ const PROFILE_LIST = [
     printed: true,
   },
   {
+    id: "scholar",
+    label: "Google Scholar",
+    href: "https://scholar.google.com/citations?user=pVUq4UUAAAAJ",
+    sameAs: true,
+    printed: false,
+  },
+  {
     id: "pypi",
     label: "PyPI",
     href: "https://pypi.org/user/zuhalsicim/",
