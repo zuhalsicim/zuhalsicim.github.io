@@ -16,7 +16,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-09";
+export const PR_STATES_CHECKED = "2026-12-10";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -68,6 +68,18 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
+    repo: "earthkit-data",
+    number: 1247,
+    url: "https://github.com/ecmwf/earthkit-data/pull/1247",
+    state: "merged",
+    merged: "2026-12-09",
+    what: {
+      en: "Maps Mercator true-scale latitude keyword arguments cleanly for Cartopy projections.",
+      de: "Ordnet Mercator-Breitengrad-Argumente für wahre Skalierung sauber auf Cartopy-Projektionen zu.",
+      tr: "Cartopy projeksiyonları için Mercator gerçek ölçek enlem argümanlarını doğru şekilde eşler.",
+    },
+  },
+  {
     repo: "solver-benchmark",
     number: 691,
     url: "https://github.com/open-energy-transition/solver-benchmark/pull/691",
@@ -101,6 +113,72 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Warns when the GGUF converter dequantizes per-channel FP8 weights, which it used to do silently.",
       de: "Warnt, wenn der GGUF-Konverter FP8-Gewichte mit Skalierung pro Kanal dequantisiert; vorher geschah das stillschweigend.",
       tr: "GGUF dönüştürücüsü kanal bazlı FP8 ağırlıklarını dequantize ettiğinde uyarı verir; daha önce bunu sessizce yapıyordu.",
+    },
+  },
+  {
+    repo: "clawvm",
+    number: 1,
+    url: "https://github.com/mpi-dsg/clawvm/pull/1",
+    state: "open",
+    what: {
+      en: "Invited pull request fixing four runtime boundary invariants in clawvm_runtime: commit-time version and policy re-validation, pin and dirty-bit handling, and Phase-2 frontier selection.",
+      de: "Eingeladener Pull Request zur Behebung von vier Laufzeit-Invarianten in clawvm_runtime: Versions- und Policy-Nachprüfung beim Commit, Pin- und Dirty-Bit-Behandlung sowie Phase-2-Frontier-Auswahl.",
+      tr: "clawvm_runtime içindeki dört çalışma zamanı sınır değişmezini düzelten davetli pull request: commit zamanı sürüm ve politika yeniden doğrulaması, pin ve dirty-bit yönetimi ile Faz-2 sınır seçimi.",
+    },
+  },
+  {
+    repo: "datafusion",
+    number: 28195,
+    url: "https://github.com/apache/datafusion/pull/28195",
+    state: "open",
+    what: {
+      en: "Prevents the Rust TopK dynamic filter from dropping signed-zero float rows across batches in ORDER BY ... LIMIT queries.",
+      de: "Verhindert, dass der Rust-TopK-Dynamikfilter bei ORDER-BY-LIMIT-Abfragen über mehrere Batches Zeilen mit negativem Null-Float (-0.0) verwirft.",
+      tr: "ORDER BY ... LIMIT sorgularında Rust TopK dinamik filtresinin birden fazla batch arasında işaretli sıfır (-0.0) kayan nokta satırlarını düşürmesini önler.",
+    },
+  },
+  {
+    repo: "MONAI",
+    number: 9369,
+    url: "https://github.com/Project-MONAI/MONAI/pull/9369",
+    state: "open",
+    what: {
+      en: "Guards low-variance windows in LocalNormalizedCrossCorrelationLoss against float32 catastrophic cancellation on offset CT backgrounds and validates smooth_dr.",
+      de: "Schützt Fenster geringer Varianz in LocalNormalizedCrossCorrelationLoss gegen float32-Auslöschung auf versetzten CT-Hintergründen und prüft smooth_dr.",
+      tr: "LocalNormalizedCrossCorrelationLoss içinde düşük varyanslı pencereleri offset'li CT arka planlarındaki float32 sadeleşme kaybına karşı korur ve smooth_dr değerini doğrular.",
+    },
+  },
+  {
+    repo: "raytrax",
+    number: 118,
+    url: "https://github.com/proximafusion/raytrax/pull/118",
+    state: "open",
+    what: {
+      en: "Keeps Shkarofsky plasma dispersion functions and forward/reverse JAX gradients finite at the exact Doppler-shifted cyclotron resonance boundary alpha_s = 0.",
+      de: "Hält Shkarofsky-Plasmadispersionsfunktionen sowie Vorwärts- und Rückwärts-Gradienten in JAX genau an der Zyklotronresonanz-Grenze alpha_s = 0 endlich.",
+      tr: "Shkarofsky plazma dağılım fonksiyonlarını ve ileri/geri yönlü JAX gradyanlarını Doppler kaymalı siklotron rezonans sınırı alpha_s = 0 noktasında sonlu tutar.",
+    },
+  },
+  {
+    repo: "ismrmrd-python",
+    number: 102,
+    url: "https://github.com/ismrmrd/ismrmrd-python/pull/102",
+    state: "open",
+    what: {
+      en: "Fixes ProtocolDeserializer short reads on chunked streams and 0D ndarray deserialization in MRI raw-data streaming.",
+      de: "Behebt Kurzlesevorgänge von ProtocolDeserializer auf gestückelten Streams sowie die 0D-ndarray-Deserialisierung im MRT-Rohdaten-Streaming.",
+      tr: "MR ham veri akışında ProtocolDeserializer için parçalı akışlardaki eksik okumaları ve 0D ndarray geri serileştirmesini düzeltir.",
+    },
+  },
+  {
+    repo: "e3j",
+    number: 14,
+    url: "https://github.com/instadeepai/e3j/pull/14",
+    state: "open",
+    what: {
+      en: "Supports arbitrary batch dimensions in spherical Harmonics and Polynomial JVP while fixing safe_norm and safe_abs edge cases.",
+      de: "Unterstützt beliebige Batch-Dimensionen in sphärischen Harmonics und Polynomial-JVP und behebt Randfälle in safe_norm und safe_abs.",
+      tr: "Küresel Harmonics ve Polynomial JVP içinde keyfi batch boyutlarını destekler; safe_norm ve safe_abs sınır durumlarını düzeltir.",
     },
   },
   {
@@ -200,17 +278,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Runs InverseCancellation before generate_unroll_3q in DefaultInitPassManager so adjacent multi-qubit inverse gates cancel prior to 3-qubit unrolling.",
       de: "Führt InverseCancellation im DefaultInitPassManager vor generate_unroll_3q aus, damit benachbarte Mehrqubit-Inversgatter vor dem 3-Qubit-Unrolling gekürzt werden.",
       tr: "DefaultInitPassManager içinde InverseCancellation geçişini generate_unroll_3q öncesinde çalıştırarak bitişik çok kübitli ters kapıların 3-kübit açılımından önce sadeleşmesini sağlar.",
-    },
-  },
-  {
-    repo: "earthkit-data",
-    number: 1247,
-    url: "https://github.com/ecmwf/earthkit-data/pull/1247",
-    state: "open",
-    what: {
-      en: "Maps Mercator true-scale latitude keyword arguments cleanly for Cartopy projections.",
-      de: "Ordnet Mercator-Breitengrad-Argumente für wahre Skalierung sauber auf Cartopy-Projektionen zu.",
-      tr: "Cartopy projeksiyonları için Mercator gerçek ölçek enlem argümanlarını doğru şekilde eşler.",
     },
   },
   {

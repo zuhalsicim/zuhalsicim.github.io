@@ -157,15 +157,19 @@ export const SKILLS: readonly SkillItem[] = [
     },
     domain: "bio",
     icon: "optics",
-    prov: ["repo", "work"],
+    prov: ["repo", "open", "work"],
     summary: {
       en: "Bit-exact DICOM and NIfTI round-trip, SimpleITK rigid 3D registration (Dice 0.402 to 0.990), 3D U-Net anisotropic-spacing audit (0.926 vs 0.680 Dice), OpenCV Brown-Conrady calibration (0.34 px), PnP-RANSAC (70/70 inliers), sparse LM bundle adjustment (22.08 to 0.395 px), and SVD Kabsch/ICP.",
       de: "Bitgenauer DICOM-/NIfTI-Roundtrip, SimpleITK-3D-Registrierung (Dice 0,402 auf 0,990), 3D-U-Net-Audit zu anisotropen Voxeln (0,926 vs. 0,680 Dice), OpenCV-Kalibrierung (0,34 px), PnP-RANSAC (70/70 Inlier), Sparse-LM-Bundle-Adjustment (22,08 auf 0,395 px) und ICP.",
       tr: "Bit-kesin DICOM/NIfTI aktarımı, SimpleITK 3D hizalama (Dice 0,402'den 0,990'a), 3D U-Net anizotropik voksel denetimi, OpenCV kalibrasyonu (0,34 px), PnP-RANSAC, seyrek LM bundle adjustment (22,08'den 0,395 px'e) ve ICP.",
     },
     keywords:
-      "dicom nifti nibabel pydicom simpleitk monai 3d medical imaging segmentation registration opencv computer vision stereo calibration pnp ransac bundle adjustment icp point cloud kabsch",
-    proofs: [{ label: "geo-med-vision", url: "https://github.com/zuhalsicim/geo-med-vision" }],
+      "dicom nifti nibabel pydicom simpleitk monai ismrmrd mri 3d medical imaging segmentation registration opencv computer vision stereo calibration pnp ransac bundle adjustment icp point cloud kabsch",
+    proofs: [
+      { label: "geo-med-vision", url: "https://github.com/zuhalsicim/geo-med-vision" },
+      { label: "MONAI #9369", url: "https://github.com/Project-MONAI/MONAI/pull/9369" },
+      { label: "ismrmrd-python #102", url: "https://github.com/ismrmrd/ismrmrd-python/pull/102" },
+    ],
   },
   {
     id: "mol-equivariant-bio",
@@ -363,8 +367,10 @@ export const SKILLS: readonly SkillItem[] = [
         url: "https://github.com/proximafusion/raytrax/pull/110",
         merged: true,
       },
+      { label: "raytrax #118", url: "https://github.com/proximafusion/raytrax/pull/118" },
       { label: "differentiable-optics (DOI)", url: "https://doi.org/10.5281/zenodo.24948713" },
       { label: "jax #43265", url: "https://github.com/jax-ml/jax/pull/43265" },
+      { label: "e3j #14", url: "https://github.com/instadeepai/e3j/pull/14" },
       { label: "tipbox #26", url: "https://github.com/juannat7/tipbox/pull/26" },
     ],
   },
@@ -460,21 +466,25 @@ export const SKILLS: readonly SkillItem[] = [
     },
     domain: "science",
     icon: "optics",
-    prov: ["repo", "open"],
+    prov: ["merged", "repo"],
     summary: {
-      en: "Sparse-angle 2D Radon reconstruction (v1.1.0: FBP, SIRT, Chambolle-Pock TV with forward-model sinogram residual gate and thin-SVD null-space audit) and ECMWF Mercator bounding-box fixes.",
-      de: "Winkelarme 2D-Radon-Rekonstruktion (v1.1.0: FBP, SIRT, Chambolle-Pock-TV mit Vorwärtsmodell-Sinogramm-Residuum-Gate und Thin-SVD-Nullraum-Audit) sowie ECMWF-Mercator-Projektionsfixes.",
-      tr: "Seyrek açılı 2D Radon geri çatımı (v1.1.0: ileri model sinogram kalıntı kapısı ve thin-SVD sıfır uzayı denetimli FBP, SIRT, Chambolle-Pock TV) ve ECMWF Mercator projeksiyon düzeltmeleri.",
+      en: "Sparse-angle 2D Radon reconstruction (v1.1.0: FBP, SIRT, Chambolle-Pock TV with forward-model sinogram residual gate and thin-SVD null-space audit) and merged ECMWF Mercator projection fix.",
+      de: "Winkelarme 2D-Radon-Rekonstruktion (v1.1.0: FBP, SIRT, Chambolle-Pock-TV mit Vorwärtsmodell-Sinogramm-Residuum-Gate und Thin-SVD-Nullraum-Audit) sowie gemergter ECMWF-Mercator-Projektionsfix.",
+      tr: "Seyrek açılı 2D Radon geri çatımı (v1.1.0: ileri model sinogram kalıntı kapısı ve thin-SVD sıfır uzayı denetimli FBP, SIRT, Chambolle-Pock TV) ve merge edilen ECMWF Mercator projeksiyon düzeltmesi.",
     },
     keywords:
       "inverse problem medical imaging tomography radon fbp fft signal processing sirt chambolle pock ecmwf earthkit climate",
     proofs: [
+      {
+        label: "earthkit-data #1247",
+        url: "https://github.com/ecmwf/earthkit-data/pull/1247",
+        merged: true,
+      },
       { label: "sparse-tomography-lab (DOI)", url: "https://doi.org/10.5281/zenodo.24948707" },
       {
         label: "sparse-tomography-lab",
         url: "https://github.com/zuhalsicim/sparse-tomography-lab",
       },
-      { label: "earthkit-data #1247", url: "https://github.com/ecmwf/earthkit-data/pull/1247" },
     ],
   },
   {
@@ -617,6 +627,14 @@ export const SKILLS: readonly SkillItem[] = [
         url: "https://github.com/marketplace/actions/sql-3vl-rewrite-guard",
       },
       { label: "SQL 3VL Sandbox", url: "https://zuhalsicimkaradavut.com/sql-null/" },
+      {
+        label: "prob-consistency-guard",
+        url: "https://github.com/zuhalsicim/prob-consistency-guard",
+      },
+      {
+        label: "clawvm #1 (MPI-SWS)",
+        url: "https://github.com/mpi-dsg/clawvm/pull/1",
+      },
       {
         label: "mathlib4 #47065",
         url: "https://github.com/leanprover-community/mathlib4/pull/47065",
@@ -763,9 +781,9 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "python",
     prov: ["work", "own", "merged", "repo"],
     summary: {
-      en: "Main language: daily production async FastAPI services, Pydantic, SQLAlchemy, Alembic migrations, Docling, Pandas, pytest suites, code reviews, and 6 merged Python upstream PRs.",
-      de: "Hauptsprache: tägliche produktive Async-FastAPI-Dienste, Pydantic, SQLAlchemy, Alembic-Migrationen, Docling, Pandas, pytest-Suiten, Code-Reviews und 6 gemergte Python-Upstream-PRs.",
-      tr: "Ana dil: günlük production async FastAPI servisleri, Pydantic, SQLAlchemy, Alembic geçişleri, Docling, Pandas, pytest test mimarisi, kod incelemeleri ve 6 merge edilen Python PR'ı.",
+      en: "Main language: daily production async FastAPI services, Pydantic, SQLAlchemy, Alembic migrations, Docling, Pandas, pytest suites, code reviews, and 7 merged Python upstream PRs.",
+      de: "Hauptsprache: tägliche produktive Async-FastAPI-Dienste, Pydantic, SQLAlchemy, Alembic-Migrationen, Docling, Pandas, pytest-Suiten, Code-Reviews und 7 gemergte Python-Upstream-PRs.",
+      tr: "Ana dil: günlük production async FastAPI servisleri, Pydantic, SQLAlchemy, Alembic geçişleri, Docling, Pandas, pytest test mimarisi, kod incelemeleri ve 7 merge edilen Python PR'ı.",
     },
     keywords:
       "python fastapi rest api microservices pydantic sqlalchemy alembic etl data pipelines pytest ci/cd docling pandas async pypi",
@@ -774,6 +792,11 @@ export const SKILLS: readonly SkillItem[] = [
       { label: "PyPI Packages", url: "https://pypi.org/user/zuhalsicim/" },
       { label: "SciPy #26906", url: "https://github.com/scipy/scipy/pull/26906", merged: true },
       { label: "PhiFlow #219", url: "https://github.com/tum-pbs/PhiFlow/pull/219", merged: true },
+      {
+        label: "earthkit-data #1247",
+        url: "https://github.com/ecmwf/earthkit-data/pull/1247",
+        merged: true,
+      },
       { label: "CPython #163371", url: "https://github.com/python/cpython/pull/163371" },
     ],
   },
@@ -904,9 +927,18 @@ export const SKILLS: readonly SkillItem[] = [
       de: "Sicherer bitparalleler SWAR-Zellularautomat mit 182,11 Gcells/s ohne Informationsverlust sowie freigegebene Cargo-Symlink-Härtung beim Entpacken.",
       tr: "0,0 bit kayıpla 182,11 Gcells/s hızında çalışan güvenli bit-paralel SWAR tersinir hücresel otomat ve onaylı Cargo arşiv çıkarma güvenlik sertleştirmesi.",
     },
-    keywords: "rust swar bit parallel cellular automata scientia finita cargo sonarsource restate",
+    keywords:
+      "rust swar bit parallel cellular automata scientia finita cargo sonarsource restate datafusion prob-consistency-guard",
     proofs: [
       { label: "Scientia-finita/automata", url: "https://github.com/Scientia-finita/automata" },
+      {
+        label: "prob-consistency-guard",
+        url: "https://github.com/zuhalsicim/prob-consistency-guard",
+      },
+      {
+        label: "DataFusion #28195",
+        url: "https://github.com/apache/datafusion/pull/28195",
+      },
       {
         label: "sonar-scanner-cargo #83 (approved)",
         url: "https://github.com/SonarSource/sonar-scanner-cargo/pull/83",
