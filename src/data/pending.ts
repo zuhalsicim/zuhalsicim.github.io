@@ -122,6 +122,28 @@ export interface Article {
 /** Set once articles are online. Copies on DEV name these URLs as their canonical ones. */
 export const ARTICLES: readonly Article[] = [
   {
+    url: "https://zuhalsicimkaradavut.com/notes/production-postmortems/",
+    urlDe: "/de/notes/production-postmortems/",
+    urlTr: "/tr/notes/production-postmortems/",
+    title: {
+      en: "Two production postmortems: an OpenShift memory leak and an OCR verification boundary",
+      de: "Zwei Produktions-Postmortems: ein OpenShift-Speicherleck und eine OCR-Prüfgrenze",
+      tr: "İki production incelemesi: bir OpenShift bellek sızıntısı ve bir OCR doğrulama sınırı",
+    },
+    published: "2026-12-10",
+  },
+  {
+    url: "https://zuhalsicimkaradavut.com/notes/dead-ends-and-rejected-fixes/",
+    urlDe: "/de/notes/dead-ends-and-rejected-fixes/",
+    urlTr: "/tr/notes/dead-ends-and-rejected-fixes/",
+    title: {
+      en: "Three dead ends and rejected fixes from solver and benchmark audits",
+      de: "Drei Sackgassen und verworfene Fixes aus Solver- und Benchmark-Prüfungen",
+      tr: "Solver ve benchmark denetimlerinden üç çıkmaz yol ve reddedilen düzeltmeler",
+    },
+    published: "2026-12-10",
+  },
+  {
     url: "https://doi.org/10.5281/zenodo.24952062",
     title: {
       en: "Self-archived technical note (Zenodo DOI 10.5281/zenodo.24952062): When Aggregate Metrics Pass and Physics Breaks: Silent Numerical and Invariant Failures Across Five Scientific ML Domains",

@@ -263,6 +263,92 @@ function metaFor(route: Route): PageMeta {
       };
     }
     case "note": {
+      if (route.slug === "production-postmortems") {
+        const meta = {
+          en: {
+            headline: "Two production postmortems: an OpenShift memory leak and an OCR verification boundary",
+            title: "Production postmortems: OpenShift OOM & OCR boundary | Zuhal Karadavut",
+            description:
+              "Two production trade-offs from backend Python work: finding a real pod memory leak on Red Hat OpenShift and adding a deterministic check to scanned-document OCR.",
+          },
+          de: {
+            headline: "Zwei Produktions-Postmortems: ein OpenShift-Speicherleck und eine OCR-Prüfgrenze",
+            title: "Produktions-Postmortems: OpenShift OOM & OCR-Grenze | Zuhal Karadavut",
+            description:
+              "Zwei reale Entscheidungen aus der Python-Produktion: Ursachenanalyse eines Pod-Speicherlecks auf Red Hat OpenShift und deterministische Prüfung für gescannte OCR-Tabellen.",
+          },
+          tr: {
+            headline: "İki production incelemesi: bir OpenShift bellek sızıntısı ve bir OCR doğrulama sınırı",
+            title: "Production incelemeleri: OpenShift OOM ve OCR sınırı | Zuhal Karadavut",
+            description:
+              "Canlı Python servislerinden iki gerçek mühendislik kararı: Red Hat OpenShift üzerinde pod bellek sızıntısı kök neden analizi ve taranmış belge OCR doğrulama sınırı.",
+          },
+        }[route.lang];
+        return {
+          title: meta.title,
+          description: meta.description,
+          lang: route.lang,
+          index: true,
+          jsonLd: {
+            "@context": "https://schema.org",
+            "@type": "TechArticle",
+            inLanguage: route.lang,
+            headline: meta.headline,
+            datePublished: "2026-12-10",
+            url: `${SITE_URL}${pathOf(route)}`,
+            isPartOf: { "@id": WEBSITE_ID },
+            author: {
+              "@type": "Person",
+              "@id": PERSON_ID,
+              name: PERSON.name,
+              url: `${SITE_URL}/`,
+            },
+          },
+        };
+      }
+      if (route.slug === "dead-ends-and-rejected-fixes") {
+        const meta = {
+          en: {
+            headline: "Three dead ends and rejected fixes from solver and benchmark audits",
+            title: "Three dead ends and rejected fixes | Zuhal Karadavut",
+            description:
+              "Why I held a PyPSA rolling-horizon PR after two counterexamples, documented hard ceilings in Spider and Temporal benchmarks, and caught an empty-DB rescore bug.",
+          },
+          de: {
+            headline: "Drei Sackgassen und verworfene Fixes aus Solver- und Benchmark-Prüfungen",
+            title: "Drei Sackgassen und verworfene Fixes | Zuhal Karadavut",
+            description:
+              "Warum ich einen PyPSA-Patch nach zwei Gegenbeispielen zurückhielt, Grenzen in Spider- und Temporal-Benchmarks festhielt und eine leere SQLite-Kopie abfing.",
+          },
+          tr: {
+            headline: "Solver ve benchmark denetimlerinden üç çıkmaz yol ve reddedilen düzeltmeler",
+            title: "Üç çıkmaz yol ve reddedilen düzeltmeler | Zuhal Karadavut",
+            description:
+              "İki karşı örnek sonrası PyPSA PR'ını neden beklettiğim, Spider ve Temporal sınırlarını neden açıkça yazdığım ve boş veritabanı hatasını nasıl yakaladığım.",
+          },
+        }[route.lang];
+        return {
+          title: meta.title,
+          description: meta.description,
+          lang: route.lang,
+          index: true,
+          jsonLd: {
+            "@context": "https://schema.org",
+            "@type": "TechArticle",
+            inLanguage: route.lang,
+            headline: meta.headline,
+            datePublished: "2026-12-10",
+            url: `${SITE_URL}${pathOf(route)}`,
+            isPartOf: { "@id": WEBSITE_ID },
+            author: {
+              "@type": "Person",
+              "@id": PERSON_ID,
+              name: PERSON.name,
+              url: `${SITE_URL}/`,
+            },
+          },
+        };
+      }
       if (route.slug === "ghg-precision-audit") {
         const meta = {
           en: {

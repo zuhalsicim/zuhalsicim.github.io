@@ -10,6 +10,8 @@ export const NOTE_SLUGS = [
   "silent-numerical-bugs",
   "reward-hacking-negative-result",
   "ghg-precision-audit",
+  "production-postmortems",
+  "dead-ends-and-rejected-fixes",
 ] as const;
 export type NoteSlug = (typeof NOTE_SLUGS)[number];
 
