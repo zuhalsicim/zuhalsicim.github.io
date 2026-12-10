@@ -86,7 +86,7 @@ export const TECH_CHIPS: readonly TechChip[] = [
   { id: "sqlite", label: "SQLite", query: "sqlite", group: "data" },
   { id: "duckdb", label: "DuckDB", query: "duckdb", group: "data" },
   { id: "parquet", label: "Parquet / Arrow", query: "parquet", group: "data" },
-  { id: "clickhouse", label: "ClickHouse", query: "clickhouse", group: "data", badge: "merged" },
+  { id: "clickhouse", label: "ClickHouse MCP", query: "clickhouse", group: "data", badge: "merged" },
   { id: "mongodb", label: "MongoDB", query: "mongodb", group: "data", badge: "work" },
   { id: "redis", label: "Redis", query: "redis", group: "data", badge: "work" },
   { id: "opensearch", label: "OpenSearch", query: "opensearch", group: "data", badge: "work" },

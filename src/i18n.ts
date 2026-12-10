@@ -7,7 +7,7 @@ const en = {
   skip: "Skip to content",
   home: "Home",
   skillsNav: "Skills & proofs",
-  skillsPill: "Skills & 72 tools",
+  skillsPill: "Skills & proof atlas",
   skillsHomeTitle: "Skills & technology stack",
   skillsHomeLead:
     "Every logo links directly to its verified pull requests, repositories, DOIs, or production work in the interactive atlas. A green dot marks a merged upstream pull request.",
@@ -111,7 +111,7 @@ const de: Strings = {
   skip: "Zum Inhalt springen",
   home: "Startseite",
   skillsNav: "Kompetenzen",
-  skillsPill: "72 Tools & Nachweise",
+  skillsPill: "Kompetenzen & Nachweise",
   skillsHomeTitle: "Kompetenzen & Technologie-Stack",
   skillsHomeLead:
     "Jedes Logo verlinkt direkt auf die geprüften Pull Requests, Repositories, DOIs oder Produktivprojekte im interaktiven Atlas. Ein grüner Punkt markiert einen gemergten Upstream-PR.",
@@ -213,7 +213,7 @@ const tr: Strings = {
   skip: "İçeriğe geç",
   home: "Ana sayfa",
   skillsNav: "Beceriler & kanıtlar",
-  skillsPill: "72 araç ve kanıt",
+  skillsPill: "Beceriler ve kanıtlar",
   skillsHomeTitle: "Beceriler ve teknoloji yığını",
   skillsHomeLead:
     "Her logo, etkileşimli atlastaki doğrulanmış pull request, repo, DOI veya production çalışmalarına doğrudan bağlanır. Yeşil nokta merge edilen bir upstream PR'ı gösterir.",

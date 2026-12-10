@@ -983,9 +983,9 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "linux",
     prov: ["work", "repo", "open"],
     summary: {
-      en: "Daily Linux/Bash diagnostics, Git rebase/bisect and upstream maintenance, LaTeX & Zenodo publishing (10 DOIs, CITATION.cff), 7 live GitHub Marketplace verification actions, binary/audio/scientific format parsers, and Python packaging.",
-      de: "Tägliche Linux-/Bash-Diagnose, Git-Rebase/-Bisect und Upstream-Pflege, LaTeX- & Zenodo-Publikationen (10 DOIs, CITATION.cff), 7 live GitHub-Marketplace-Prüf-Actions, Binär-/Audio-Parser und Python-Packaging.",
-      tr: "Günlük Linux/Bash tanı, Git rebase/bisect ve upstream bakımı, LaTeX & Zenodo yayını (10 DOI, CITATION.cff), 7 canlı GitHub Marketplace doğrulama action'ı, ikili/ses formatı ayrıştırıcıları ve Python paketleme.",
+      en: "Daily Linux/Bash diagnostics, Git rebase/bisect and upstream maintenance, LaTeX & self-archived Zenodo code snapshots, GitHub Actions verification checks, binary/audio/scientific format parsers, and Python packaging.",
+      de: "Tägliche Linux-/Bash-Diagnose, Git-Rebase/-Bisect und Upstream-Pflege, LaTeX- & selbst archivierte Zenodo-Code-Snapshots, GitHub-Actions-Prüfungen, Binär-/Audio-Parser und Python-Packaging.",
+      tr: "Günlük Linux/Bash tanı, Git rebase/bisect ve upstream bakımı, LaTeX & kendi arşivlediğim Zenodo kod anlık görüntüleri, GitHub Actions doğrulama kontrolleri, ikili/ses formatı ayrıştırıcıları ve Python paketleme.",
     },
     keywords:
       "linux bash git github actions marketplace latex zenodo doi orcid wav pcm24 parselmouth trlc bmw packaging",

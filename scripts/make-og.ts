@@ -163,7 +163,7 @@ const html = `<!doctype html>
         <div class="divider"></div>
         <div class="rows">
           <div class="metric metric-ok">● Upstream OSS</div>
-          <div class="desc"><span class="mono-inline">SciPy · PhiFlow (TUM) · raytrax · pyopencl · ClickHouse · NVIDIA/warp</span></div>
+          <div class="desc"><span class="mono-inline">SciPy · PhiFlow (TUM) · raytrax · pyopencl · mcp-clickhouse · NVIDIA/warp</span></div>
           <div class="metric">Physics &amp; Solvers</div>
           <div class="desc">2D lattice-Boltzmann fluid solver on Warp and WebGPU, float32 diffusion stencil analysis, and a physics-gated neural thermal surrogate.</div>
           <div class="metric">Formal &amp; Security</div>

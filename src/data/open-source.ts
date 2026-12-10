@@ -564,7 +564,7 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     url: "https://github.com/restatedev/sdk-python/pull/327",
     state: "open",
     what: {
-      en: "Adds a dependency licence check in CI, for Rust and Python.",
+      en: "Adds a dependency license check in CI, for Rust and Python.",
       de: "Fügt der CI eine Lizenzprüfung der Abhängigkeiten hinzu, für Rust und Python.",
       tr: "Rust ve Python bağımlılıkları için CI içine lisans kontrolü ekler.",
     },
