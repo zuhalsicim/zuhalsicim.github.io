@@ -669,9 +669,14 @@ export const EDUCATION: readonly Localized<string>[] = [
     tr: "Bilgisayar Bilimleri Lisans (B.Sc.), Philipps-Universität Marburg, 2022 ile 2025. Klinik veriler için Text-to-SQL üzerine bitirme tezi.",
   },
   {
-    en: "Electrical Engineering studies (German-taught), Turkish-German University (Türkisch-Deutsche Universität), Istanbul, 2019 to 2022.",
-    de: "Studium der Elektrotechnik (deutschsprachig), Türkisch-Deutsche Universität, Istanbul, 2019 bis 2022.",
-    tr: "Elektrik Mühendisliği eğitimi (Almanca), Türk-Alman Üniversitesi, İstanbul, 2019 ile 2022.",
+    en: "Applied Computer Science coursework, Hochschule Fulda, October 2021 to February 2022 (transferred to Marburg).",
+    de: "Studium der Angewandten Informatik, Hochschule Fulda, Oktober 2021 bis Februar 2022 (Wechsel nach Marburg).",
+    tr: "Uygulamalı Bilgisayar Bilimleri eğitimi, Hochschule Fulda, Ekim 2021 ile Şubat 2022 (Marburg'a geçiş).",
+  },
+  {
+    en: "Electrical and Electronics Engineering coursework and German preparatory year (German-taught), Turkish-German University (Türkisch-Deutsche Universität), Istanbul, 2019 to 2021.",
+    de: "Studium der Elektrotechnik und Elektronik mit Sprachvorbereitungsjahr (deutschsprachig), Türkisch-Deutsche Universität, Istanbul, 2019 bis 2021.",
+    tr: "Elektrik-Elektronik Mühendisliği eğitimi ve Almanca hazırlık yılı (Almanca), Türk-Alman Üniversitesi, İstanbul, 2019 ile 2021.",
   },
   {
     en: "Top 0.5 % in Turkey's national university entrance exam (YKS 2019).",
