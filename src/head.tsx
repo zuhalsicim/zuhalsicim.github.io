@@ -26,7 +26,6 @@ const EXTRA_SAME_AS = [
   "https://bsky.app/profile/zuhalsicimkaradavut.com",
   "https://openalex.org/A5165848826",
   "https://scientia-finita.github.io/",
-  "https://news.ycombinator.com/user?id=zuhalkaradavut",
 ] as const;
 
 const REL_ME_HREFS: readonly string[] = [
