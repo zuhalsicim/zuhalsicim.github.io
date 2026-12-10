@@ -82,6 +82,7 @@ export function sitemap(lastmodFor?: (path: string) => string): string {
     },
   );
   const staticExplorables = [
+    "/when-tests-pass/",
     "/tunnel-taught/",
     "/dynamics-release-gate/",
     "/float32/",
