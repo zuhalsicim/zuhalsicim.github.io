@@ -779,7 +779,8 @@ function ProductionPostmortemsNote({ lang }: { lang: Lang }) {
   const copy = {
     en: {
       kicker: "Engineering postmortem · 10 December 2026",
-      title: "Two production postmortems: an OpenShift memory leak and an OCR verification boundary",
+      title:
+        "Two production postmortems: an OpenShift memory leak and an OCR verification boundary",
       question:
         "Benchmarks show what happens under clean conditions. Production services usually force harder trade-offs: deciding whether to hide a symptom with a config bump, or where to put a fast invariant check when a customer deadline is close.",
       sec1Heading: "1. Pod memory climbing toward OOM kills on Red Hat OpenShift",
@@ -809,7 +810,8 @@ function ProductionPostmortemsNote({ lang }: { lang: Lang }) {
     },
     tr: {
       kicker: "Production incelemesi · 10 Aralık 2026",
-      title: "İki production incelemesi: bir OpenShift bellek sızıntısı ve bir OCR doğrulama sınırı",
+      title:
+        "İki production incelemesi: bir OpenShift bellek sızıntısı ve bir OCR doğrulama sınırı",
       question:
         "Benchmarklar temiz koşullarda neler olduğunu gösterir. Canlı servisler ise daha zor ödünleşimler getirir: bir belirtiyi yapılandırma ayarıyla gizlemek mi, yoksa teslim tarihi yakınken kritik yola hızlı bir değişmez kontrolü koymak mı?",
       sec1Heading: "1. Red Hat OpenShift üzerinde OOMKill'e tırmanan pod belleği",
@@ -863,7 +865,8 @@ function DeadEndsAndRejectedFixesNote({ lang }: { lang: Lang }) {
       sec1Heading: "1. Why I held a PyPSA rolling-horizon patch instead of opening a PR",
       sec1Body:
         "In PyPSA/PyPSA #2073, optimize_with_rolling_horizon with overlap > 0 failed under e_sum_min energy constraints. I reproduced the failure locally with HiGHS and tested the fix proposed on the issue thread (constraining kept snapshots [start, end - overlap) while counting overlap inside the remaining capacity bound). Checking the math against #2073's own minimal reproducer showed a counterexample: later([4, 5]) = 2.0 still gave window [2, 5) a negative target (1.5 - 2.0 = -0.5), committed 0, and left window [4, 6) infeasible. Keeping the bound at end fixed that case but broke exact-capacity networks (p_nom = 0.5, e_sum_min = 3.0). Rather than submitting an incomplete diff, I posted both counterexamples on the issue so maintainers can pick the intended contract first.",
-      sec2Heading: "2. Why I refused to hide benchmark ceilings in how-many-questions and resumable-eval",
+      sec2Heading:
+        "2. Why I refused to hide benchmark ceilings in how-many-questions and resumable-eval",
       sec2Body:
         "Clean benchmark prose is tempting to oversell. In how-many-questions, treating 1,034 Spider questions as independent trials makes sign-test power formulas tidy, yet those questions share only 20 underlying SQLite schemas, so clustered correlation shrinks the effective sample size and post-hoc power is circular. In resumable-eval, putting each evaluated item into a single Temporal workflow history generates roughly 12 events per question (12,535 events for 1,034 items), hitting Temporal's 51,200-event ceiling around 4,200 questions without continue-as-new. Both repositories document those exact ceilings and note explicitly that resumable-eval replays local outputs with illustrative pricing rather than live billing.",
       sec3Heading: "3. Catching an empty SQLite database during clinical Text-to-SQL re-scoring",
@@ -884,7 +887,8 @@ function DeadEndsAndRejectedFixesNote({ lang }: { lang: Lang }) {
       sec2Heading: "2. Warum ich Grenzen in how-many-questions und resumable-eval offen benenne",
       sec2Body:
         "In how-many-questions macht die Unabhängigkeitsannahme über 1.034 Spider-Fragen die Power-Rechnung einfach, aber die Fragen teilen sich nur 20 SQLite-Schemata, sodass Cluster-Korrelation die effektive Stichprobengröße verkleinert und Post-hoc-Power zirkulär ist. In resumable-eval erzeugt jede Frage rund 12 Events in einer Temporal-History (12.535 Events bei 1.034 Fragen) und stößt ohne continue-as-new bei rund 4.200 Fragen an Temporals Grenze von 51.200 Events. Beide Repositories nennen diese Grenzen offen und weisen ausdrücklich darauf hin, dass resumable-eval lokale Ausgaben mit Beispielpreisen ohne Live-Abrechnung wiedergibt.",
-      sec3Heading: "3. Eine leere SQLite-Kopie bei der Nachauswertung der klinischen Text-to-SQL-Thesis",
+      sec3Heading:
+        "3. Eine leere SQLite-Kopie bei der Nachauswertung der klinischen Text-to-SQL-Thesis",
       sec3Body:
         "Bei der Nachauswertung von 84 rohen Vorhersageläufen meiner Bachelorarbeit auf EHRSQL (MIMIC-IV) wich die erste neu berechnete Baseline um 27 Punkte vom berichteten Wert (31,14 Prozent auf Arctic-7B f16) ab. Ein Blick in die SQLite-Datei zeigte eine reine Schema-Kopie mit null Zeilen in allen 17 Tabellen (freelist = 8994), bei der jede Abfrage fehlerfrei eine leere Menge lieferte. Mit der vollständigen schreibgeschützten Datenbank stimmte die Baseline exakt auf 31,14 Prozent überein, bevor der korrigierte Extraktor zeigte, dass Strategien mit Enthaltung von 9,26 bis 15,28 Prozent auf bis zu 72,09 Prozent steigen.",
       takeawayHeading: "Was diese drei Fälle verbindet",

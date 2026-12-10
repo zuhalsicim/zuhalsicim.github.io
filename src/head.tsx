@@ -266,19 +266,22 @@ function metaFor(route: Route): PageMeta {
       if (route.slug === "production-postmortems") {
         const meta = {
           en: {
-            headline: "Two production postmortems: an OpenShift memory leak and an OCR verification boundary",
+            headline:
+              "Two production postmortems: an OpenShift memory leak and an OCR verification boundary",
             title: "Production postmortems: OpenShift OOM & OCR boundary | Zuhal Karadavut",
             description:
               "Two production trade-offs from backend Python work: finding a real pod memory leak on Red Hat OpenShift and adding a deterministic check to scanned-document OCR.",
           },
           de: {
-            headline: "Zwei Produktions-Postmortems: ein OpenShift-Speicherleck und eine OCR-Prüfgrenze",
+            headline:
+              "Zwei Produktions-Postmortems: ein OpenShift-Speicherleck und eine OCR-Prüfgrenze",
             title: "Produktions-Postmortems: OpenShift OOM & OCR-Grenze | Zuhal Karadavut",
             description:
               "Zwei reale Entscheidungen aus der Python-Produktion: Ursachenanalyse eines Pod-Speicherlecks auf Red Hat OpenShift und deterministische Prüfung für gescannte OCR-Tabellen.",
           },
           tr: {
-            headline: "İki production incelemesi: bir OpenShift bellek sızıntısı ve bir OCR doğrulama sınırı",
+            headline:
+              "İki production incelemesi: bir OpenShift bellek sızıntısı ve bir OCR doğrulama sınırı",
             title: "Production incelemeleri: OpenShift OOM ve OCR sınırı | Zuhal Karadavut",
             description:
               "Canlı Python servislerinden iki gerçek mühendislik kararı: Red Hat OpenShift üzerinde pod bellek sızıntısı kök neden analizi ve taranmış belge OCR doğrulama sınırı.",
