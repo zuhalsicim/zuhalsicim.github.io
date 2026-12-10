@@ -128,6 +128,28 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
+    repo: "slint",
+    number: 15457,
+    url: "https://github.com/slint-ui/slint/pull/15457",
+    state: "open",
+    what: {
+      en: "Removes unused embedded assets during Slint LLR optimization by pruning unreferenced entries on CompilationUnit and remapping surviving EmbeddedResourcesIdx references across generated Rust, C++, and interpreter resources.",
+      de: "Entfernt ungenutzte eingebettete Assets in der Slint-LLR-Optimierung, indem nicht referenzierte Einträge auf CompilationUnit gestrichen und verbleibende EmbeddedResourcesIdx-Referenzen für Rust-, C++- und Interpreter-Ausgaben neu zugeordnet werden.",
+      tr: "Slint LLR optimizasyonunda CompilationUnit üzerindeki referanssız gömülü varlıkları kaldırır ve kalan EmbeddedResourcesIdx referanslarını üretilen Rust, C++ ve yorumlayıcı kaynaklarında yeniden eşler.",
+    },
+  },
+  {
+    repo: "ExtremeWeatherBench",
+    number: 448,
+    url: "https://github.com/brightbandtech/ExtremeWeatherBench/pull/448",
+    state: "open",
+    what: {
+      en: "Fixes dewpoint temperature derivation in CravenBrooksSignificantSevere using the inverted Bolton (1980) saturation vapor pressure formula in Kelvin and prioritizes specific_humidity over relative_humidity so combined moisture datasets do not silently collapse CBSS to zero.",
+      de: "Korrigiert die Taupunktberechnung in CravenBrooksSignificantSevere mittels invertierter Bolton-(1980)-Sättigungsdampfdruckformel in Kelvin und priorisiert specific_humidity vor relative_humidity, damit kombinierte Feuchtedatensätze CBSS nicht stillschweigend auf null drücken.",
+      tr: "CravenBrooksSignificantSevere içinde çiy noktası sıcaklığı hesabını Kelvin cinsinden ters Bolton (1980) doygunluk buhar basıncı formülüyle düzeltir ve specific_humidity alanını relative_humidity önüne alarak birleşik nem veri setlerinde CBSS değerinin sessizce sıfıra çökmesini önler.",
+    },
+  },
+  {
     repo: "scipy",
     number: 27114,
     url: "https://github.com/scipy/scipy/pull/27114",

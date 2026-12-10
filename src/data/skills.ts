@@ -471,19 +471,23 @@ export const SKILLS: readonly SkillItem[] = [
     },
     domain: "science",
     icon: "optics",
-    prov: ["merged", "repo"],
+    prov: ["merged", "open", "repo"],
     summary: {
-      en: "Sparse-angle 2D Radon reconstruction (v1.1.0: FBP, SIRT, Chambolle-Pock TV with forward-model sinogram residual gate and thin-SVD null-space audit) and merged ECMWF Mercator projection fix.",
-      de: "Winkelarme 2D-Radon-Rekonstruktion (v1.1.0: FBP, SIRT, Chambolle-Pock-TV mit Vorwärtsmodell-Sinogramm-Residuum-Gate und Thin-SVD-Nullraum-Audit) sowie gemergter ECMWF-Mercator-Projektionsfix.",
-      tr: "Seyrek açılı 2D Radon geri çatımı (v1.1.0: ileri model sinogram kalıntı kapısı ve thin-SVD sıfır uzayı denetimli FBP, SIRT, Chambolle-Pock TV) ve merge edilen ECMWF Mercator projeksiyon düzeltmesi.",
+      en: "Sparse-angle 2D Radon reconstruction (v1.1.0: FBP, SIRT, Chambolle-Pock TV with forward-model sinogram residual gate and thin-SVD null-space audit), merged ECMWF Mercator projection fix, and ExtremeWeatherBench dewpoint physics fix.",
+      de: "Winkelarme 2D-Radon-Rekonstruktion (v1.1.0: FBP, SIRT, Chambolle-Pock-TV mit Vorwärtsmodell-Sinogramm-Residuum-Gate und Thin-SVD-Nullraum-Audit), gemergter ECMWF-Mercator-Projektionsfix und ExtremeWeatherBench-Taupunktfix.",
+      tr: "Seyrek açılı 2D Radon geri çatımı (v1.1.0: ileri model sinogram kalıntı kapısı ve thin-SVD sıfır uzayı denetimli FBP, SIRT, Chambolle-Pock TV), merge edilen ECMWF Mercator projeksiyon düzeltmesi ve ExtremeWeatherBench çiy noktası fizik düzeltmesi.",
     },
     keywords:
-      "inverse problem medical imaging tomography radon fbp fft signal processing sirt chambolle pock ecmwf earthkit climate",
+      "inverse problem medical imaging tomography radon fbp fft signal processing sirt chambolle pock ecmwf earthkit climate extremeweatherbench weather dewpoint bolton",
     proofs: [
       {
         label: "earthkit-data #1247",
         url: "https://github.com/ecmwf/earthkit-data/pull/1247",
         merged: true,
+      },
+      {
+        label: "ExtremeWeatherBench #448",
+        url: "https://github.com/brightbandtech/ExtremeWeatherBench/pull/448",
       },
       { label: "sparse-tomography-lab (DOI)", url: "https://doi.org/10.5281/zenodo.24948707" },
       {
@@ -939,12 +943,16 @@ export const SKILLS: readonly SkillItem[] = [
       tr: "0,0 bit kayıpla 182,11 Gcells/s hızında çalışan güvenli bit-paralel SWAR tersinir hücresel otomat ve onaylı Cargo arşiv çıkarma güvenlik sertleştirmesi.",
     },
     keywords:
-      "rust swar bit parallel cellular automata scientia finita cargo sonarsource restate datafusion rerun chunkstore prob-consistency-guard",
+      "rust swar bit parallel cellular automata scientia finita cargo sonarsource restate datafusion rerun chunkstore slint llr compiler prob-consistency-guard",
     proofs: [
       { label: "Scientia-finita/automata", url: "https://github.com/Scientia-finita/automata" },
       {
         label: "prob-consistency-guard",
         url: "https://github.com/zuhalsicim/prob-consistency-guard",
+      },
+      {
+        label: "Slint #15457",
+        url: "https://github.com/slint-ui/slint/pull/15457",
       },
       {
         label: "DataFusion #28195",
