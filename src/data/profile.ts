@@ -467,6 +467,15 @@ export interface MoreRepo {
 
 export const MORE_REPOS: readonly MoreRepo[] = [
   {
+    name: "when-tests-pass",
+    liveUrl: "https://zuhalsicimkaradavut.com/when-tests-pass/",
+    what: {
+      en: "Interactive invariant-deduction bench, compiled safe Rust-to-WebAssembly diagnostic prober, zero-dependency Python 3.12 CLI, and composite GitHub Action covering eight green-CI failure modes across RK4 PDE integrators, binary32 offsets, Arrow signed-zero TopK filters, Kleene three-valued SQL rewrites, -1024 HU CT registration windows, and PostgreSQL FORCE ROW LEVEL SECURITY.",
+      de: "Interaktive Invarianten-Deduktionsumgebung, kompilierter unsafe-freier Rust-zu-WebAssembly-Diagnoseprober, abhängigkeitsfreie Python-3.12-CLI und GitHub Action zu acht Green-CI-Fehlermodi aus RK4-PDE-Integratoren, binary32-Offsets, Arrow-TopK-Filtern mit vorzeichenbehafteter Null, dreiwertiger Kleene-SQL-Logik, -1024-HU-CT-Fenstern und PostgreSQL FORCE ROW LEVEL SECURITY.",
+      tr: "RK4 PDE integratörleri, binary32 offset kaybı, Arrow işaretli sıfır TopK filtreleri, üç değerli Kleene SQL dönüşümleri, -1024 HU BT pencereleri ve PostgreSQL FORCE ROW LEVEL SECURITY genelinde yeşil CI altında gizlenen sekiz hata modunu kapsayan etkileşimli değişmez çıkarım laboratuvarı, güvenli Rust-WebAssembly tanı motoru ve bağımlılıksız Python 3.12 CLI.",
+    },
+  },
+  {
     name: "prob-consistency-guard",
     what: {
       en: "Constructive Lean 4 proof kernel paired with a zero-unsafe 128-bit exact rational Rust propagator to verify modular probabilistic consistency and interval-uncertainty bounds without floating-point rounding drift.",
