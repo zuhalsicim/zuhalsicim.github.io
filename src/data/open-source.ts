@@ -80,6 +80,18 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
+    repo: "e3j",
+    number: 14,
+    url: "https://github.com/instadeepai/e3j/pull/14",
+    state: "merged",
+    merged: "2026-12-10",
+    what: {
+      en: "Supports arbitrary batch dimensions in spherical Harmonics and Polynomial JVP while fixing safe_norm and safe_abs edge cases.",
+      de: "Unterstützt beliebige Batch-Dimensionen in sphärischen Harmonics und Polynomial-JVP und behebt Randfälle in safe_norm und safe_abs.",
+      tr: "Küresel Harmonics ve Polynomial JVP içinde keyfi batch boyutlarını destekler; safe_norm ve safe_abs sınır durumlarını düzeltir.",
+    },
+  },
+  {
     repo: "solver-benchmark",
     number: 691,
     url: "https://github.com/open-energy-transition/solver-benchmark/pull/691",
@@ -113,6 +125,28 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Warns when the GGUF converter dequantizes per-channel FP8 weights, which it used to do silently.",
       de: "Warnt, wenn der GGUF-Konverter FP8-Gewichte mit Skalierung pro Kanal dequantisiert; vorher geschah das stillschweigend.",
       tr: "GGUF dönüştürücüsü kanal bazlı FP8 ağırlıklarını dequantize ettiğinde uyarı verir; daha önce bunu sessizce yapıyordu.",
+    },
+  },
+  {
+    repo: "scipy",
+    number: 27114,
+    url: "https://github.com/scipy/scipy/pull/27114",
+    state: "open",
+    what: {
+      en: "Preserves double-precision convergence in optimize.minimize(method='trust-constr') near minima with nonzero objective values by checking KKT optimality decrease under merit-function roundoff and removing the projected_cg squared-norm floor.",
+      de: "Erhält die Double-Precision-Konvergenz in optimize.minimize(method='trust-constr') nahe Minima mit nicht verschwindendem Zielfunktionswert durch Prüfung der KKT-Optimalität bei Rundungsgrenzen und Entfernen der unteren Schranke in projected_cg.",
+      tr: "Sıfırdan farklı amaç değerine sahip yerel minimumlar yakınında optimize.minimize(method='trust-constr') için çift duyarlıklı yakınsamayı korur: merit fonksiyonu yuvarlama tabanında KKT optimallik azalışını kontrol eder ve projected_cg kare-norm alt sınırını kaldırır.",
+    },
+  },
+  {
+    repo: "rerun",
+    number: 13068,
+    url: "https://github.com/rerun-io/rerun/pull/13068",
+    state: "open",
+    what: {
+      en: "Avoids retaining already-superseded static chunks in Rust ChunkStore when out-of-order writes win no component slots, reclaiming volatile lineage references while preserving static transforms.",
+      de: "Verhindert das dauerhafte Behalten bereits überholter statischer Chunks im Rust-ChunkStore, wenn verspätete Schreibvorgänge keinen Komponentenplatz gewinnen, und gibt flüchtige Lineage-Referenzen frei.",
+      tr: "Sıra dışı yazmalar hiçbir bileşen yuvasını kazanmadığında zaten geçersiz kalmış statik chunk'ların Rust ChunkStore içinde kalıcı tutulmasını önler, geçici lineage referanslarını temizler ve statik dönüşümleri korur.",
     },
   },
   {
@@ -168,17 +202,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Fixes ProtocolDeserializer short reads on chunked streams and 0D ndarray deserialization in MRI raw-data streaming.",
       de: "Behebt Kurzlesevorgänge von ProtocolDeserializer auf gestückelten Streams sowie die 0D-ndarray-Deserialisierung im MRT-Rohdaten-Streaming.",
       tr: "MR ham veri akışında ProtocolDeserializer için parçalı akışlardaki eksik okumaları ve 0D ndarray geri serileştirmesini düzeltir.",
-    },
-  },
-  {
-    repo: "e3j",
-    number: 14,
-    url: "https://github.com/instadeepai/e3j/pull/14",
-    state: "open",
-    what: {
-      en: "Supports arbitrary batch dimensions in spherical Harmonics and Polynomial JVP while fixing safe_norm and safe_abs edge cases.",
-      de: "Unterstützt beliebige Batch-Dimensionen in sphärischen Harmonics und Polynomial-JVP und behebt Randfälle in safe_norm und safe_abs.",
-      tr: "Küresel Harmonics ve Polynomial JVP içinde keyfi batch boyutlarını destekler; safe_norm ve safe_abs sınır durumlarını düzeltir.",
     },
   },
   {

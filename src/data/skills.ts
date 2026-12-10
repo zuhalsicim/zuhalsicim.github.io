@@ -293,10 +293,11 @@ export const SKILLS: readonly SkillItem[] = [
       tr: "Yerleşik integratörlerde (RK4, Crank-Nicolson, leapfrog, uyarlamalı adım denetleyicileri) yakınsama mertebesi ve sınır hatalarını tespit eder ve düzeltir.",
     },
     keywords:
-      "scipy numpy pytorch odeint phiflow rk4 diffrax pde ode convergence integrator solver numerical",
+      "scipy numpy pytorch odeint optimize trust-constr phiflow rk4 diffrax pde ode convergence integrator solver numerical",
     proofs: [
       { label: "SciPy #26906", url: "https://github.com/scipy/scipy/pull/26906", merged: true },
       { label: "PhiFlow #219", url: "https://github.com/tum-pbs/PhiFlow/pull/219", merged: true },
+      { label: "SciPy #27114", url: "https://github.com/scipy/scipy/pull/27114" },
       { label: "CPython #163371", url: "https://github.com/python/cpython/pull/163371" },
       { label: "PhiFlow #222", url: "https://github.com/tum-pbs/PhiFlow/pull/222" },
       { label: "PhiFlow #223", url: "https://github.com/tum-pbs/PhiFlow/pull/223" },
@@ -367,10 +368,14 @@ export const SKILLS: readonly SkillItem[] = [
         url: "https://github.com/proximafusion/raytrax/pull/110",
         merged: true,
       },
+      {
+        label: "e3j #14",
+        url: "https://github.com/instadeepai/e3j/pull/14",
+        merged: true,
+      },
       { label: "raytrax #118", url: "https://github.com/proximafusion/raytrax/pull/118" },
       { label: "differentiable-optics (DOI)", url: "https://doi.org/10.5281/zenodo.24948713" },
       { label: "jax #43265", url: "https://github.com/jax-ml/jax/pull/43265" },
-      { label: "e3j #14", url: "https://github.com/instadeepai/e3j/pull/14" },
       { label: "tipbox #26", url: "https://github.com/juannat7/tipbox/pull/26" },
     ],
   },
@@ -781,9 +786,9 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "python",
     prov: ["work", "own", "merged", "repo"],
     summary: {
-      en: "Main language: daily production async FastAPI services, Pydantic, SQLAlchemy, Alembic migrations, Docling, Pandas, pytest suites, code reviews, and 7 merged Python upstream PRs.",
-      de: "Hauptsprache: tägliche produktive Async-FastAPI-Dienste, Pydantic, SQLAlchemy, Alembic-Migrationen, Docling, Pandas, pytest-Suiten, Code-Reviews und 7 gemergte Python-Upstream-PRs.",
-      tr: "Ana dil: günlük production async FastAPI servisleri, Pydantic, SQLAlchemy, Alembic geçişleri, Docling, Pandas, pytest test mimarisi, kod incelemeleri ve 7 merge edilen Python PR'ı.",
+      en: "Main language: daily production async FastAPI services, Pydantic, SQLAlchemy, Alembic migrations, Docling, Pandas, pytest suites, code reviews, and 8 merged Python upstream PRs.",
+      de: "Hauptsprache: tägliche produktive Async-FastAPI-Dienste, Pydantic, SQLAlchemy, Alembic-Migrationen, Docling, Pandas, pytest-Suiten, Code-Reviews und 8 gemergte Python-Upstream-PRs.",
+      tr: "Ana dil: günlük production async FastAPI servisleri, Pydantic, SQLAlchemy, Alembic geçişleri, Docling, Pandas, pytest test mimarisi, kod incelemeleri ve 8 merge edilen Python PR'ı.",
     },
     keywords:
       "python fastapi rest api microservices pydantic sqlalchemy alembic etl data pipelines pytest ci/cd docling pandas async pypi",
@@ -797,6 +802,12 @@ export const SKILLS: readonly SkillItem[] = [
         url: "https://github.com/ecmwf/earthkit-data/pull/1247",
         merged: true,
       },
+      {
+        label: "e3j #14",
+        url: "https://github.com/instadeepai/e3j/pull/14",
+        merged: true,
+      },
+      { label: "SciPy #27114", url: "https://github.com/scipy/scipy/pull/27114" },
       { label: "CPython #163371", url: "https://github.com/python/cpython/pull/163371" },
     ],
   },
@@ -928,7 +939,7 @@ export const SKILLS: readonly SkillItem[] = [
       tr: "0,0 bit kayıpla 182,11 Gcells/s hızında çalışan güvenli bit-paralel SWAR tersinir hücresel otomat ve onaylı Cargo arşiv çıkarma güvenlik sertleştirmesi.",
     },
     keywords:
-      "rust swar bit parallel cellular automata scientia finita cargo sonarsource restate datafusion prob-consistency-guard",
+      "rust swar bit parallel cellular automata scientia finita cargo sonarsource restate datafusion rerun chunkstore prob-consistency-guard",
     proofs: [
       { label: "Scientia-finita/automata", url: "https://github.com/Scientia-finita/automata" },
       {
@@ -938,6 +949,10 @@ export const SKILLS: readonly SkillItem[] = [
       {
         label: "DataFusion #28195",
         url: "https://github.com/apache/datafusion/pull/28195",
+      },
+      {
+        label: "Rerun #13068",
+        url: "https://github.com/rerun-io/rerun/pull/13068",
       },
       {
         label: "sonar-scanner-cargo #83 (approved)",

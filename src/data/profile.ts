@@ -234,13 +234,13 @@ export const ALTERNATE_NAMES = ["Zuhal Sicim", "Zuhal Sicim Karadavut", ...HANDL
 
 /** One sentence about me for machines: the Person record and llms.txt both use it. */
 export const ABOUT =
-  "Computer scientist and software engineer in Marburg, Germany (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), working on AI for Science, numerical reliability, formal verification, and security-by-design systems, with fixes merged into SciPy, PhiFlow (TUM), raytrax (Proxima Fusion), earthkit-data (ECMWF), pyopencl, solver-benchmark, and ClickHouse mcp-clickhouse.";
+  "Computer scientist and software engineer in Marburg, Germany (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), working on AI for Science, numerical reliability, formal verification, and security-by-design systems, with fixes merged into SciPy, PhiFlow (TUM), raytrax (Proxima Fusion), earthkit-data (ECMWF), e3j (InstaDeep), pyopencl, solver-benchmark, and ClickHouse mcp-clickhouse.";
 
 export const ABOUT_DE =
-  "Informatikerin und Softwareentwicklerin in Marburg (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), Schwerpunkt AI for Science, numerische Zuverlässigkeit, formale Verifikation und Security-by-Design-Systeme, mit in SciPy, PhiFlow (TUM), raytrax (Proxima Fusion), earthkit-data (ECMWF), pyopencl, solver-benchmark und ClickHouse mcp-clickhouse gemergten Fixes.";
+  "Informatikerin und Softwareentwicklerin in Marburg (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), Schwerpunkt AI for Science, numerische Zuverlässigkeit, formale Verifikation und Security-by-Design-Systeme, mit in SciPy, PhiFlow (TUM), raytrax (Proxima Fusion), earthkit-data (ECMWF), e3j (InstaDeep), pyopencl, solver-benchmark und ClickHouse mcp-clickhouse gemergten Fixes.";
 
 export const ABOUT_TR =
-  "Marburg, Almanya'da yaşayan bilgisayar bilimci ve yazılım mühendisi (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU); AI for Science, nümerik güvenilirlik, formel doğrulama ve security-by-design sistemler üzerine çalışıyor; SciPy, PhiFlow (TUM), raytrax (Proxima Fusion), earthkit-data (ECMWF), pyopencl, solver-benchmark ve ClickHouse mcp-clickhouse repolarına merge edilen düzeltmeleri bulunuyor.";
+  "Marburg, Almanya'da yaşayan bilgisayar bilimci ve yazılım mühendisi (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU); AI for Science, nümerik güvenilirlik, formel doğrulama ve security-by-design sistemler üzerine çalışıyor; SciPy, PhiFlow (TUM), raytrax (Proxima Fusion), earthkit-data (ECMWF), e3j (InstaDeep), pyopencl, solver-benchmark ve ClickHouse mcp-clickhouse repolarına merge edilen düzeltmeleri bulunuyor.";
 
 export const ROLE: Localized<string> = {
   en: "Software Engineer & Computer Scientist: Python Backend Systems, AI for Science & Formal Verification",
@@ -365,9 +365,9 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       tr: "Upstream açık kaynak",
     },
     body: {
-      en: `${String(MERGED_PR_COUNT)} merged fixes (SciPy #26906, PhiFlow #219, raytrax #110, earthkit-data #1247, pyopencl #947, solver-benchmark #691, ClickHouse #275, and 1 additional fix) and ${String(OPEN_PR_COUNT)} open PRs (${String(APPROVED_PR_COUNT)} approved, including SonarSource #83) across mpi-dsg/clawvm #1, Apache DataFusion #28195, MONAI #9369, CPython #163371, Qiskit #17750/#17753, JAX, Diffrax, NVIDIA/warp, and Lean 4 Mathlib.`,
-      de: `${String(MERGED_PR_COUNT)} gemergte Fixes (SciPy #26906, PhiFlow #219, raytrax #110, earthkit-data #1247, pyopencl #947, solver-benchmark #691, ClickHouse #275 und 1 weiterer Fix) sowie ${String(OPEN_PR_COUNT)} offene PRs (${String(APPROVED_PR_COUNT)} approved, darunter SonarSource #83) in mpi-dsg/clawvm #1, Apache DataFusion #28195, MONAI #9369, CPython #163371, Qiskit #17750/#17753, JAX, Diffrax, NVIDIA/warp und Lean 4 Mathlib.`,
-      tr: `${String(MERGED_PR_COUNT)} merge edilmiş düzeltme (SciPy #26906, PhiFlow #219, raytrax #110, earthkit-data #1247, pyopencl #947, solver-benchmark #691, ClickHouse #275 ve 1 ek düzeltme) ile mpi-dsg/clawvm #1, Apache DataFusion #28195, MONAI #9369, CPython #163371, Qiskit #17750/#17753, JAX, Diffrax, NVIDIA/warp ve Lean 4 Mathlib repolarında ${String(OPEN_PR_COUNT)} açık PR (${String(APPROVED_PR_COUNT)} onaylı, SonarSource #83 dahil).`,
+      en: `${String(MERGED_PR_COUNT)} merged fixes (SciPy #26906, PhiFlow #219, raytrax #110, earthkit-data #1247, e3j #14, pyopencl #947, solver-benchmark #691, ClickHouse #275, and 1 additional fix) and ${String(OPEN_PR_COUNT)} open PRs (${String(APPROVED_PR_COUNT)} approved, including SonarSource #83) across SciPy #27114, Rerun #13068, mpi-dsg/clawvm #1, Apache DataFusion #28195, MONAI #9369, CPython #163371, Qiskit #17750/#17753, JAX, Diffrax, NVIDIA/warp, and Lean 4 Mathlib.`,
+      de: `${String(MERGED_PR_COUNT)} gemergte Fixes (SciPy #26906, PhiFlow #219, raytrax #110, earthkit-data #1247, e3j #14, pyopencl #947, solver-benchmark #691, ClickHouse #275 und 1 weiterer Fix) sowie ${String(OPEN_PR_COUNT)} offene PRs (${String(APPROVED_PR_COUNT)} approved, darunter SonarSource #83) in SciPy #27114, Rerun #13068, mpi-dsg/clawvm #1, Apache DataFusion #28195, MONAI #9369, CPython #163371, Qiskit #17750/#17753, JAX, Diffrax, NVIDIA/warp und Lean 4 Mathlib.`,
+      tr: `${String(MERGED_PR_COUNT)} merge edilmiş düzeltme (SciPy #26906, PhiFlow #219, raytrax #110, earthkit-data #1247, e3j #14, pyopencl #947, solver-benchmark #691, ClickHouse #275 ve 1 ek düzeltme) ile SciPy #27114, Rerun #13068, mpi-dsg/clawvm #1, Apache DataFusion #28195, MONAI #9369, CPython #163371, Qiskit #17750/#17753, JAX, Diffrax, NVIDIA/warp ve Lean 4 Mathlib repolarında ${String(OPEN_PR_COUNT)} açık PR (${String(APPROVED_PR_COUNT)} onaylı, SonarSource #83 dahil).`,
     },
     href: "#open-source",
     linkLabel: {
