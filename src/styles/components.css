@@ -39,7 +39,8 @@
   }
 
   .intro-head > .kicker,
-  .intro-head > h1 {
+  .intro-head > h1,
+  .intro-head > .intro-name {
     grid-column: 1 / -1;
   }
 
@@ -52,6 +53,13 @@
   }
 }
 
+.intro-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.65rem;
+}
+
 .intro h1 {
   font-size: var(--step-4);
   font-weight: 700;
@@ -61,6 +69,7 @@
 
 .nee {
   display: inline-block;
+  margin: 0;
   font-size: var(--step--1);
   font-family: var(--mono);
   font-weight: 400;

@@ -43,7 +43,8 @@ export function securityTags(inlineScriptHash: string): string {
   );
 }
 
-export function sitemap(): string {
+export function sitemap(lastmodFor?: (path: string) => string): string {
+  const dateOf = (path: string) => lastmodFor?.(path) ?? UPDATED;
   const urls = ROUTES.filter((route) => route.page !== "notFound" && route.page !== "alias").map(
     (route) => {
       let alternates: string;
@@ -52,31 +53,35 @@ export function sitemap(): string {
           `<xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/"/>`,
           `<xhtml:link rel="alternate" hreflang="de" href="${SITE_URL}/de/"/>`,
           `<xhtml:link rel="alternate" hreflang="tr" href="${SITE_URL}/tr/"/>`,
+          `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/"/>`,
         ].join("");
       } else if (route.page === "skills") {
         alternates = [
           `<xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/skills/"/>`,
           `<xhtml:link rel="alternate" hreflang="de" href="${SITE_URL}/de/skills/"/>`,
           `<xhtml:link rel="alternate" hreflang="tr" href="${SITE_URL}/tr/skills/"/>`,
+          `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/skills/"/>`,
         ].join("");
       } else if (route.page === "project") {
         alternates = [
           `<xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/projects/${route.slug}/"/>`,
           `<xhtml:link rel="alternate" hreflang="de" href="${SITE_URL}/de/projects/${route.slug}/"/>`,
           `<xhtml:link rel="alternate" hreflang="tr" href="${SITE_URL}/tr/projects/${route.slug}/"/>`,
+          `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/projects/${route.slug}/"/>`,
         ].join("");
       } else {
         alternates = [
           `<xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/notes/${route.slug}/"/>`,
           `<xhtml:link rel="alternate" hreflang="de" href="${SITE_URL}/de/notes/${route.slug}/"/>`,
           `<xhtml:link rel="alternate" hreflang="tr" href="${SITE_URL}/tr/notes/${route.slug}/"/>`,
+          `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/notes/${route.slug}/"/>`,
         ].join("");
       }
-      return `<url><loc>${SITE_URL}${pathOf(route)}</loc><lastmod>${UPDATED}</lastmod>${alternates}</url>`;
+      const routePath = pathOf(route);
+      return `<url><loc>${SITE_URL}${routePath}</loc><lastmod>${dateOf(routePath)}</lastmod>${alternates}</url>`;
     },
   );
   const staticExplorables = [
-    "/llms.txt",
     "/tunnel-taught/",
     "/dynamics-release-gate/",
     "/float32/",
@@ -84,7 +89,7 @@ export function sitemap(): string {
     "/five-judge-bugs/",
     "/blog/aerotransformer-precision-audit/",
     "/blog/esm2-precision-audit/",
-  ].map((path) => `<url><loc>${SITE_URL}${path}</loc><lastmod>${UPDATED}</lastmod></url>`);
+  ].map((path) => `<url><loc>${SITE_URL}${path}</loc><lastmod>${dateOf(path)}</lastmod></url>`);
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',

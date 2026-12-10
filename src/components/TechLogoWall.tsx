@@ -1076,6 +1076,7 @@ export function TechLogoWall({ lang, heading, hint, chipHrefBase, embedded = fal
                   {chipHrefBase ? (
                     <a
                       className="tech-chip"
+                      rel="nofollow"
                       href={`${chipHrefBase}?q=${encodeURIComponent(chip.query)}`}
                     >
                       <TechLogo id={chip.id} />

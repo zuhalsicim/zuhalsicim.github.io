@@ -3,6 +3,7 @@
 
 // Turns the client build into one static HTML file per route. Runs after both Vite builds:
 // dist/ holds the client bundle and its index.html template, dist-ssr/ the server bundle.
+import { execFileSync } from "node:child_process";
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
@@ -65,6 +66,59 @@ for (const page of server.renderPages()) {
   await writeFile(file, html);
 }
 
-await writeFile(join(DIST, "sitemap.xml"), server.sitemap());
+function sourcePathsForRoute(routePath: string): string[] {
+  if (routePath === "/" || routePath === "/de/" || routePath === "/tr/") {
+    return ["src/pages/Home.tsx", "src/data/profile.ts", "src/data/open-source.ts"];
+  }
+  if (routePath.endsWith("/skills/") || routePath === "/skills/") {
+    return ["src/pages/SkillsPage.tsx", "src/data/skills.ts", "src/components/TechLogoWall.tsx"];
+  }
+  const projectMatch = /^(?:\/(?:de|tr))?\/projects\/([^/]+)\/$/.exec(routePath);
+  if (projectMatch?.[1]) {
+    return [
+      "src/pages/ProjectPage.tsx",
+      "src/data/projects.ts",
+      "src/data/projects-de.ts",
+      "src/data/projects-tr.ts",
+    ];
+  }
+  const noteMatch = /^(?:\/(?:de|tr))?\/notes\/([^/]+)\/$/.exec(routePath);
+  if (noteMatch?.[1]) {
+    return ["src/pages/NotePage.tsx", "src/head.tsx"];
+  }
+  if (
+    routePath.startsWith("/blog/") ||
+    routePath === "/float32/" ||
+    routePath === "/sql-null/" ||
+    routePath === "/five-judge-bugs/"
+  ) {
+    return [`public${routePath}index.html`];
+  }
+  return ["src/data/profile.ts"];
+}
+
+const lastModCache = new Map<string, string | undefined>();
+
+function gitLastMod(routePath: string): string | undefined {
+  const files = sourcePathsForRoute(routePath);
+  const key = files.join("|");
+  if (lastModCache.has(key)) return lastModCache.get(key);
+  try {
+    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...files], {
+      encoding: "utf8",
+    }).trim();
+    const parsed = /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : undefined;
+    lastModCache.set(key, parsed);
+    return parsed;
+  } catch {
+    lastModCache.set(key, undefined);
+    return undefined;
+  }
+}
+
+await writeFile(
+  join(DIST, "sitemap.xml"),
+  server.sitemap((p) => gitLastMod(p) ?? "2026-12-10"),
+);
 await writeFile(join(DIST, "llms.txt"), server.llmsTxt());
 await rm(SERVER, { recursive: true });

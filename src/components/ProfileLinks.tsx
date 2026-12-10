@@ -10,14 +10,15 @@ interface ItemProps {
   readonly text: string;
   /** Left out of the printed page, which has no room for every profile. */
   readonly screenOnly: boolean;
+  readonly sameAs?: boolean;
 }
 
 /** A link with the brand logo before its text. The text names the link; readers skip the logo. */
-function ProfileItem({ id, href, text, screenOnly }: ItemProps) {
+function ProfileItem({ id, href, text, screenOnly, sameAs = false }: ItemProps) {
   const logo = LOGOS[id];
   return (
     <li className={screenOnly ? "screen-only" : undefined}>
-      <a href={href}>
+      <a href={href} rel={sameAs ? "me" : undefined}>
         <svg
           className="logo"
           viewBox={logo.viewBox ?? "0 0 24 24"}
@@ -63,6 +64,7 @@ export function ProfileItems({
           href={profile.href}
           text={profile.label}
           screenOnly={!profile.printed}
+          sameAs={profile.sameAs}
         />
       ))}
     </>

@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Zuhal Karadavut
 
+import { UPDATED } from "./components/Layout.tsx";
 import { GOOGLE_SITE_VERIFICATION, SITE_URL } from "./config.ts";
 import { ABOUT, ABOUT_DE, ABOUT_TR, ALTERNATE_NAMES, PERSON, PROFILES } from "./data/profile.ts";
-import { clipDescription } from "./lib/description.ts";
 import { PROJECTS, doiUrl } from "./data/projects.ts";
 import type { Lang } from "./data/types.ts";
+import { clipDescription } from "./lib/description.ts";
 import { pathOf, type Route } from "./routes.ts";
 
 interface PageMeta {
@@ -13,16 +14,36 @@ interface PageMeta {
   readonly description: string;
   readonly lang: Lang;
   readonly index: boolean;
+  readonly robots?: string;
   readonly canonicalUrl?: string;
   readonly jsonLd: object;
 }
 
 const PERSON_ID = `${SITE_URL}/#person`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+
+const EXTRA_SAME_AS = [
+  "https://bsky.app/profile/zuhalsicimkaradavut.com",
+  "https://openalex.org/A5165848826",
+  "https://scientia-finita.github.io/",
+  "https://news.ycombinator.com/user?id=zuhalkaradavut",
+] as const;
+
+const REL_ME_HREFS: readonly string[] = [
+  ...PROFILES.filter((profile) => profile.sameAs).map((profile) => profile.href),
+  "https://bsky.app/profile/zuhalsicimkaradavut.com",
+];
 
 const OG_LOCALE: Readonly<Record<Lang, string>> = {
   en: "en_GB",
   de: "de_DE",
   tr: "tr_TR",
+};
+
+const OG_IMAGE_ALT: Readonly<Record<Lang, string>> = {
+  en: `${PERSON.name} (Zuhal Sicim), computer scientist and software engineer, with checkable results`,
+  de: `${PERSON.name} (Zuhal Sicim), Informatikerin und Softwareentwicklerin, mit nachprüfbaren Ergebnissen`,
+  tr: `${PERSON.name} (Zuhal Sicim), bilgisayar bilimci ve yazılım mühendisi, doğrulanabilir sonuçlarla`,
 };
 
 const JOB_TITLE: Readonly<Record<Lang, string>> = {
@@ -49,9 +70,19 @@ function personLd(lang: Lang) {
     jobTitle: JOB_TITLE[lang],
     // The same facts the page shows above the fold, so search engines and AI crawlers read one story.
     description: PERSON_ABOUT[lang],
-    image: `${SITE_URL}/portrait.jpg`,
+    image: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/portrait.jpg`,
+      width: 440,
+      height: 440,
+      caption: PERSON.name,
+    },
     url: `${SITE_URL}/`,
-    email: `mailto:${PERSON.email}`,
+    email: PERSON.email,
+    worksFor: {
+      "@type": "Organization",
+      name: "Inosoft AG",
+    },
     address: { "@type": "PostalAddress", addressLocality: "Marburg", addressCountry: "DE" },
     alumniOf: [
       { "@type": "CollegeOrUniversity", name: "Philipps-Universität Marburg" },
@@ -63,177 +94,133 @@ function personLd(lang: Lang) {
       "Scientific Machine Learning",
       "Scientific computing",
       "Numerical simulation",
-      "Numerical analysis",
-      "Numerical linear algebra",
-      "Signal processing and FFT",
-      "Computational physics",
-      "Differential equations",
       "ODE and PDE solvers",
-      "Finite Element Method (FEM)",
-      "Physics-Informed Neural Networks (PINNs)",
-      "Uncertainty quantification",
-      "Conformal prediction",
-      "Bayesian optimization",
-      "Zernike wavefront optics",
-      "Levenberg-Marquardt optimization",
       "Floating-point precision",
-      "Deep learning",
-      "Reinforcement learning",
       "Inverse problems",
       "Computational imaging",
-      "Medical imaging reconstruction",
-      "DICOM and NIfTI",
-      "SimpleITK",
-      "OpenCV",
-      "3D Bundle Adjustment and ICP",
       "Differentiable optics",
-      "Scientific visualization",
-      "Dynamical systems",
-      "Tipping points",
-      "Causal discovery",
       "Computational biology",
-      "RDKit",
-      "Equivariant Graph Neural Networks",
-      "AnnData and Snakemake",
-      "Biopython and FASTA pipelines",
-      "Clinical databases (MIMIC-IV)",
-      "Protein language models",
-      "Proteomics data integrity",
       "Formal verification",
+      "Lean 4",
       "Kani Rust model checking",
       "Z3 SMT solver",
-      "Static analysis",
-      "Lean 4",
       "Security-by-design",
+      "PostgreSQL",
       "Row-Level Security",
-      "OIDC and Keycloak",
-      "Data pipelines and ETL",
-      "Apache Airflow",
-      "MLflow",
-      "Terraform",
-      "REST APIs and microservices",
-      "gRPC and Protobuf",
-      "CI/CD and automated testing",
       "Python",
-      "SQL",
-      "TypeScript",
-      "C++20 and CMake",
-      "nanobind",
-      "OpenMP and Slurm HPC",
+      "FastAPI",
       "Rust",
-      "Go",
-      "CUDA",
-      "Java",
-      "MATLAB",
-      "NumPy",
-      "SciPy",
-      "scikit-learn",
+      "C++20",
       "PyTorch",
-      "PyTorch DistributedDataParallel (DDP)",
-      "ONNX Runtime",
       "JAX",
-      "JAX SPMD sharding",
-      "Dask",
+      "SciPy",
       "NVIDIA Warp",
       "WebGPU",
-      "OpenCL",
-      "xarray and NetCDF4",
-      "Zarr and HDF5",
-      "PyArrow and Parquet",
-      "Pandas",
-      "Qiskit",
-      "PennyLane",
-      "PostgreSQL",
-      "SQLite",
-      "DuckDB",
-      "ClickHouse",
-      "MongoDB",
-      "Redis",
-      "OpenSearch",
-      "SQLAlchemy",
-      "Alembic",
-      "FastAPI",
-      "Pydantic",
-      "Docker",
       "Kubernetes",
-      "OpenShift",
-      "Helm",
-      "Amazon Web Services (AWS)",
-      "Temporal",
-      "OpenTelemetry and Prometheus",
-      "pytest",
-      "GitHub Actions",
-      "Model Context Protocol (MCP)",
-      "Statistics for model comparison",
-      "React",
-      "Playwright",
-      "Electrical Engineering",
-      "Control theory",
     ],
-    sameAs: PROFILES.filter((profile) => profile.sameAs).map((profile) => profile.href),
+    sameAs: [
+      ...PROFILES.filter((profile) => profile.sameAs).map((profile) => profile.href),
+      ...EXTRA_SAME_AS,
+    ],
   };
 }
 
-/** The home page is about one person: Google's profile-page type with that person as its main entity. */
+function websiteLd(lang: Lang) {
+  return {
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    url: `${SITE_URL}/`,
+    name: PERSON.name,
+    alternateName: ["Zuhal", "Zuhal Sicim", "Zuhal Sicim Karadavut", "zuhalsicim"],
+    inLanguage: lang,
+    publisher: { "@id": PERSON_ID },
+  };
+}
+
+/** The home page declares both the WebSite brand entity and Google's ProfilePage for one person. */
+function homeGraphLd(lang: Lang, pageTitle: string) {
+  const pageUrl = lang === "en" ? `${SITE_URL}/` : `${SITE_URL}/${lang}/`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      websiteLd(lang),
+      {
+        "@type": "ProfilePage",
+        "@id": `${pageUrl}#profilepage`,
+        name: pageTitle,
+        inLanguage: lang,
+        url: pageUrl,
+        dateModified: UPDATED,
+        isPartOf: { "@id": WEBSITE_ID },
+        mainEntity: personLd(lang),
+      },
+    ],
+  };
+}
+
 function profilePageLd(lang: Lang) {
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     inLanguage: lang,
     url: lang === "en" ? `${SITE_URL}/` : `${SITE_URL}/${lang}/`,
+    dateModified: UPDATED,
+    isPartOf: { "@id": WEBSITE_ID },
     mainEntity: personLd(lang),
   };
 }
 
 function metaFor(route: Route): PageMeta {
   switch (route.page) {
-    case "home":
+    case "home": {
       if (route.lang === "tr") {
+        const title = "Zuhal Karadavut | Bilimsel Hesaplama ve Formel Doğrulama";
         return {
-          title:
-            "Zuhal Karadavut (Zuhal Sicim): AI for Science, nümerik solverlar ve formel doğrulama",
+          title,
           description:
-            "Almanya'da yaşayan bilgisayar bilimci ve yazılım mühendisi: AI for Science, nümerik solverlar, formel doğrulama ve SciPy ile PhiFlow'a merge edilen düzeltmeler.",
+            "Zuhal Karadavut (Zuhal Sicim), Almanya'da bilgisayar bilimci ve yazılım mühendisi: AI for Science, nümerik solverlar, formel doğrulama, SciPy ve PhiFlow.",
           lang: "tr",
           index: true,
-          jsonLd: profilePageLd("tr"),
+          jsonLd: homeGraphLd("tr", title),
         };
       }
-      return route.lang === "en"
-        ? {
-            title:
-              "Zuhal Karadavut (Zuhal Sicim): AI for Science, numerical solvers and formal verification",
-            description:
-              "Computer scientist and software engineer in Germany: AI for Science, numerical solvers, formal verification, and merged fixes in SciPy and PhiFlow.",
-            lang: "en",
-            index: true,
-            jsonLd: profilePageLd("en"),
-          }
-        : {
-            title:
-              "Zuhal Karadavut (Zuhal Sicim): AI for Science, numerische Solver und formale Verifikation",
-            description:
-              "Informatikerin und Softwareentwicklerin in Deutschland: AI for Science, numerische Solver, formale Verifikation und gemergte Fixes in SciPy und PhiFlow.",
-            lang: "de",
-            index: true,
-            jsonLd: profilePageLd("de"),
-          };
+      if (route.lang === "en") {
+        const title = "Zuhal Karadavut | Scientific Computing & Formal Verification";
+        return {
+          title,
+          description:
+            "Zuhal Karadavut (Zuhal Sicim), computer scientist and software engineer in Germany: AI for Science, numerical solvers, formal verification, SciPy & PhiFlow.",
+          lang: "en",
+          index: true,
+          jsonLd: homeGraphLd("en", title),
+        };
+      }
+      const title = "Zuhal Karadavut | Wissenschaftliches Rechnen & Verifikation";
+      return {
+        title,
+        description:
+          "Zuhal Karadavut (Zuhal Sicim), Informatikerin und Softwareentwicklerin in Deutschland: AI for Science, numerische Solver, formale Verifikation, SciPy & Lean 4.",
+        lang: "de",
+        index: true,
+        jsonLd: homeGraphLd("de", title),
+      };
+    }
     case "skills": {
       const meta = {
         en: {
           title: "Skills & proof atlas | Zuhal Karadavut",
           description:
-            "Interactive skills and proof atlas of Zuhal Karadavut: every scientific computing, formal verification, database security, and engineering skill linked directly to merged PRs, DOIs, and live simulators.",
+            "Interactive skills and proof atlas of Zuhal Karadavut: scientific computing, formal verification, database security, and engineering linked to PRs and DOIs.",
         },
         de: {
           title: "Kompetenzen & Nachweise | Zuhal Karadavut",
           description:
-            "Interaktiver Kompetenzen- und Nachweis-Atlas von Zuhal Karadavut: jede Kompetenz in numerischem Rechnen, formaler Verifikation, Datenbanksicherheit und Engineering mit direkten Links zu PRs, DOIs und Demos.",
+            "Interaktiver Kompetenzen- und Nachweis-Atlas von Zuhal Karadavut: numerisches Rechnen, formale Verifikation und Engineering mit Links zu PRs und DOIs.",
         },
         tr: {
           title: "Beceriler ve kanıt atlası | Zuhal Karadavut",
           description:
-            "Zuhal Karadavut'un etkileşimli beceri ve kanıt atlası: bilimsel hesaplama, formel doğrulama, veritabanı güvenliği ve yazılım mühendisliği becerilerinin doğrudan PR, DOI ve canlı demo bağlantıları.",
+            "Zuhal Karadavut'un etkileşimli beceri ve kanıt atlası: bilimsel hesaplama, formel doğrulama ve yazılım mühendisliği becerilerinin PR ve DOI bağlantıları.",
         },
       }[route.lang];
       return {
@@ -248,6 +235,7 @@ function metaFor(route: Route): PageMeta {
           name: meta.title,
           description: meta.description,
           url: `${SITE_URL}${pathOf(route)}`,
+          isPartOf: { "@id": WEBSITE_ID },
           about: { "@type": "Person", "@id": PERSON_ID, name: PERSON.name, url: `${SITE_URL}/` },
         },
       };
@@ -255,9 +243,10 @@ function metaFor(route: Route): PageMeta {
     case "project": {
       const project = PROJECTS[route.slug];
       const finding = project.hook[route.lang];
+      const badge = project.badge[route.lang];
       return {
-        title: `${finding} | Zuhal Karadavut`,
-        description: clipDescription(finding),
+        title: `${clipDescription(finding, 50)} | Zuhal Karadavut`,
+        description: clipDescription(`${badge}: ${finding}`),
         lang: route.lang,
         index: true,
         jsonLd: {
@@ -268,6 +257,7 @@ function metaFor(route: Route): PageMeta {
           description: finding,
           codeRepository: `https://github.com/zuhalsicim/${route.slug}`,
           url: `${SITE_URL}${pathOf(route)}`,
+          isPartOf: { "@id": WEBSITE_ID },
           author: { "@type": "Person", "@id": PERSON_ID, name: PERSON.name, url: `${SITE_URL}/` },
           ...(project.doi === undefined ? {} : { identifier: doiUrl(project.doi) }),
         },
@@ -279,26 +269,23 @@ function metaFor(route: Route): PageMeta {
           en: {
             headline:
               "Atmospheric greenhouse gas and pressure precision audit: where float32 and CF int16 packing erase background drift",
-            title:
-              "Atmospheric greenhouse gas and pressure precision audit: float32 and int16 drift | Zuhal Karadavut",
+            title: "Atmospheric GHG float32 & int16 precision audit | Zuhal Karadavut",
             description:
-              "One-year hourly accumulation audit of column CO2 (420 ppm), CH4 (1,920 ppb), and surface pressure (101,325 Pa) showing how float32 drops 38 to 54 percent of updates and daily CF int16 packing erases background trends.",
+              "One-year hourly accumulation audit of column CO2 (420 ppm), CH4 (1,920 ppb), and surface pressure (101,325 Pa) showing where float32 and int16 drop updates.",
           },
           de: {
             headline:
               "Präzisionsprüfung für atmosphärische Treibhausgase und Luftdruck: wo float32 und CF-int16-Packing Hintergrunddrift auslöschen",
-            title:
-              "Präzisionsprüfung für atmosphärische Treibhausgase und Luftdruck: float32- und int16-Drift | Zuhal Karadavut",
+            title: "Treibhausgas-Präzisionsprüfung: float32 & int16 | Zuhal Karadavut",
             description:
-              "Einjährige stündliche Akkumulationsprüfung für Säulen-CO2 (420 ppm), CH4 (1.920 ppb) und Bodendruck (101.325 Pa): wie float32 38 bis 54 Prozent der Updates verwirft und tägliches CF-int16-Packing Hintergrundtrends löscht.",
+              "Einjährige stündliche Akkumulationsprüfung für Säulen-CO2, CH4 und Bodendruck: wie float32 Updates verwirft und CF-int16-Packing Hintergrundtrends löscht.",
           },
           tr: {
             headline:
               "Atmosferik sera gazı ve basınç precision denetimi: float32 ve CF int16 paketlemesinin arka plan kaymasını sildiği yerler",
-            title:
-              "Atmosferik sera gazı ve basınç precision denetimi: float32 ve int16 kayması | Zuhal Karadavut",
+            title: "Atmosferik sera gazı float32 ve int16 denetimi | Zuhal Karadavut",
             description:
-              "Sütun CO2 (420 ppm), CH4 (1.920 ppb) ve yüzey basıncının (101.325 Pa) bir yıllık saatlik birikim denetimi: float32'nin güncellemelerin yüzde 38 ile 54'ünü nasıl düşürdüğü ve günlük CF int16 paketlemesinin arka plan trendlerini nasıl sildiği.",
+              "Sütun CO2, CH4 ve yüzey basıncının bir yıllık saatlik birikim denetimi: float32 ve günlük CF int16 paketlemesinin arka plan trendlerini nasıl sildiği.",
           },
         }[route.lang];
         return {
@@ -313,6 +300,7 @@ function metaFor(route: Route): PageMeta {
             headline: meta.headline,
             datePublished: "2026-12-07",
             url: `${SITE_URL}${pathOf(route)}`,
+            isPartOf: { "@id": WEBSITE_ID },
             author: {
               "@type": "Person",
               "@id": PERSON_ID,
@@ -327,21 +315,21 @@ function metaFor(route: Route): PageMeta {
           en: {
             headline: "Six bugs where the code returned a plausible number",
             description:
-              "Six concrete numerical and invariant failures across PhiFlow, Diffrax, winnow, mistral-common, a diffusion stencil, and a thermal surrogate where code exited cleanly with corrupted output.",
+              "Six concrete numerical and invariant failures across PhiFlow, Diffrax, winnow, mistral-common, a diffusion stencil, and a thermal surrogate.",
           },
           de: {
             headline: "Sechs Fehler, bei denen der Code eine plausible Zahl zurückgab",
             description:
-              "Sechs konkrete numerische Fehler und Invariantenverletzungen in PhiFlow, Diffrax, winnow, mistral-common, einem Diffusions-Stencil und einem thermischen Surrogat, bei denen der Code fehlerfrei mit verfälschter Ausgabe endete.",
+              "Sechs konkrete numerische Fehler und Invariantenverletzungen in PhiFlow, Diffrax, winnow, mistral-common, einem Diffusions-Stencil und einem Surrogat.",
           },
           tr: {
             headline: "Kodun makul görünen bir sayı döndürdüğü altı hata",
             description:
-              "PhiFlow, Diffrax, winnow, mistral-common, bir difüzyon stencil'i ve bir termal surrogate üzerinde kodun hatasız tamamlanıp bozuk çıktı verdiği altı somut nümerik ve değişmez ihlali.",
+              "PhiFlow, Diffrax, winnow, mistral-common, bir difüzyon stencil'i ve bir termal surrogate üzerinde kodun bozuk çıktı verdiği altı somut nümerik hata.",
           },
         }[route.lang];
         return {
-          title: `${meta.headline} | Zuhal Karadavut`,
+          title: `${clipDescription(meta.headline, 50)} | Zuhal Karadavut`,
           description: meta.description,
           lang: route.lang,
           index: true,
@@ -352,6 +340,7 @@ function metaFor(route: Route): PageMeta {
             headline: meta.headline,
             datePublished: "2026-12-07",
             url: `${SITE_URL}${pathOf(route)}`,
+            isPartOf: { "@id": WEBSITE_ID },
             author: {
               "@type": "Person",
               "@id": PERSON_ID,
@@ -365,21 +354,21 @@ function metaFor(route: Route): PageMeta {
         en: {
           headline: "Testing for reward hacking on a coarse fluid grid (and finding none)",
           description:
-            "Pre-registered RL experiment testing whether policy gradient on a 12-cell lattice Boltzmann grid exploits discretization artifacts when rescored on a 48-cell reference grid.",
+            "Pre-registered RL experiment testing whether policy gradient on a 12-cell lattice Boltzmann grid exploits discretization artifacts on a 48-cell grid.",
         },
         de: {
           headline: "Test auf Reward Hacking auf einem groben Strömungsgitter (ohne Befund)",
           description:
-            "Vorab festgelegtes RL-Experiment zur Frage, ob Policy Gradient auf einem 12-Zellen-Lattice-Boltzmann-Gitter Diskretisierungsartefakte ausnutzt, wenn es auf einem 48-Zellen-Referenzgitter neu bewertet wird.",
+            "Vorab festgelegtes RL-Experiment zur Frage, ob Policy Gradient auf einem 12-Zellen-Lattice-Boltzmann-Gitter Diskretisierungsartefakte ausnutzt.",
         },
         tr: {
           headline: "Kaba bir akışkan ızgarasında reward hacking testi (ve bulunmaması)",
           description:
-            "12 hücrelik bir lattice Boltzmann ızgarasında eğitilen policy gradient politikasının, 48 hücrelik referans ızgarasında yeniden puanlandığında ayrıklaştırma kusurlarını sömürüp sömürmediğini ölçen ön-kayıtlı RL deneyi.",
+            "12 hücrelik bir lattice Boltzmann ızgarasında eğitilen policy gradient politikasının 48 hücrelik referans ızgarada kusurları sömürüp sömürmediği.",
         },
       }[route.lang];
       return {
-        title: `${meta.headline} | Zuhal Karadavut`,
+        title: `${clipDescription(meta.headline, 50)} | Zuhal Karadavut`,
         description: meta.description,
         lang: route.lang,
         index: true,
@@ -390,6 +379,7 @@ function metaFor(route: Route): PageMeta {
           headline: meta.headline,
           datePublished: "2026-12-07",
           url: `${SITE_URL}${pathOf(route)}`,
+          isPartOf: { "@id": WEBSITE_ID },
           author: {
             "@type": "Person",
             "@id": PERSON_ID,
@@ -401,12 +391,13 @@ function metaFor(route: Route): PageMeta {
     }
     case "alias":
       return {
-        title: `Zuhal Karadavut (@${route.slug}): AI for Science and scientific software portfolio`,
+        title: `Zuhal Karadavut (@${route.slug}) | Scientific Computing Portfolio`,
         description: clipDescription(
-          `Profile of Zuhal Karadavut (née Sicim, @${route.slug}): computer scientist and software engineer in Germany with fixes merged into SciPy, PhiFlow, raytrax, pyopencl, solver-benchmark, and ClickHouse.`,
+          `Profile of Zuhal Karadavut (née Sicim, @${route.slug}): computer scientist and software engineer in Germany with fixes merged into SciPy, PhiFlow, and raytrax.`,
         ),
         lang: "en",
         index: true,
+        robots: "noindex, follow",
         canonicalUrl: `${SITE_URL}/`,
         jsonLd: profilePageLd("en"),
       };
@@ -446,8 +437,13 @@ export function Head({ route }: { route: Route }) {
       <title>{meta.title}</title>
       <meta name="description" content={meta.description} />
       <meta name="author" content={PERSON.name} />
-      {!meta.index && <meta name="robots" content="noindex" />}
+      {!meta.index ? (
+        <meta name="robots" content="noindex" />
+      ) : meta.robots !== undefined ? (
+        <meta name="robots" content={meta.robots} />
+      ) : null}
       {meta.index && <link rel="canonical" href={canonical} />}
+      {isHome && REL_ME_HREFS.map((href) => <link key={href} rel="me" href={href} />)}
       {isHome && <link rel="alternate" hrefLang="en" href={`${SITE_URL}/`} />}
       {isHome && <link rel="alternate" hrefLang="de" href={`${SITE_URL}/de/`} />}
       {isHome && <link rel="alternate" hrefLang="tr" href={`${SITE_URL}/tr/`} />}
@@ -498,6 +494,13 @@ export function Head({ route }: { route: Route }) {
         <link rel="preload" href={`/thumbs/${route.slug}.webp`} as="image" fetchPriority="high" />
       )}
       <meta property="og:type" content={isHome || route.page === "alias" ? "profile" : "website"} />
+      {(isHome || route.page === "alias") && (
+        <>
+          <meta property="profile:first_name" content="Zuhal" />
+          <meta property="profile:last_name" content="Karadavut" />
+          <meta property="profile:username" content="zuhalsicim" />
+        </>
+      )}
       <meta property="og:site_name" content={PERSON.name} />
       <meta property="og:title" content={meta.title} />
       <meta property="og:description" content={meta.description} />
@@ -505,10 +508,7 @@ export function Head({ route }: { route: Route }) {
       <meta property="og:image" content={`${SITE_URL}/og.png`} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta
-        property="og:image:alt"
-        content={`${PERSON.name} (Zuhal Sicim), computer scientist and software engineer, with checkable results`}
-      />
+      <meta property="og:image:alt" content={OG_IMAGE_ALT[meta.lang]} />
       <meta property="og:locale" content={OG_LOCALE[meta.lang]} />
       {alternateLocales.map((locale) => (
         <meta key={locale} property="og:locale:alternate" content={locale} />

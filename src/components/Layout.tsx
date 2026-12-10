@@ -76,9 +76,8 @@ export function Layout({ lang, languages, children }: Props) {
           {PERSON.name}, Marburg. <a href={`mailto:${PERSON.email}`}>{PERSON.email}</a>
         </p>
         <p className="footer-handles">
-          {t.handlesLabel}: <a href="/zuhalsicim/">zuhalsicim</a> ·{" "}
-          <a href="/zuhalkaradavut/">zuhalkaradavut</a> ·{" "}
-          <a href="/zuhalsicimkaradavut/">zuhalsicimkaradavut</a>
+          {t.handlesLabel}: <span>zuhalsicim</span> · <span>zuhalkaradavut</span> ·{" "}
+          <span>zuhalsicimkaradavut</span>
         </p>
         <ul className="contact">
           <ProfileItems group="secondary" />

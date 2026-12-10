@@ -184,12 +184,12 @@ export function Home({ lang }: { lang: Lang }) {
 
       <section className="intro" aria-labelledby="name">
         <div className="intro-head">
-          <h1 id="name">
-            {PERSON.name}{" "}
-            <span className="nee">
+          <div className="intro-name">
+            <h1 id="name">{PERSON.name}</h1>
+            <p className="nee">
               {neeLabel} {PERSON.birthName} · @zuhalsicim
-            </span>
-          </h1>
+            </p>
+          </div>
           <div className="intro-meta">
             <p className="role">{ROLE[lang]}</p>
             <p className="place">{PLACE[lang]}</p>
@@ -279,7 +279,11 @@ export function Home({ lang }: { lang: Lang }) {
             const count = SKILLS.filter((skill) => skill.domain === domain.id).length;
             return (
               <li key={domain.id}>
-                <a className="pill" href={`${skillsHref}?domain=${encodeURIComponent(domain.id)}`}>
+                <a
+                  className="pill"
+                  rel="nofollow"
+                  href={`${skillsHref}?domain=${encodeURIComponent(domain.id)}`}
+                >
                   <span>{domain.shortLabel[lang]}</span>
                   <span className="filter-count">{count}</span>
                 </a>
