@@ -23,6 +23,14 @@ import type { Claim, Lang, Localized, Project, Sources } from "./types.ts";
 
 /** Names that contain digits without being measured values. Every other digit must sit in a figure. */
 const IDENTIFIERS_WITH_DIGITS = [
+  // Names on the tunnel-taught page. LFM3-1.7B contains 7B, which a pattern below would cut, so these go first.
+  /\bLFM3-1\.7B\b/g,
+  /\bQwen3\.5-4B\b/g,
+  /\bgpt-oss-120b\b/g,
+  /\bGemini 4 Neon\b/g,
+  /\bGPT-6\.2 Astra\b/g,
+  /\btunnel-taught-lfm3-fair-designer\b/g,
+  /\bApache-2\.0\b/g,
   /\bq[458]_(?:k_m|0)\b/g,
   /\bfp16\b/g,
   /\bf16\b/g,
@@ -410,7 +418,7 @@ describe("pinned commits, DOI format, and numeric consistency across audited pro
       "channel:5.59",
       "channel:0.0104",
       "channel:0.011",
-      "channel:3.251",
+      "channel:3.25",
       "channel:3.22",
       "channel:3.24",
       "channel:0.992",
@@ -430,7 +438,25 @@ describe("pinned commits, DOI format, and numeric consistency across audited pro
     expect(0.302).toBeGreaterThanOrEqual(0.295);
     expect(0.302).toBeLessThanOrEqual(0.305);
     expect(5.594).toBeGreaterThan(5.59);
-    expect(3.251).toBeGreaterThan(3.24);
+    expect(3.25).toBeGreaterThan(3.24);
+  });
+
+  it("tunnel-taught: the USD 5.82 training cost stands only beside the head-start run, never the fair run", () => {
+    const p = PROJECTS["tunnel-taught"];
+    const claimsInAllLanguages = [
+      p.summary.en,
+      p.summary.de,
+      p.summary.tr,
+      ...projectBodyClaims(p, "en"),
+      ...projectBodyClaims(p, "de"),
+      ...projectBodyClaims(p, "tr"),
+    ];
+    const withCost = claimsInAllLanguages.filter((claim) => /5[.,]82/.test(claim));
+    expect(withCost.length).toBe(3);
+    for (const claim of withCost) {
+      expect(claim).toMatch(/1[.,]103/);
+      expect(claim, claim).not.toMatch(/1[.,]118/);
+    }
   });
 
   it("differentiable-optics: prints exact aliasing thresholds and pinned commit short SHA", () => {
