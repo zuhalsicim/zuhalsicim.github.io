@@ -15,47 +15,51 @@ export interface ProjectBodyTr {
 export const PROJECT_BODY_TR: Readonly<Record<ProjectSlug, ProjectBodyTr>> = {
   "tunnel-taught": {
     question:
-      "Bir LLM hakemi yerine gerçek bir akışkanlar dinamiği solver'ı koyduğumuzda, dil modelleri sekiz tünel denemesinde düşük dirençli aerodinamik kaplamalar tasarlamada ne kadar başarılı oluyor, uzun bir optimizasyon araması kaba deneme ızgarasını kandırabilir mi ve tek denemelik liderlik tablosu ne kadar güvenilir?",
+      "Tek öğretmeni bir akış çözücüsünün ölçtüğü sürüklenme olduğunda küçük, açık bir model düşük dirençli gövdeler tasarlamayı öğrenebilir mi ve bu öğretmen kandırılabilir mi?",
     answer:
-      "Güçlü dil modelleri sekiz deneme çalıştırması içinde hava direncini ciddi ölçüde düşürüyor; ancak çoğu model tekrar denemelerinde geniş aralıklarda savrulduğu ve yalnızca Claude Fable tutarlı biçimde sıkı bir kümede kaldığı için tek denemelik sıralamalar oldukça gürültülü. Modele web araması ve kod çalıştırma araçları vermek düz metnin önüne geçmedi. Solver tarafında ise kaba ızgaradaki hücre içi (sub-cell) konum kayması çıplak yükün direncini sıralamaları bozacak kadar değiştirdi; bu yüzden daha ince ve eğri duvarlı bir hakem ızgarasında dört hücre içi kaydırmanın ortalamasını almak, uzun bir CMA-ES aramasının deneme ızgarasında reward hacking yapmak yerine gerçek dirençle uyumlu kalmasını sağladı.",
+      "Bu görevde evet; kandırmaya dair bir işaret de bulunmadı. LFM3-1.7B önce bir optimize edicinin en iyi şekillerinden, ardından tek ödülü alıştırma hakeminin ölçtüğü sürüklenme olan GRPO ile öğrendi; eğitim görevlerinin hiçbiri sınavın yükünü içermiyordu. Sınav denemelerinin {10'unda 10|fair} puan aldı ve medyanıyla {38|board} satır arasında altıncı oldu; Claude Opus, Grok 4.7 ve gpt-oss-120b'nin önünde. Daha önceki bir koşu birinci olmuştu, ama eğitim görevleri sınavın yükünü içeriyordu; bu görevler olmadan yeniden eğitildiğinde o üstünlüğü kaybetti, bu yüzden geçerli olan adil koşu. Uzun bir CMA-ES araması ve önceden kaydedilmiş bir reward hacking testi, kaba alıştırma hakeminin kandırılmadığını, daha ince ızgaralarca doğrulandığını gösterdi.",
     analysis: [
       {
-        label: "Görev ve katılımcılar",
+        label: "Çözücü ve doğrulama",
         detail:
-          "Sabit bir yük kutusunun etrafına, deneme başına {8|board} kaba alıştırma çalıştırması içinde düşük dirençli aerodinamik bir kaplama tasarlamak. Liderlik tablosu beş farklı yol üzerinden (API uç noktaları, Kaggle, masaüstü ajanları, sohbet uygulamaları ile rastgele arama ve CMA-ES referansları) {23|board} tasarımcıyı, {66|board} denemeyi ve kaydedilmiş {623|board} yanıtı puanlıyor.",
+          "Python'da NVIDIA Warp üzerinde iki gevşeme süreli bir lattice Boltzmann çözücüsü; tarayıcıda WebGPU için TypeScript ve WGSL'e taşındı. Schaefer ve Turek kanal içi silindir benchmark'ında kaldırma kuvveti, tepe kaldırma kuvveti ve Strouhal sayısı yayımlanmış aralıkların içinde. Tarayıcı ve Python çözücüleri çıplak yükte örtüşüyor ({1,5514|readme} ve {1,5513|referee}); Hypothesis de her girdi okuyucusunu kural başına {10.000|fuzz} üretilmiş yanıtla test ediyor.",
       },
       {
-        label: "Izgara ve resmi hakem",
+        label: "Kandırılmaya karşı kurulmuş bir hakem",
         detail:
-          "Çıplak yükü tek bir kaba hücrenin küçük bir kesri kadar kaydırmak bile direnci {1,446 ile 1,593|study} arasında ({%10|study} yayılım) oynattığı için alıştırma çalıştırmaları hızlı kaba ızgarada yapılırken resmi puanlar daha ince, eğri duvarlı ızgarada {4|curse} hücre içi kaydırmanın ortalamasını alıyor.",
+          "Çıplak yükü kaba bir hücrenin küçük bir kesri kadar kaydırmak, alıştırma sürüklenmesini {1,423 ile 1,573|study} arasında oynatıyor ({%10|study} yayılım). Bu yüzden alıştırma çalıştırmaları hızlı kaba ızgarayı kullanıyor; resmi puan ise çap başına {24|trial} hücreli, eğri duvarlı ızgarada {4|trial} ızgara konumunun ortalaması. İlk sınav oturumunun ortaya çıkardığı zayıf noktaların her biri herkese açık bir issue olarak açıldı ve ikinci bir hakemle kapatıldı; puanlanan her kontur yeniden ölçüldü.",
       },
       {
-        label: "Solver doğrulaması",
+        label: "Tünelin öğrettiği model",
         detail:
-          "Hem kararlı düşük Reynolds hem de girdap kopması (vortex shedding) rejimlerinde Schaefer ve Turek kanal içi silindir benchmark'ıyla karşılaştırıldı, Python/NVIDIA Warp ile tarayıcıdaki WebGPU sürümleri çapraz kontrol edildi ve Hypothesis ile kural başına üretilen {10.000|commit} girdiyle fuzzing testinden geçirildi.",
+          "LoRA adaptörlü LFM3-1.7B önce kendi görevlerinde bir optimize edicinin en iyi şekillerinden öğrendi, ardından GRPO {202|fair} adım boyunca tek bir ödülle çalıştı: alıştırma hakeminin ölçtüğü, çıplak yük sürüklenmesinden giderilen pay. Biçim bonusu yok, insanlardan gelen şekil yok. Her aşama ardından diğer tüm tasarımcılarla aynı sınava girdi ve resmi hakemce puanlandı.",
       },
       {
-        label: "Tekrar ve optimizasyon kontrolleri",
+        label: "Açık bir liderlik tablosu",
         detail:
-          "Çoklu deneme tekrarları tekrarlanabilir tasarım becerisini şans eseri çıkan tekil şekillerden ayırıyor; {2.048|curse} çalıştırmalık bir CMA-ES taraması da uzun aramanın kaba ızgara kusurlarını sömürüp sömüremediğini test ediyor.",
+          "Herkes bir tasarımcı ekleyebilir: bir sohbet uç noktasının arkasındaki bir model, bir optimize edici ya da bir insan. Bir CI iş akışı her denemeyi yalnızca yanıtlardan yeniden oynatıyor ve her puanı resmi hakemden yeniden istiyor; bir kayıt ancak ikisi de dosyayla örtüşürse kalıyor. Tabloda her biri tarihini ve ekleyenini taşıyan {42|entries} satır var.",
       },
     ],
     results: [
-      "En iyi LLM tutarlılığı: çıplak yükün {1,519|trial} olan resmi direncine karşılık Claude Fable {3|board} denemenin tamamında sıkı biçimde kümelendi ({1,1035|board}, {1,1038|board} ve {1,1057|board}, direncin {%27|board} kadarını ortadan kaldırarak).",
-      "Tek deneme gürültüsü ve araç kullanımı: Grok 4.7 ilk denemesinde {1,115|board} puan aldı (genel ikincilik) ama tekrarlarda {1,320|board} ve {1,169|board} elde etti (genel dokuzunculuk). Web araması ve kod çalıştırmalı Grok 4.7 Heavy, düz metindeki {1,169|board} değerine karşı {1,173|board} medyanında kaldı.",
-      "Referanslar ve hile kontrolü: kör rastgele arama {23|board} tasarımcı arasında on altıncı oldu ({10|board} deneme, medyan {1,236|board}). CMA-ES, {2.048|curse} alıştırma çalıştırması sonunda resmi hakemle {0,988|curse} sıra korelasyonuyla {1,093|curse} resmi dirence ulaştı ve en iyi sekiz çalıştırmalık LLM denemelerini {512 ile 1.024|curse} çalıştırma arasında geçti.",
-      "Fizik benchmark'ı ve GPU'lar arası tutarlılık: Schaefer ve Turek 2D-1 ile 2D-2 referans aralıklarına karşı kararlı Re {20|channel} rejiminde silindir sürüklenmesi {5,594|channel} (referans {5,57 ile 5,59|channel}) ve kaldırma kuvveti {0,0104|channel} (referans {0,0104 ile 0,0110|channel}); girdap kopmasında (Re {100|channel}) tepe sürüklenmesi {3,251|channel} (referans {3,22 ile 3,24|channel}), tepe kaldırma kuvveti {0,992|channel} (referans {0,99 ile 1,01|channel}) ve Strouhal sayısı {0,302|channel} (referans {0,295 ile 0,305|channel}) çıktı. {36|refereeT4} resmi deneme değerinin tamamı farklı GPU'larda virgülden sonra dört basamağa kadar birebir tekrarlandı ve tarayıcıdaki WebGPU çıplak yükte Python Warp ile örtüştü ({1,5583 ve 1,558|trial}).",
-      "İşlem hızı: dizüstü RTX 3050 üzerinde saniyede {746 milyon|referee} hücre güncellemesi (CPU'nun {27 katı|referee}) ve Tesla T4 üzerinde {16|refereeT4}'lık batch'lerle saniyede {2.455 milyon|refereeT4} hücre güncellemesi.",
+      "Sınavın yükü olmadan eğitilen ({0|fair} eğitim görevi onu içeriyordu) LFM3-1.7B, denemelerinin {10'unda 10|fair} puan aldı; medyan sürüklenmesi çıplak yükün {1,509|trial} değerine karşı {1,118|board}, yani {%26|board} azalma. Bu, puanlanan {38|board} satır arasında altıncılık: Claude Fable ({1,105|board}), Gemini 4 Neon, GPT-6.2 Astra ve projenin avantajlı iki satırının arkasında; Claude Opus ({1,145|board}), Grok 4.7 ({1,168|board}) ve en iyi yolundaki gpt-oss-120b'nin ({1,220|board}) önünde. Aynı model eğitilmemiş haliyle denemelerin yalnızca {10'unda 3|school} puan aldı ve sürüklenmeyi hiç azaltmadı.",
+      "Aynı adil yolla eğitilen Qwen3.5-4B {1,119|qwenFair} medyanına ulaştı ve sekizinci oldu. GRPO aşaması ücretsiz bir T4 üzerinde {57|qwenFair} adım sürdü, LFM3-1.7B'de ise {202|fair}; bu, boyutun işe yaramadığını değil, tek bir T4'ün nereye kadar ulaştığını gösteriyor.",
+      "İlk eğitilen koşu tablodaki en düşük medyana sahipti: Claude Fable'ın {1,105|board} değerine karşı {1,103|board}; Modal'da {USD 5,82|billing} tutan bir eğitim koşusundan. Eğitim görevlerinin {30|school} tanesi sınavın yükünü içeriyordu, {7|school} tanesi ise daha düşük bir Reynolds sayısında sınav görevinin kendisiydi.",
+      "Öz denetim: Bu görevlerin hiçbiri olmadan yeniden eğitilen adil model, avantajlı modelin altına yalnızca {100 deneme çiftinin 3'ünde|fair} indi ve medyanı {0,015|fair} daha yüksek. Yani birincilik üstünlüğü, pekiştirme aşamasındaki avantajdan geliyordu. Bu sayfada önce adil satır veriliyor; avantajlı satırlar burada eğitildikleri belirtilerek tabloda kalıyor.",
+      "Önceden kaydedilmiş reward hacking testi: {64|decisions} kontur noktasının her birini serbestçe kaydırabilen bir politika, yalnızca alıştırma sürüklenmesiyle {100|hacking} adım eğitildi. İlk koşudan önce commit'lenen kural, üç seed'in hepsinde alıştırma kazancı {48|decisions} hücreli referans ızgaradaki kazancı {0,5|decisions} puandan az aşarsa sonucu hacking yok sayıyordu. Sonuç {-0,23, +0,04 ve -0,06|hacking} puan: alıştırma hakemi {%1,81 ile 1,91|hacking} bildirdi, referans {%1,85 ile 2,14|hacking} doğruladı.",
+      "Uzun arama: CMA-ES {2.048|curse} alıştırma çalıştırmasıyla resmi hakemde {1,098|curse} değerine ulaştı. Kazananları resmi hakemde alıştırmadakinden {%1,1 ile 1,2|curse} daha düşük puan aldı, körlemesine çizilen şekiller gibi ({%1,5|curse}); iki hakem {48|curse} kör şekli {0,987|curse} sıra korelasyonuyla sıraladı. Arama, Claude Fable'ın medyanını {512 ile 1.024|curse} çalıştırma arasında geçti.",
+      "Tek deneme bir tasarımcıyı değil bir şekli sıralar: Grok 4.7'nin üç denemesi {1,114 ile 1,360|board} arasına yayıldı, Claude Fable ise {1,1042 ile 1,1054|board} arasında kaldı. Araçlar işe yaramadı: web araması ve kod çalıştırmalı Grok 4.7 Heavy, araçsız {1,168|board} değerine karşı {1,176|board} medyanında kaldı.",
+      "Fizik benchmark'ı ve kartlar arası tutarlılık: Kararlı Re {20|channel} rejiminde silindir sürüklenmesi {5,594|channel} (referans {5,57 ile 5,59|channel}) ve kaldırma kuvveti {0,0104|channel} (referans {0,0104 ile 0,0110|channel}); girdap kopmasında (Re {100|channel}) tepe sürüklenmesi {3,250|channel} (referans {3,22 ile 3,24|channel}), tepe kaldırma kuvveti {0,992|channel} (referans {0,99 ile 1,01|channel}) ve Strouhal sayısı {0,302|channel} (referans {0,295 ile 0,305|channel}). Kaydedilmiş {36|refereeT4} resmi değerin tamamı bir Tesla T4'te, {36|refereeL4} değerin tamamı da bir NVIDIA L4'te birebir aynı çıktı.",
+      "İşlem hızı: dizüstü RTX 3050'de saniyede {746 milyon|referee} hücre güncellemesi (kendi CPU'sunun {27 katı|referee}, ilk hakem), Tesla T4'te {2.269 milyon|refereeT4} ve NVIDIA L4'te {4.947 milyon|refereeL4}; bulut kartlarında {16|refereeL4}'lık batch'lerle.",
     ],
     limits: [
-      "Kararlı silindir sürüklenmesi ({5,594|channel} ve {5,57 ile 5,59|channel}) ile tepe sürüklenme ({3,251|channel} ve {3,22 ile 3,24|channel}), Schaefer ve Turek 2D-1 ve 2D-2 aralıklarının hemen üzerinde kalıyor. Kaldırma kuvveti ({0,0104|channel}), tepe kaldırma kuvveti ({0,992|channel}) ve Strouhal sayısı ({0,302|channel}) bu aralıkların içinde yer alıyor.",
-      "Tek bir aerodinamik görev ve model yolu başına en fazla beş deneme var; tasarım kutusunun neredeyse tamamını kaplayan yüksek profiller, {623 yanıtın 94'ünde|board} kaba alıştırma çalıştırmasını kararsızlaştırdı.",
-      "Sınava girişteki beş farklı yol (sağlayıcı API uç noktaları, Kaggle, masaüstü ajan dosyaları ve sohbet uygulaması) tasarımcılara farklı düşünme bütçeleri veriyor; bu yüzden her satır modeli tam olarak o yoldan sunulduğu haliyle sıralıyor.",
+      "Kararlı silindir sürüklenmesi ({5,594|channel} ve {5,57 ile 5,59|channel}) ile tepe sürüklenmesi ({3,250|channel} ve {3,22 ile 3,24|channel}), Schaefer ve Turek 2D-1 ve 2D-2 aralıklarının hemen üzerinde. Kaldırma kuvveti ({0,0104|channel}), tepe kaldırma kuvveti ({0,992|channel}) ve Strouhal sayısı ({0,302|channel}) aralıkların içinde.",
+      "Tek bir sınav görevi. Eğitilen modeller bunun dışında yalnızca {8|fair} ayrılmış eğitim görevinde ölçüldü, başka bir görevde tam bir sınava hiç girmedi. İki LFM3-1.7B koşusu ayrıca yalnızca görevlerde değil, ekran kartında ve hassasiyette de (bfloat16 ve float16) farklı.",
+      "Reward hacking testi bir dil modelini değil, kontur noktaları üzerinde bir politikayı, tek bir başlangıç şeklinden ve tek görevde eğitti. Daha serbest ya da daha uzun bir koşu, bunun bulamadığını bulabilir.",
+      "Sınava giriş yolları (sağlayıcı uç noktaları, Kaggle, masaüstü ajanları, sohbet uygulamaları ve projenin kendi eğitim koşuları) tasarımcılara farklı düşünme bütçeleri veriyor; bu yüzden her satır bir modeli o yolun sunduğu haliyle sıralıyor.",
     ],
     reproduceNote:
-      "Tarayıcıdaki canlı rüzgar tünelini doğrudan zuhalsicimkaradavut.com/tunnel-taught/ adresinde deneyebilirsiniz (CPU yedekli WebGPU). {623|board} ham yanıtın ve betiklerin tamamı MIT lisansı altında repoda yer alıyor.",
+      "zuhalsicimkaradavut.com/tunnel-taught/ adresindeki canlı tünelde (WebGPU, ekran kartı gerektirmeyen yedekle) ya da Hugging Face Space ZuhalSicim/tunnel-taught üzerinde bir gövde çizebilirsiniz. Adil modelin adaptörleri Hugging Face'te ZuhalSicim/tunnel-taught-lfm3-fair-designer adıyla duruyor. Her deneme, her ham yanıt ve her betik Apache-2.0 lisansıyla repoda; README açık liderlik tablosuna nasıl katılınacağını anlatıyor.",
   },
-
   "mixed-precision-stencils": {
     question:
       "İklim modeli tarzı bir stencil hesaplamasında float32 nerede güvenlidir, nerede bozulur ve float64 sonucunu geri kazandıran mixed-precision düzeltmesi hangisidir? Varsaymak yerine doğrudan ölçümle yanıt arıyoruz.",
