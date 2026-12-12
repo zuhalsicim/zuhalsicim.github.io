@@ -936,23 +936,24 @@ export const SKILLS: readonly SkillItem[] = [
     },
     domain: "engineering",
     icon: "rust",
-    prov: ["repo", "open"],
+    prov: ["merged", "repo", "open"],
     summary: {
-      en: "Safe bit-parallel SWAR reversible cellular automaton running at 182.11 Gcells/s with 0.0 bits loss, plus approved Cargo archive-extraction symlink hardening.",
-      de: "Sicherer bitparalleler SWAR-Zellularautomat mit 182,11 Gcells/s ohne Informationsverlust sowie freigegebene Cargo-Symlink-Härtung beim Entpacken.",
-      tr: "0,0 bit kayıpla 182,11 Gcells/s hızında çalışan güvenli bit-paralel SWAR tersinir hücresel otomat ve onaylı Cargo arşiv çıkarma güvenlik sertleştirmesi.",
+      en: "Merged Slint LLR compiler embedded-resource dead-code pruning, safe bit-parallel SWAR reversible cellular automaton running at 182.11 Gcells/s with 0.0 bits loss, and approved Cargo archive-extraction symlink hardening.",
+      de: "Gemergtes Pruning ungenutzter eingebetteter Ressourcen im Slint-LLR-Compiler, sicherer bitparalleler SWAR-Zellularautomat mit 182,11 Gcells/s ohne Informationsverlust sowie freigegebene Cargo-Symlink-Härtung beim Entpacken.",
+      tr: "Slint LLR derleyicisinde merge edilen kullanılmayan gömülü kaynak temizliği, 0,0 bit kayıpla 182,11 Gcells/s hızında çalışan güvenli bit-paralel SWAR tersinir hücresel otomat ve onaylı Cargo arşiv çıkarma güvenlik sertleştirmesi.",
     },
     keywords:
       "rust swar bit parallel cellular automata scientia finita cargo sonarsource restate datafusion rerun chunkstore slint llr compiler prob-consistency-guard",
     proofs: [
+      {
+        label: "Slint #15457",
+        url: "https://github.com/slint-ui/slint/pull/15457",
+        merged: true,
+      },
       { label: "Scientia-finita/automata", url: "https://github.com/Scientia-finita/automata" },
       {
         label: "prob-consistency-guard",
         url: "https://github.com/zuhalsicim/prob-consistency-guard",
-      },
-      {
-        label: "Slint #15457",
-        url: "https://github.com/slint-ui/slint/pull/15457",
       },
       {
         label: "DataFusion #28195",
@@ -1176,7 +1177,6 @@ export const SKILLS: readonly SkillItem[] = [
         label: "transformers #51462",
         url: "https://github.com/huggingface/transformers/pull/51462",
       },
-      { label: "vLLM #70680", url: "https://github.com/vllm-project/vllm/pull/70680" },
     ],
   },
 ];

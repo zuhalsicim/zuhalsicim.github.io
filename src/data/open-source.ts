@@ -16,7 +16,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-10";
+export const PR_STATES_CHECKED = "2026-12-12";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -131,7 +131,8 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     repo: "slint",
     number: 15457,
     url: "https://github.com/slint-ui/slint/pull/15457",
-    state: "open",
+    state: "merged",
+    merged: "2026-12-11",
     what: {
       en: "Removes unused embedded assets during Slint LLR optimization by pruning unreferenced entries on CompilationUnit and remapping surviving EmbeddedResourcesIdx references across generated Rust, C++, and interpreter resources.",
       de: "Entfernt ungenutzte eingebettete Assets in der Slint-LLR-Optimierung, indem nicht referenzierte Einträge auf CompilationUnit gestrichen und verbleibende EmbeddedResourcesIdx-Referenzen für Rust-, C++- und Interpreter-Ausgaben neu zugeordnet werden.",
@@ -468,17 +469,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Reads MXFP4 blocks and dequantizes them bit-for-bit, so MXFP4_MOE GGUF model files load in transformers.",
       de: "Liest MXFP4-Blöcke und dequantisiert sie bitgenau, sodass MXFP4_MOE-GGUF-Modelldateien in transformers laden.",
       tr: "MXFP4 bloklarını okuyup bit bazında birebir dequantize eder; böylece MXFP4_MOE GGUF model dosyaları transformers içinde yüklenebilir.",
-    },
-  },
-  {
-    repo: "vllm",
-    number: 70680,
-    url: "https://github.com/vllm-project/vllm/pull/70680",
-    state: "open",
-    what: {
-      en: "Measures fused-collective benchmark speedups against the fastest baseline instead of only the torch.compile baseline.",
-      de: "Misst Speedups fusionierter Kollektivoperationen im Benchmark gegen die schnellste Baseline statt nur gegen die torch.compile-Baseline.",
-      tr: "Birleştirilmiş kolektif işlem benchmark hızlanmalarını yalnızca torch.compile baseline'ına değil en hızlı baseline'a göre ölçer.",
     },
   },
   {

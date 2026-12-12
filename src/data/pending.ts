@@ -38,6 +38,16 @@ export const DEMOS: readonly Demo[] = [
     },
   },
   {
+    space: "ZuhalSicim/tunnel-taught-designer-demo",
+    project: "tunnel-taught",
+    live: true,
+    what: {
+      en: "Live LFM3-1.7B fairing designer taught by the wind tunnel via LoRA SFT and GRPO: pick an aerodynamic cargo task and watch the model generate and score a body.",
+      de: "Live-Verkleidungsdesigner auf Basis von LFM3-1.7B, trainiert durch den Windkanal per LoRA-SFT und GRPO: Aufgabe wählen, Form generieren und Widerstand messen.",
+      tr: "LoRA SFT ve GRPO ile rüzgar tüneli tarafından eğitilen canlı LFM3-1.7B tasarım modeli: görev seçin, gövde üretin ve sürüklenmeyi ölçün.",
+    },
+  },
+  {
     space: "ZuhalSicim/tunnel-taught-desk",
     project: "tunnel-taught",
     live: true,
@@ -121,6 +131,15 @@ export interface Article {
 
 /** Set once articles are online. Copies on DEV name these URLs as their canonical ones. */
 export const ARTICLES: readonly Article[] = [
+  {
+    url: "https://dev.to/zuhalsicim/building-a-browser-webgpu-wind-tunnel-that-matches-nvidia-warp-to-00001-drag-p8k",
+    title: {
+      en: "Building a Browser WebGPU Wind Tunnel That Matches NVIDIA Warp to 0.0001 Drag",
+      de: "Building a Browser WebGPU Wind Tunnel That Matches NVIDIA Warp to 0.0001 Drag (auf Englisch)",
+      tr: "Building a Browser WebGPU Wind Tunnel That Matches NVIDIA Warp to 0.0001 Drag (İngilizce)",
+    },
+    published: "2026-12-11",
+  },
   {
     url: "https://zuhalsicimkaradavut.com/notes/production-postmortems/",
     urlDe: "/de/notes/production-postmortems/",

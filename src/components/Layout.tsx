@@ -9,7 +9,7 @@ import { Island } from "./Island.tsx";
 import { ProfileItems } from "./ProfileLinks.tsx";
 
 /** The date the content was last checked against its sources. */
-export const UPDATED = "2026-12-10";
+export const UPDATED = "2026-12-12";
 
 export const SITE_REPO = "https://github.com/zuhalsicim/zuhalsicim.github.io";
 
