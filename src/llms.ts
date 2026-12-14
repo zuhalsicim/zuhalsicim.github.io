@@ -54,10 +54,12 @@ export function llmsTxt(): string {
     return `- ${plainText(result.claim.en)} Proof: ${proof.join(", ")}`;
   });
 
-  const projects = projectList.map(
-    (project) =>
-      `${link(project.slug, `${SITE_URL}/projects/${project.slug}/`)}: ${plainText(project.question)} ${plainText(project.answer)} ${link("Code", `${GITHUB}/${project.slug}`)}`,
-  );
+  const projects = projectList.map((project) => {
+    const extras = (project.extraLinks ?? [])
+      .map((item) => ` ${link(item.label.en, item.href)}`)
+      .join("");
+    return `${link(project.slug, `${SITE_URL}/projects/${project.slug}/`)}: ${plainText(project.question)} ${plainText(project.answer)}${extras} ${link("Code", `${GITHUB}/${project.slug}`)}`;
+  });
 
   const demos = DEMOS.filter((demo) => demo.live).map(
     (demo) => `${link(demo.space, `https://huggingface.co/spaces/${demo.space}`)}: ${demo.what.en}`,

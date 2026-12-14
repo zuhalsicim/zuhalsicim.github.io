@@ -481,7 +481,7 @@ function metaFor(route: Route): PageMeta {
       return {
         title: `Zuhal Karadavut (@${route.slug}) | Scientific Computing Portfolio`,
         description: clipDescription(
-          `Profile of Zuhal Karadavut (née Sicim, @${route.slug}): computer scientist and software engineer in Germany with fixes merged into SciPy, PhiFlow, and raytrax.`,
+          `Profile of Zuhal Karadavut (née Sicim, @${route.slug}): computer scientist and software engineer in Germany with fixes merged into SciPy, Slint, PhiFlow, raytrax, and vmecpp.`,
         ),
         lang: "en",
         index: true,

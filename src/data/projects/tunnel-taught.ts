@@ -13,6 +13,24 @@ export const tunnelTaught: Project = {
   commit,
   liveUrl: "https://zuhalsicimkaradavut.com/tunnel-taught/",
   liveLabel: { en: "Live wind tunnel", de: "Live-Windkanal", tr: "Canlı rüzgar tüneli" },
+  extraLinks: [
+    {
+      label: {
+        en: "Liquid AI Cookbook (#162)",
+        de: "Liquid AI Cookbook (#162)",
+        tr: "Liquid AI Cookbook (#162)",
+      },
+      href: "https://github.com/Liquid4All/cookbook/pull/162",
+    },
+    {
+      label: {
+        en: "Kaggle notebook",
+        de: "Kaggle-Notebook",
+        tr: "Kaggle defteri",
+      },
+      href: "https://www.kaggle.com/code/zuhalsicim/tunnel-taught-42-ai-wind-tunnel-5-82-grpo",
+    },
+  ],
   hook: {
     en: "A flow solver as the only teacher: a 1.7B model trained on its drag alone, never on the exam's task, placed sixth of 38 designers, ahead of far larger models.",
     de: "Ein Strömungslöser als einziger Lehrer: Ein 1,7B-Modell, nur mit dessen Widerstand trainiert und nie an der Prüfungsaufgabe, belegte Platz sechs von 38 Designern, vor weit größeren Modellen.",
@@ -79,7 +97,7 @@ export const tunnelTaught: Project = {
       "cat results/reward_hacking/rescore-*.jsonl | uv run python scripts/reward_hacking.py table",
       "uv run python scripts/check_entry.py results/exam/my-model.jsonl",
     ],
-    note: "Draw a body in the live tunnel at zuhalsicimkaradavut.com/tunnel-taught/ (WebGPU, with a fallback that needs no graphics card) or in the Hugging Face Space ZuhalSicim/tunnel-taught. The fair model's adapters are on Hugging Face as ZuhalSicim/tunnel-taught-lfm3-fair-designer. Every attempt, raw answer and script is in the repository under Apache-2.0, and the README explains how to enter the open board.",
+    note: "Draw a body in the live tunnel at zuhalsicimkaradavut.com/tunnel-taught/ (WebGPU, with a fallback that needs no graphics card), run the Kaggle reproduction notebook, or try the Hugging Face Space ZuhalSicim/tunnel-taught. The project is also featured in Liquid AI's official Cookbook, and the fair model's adapters are on Hugging Face as ZuhalSicim/tunnel-taught-lfm3-fair-designer. Every attempt, raw answer and script is in the repository under Apache-2.0, and the README explains how to enter the open board.",
   },
   sources: {
     board: pinned(repo, commit, "results/exam_board.json"),
@@ -99,6 +117,10 @@ export const tunnelTaught: Project = {
     refereeL4: pinned(repo, commit, "results/referee_l4.jsonl"),
     fuzz: pinned(repo, commit, "tests/conftest.py"),
     readme: pinned(repo, commit, "README.md"),
+    cookbook: {
+      label: "Liquid4All/cookbook #162",
+      url: "https://github.com/Liquid4All/cookbook/pull/162",
+    },
     commit: commitSource(repo, commit),
   },
   chart: {

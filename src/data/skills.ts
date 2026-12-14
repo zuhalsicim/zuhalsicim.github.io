@@ -361,7 +361,7 @@ export const SKILLS: readonly SkillItem[] = [
       tr: "float64'te 8,43e-16 hassasiyetli dalga optiği yayılımı, gradyan faz maskesi tasarımı, füzyon ışın izlemede Bessel kararlılığı ve özel fonksiyon kutup gradyanları.",
     },
     keywords:
-      "jax autodiff differentiable optics wave physics fft signal processing linear algebra raytrax proxima fusion bessel",
+      "jax autodiff differentiable optics wave physics fft signal processing linear algebra raytrax proxima fusion bessel vmecpp simsopt stellarator mhd",
     proofs: [
       {
         label: "raytrax #110",
@@ -371,6 +371,11 @@ export const SKILLS: readonly SkillItem[] = [
       {
         label: "e3j #14",
         url: "https://github.com/instadeepai/e3j/pull/14",
+        merged: true,
+      },
+      {
+        label: "vmecpp #1116",
+        url: "https://github.com/proximafusion/vmecpp/pull/1116",
         merged: true,
       },
       { label: "raytrax #118", url: "https://github.com/proximafusion/raytrax/pull/118" },
@@ -429,6 +434,14 @@ export const SKILLS: readonly SkillItem[] = [
       { label: "pyopencl #947", url: "https://github.com/inducer/pyopencl/pull/947", merged: true },
       { label: "Live Wind Tunnel", url: "https://zuhalsicimkaradavut.com/tunnel-taught/" },
       { label: "tunnel-taught (DOI)", url: "https://doi.org/10.5281/zenodo.24893080" },
+      {
+        label: "Liquid AI Cookbook #162",
+        url: "https://github.com/Liquid4All/cookbook/pull/162",
+      },
+      {
+        label: "Kaggle Notebook",
+        url: "https://www.kaggle.com/code/zuhalsicim/tunnel-taught-42-ai-wind-tunnel-5-82-grpo",
+      },
       { label: "NVIDIA/warp #2527", url: "https://github.com/NVIDIA/warp/pull/2527" },
       { label: "NVIDIA/warp #2504", url: "https://github.com/NVIDIA/warp/pull/2504" },
       { label: "AeroTransformer #1", url: "https://github.com/tum-pbs/AeroTransformer/pull/1" },
@@ -536,9 +549,9 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "quantum",
     prov: ["repo", "open"],
     summary: {
-      en: "Exact pre-synthesis inverse cancellation pass evaluated across 209 MQT Bench circuits and lowered conditionals, plus paired negative-result quantum ML study.",
-      de: "Exakter Pre-Synthesis-Inverse-Cancellation-Pass über 209 MQT-Bench-Schaltkreise und bedingte Operationen sowie gepaarte Nullergebnis-Studie zu Quantum ML.",
-      tr: "209 MQT Bench devresinde ve koşullu bloklarda değerlendirilen sentez öncesi kesin ters-iptal geçişi ile eşleştirilmiş negatif sonuçlu kuantum ML çalışması.",
+      en: "Exact pre-synthesis inverse cancellation pass evaluated across 209 MQT Bench circuits and lowered conditionals, synced across Qiskit's Python and Rust transpiler init stages (#17753, ASV-verified), plus a paired negative-result quantum ML study.",
+      de: "Exakter Pre-Synthesis-Inverse-Cancellation-Pass über 209 MQT-Bench-Schaltkreise und bedingte Operationen, synchronisiert über Qiskits Python- und Rust-Transpiler-Init-Stufen (#17753, ASV-geprüft), sowie gepaarte Nullergebnis-Studie zu Quantum ML.",
+      tr: "209 MQT Bench devresinde ve koşullu bloklarda değerlendirilen, Qiskit'in Python ve Rust transpiler init aşamalarında eşzamanlanan (#17753, ASV doğrulamalı) sentez öncesi ters-iptal geçişi ve eşleştirilmiş negatif sonuçlu kuantum ML çalışması.",
     },
     keywords: "qiskit pennylane quantum circuit transpiler optimization mqt bench",
     proofs: [
@@ -790,9 +803,9 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "python",
     prov: ["work", "own", "merged", "repo"],
     summary: {
-      en: "Main language: daily production async FastAPI services, Pydantic, SQLAlchemy, Alembic migrations, Docling, Pandas, pytest suites, code reviews, and 8 merged Python upstream PRs.",
-      de: "Hauptsprache: tägliche produktive Async-FastAPI-Dienste, Pydantic, SQLAlchemy, Alembic-Migrationen, Docling, Pandas, pytest-Suiten, Code-Reviews und 8 gemergte Python-Upstream-PRs.",
-      tr: "Ana dil: günlük production async FastAPI servisleri, Pydantic, SQLAlchemy, Alembic geçişleri, Docling, Pandas, pytest test mimarisi, kod incelemeleri ve 8 merge edilen Python PR'ı.",
+      en: "Main language: daily production async FastAPI services, Pydantic, SQLAlchemy, Alembic migrations, Docling, Pandas, pytest suites, code reviews, and 9 merged Python upstream PRs.",
+      de: "Hauptsprache: tägliche produktive Async-FastAPI-Dienste, Pydantic, SQLAlchemy, Alembic-Migrationen, Docling, Pandas, pytest-Suiten, Code-Reviews und 9 gemergte Python-Upstream-PRs.",
+      tr: "Ana dil: günlük production async FastAPI servisleri, Pydantic, SQLAlchemy, Alembic geçişleri, Docling, Pandas, pytest test mimarisi, kod incelemeleri ve 9 merge edilen Python PR'ı.",
     },
     keywords:
       "python fastapi rest api microservices pydantic sqlalchemy alembic etl data pipelines pytest ci/cd docling pandas async pypi",
@@ -801,6 +814,11 @@ export const SKILLS: readonly SkillItem[] = [
       { label: "PyPI Packages", url: "https://pypi.org/user/zuhalsicim/" },
       { label: "SciPy #26906", url: "https://github.com/scipy/scipy/pull/26906", merged: true },
       { label: "PhiFlow #219", url: "https://github.com/tum-pbs/PhiFlow/pull/219", merged: true },
+      {
+        label: "vmecpp #1116",
+        url: "https://github.com/proximafusion/vmecpp/pull/1116",
+        merged: true,
+      },
       {
         label: "earthkit-data #1247",
         url: "https://github.com/ecmwf/earthkit-data/pull/1247",
@@ -1012,17 +1030,21 @@ export const SKILLS: readonly SkillItem[] = [
     },
     domain: "engineering",
     icon: "go",
-    prov: ["repo", "open"],
+    prov: ["merged", "repo"],
     summary: {
-      en: "Compiled Go concurrent worker pool with context timeouts, retry/backoff, and `go test -race` in dist-sciml-lab, plus a Unikraft kraftkit Go patch and an Angular + ECharts battery-fade app.",
-      de: "Kompilierter Go-Worker-Pool mit Kontext-Timeouts, Retry/Backoff und `go test -race` in dist-sciml-lab, plus ein Unikraft-kraftkit-Go-Patch sowie eine Angular-und-ECharts-App zur Batteriealterung.",
-      tr: "dist-sciml-lab içinde context zaman aşımlı ve `go test -race` doğrulamalı Go işçi havuzu, Unikraft kraftkit Go yaması ve Angular + ECharts batarya bozunumu uygulaması.",
+      en: "Merged Unikraft kraftkit Go kconfig plain-number formatting fix for float32 and float64 Kraftfile values, a compiled Go concurrent worker pool with context timeouts and `go test -race` in dist-sciml-lab, and an Angular + ECharts battery-fade app.",
+      de: "Gemergter Go-Fix in Unikraft kraftkit zur kconfig-Zahlenformatierung für float32- und float64-Werte, kompilierter Go-Worker-Pool mit Kontext-Timeouts und `go test -race` in dist-sciml-lab sowie eine Angular-und-ECharts-App zur Batteriealterung.",
+      tr: "Unikraft kraftkit içinde float32 ve float64 değerleri için merge edilen Go kconfig düz sayı biçimlendirme düzeltmesi, dist-sciml-lab içinde context zaman aşımlı ve `go test -race` doğrulamalı Go işçi havuzu ve Angular + ECharts batarya bozunumu uygulaması.",
     },
     keywords:
-      "go golang goroutines concurrency worker pool unikraft kraftkit angular echarts battery",
+      "go golang goroutines concurrency worker pool unikraft kraftkit kconfig angular echarts battery",
     proofs: [
+      {
+        label: "kraftkit #2993 (Go)",
+        url: "https://github.com/unikraft/kraftkit/pull/2993",
+        merged: true,
+      },
       { label: "dist-sciml-lab (Go)", url: "https://github.com/zuhalsicim/dist-sciml-lab" },
-      { label: "kraftkit #2993 (Go)", url: "https://github.com/unikraft/kraftkit/pull/2993" },
       {
         label: "battery-fade-explorer",
         url: "https://github.com/zuhalsicim/battery-fade-explorer",
@@ -1165,7 +1187,7 @@ export const SKILLS: readonly SkillItem[] = [
       de: "Frühere Messstudien: 82 A100-vLLM-EAGLE-3-Läufe, Spider-Quantisierungs-Vorzeichentest über 1.034 Fragen, FinQA-Tabellen-Chunking (+11,7 Recall@5) und MXFP4-GGUF-Loader-Patch.",
       tr: "Önceki ölçümlü sistem çalışmaları: 82 A100 vLLM EAGLE-3 koşusu, 1.034 soruluk Spider kuantizasyon işaret testi, FinQA tablo duyarlı parçalama (+11,7 recall@5) ve MXFP4 GGUF yaması.",
     },
-    keywords: "vllm eagle quantization spider finqa chunking transformers gguf serving",
+    keywords: "vllm eagle quantization spider finqa chunking transformers gguf serving pruna",
     proofs: [
       {
         label: "spec-decode-under-load",
@@ -1173,6 +1195,14 @@ export const SKILLS: readonly SkillItem[] = [
       },
       { label: "sql-under-compression (DOI)", url: "https://doi.org/10.5281/zenodo.24711638" },
       { label: "table-aware-chunking", url: "https://github.com/zuhalsicim/table-aware-chunking" },
+      {
+        label: "pruna #805 (approved)",
+        url: "https://github.com/PrunaAI/pruna/pull/805",
+      },
+      {
+        label: "pruna #807 (approved)",
+        url: "https://github.com/PrunaAI/pruna/pull/807",
+      },
       {
         label: "transformers #51462",
         url: "https://github.com/huggingface/transformers/pull/51462",

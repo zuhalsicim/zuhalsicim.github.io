@@ -87,6 +87,11 @@ function ProjectCard({
           {project.liveUrl && (
             <a href={project.liveUrl}>{project.liveLabel?.[lang] ?? project.slug}</a>
           )}
+          {project.extraLinks?.map((item) => (
+            <a key={item.href} href={item.href}>
+              {item.label[lang]}
+            </a>
+          ))}
           <a href={`https://github.com/zuhalsicim/${project.slug}`}>{t.code}</a>
         </p>
       </div>

@@ -16,7 +16,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-12";
+export const PR_STATES_CHECKED = "2026-12-14";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -137,6 +137,30 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Removes unused embedded assets during Slint LLR optimization by pruning unreferenced entries on CompilationUnit and remapping surviving EmbeddedResourcesIdx references across generated Rust, C++, and interpreter resources.",
       de: "Entfernt ungenutzte eingebettete Assets in der Slint-LLR-Optimierung, indem nicht referenzierte Einträge auf CompilationUnit gestrichen und verbleibende EmbeddedResourcesIdx-Referenzen für Rust-, C++- und Interpreter-Ausgaben neu zugeordnet werden.",
       tr: "Slint LLR optimizasyonunda CompilationUnit üzerindeki referanssız gömülü varlıkları kaldırır ve kalan EmbeddedResourcesIdx referanslarını üretilen Rust, C++ ve yorumlayıcı kaynaklarında yeniden eşler.",
+    },
+  },
+  {
+    repo: "kraftkit",
+    number: 2993,
+    url: "https://github.com/unikraft/kraftkit/pull/2993",
+    state: "merged",
+    merged: "2026-12-14",
+    what: {
+      en: "Formats float32 and float64 values in Go kconfig as plain numbers so unquoted numbers in a v0.7 Kraftfile reach Kconfig intact instead of being rejected as malformed format strings and silently dropped.",
+      de: "Formatiert float32- und float64-Werte in Go kconfig als einfache Zahlen, damit Zahlen ohne Anführungszeichen in einem Kraftfile v0.7 unversehrt in Kconfig ankommen, statt als fehlerhafte Format-Strings stillschweigend verworfen zu werden.",
+      tr: "Go kconfig içinde float32 ve float64 değerlerini düz sayı olarak biçimlendirir; böylece v0.7 Kraftfile içindeki tırnaksız sayılar hatalı biçim dizisi olarak sessizce düşürülmek yerine Kconfig'e eksiksiz ulaşır.",
+    },
+  },
+  {
+    repo: "vmecpp",
+    number: 1116,
+    url: "https://github.com/proximafusion/vmecpp/pull/1116",
+    state: "merged",
+    merged: "2026-12-14",
+    what: {
+      en: "Makes simsopt an optional dependency in Proxima Fusion's C++/Python stellarator MHD equilibrium solver while keeping wheel, conda, and pyright checks green.",
+      de: "Macht simsopt zu einer optionalen Abhängigkeit im C++/Python-Stellarator-MHD-Gleichgewichtslöser von Proxima Fusion, bei grünen Wheel-, Conda- und Pyright-Checks.",
+      tr: "Proxima Fusion'ın C++/Python stellarator MHD denge çözücüsünde wheel, conda ve pyright kontrollerini koruyarak simsopt bağımlılığını isteğe bağlı hale getirir.",
     },
   },
   {
@@ -321,9 +345,9 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     url: "https://github.com/Qiskit/qiskit/pull/17753",
     state: "open",
     what: {
-      en: "Runs InverseCancellation before generate_unroll_3q in DefaultInitPassManager so adjacent multi-qubit inverse gates cancel prior to 3-qubit unrolling.",
-      de: "Führt InverseCancellation im DefaultInitPassManager vor generate_unroll_3q aus, damit benachbarte Mehrqubit-Inversgatter vor dem 3-Qubit-Unrolling gekürzt werden.",
-      tr: "DefaultInitPassManager içinde InverseCancellation geçişini generate_unroll_3q öncesinde çalıştırarak bitişik çok kübitli ters kapıların 3-kübit açılımından önce sadeleşmesini sağlar.",
+      en: "Runs InverseCancellation before 3-qubit unrolling in both Python DefaultInitPassManager and Rust crates/transpiler/src/transpiler.rs so adjacent multi-qubit self-inverse gates cancel early, verified with ASV levels benchmarks.",
+      de: "Führt InverseCancellation vor dem 3-Qubit-Unrolling sowohl im Python-DefaultInitPassManager als auch in Rust (crates/transpiler/src/transpiler.rs) aus, damit benachbarte selbstinverse Mehrqubit-Gatter frühzeitig gekürzt werden; per ASV-Benchmark geprüft.",
+      tr: "Bitişik çok kübitli öz-ters kapıların 3-kübit açılımından önce sadeleşmesi için hem Python DefaultInitPassManager hem de Rust crates/transpiler/src/transpiler.rs içinde InverseCancellation çalıştırır; ASV levels benchmark'ıyla doğrulandı.",
     },
   },
   {
@@ -498,10 +522,11 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     number: 805,
     url: "https://github.com/PrunaAI/pruna/pull/805",
     state: "open",
+    approved: true,
     what: {
-      en: "Stops set_to_eval from calling Llama.eval() on llama.cpp models, which made every latency, energy and memory metric run log a warning. I reported the bug in #800.",
-      de: "Verhindert, dass set_to_eval bei llama.cpp-Modellen Llama.eval() aufruft; dadurch schrieb jeder Lauf der Latenz-, Energie- und Speichermetriken eine Warnung ins Log. Den Bug habe ich in #800 gemeldet.",
-      tr: "set_to_eval fonksiyonunun llama.cpp modellerinde Llama.eval() çağırmasını durdurur; bu durum her gecikme, enerji ve bellek metriği koşusunda uyarı logu yazılmasına yol açıyordu. Hatayı #800 içinde bildirdim.",
+      en: "Stops set_to_eval from calling Llama.eval() on llama.cpp models, which made every latency, energy and memory metric run log a warning. I reported the bug in #800 (approved).",
+      de: "Verhindert, dass set_to_eval bei llama.cpp-Modellen Llama.eval() aufruft; dadurch schrieb jeder Lauf der Latenz-, Energie- und Speichermetriken eine Warnung ins Log. Den Bug habe ich in #800 gemeldet (approved).",
+      tr: "set_to_eval fonksiyonunun llama.cpp modellerinde Llama.eval() çağırmasını durdurur; bu durum her gecikme, enerji ve bellek metriği koşusunda uyarı logu yazılmasına yol açıyordu. Hatayı #800 içinde bildirdim (onaylandı).",
     },
   },
   {
@@ -509,10 +534,11 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     number: 807,
     url: "https://github.com/PrunaAI/pruna/pull/807",
     state: "open",
+    approved: true,
     what: {
-      en: "Resets the diffusers generator before each evaluation pass so A/A passes draw from the same seed.",
-      de: "Setzt den Diffusers-Generator vor jedem Evaluationsdurchlauf zurück, sodass A/A-Läufe denselben Seed nutzen.",
-      tr: "Her değerlendirme turundan önce diffusers üretecini sıfırlar; böylece A/A turları aynı seed'den örnek çeker.",
+      en: "Resets the diffusers generator before each evaluation pass so A/A passes draw from the same seed (approved).",
+      de: "Setzt den Diffusers-Generator vor jedem Evaluationsdurchlauf zurück, sodass A/A-Läufe denselben Seed nutzen (approved).",
+      tr: "Her değerlendirme turundan önce diffusers üretecini sıfırlar; böylece A/A turları aynı seed'den örnek çeker (onaylandı).",
     },
   },
   {
@@ -557,17 +583,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Adds a dependency license check in CI, for Rust and Python.",
       de: "Fügt der CI eine Lizenzprüfung der Abhängigkeiten hinzu, für Rust und Python.",
       tr: "Rust ve Python bağımlılıkları için CI içine lisans kontrolü ekler.",
-    },
-  },
-  {
-    repo: "kraftkit",
-    number: 2993,
-    url: "https://github.com/unikraft/kraftkit/pull/2993",
-    state: "open",
-    what: {
-      en: 'Formats float64 values as plain numbers, so unquoted numbers in a v0.7 Kraftfile reach Kconfig instead of "%!s(float64=128)".',
-      de: 'Formatiert float64-Werte als einfache Zahlen, damit Zahlen ohne Anführungszeichen in einem Kraftfile v0.7 als Zahl in Kconfig ankommen statt als "%!s(float64=128)".',
-      tr: 'float64 değerlerini düz sayı olarak biçimlendirir; böylece v0.7 Kraftfile içindeki tırnaksız sayılar Kconfig\'e "%!s(float64=128)" yerine sayı olarak ulaşır.',
     },
   },
   {

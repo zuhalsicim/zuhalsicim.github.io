@@ -107,6 +107,10 @@ export interface Project {
   readonly stack: readonly string[];
   readonly liveUrl?: string;
   readonly liveLabel?: Localized<string>;
+  readonly extraLinks?: readonly {
+    readonly label: Localized<string>;
+    readonly href: string;
+  }[];
   /**
    * The bare all-versions DOI of the repository's archive, such as "10.5281/zenodo.24711638".
    * It is listed with the proof, but no figure may cite it: it resolves to the newest release, not

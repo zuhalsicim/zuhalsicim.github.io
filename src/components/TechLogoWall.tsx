@@ -45,11 +45,11 @@ export const TECH_CHIPS: readonly TechChip[] = [
   { id: "typescript", label: "TypeScript", query: "typescript", group: "languages" },
   { id: "c", label: "C", query: "embedded", group: "languages" },
   { id: "cpp", label: "C++20 / CMake", query: "cmake", group: "languages", badge: "merged" },
-  { id: "rust", label: "Rust / Kani", query: "kani", group: "languages" },
+  { id: "rust", label: "Rust / Kani", query: "rust", group: "languages", badge: "merged" },
   { id: "lean4", label: "Lean 4 / Z3", query: "z3", group: "languages" },
   { id: "cuda", label: "CUDA", query: "cuda", group: "languages" },
   { id: "java", label: "Java", query: "java", group: "languages" },
-  { id: "go", label: "Go", query: "golang", group: "languages" },
+  { id: "go", label: "Go", query: "golang", group: "languages", badge: "merged" },
   { id: "linux", label: "Linux / Bash", query: "linux", group: "languages", badge: "work" },
   { id: "matlab", label: "MATLAB", query: "matlab", group: "languages" },
 

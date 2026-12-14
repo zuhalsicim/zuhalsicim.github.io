@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Zuhal Karadavut
 
+import { Fragment } from "react";
 import { ClaimText } from "../components/ClaimText.tsx";
 import { Chart } from "../components/Chart.tsx";
 import { Island } from "../components/Island.tsx";
@@ -219,6 +220,12 @@ export function ProjectPage({ slug, lang = "en" }: { slug: ProjectSlug; lang?: L
                 {" · "}
               </>
             )}
+            {project.extraLinks?.map((item) => (
+              <Fragment key={item.href}>
+                <a href={item.href}>{item.label[lang]}</a>
+                {" · "}
+              </Fragment>
+            ))}
             <a href={repoUrl(slug)}>{ui.repo}</a>
           </p>
         </section>

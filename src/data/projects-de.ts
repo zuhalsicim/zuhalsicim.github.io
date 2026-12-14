@@ -58,7 +58,7 @@ export const PROJECT_BODY_DE: Readonly<Record<ProjectSlug, ProjectBodyDe>> = {
       "Die Zugänge zur Prüfung (Anbieter-Endpunkte, Kaggle, Desktop-Agenten, Chat-Apps und die eigenen Trainingsläufe des Projekts) geben den Designern unterschiedliche Denkbudgets, sodass jede Zeile ein Modell so einordnet, wie dieser Zugang es ausgeliefert hat.",
     ],
     reproduceNote:
-      "Im Live-Windkanal unter zuhalsicimkaradavut.com/tunnel-taught/ lässt sich ein Körper zeichnen (WebGPU, mit einem Fallback ohne Grafikkarte), ebenso im Hugging Face Space ZuhalSicim/tunnel-taught. Die Adapter des fairen Modells liegen auf Hugging Face als ZuhalSicim/tunnel-taught-lfm3-fair-designer. Jeder Versuch, jede Rohantwort und jedes Skript steht unter Apache-2.0 im Repository, und das README erklärt, wie man sich auf der offenen Rangliste einträgt.",
+      "Im Live-Windkanal unter zuhalsicimkaradavut.com/tunnel-taught/ lässt sich ein Körper zeichnen (WebGPU, mit einem Fallback ohne Grafikkarte), ebenso im Kaggle-Notebook oder im Hugging Face Space ZuhalSicim/tunnel-taught. Das Projekt ist auch im offiziellen Cookbook von Liquid AI aufgeführt, und die Adapter des fairen Modells liegen auf Hugging Face als ZuhalSicim/tunnel-taught-lfm3-fair-designer. Jeder Versuch, jede Rohantwort und jedes Skript steht unter Apache-2.0 im Repository, und das README erklärt, wie man sich auf der offenen Rangliste einträgt.",
   },
   "mixed-precision-stencils": {
     question:

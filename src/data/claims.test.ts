@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { parseClaim } from "../lib/claim.ts";
 import { numbersIn } from "../lib/numbers.ts";
 import { SQL_PRINTED } from "./live.ts";
+import { PULL_REQUESTS } from "./open-source.ts";
 import {
   CONTACT_PRIVACY_NOTE,
   EDUCATION,
@@ -19,6 +20,7 @@ import { PROJECT_BODY_DE } from "./projects-de.ts";
 import { PROJECT_BODY_TR } from "./projects-tr.ts";
 import { PROJECTS, projectList } from "./projects.ts";
 import { RESULTS } from "./results.ts";
+import { SKILLS } from "./skills.ts";
 import type { Claim, Lang, Localized, Project, Sources } from "./types.ts";
 
 /** Names that contain digits without being measured values. Every other digit must sit in a figure. */
@@ -536,6 +538,8 @@ describe("voice canon, verbatim bio, and privacy guardrails", () => {
       ...EDUCATION.flatMap((e) => [e.en, e.de, e.tr]),
       ...EXECUTIVE_BRIEF.flatMap((c) => [c.body.en, c.body.de, c.body.tr]),
       ...MORE_REPOS.flatMap((r) => [r.what.en, r.what.de, r.what.tr]),
+      ...PULL_REQUESTS.flatMap((p) => [p.what.en, p.what.de, p.what.tr]),
+      ...SKILLS.flatMap((s) => [s.summary.en, s.summary.de, s.summary.tr]),
       ...claims.map((c) => c.claim),
     ];
     for (const text of texts) {
@@ -543,5 +547,21 @@ describe("voice canon, verbatim bio, and privacy guardrails", () => {
       expect(text, `exclamation mark found in: ${text}`).not.toContain("!");
       expect(text, `phone number leaked in: ${text}`).not.toMatch(/\+49\s*163|8041780/);
     }
+  });
+
+  it("tracks 12+ merged upstream code PRs without counting showcase merges, and links tunnel-taught cookbook and Kaggle", () => {
+    const merged = PULL_REQUESTS.filter((pr) => pr.state === "merged");
+    expect(merged.length).toBeGreaterThanOrEqual(12);
+    expect(merged.some((pr) => pr.repo === "vmecpp" && pr.number === 1116)).toBe(true);
+    expect(merged.some((pr) => pr.repo === "kraftkit" && pr.number === 2993)).toBe(true);
+    expect(merged.some((pr) => pr.repo === "slint" && pr.number === 15457)).toBe(true);
+    expect(PULL_REQUESTS.some((pr) => pr.url.includes("Liquid4All/cookbook"))).toBe(false);
+
+    const tt = PROJECTS["tunnel-taught"];
+    const extraHrefs = (tt.extraLinks ?? []).map((item) => item.href);
+    expect(extraHrefs).toContain("https://github.com/Liquid4All/cookbook/pull/162");
+    expect(extraHrefs).toContain(
+      "https://www.kaggle.com/code/zuhalsicim/tunnel-taught-42-ai-wind-tunnel-5-82-grpo",
+    );
   });
 });

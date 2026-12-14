@@ -58,7 +58,7 @@ export const PROJECT_BODY_TR: Readonly<Record<ProjectSlug, ProjectBodyTr>> = {
       "Sınava giriş yolları (sağlayıcı uç noktaları, Kaggle, masaüstü ajanları, sohbet uygulamaları ve projenin kendi eğitim koşuları) tasarımcılara farklı düşünme bütçeleri veriyor; bu yüzden her satır bir modeli o yolun sunduğu haliyle sıralıyor.",
     ],
     reproduceNote:
-      "zuhalsicimkaradavut.com/tunnel-taught/ adresindeki canlı tünelde (WebGPU, ekran kartı gerektirmeyen yedekle) ya da Hugging Face Space ZuhalSicim/tunnel-taught üzerinde bir gövde çizebilirsiniz. Adil modelin adaptörleri Hugging Face'te ZuhalSicim/tunnel-taught-lfm3-fair-designer adıyla duruyor. Her deneme, her ham yanıt ve her betik Apache-2.0 lisansıyla repoda; README açık liderlik tablosuna nasıl katılınacağını anlatıyor.",
+      "zuhalsicimkaradavut.com/tunnel-taught/ adresindeki canlı tünelde (WebGPU, ekran kartı gerektirmeyen yedekle), Kaggle defterinde ya da Hugging Face Space ZuhalSicim/tunnel-taught üzerinde bir gövde çizebilirsiniz. Proje ayrıca Liquid AI'nin resmi Cookbook'unda yer alıyor; adil modelin adaptörleri de Hugging Face'te ZuhalSicim/tunnel-taught-lfm3-fair-designer adıyla duruyor. Her deneme, her ham yanıt ve her betik Apache-2.0 lisansıyla repoda; README açık liderlik tablosuna nasıl katılınacağını anlatıyor.",
   },
   "mixed-precision-stencils": {
     question:
