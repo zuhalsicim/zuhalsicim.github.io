@@ -26,12 +26,13 @@ export function enhanceSkillsAtlas(): void {
   let activeProv = "all";
   let query = "";
 
-  const params = new URLSearchParams(window.location.search);
-  const initialDomain = params.get("domain")?.trim();
+  const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  const searchParams = new URLSearchParams(window.location.search);
+  const initialDomain = (hashParams.get("domain") ?? searchParams.get("domain"))?.trim();
   if (initialDomain && domainTabs.some((btn) => btn.dataset.domainFilter === initialDomain)) {
     activeDomain = initialDomain;
   }
-  const initialQuery = params.get("q")?.trim();
+  const initialQuery = (hashParams.get("q") ?? searchParams.get("q"))?.trim();
   if (initialQuery) {
     query = initialQuery;
     if (searchInput) searchInput.value = query;

@@ -141,6 +141,24 @@ export const ARTICLES: readonly Article[] = [
     published: "2026-12-11",
   },
   {
+    url: "https://zuhalsicimkaradavut.com/five-judge-bugs/",
+    title: {
+      en: "Five Bugs 655 Ordinary LLM Answers Found in My Physics Reward",
+      de: "Five Bugs 655 Ordinary LLM Answers Found in My Physics Reward (auf Englisch)",
+      tr: "Five Bugs 655 Ordinary LLM Answers Found in My Physics Reward (İngilizce)",
+    },
+    published: "2026-12-10",
+  },
+  {
+    url: "https://zuhalsicimkaradavut.com/sql-null/",
+    title: {
+      en: "SQL Three-Valued Logic and Lean 4 Rewrite Guard: Interactive Sandbox",
+      de: "SQL Three-Valued Logic and Lean 4 Rewrite Guard: Interactive Sandbox (auf Englisch)",
+      tr: "SQL Three-Valued Logic and Lean 4 Rewrite Guard: Interactive Sandbox (İngilizce)",
+    },
+    published: "2026-12-10",
+  },
+  {
     url: "https://zuhalsicimkaradavut.com/notes/production-postmortems/",
     urlDe: "/de/notes/production-postmortems/",
     urlTr: "/tr/notes/production-postmortems/",

@@ -11,6 +11,8 @@ export const mixedPrecisionStencils: Project = {
   slug: repo,
   area: "science",
   commit,
+  liveUrl: "https://zuhalsicimkaradavut.com/float32/",
+  liveLabel: { en: "Float32 explorable", de: "Float32-Explorable", tr: "Float32 etkileşimli" },
   hook: {
     en: "On a 288 K background, float32 erased 84.5 % of the updates of a 0.01 K bump. This is a diffusion stencil, not a climate model.",
     de: "Auf einem 288-K-Hintergrund löschte float32 84,5 % der Updates eines 0,01-K-Stoßes. Das ist eine Diffusionsschablone, kein Klimamodell.",

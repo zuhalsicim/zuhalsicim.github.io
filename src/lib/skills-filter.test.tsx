@@ -94,29 +94,49 @@ describe("enhanceSkillsAtlas", () => {
     }
   });
 
-  it("pre-filters from URL ?q= and ?domain= query parameters", () => {
-    window.history.replaceState({}, "", "/skills/?q=jax");
-    const { container, unmount } = render(<SkillsPage lang="en" />);
+  it("pre-filters from URL #q=/#domain= hash fragments and legacy ?q=/?domain= queries", () => {
+    window.history.replaceState({}, "", "/skills/#q=jax");
+    const first = render(<SkillsPage lang="en" />);
     enhanceSkillsAtlas();
 
-    const visibleCards = () =>
-      [...container.querySelectorAll<HTMLElement>("[data-skill-card]")].filter((c) => !c.hidden);
-
-    expect(visibleCards().length).toBeGreaterThan(0);
-    expect(visibleCards().length).toBeLessThan(SKILLS.length);
-    const search = container.querySelector<HTMLInputElement>("[data-skills-search]");
+    const visibleFirst = [
+      ...first.container.querySelectorAll<HTMLElement>("[data-skill-card]"),
+    ].filter((c) => !c.hidden);
+    expect(visibleFirst.length).toBeGreaterThan(0);
+    expect(visibleFirst.length).toBeLessThan(SKILLS.length);
+    const search = first.container.querySelector<HTMLInputElement>("[data-skills-search]");
     expect(search?.value).toBe("jax");
-    const jaxChip = container.querySelector<HTMLButtonElement>('button[data-tech-chip="jax"]');
+    const jaxChip = first.container.querySelector<HTMLButtonElement>(
+      'button[data-tech-chip="jax"]',
+    );
     expect(jaxChip?.getAttribute("aria-pressed")).toBe("true");
-    unmount();
+    first.unmount();
 
-    window.history.replaceState({}, "", "/skills/?domain=bio");
+    window.history.replaceState({}, "", "/skills/#domain=bio");
     const second = render(<SkillsPage lang="en" />);
     enhanceSkillsAtlas();
-    const visibleBio = [
+    const visibleBioHash = [
       ...second.container.querySelectorAll<HTMLElement>("[data-skill-card]"),
     ].filter((c) => !c.hidden);
-    expect(visibleBio).toHaveLength(SKILLS.filter((s) => s.domain === "bio").length);
+    expect(visibleBioHash).toHaveLength(SKILLS.filter((s) => s.domain === "bio").length);
+    second.unmount();
+
+    window.history.replaceState({}, "", "/skills/?q=jax");
+    const third = render(<SkillsPage lang="en" />);
+    enhanceSkillsAtlas();
+    const visibleLegacyQuery = [
+      ...third.container.querySelectorAll<HTMLElement>("[data-skill-card]"),
+    ].filter((c) => !c.hidden);
+    expect(visibleLegacyQuery).toHaveLength(visibleFirst.length);
+    third.unmount();
+
+    window.history.replaceState({}, "", "/skills/?domain=bio");
+    const fourth = render(<SkillsPage lang="en" />);
+    enhanceSkillsAtlas();
+    const visibleLegacyDomain = [
+      ...fourth.container.querySelectorAll<HTMLElement>("[data-skill-card]"),
+    ].filter((c) => !c.hidden);
+    expect(visibleLegacyDomain).toHaveLength(SKILLS.filter((s) => s.domain === "bio").length);
   });
 
   it("renders the inline #skills technology wall and topbar link directly on the main Home page", () => {
@@ -126,8 +146,12 @@ describe("enhanceSkillsAtlas", () => {
 
     const section = document.querySelector<HTMLElement>("section#skills");
     expect(section).not.toBeNull();
+    const domainLinks = section?.querySelectorAll<HTMLAnchorElement>("a.pill") ?? [];
+    expect(domainLinks.length).toBeGreaterThan(0);
+    expect(domainLinks[0]?.getAttribute("href")).toMatch(/^\/skills\/#domain=/);
+
     const chipLinks = section?.querySelectorAll<HTMLAnchorElement>("a.tech-chip") ?? [];
     expect(chipLinks.length).toBe(TECH_CHIPS.length);
-    expect(chipLinks[0]?.getAttribute("href")).toMatch(/^\/skills\/\?q=/);
+    expect(chipLinks[0]?.getAttribute("href")).toMatch(/^\/skills\/#q=/);
   });
 });

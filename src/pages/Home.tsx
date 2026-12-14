@@ -279,11 +279,7 @@ export function Home({ lang }: { lang: Lang }) {
             const count = SKILLS.filter((skill) => skill.domain === domain.id).length;
             return (
               <li key={domain.id}>
-                <a
-                  className="pill"
-                  rel="nofollow"
-                  href={`${skillsHref}?domain=${encodeURIComponent(domain.id)}`}
-                >
+                <a className="pill" href={`${skillsHref}#domain=${encodeURIComponent(domain.id)}`}>
                   <span>{domain.shortLabel[lang]}</span>
                   <span className="filter-count">{count}</span>
                 </a>
