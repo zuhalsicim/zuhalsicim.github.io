@@ -549,9 +549,11 @@ describe("voice canon, verbatim bio, and privacy guardrails", () => {
     }
   });
 
-  it("tracks 12+ merged upstream code PRs without counting showcase merges, and links tunnel-taught cookbook and Kaggle", () => {
+  it("tracks 14+ merged upstream code PRs without counting showcase merges, and links tunnel-taught cookbook and Kaggle", () => {
     const merged = PULL_REQUESTS.filter((pr) => pr.state === "merged");
-    expect(merged.length).toBeGreaterThanOrEqual(12);
+    expect(merged.length).toBeGreaterThanOrEqual(14);
+    expect(merged.some((pr) => pr.repo === "qiskit" && pr.number === 17753)).toBe(true);
+    expect(merged.some((pr) => pr.repo === "llama.cpp" && pr.number === 33624)).toBe(true);
     expect(merged.some((pr) => pr.repo === "vmecpp" && pr.number === 1116)).toBe(true);
     expect(merged.some((pr) => pr.repo === "kraftkit" && pr.number === 2993)).toBe(true);
     expect(merged.some((pr) => pr.repo === "slint" && pr.number === 15457)).toBe(true);

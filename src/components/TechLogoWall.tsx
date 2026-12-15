@@ -76,7 +76,7 @@ export const TECH_CHIPS: readonly TechChip[] = [
   { id: "pandas", label: "Pandas", query: "pandas", group: "sciml", badge: "work" },
   { id: "linalg", label: "Linear Algebra / FFT", query: "fft", group: "sciml" },
   { id: "rl", label: "RL / GRPO", query: "grpo", group: "sciml" },
-  { id: "qiskit", label: "Qiskit", query: "qiskit", group: "sciml" },
+  { id: "qiskit", label: "Qiskit", query: "qiskit", group: "sciml", badge: "merged" },
   { id: "pennylane", label: "PennyLane", query: "pennylane", group: "sciml" },
   { id: "mimic", label: "MIMIC-IV", query: "mimic-iv", group: "sciml" },
   { id: "latex", label: "LaTeX / DOI", query: "latex", group: "sciml" },

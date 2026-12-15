@@ -11,6 +11,16 @@ export const cancelBeforeSynthesis: Project = {
   slug: repo,
   area: "science",
   commit,
+  extraLinks: [
+    {
+      label: {
+        en: "Merged in Qiskit (#17753)",
+        de: "Gemerged in Qiskit (#17753)",
+        tr: "Qiskit'te merge edildi (#17753)",
+      },
+      href: "https://github.com/Qiskit/qiskit/pull/17753",
+    },
+  ],
   hook: {
     en: "Qiskit shatters cancelling quantum gates before noticing they undo each other.",
     de: "Qiskit zerlegt sich aufhebende Quantengatter, bevor es merkt, dass sie sich auslöschen.",

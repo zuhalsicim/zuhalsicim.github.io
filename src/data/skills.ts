@@ -547,20 +547,20 @@ export const SKILLS: readonly SkillItem[] = [
     },
     domain: "science",
     icon: "quantum",
-    prov: ["repo", "open"],
+    prov: ["merged", "repo", "open"],
     summary: {
-      en: "Exact pre-synthesis inverse cancellation pass evaluated across 209 MQT Bench circuits and lowered conditionals, synced across Qiskit's Python and Rust transpiler init stages (#17753, ASV-verified), plus a paired negative-result quantum ML study.",
-      de: "Exakter Pre-Synthesis-Inverse-Cancellation-Pass über 209 MQT-Bench-Schaltkreise und bedingte Operationen, synchronisiert über Qiskits Python- und Rust-Transpiler-Init-Stufen (#17753, ASV-geprüft), sowie gepaarte Nullergebnis-Studie zu Quantum ML.",
-      tr: "209 MQT Bench devresinde ve koşullu bloklarda değerlendirilen, Qiskit'in Python ve Rust transpiler init aşamalarında eşzamanlanan (#17753, ASV doğrulamalı) sentez öncesi ters-iptal geçişi ve eşleştirilmiş negatif sonuçlu kuantum ML çalışması.",
+      en: "Exact pre-synthesis inverse cancellation pass evaluated across 209 MQT Bench circuits and lowered conditionals, merged into Qiskit's Python and Rust transpiler init stages (#17753, ASV-verified), plus a paired negative-result quantum ML study.",
+      de: "Exakter Pre-Synthesis-Inverse-Cancellation-Pass über 209 MQT-Bench-Schaltkreise und bedingte Operationen, gemergt in Qiskits Python- und Rust-Transpiler-Init-Stufen (#17753, ASV-geprüft), sowie gepaarte Nullergebnis-Studie zu Quantum ML.",
+      tr: "209 MQT Bench devresinde ve koşullu bloklarda değerlendirilen, Qiskit'in Python ve Rust transpiler init aşamalarına merge edilen (#17753, ASV doğrulamalı) sentez öncesi ters-iptal geçişi ve eşleştirilmiş negatif sonuçlu kuantum ML çalışması.",
     },
     keywords: "qiskit pennylane quantum circuit transpiler optimization mqt bench",
     proofs: [
+      { label: "Qiskit #17753", url: "https://github.com/Qiskit/qiskit/pull/17753", merged: true },
       {
         label: "cancel-before-synthesis",
         url: "https://github.com/zuhalsicim/cancel-before-synthesis",
       },
       { label: "Qiskit #17750", url: "https://github.com/Qiskit/qiskit/pull/17750" },
-      { label: "Qiskit #17753", url: "https://github.com/Qiskit/qiskit/pull/17753" },
       { label: "quantum-vs-classical", url: "https://github.com/zuhalsicim/quantum-vs-classical" },
     ],
   },
@@ -700,13 +700,13 @@ export const SKILLS: readonly SkillItem[] = [
     },
     domain: "formal",
     icon: "mcp",
-    prov: ["work", "merged", "open", "repo"],
+    prov: ["work", "merged", "repo"],
     summary: {
       en: "Production citation-grounded MCP tools; merged Keycloak auth into ClickHouse mcp-clickhouse; physics-guarded MCP surrogate server answering 0 of 694 calls outside its domain.",
       de: "Produktive quellenfundierte MCP-Tools; gemergte Keycloak-Auth in ClickHouse mcp-clickhouse; physikgeprüfter MCP-Surrogat-Server ohne einzige unsichere Antwort in 694 Aufrufen.",
       tr: "Kaynak doğrulamalı production MCP araçları; ClickHouse mcp-clickhouse'a merge edilen Keycloak kimlik doğrulaması; 694 çağrıda 0 kapsam dışı yanıt veren fizik kapılı MCP sunucusu.",
     },
-    keywords: "mcp model context protocol clickhouse supabase keycloak grounding tool",
+    keywords: "mcp model context protocol clickhouse keycloak grounding tool",
     proofs: [
       {
         label: "mcp-clickhouse #275",
@@ -717,10 +717,6 @@ export const SKILLS: readonly SkillItem[] = [
       {
         label: "MCP Registry",
         url: "https://registry.modelcontextprotocol.io/v0.1/servers?search=sim-tools-mcp",
-      },
-      {
-        label: "supabase/mcp #676",
-        url: "https://github.com/supabase/mcp/pull/676",
       },
     ],
   },
@@ -803,9 +799,9 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "python",
     prov: ["work", "own", "merged", "repo"],
     summary: {
-      en: "Main language: daily production async FastAPI services, Pydantic, SQLAlchemy, Alembic migrations, Docling, Pandas, pytest suites, code reviews, and 9 merged Python upstream PRs.",
-      de: "Hauptsprache: tägliche produktive Async-FastAPI-Dienste, Pydantic, SQLAlchemy, Alembic-Migrationen, Docling, Pandas, pytest-Suiten, Code-Reviews und 9 gemergte Python-Upstream-PRs.",
-      tr: "Ana dil: günlük production async FastAPI servisleri, Pydantic, SQLAlchemy, Alembic geçişleri, Docling, Pandas, pytest test mimarisi, kod incelemeleri ve 9 merge edilen Python PR'ı.",
+      en: "Main language: daily production async FastAPI services, Pydantic, SQLAlchemy, Alembic migrations, Docling, Pandas, pytest suites, code reviews, and 10 merged Python upstream PRs.",
+      de: "Hauptsprache: tägliche produktive Async-FastAPI-Dienste, Pydantic, SQLAlchemy, Alembic-Migrationen, Docling, Pandas, pytest-Suiten, Code-Reviews und 10 gemergte Python-Upstream-PRs.",
+      tr: "Ana dil: günlük production async FastAPI servisleri, Pydantic, SQLAlchemy, Alembic geçişleri, Docling, Pandas, pytest test mimarisi, kod incelemeleri ve 10 merge edilen Python PR'ı.",
     },
     keywords:
       "python fastapi rest api microservices pydantic sqlalchemy alembic etl data pipelines pytest ci/cd docling pandas async pypi",
@@ -813,6 +809,7 @@ export const SKILLS: readonly SkillItem[] = [
       { label: "results-api (99.55% cov)", url: "https://github.com/zuhalsicim/results-api" },
       { label: "PyPI Packages", url: "https://pypi.org/user/zuhalsicim/" },
       { label: "SciPy #26906", url: "https://github.com/scipy/scipy/pull/26906", merged: true },
+      { label: "Qiskit #17753", url: "https://github.com/Qiskit/qiskit/pull/17753", merged: true },
       { label: "PhiFlow #219", url: "https://github.com/tum-pbs/PhiFlow/pull/219", merged: true },
       {
         label: "vmecpp #1116",
@@ -956,13 +953,18 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "rust",
     prov: ["merged", "repo", "open"],
     summary: {
-      en: "Merged Slint LLR compiler embedded-resource dead-code pruning, safe bit-parallel SWAR reversible cellular automaton running at 182.11 Gcells/s with 0.0 bits loss, and approved Cargo archive-extraction symlink hardening.",
-      de: "Gemergtes Pruning ungenutzter eingebetteter Ressourcen im Slint-LLR-Compiler, sicherer bitparalleler SWAR-Zellularautomat mit 182,11 Gcells/s ohne Informationsverlust sowie freigegebene Cargo-Symlink-Härtung beim Entpacken.",
-      tr: "Slint LLR derleyicisinde merge edilen kullanılmayan gömülü kaynak temizliği, 0,0 bit kayıpla 182,11 Gcells/s hızında çalışan güvenli bit-paralel SWAR tersinir hücresel otomat ve onaylı Cargo arşiv çıkarma güvenlik sertleştirmesi.",
+      en: "Merged Qiskit Rust transpiler init_stage inverse-cancellation pass and Slint LLR compiler embedded-resource dead-code pruning, safe bit-parallel SWAR reversible cellular automaton running at 182.11 Gcells/s with 0.0 bits loss, and approved Cargo archive-extraction symlink hardening.",
+      de: "Gemergter Inverse-Cancellation-Pass in Qiskits Rust-Transpiler (init_stage) und Ressourcen-Pruning im Slint-LLR-Compiler, sicherer bitparalleler SWAR-Zellularautomat mit 182,11 Gcells/s ohne Informationsverlust sowie freigegebene Cargo-Symlink-Härtung beim Entpacken.",
+      tr: "Qiskit Rust transpiler init_stage içinde merge edilen ters-kapı sadeleştirme geçişi ve Slint LLR derleyicisinde gömülü kaynak temizliği, 0,0 bit kayıpla 182,11 Gcells/s hızında çalışan güvenli bit-paralel SWAR tersinir hücresel otomat ve onaylı Cargo arşiv çıkarma sertleştirmesi.",
     },
     keywords:
-      "rust swar bit parallel cellular automata scientia finita cargo sonarsource restate datafusion rerun chunkstore slint llr compiler prob-consistency-guard",
+      "rust swar bit parallel cellular automata scientia finita cargo sonarsource restate datafusion slint llr compiler qiskit transpiler prob-consistency-guard",
     proofs: [
+      {
+        label: "Qiskit #17753 (Rust)",
+        url: "https://github.com/Qiskit/qiskit/pull/17753",
+        merged: true,
+      },
       {
         label: "Slint #15457",
         url: "https://github.com/slint-ui/slint/pull/15457",
@@ -976,10 +978,6 @@ export const SKILLS: readonly SkillItem[] = [
       {
         label: "DataFusion #28195",
         url: "https://github.com/apache/datafusion/pull/28195",
-      },
-      {
-        label: "Rerun #13068",
-        url: "https://github.com/rerun-io/rerun/pull/13068",
       },
       {
         label: "sonar-scanner-cargo #83 (approved)",
@@ -1168,7 +1166,11 @@ export const SKILLS: readonly SkillItem[] = [
         url: "https://github.com/ggml-org/llama.cpp/pull/33312",
         merged: true,
       },
-      { label: "llama.cpp #33624", url: "https://github.com/ggml-org/llama.cpp/pull/33624" },
+      {
+        label: "llama.cpp #33624",
+        url: "https://github.com/ggml-org/llama.cpp/pull/33624",
+        merged: true,
+      },
       { label: "docc #1314 (LLVM 24)", url: "https://github.com/daisytuner/docc/pull/1314" },
     ],
   },

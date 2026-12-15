@@ -16,7 +16,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-14";
+export const PR_STATES_CHECKED = "2026-12-15";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -164,6 +164,30 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
+    repo: "qiskit",
+    number: 17753,
+    url: "https://github.com/Qiskit/qiskit/pull/17753",
+    state: "merged",
+    merged: "2026-12-14",
+    what: {
+      en: "Runs InverseCancellation before 3-qubit unrolling in both Python DefaultInitPassManager and Rust crates/transpiler/src/transpiler.rs so adjacent multi-qubit self-inverse gates cancel early, verified with ASV levels benchmarks.",
+      de: "Führt InverseCancellation vor dem 3-Qubit-Unrolling sowohl im Python-DefaultInitPassManager als auch in Rust (crates/transpiler/src/transpiler.rs) aus, damit benachbarte selbstinverse Mehrqubit-Gatter frühzeitig gekürzt werden; per ASV-Benchmark geprüft.",
+      tr: "Bitişik çok kübitli öz-ters kapıların 3-kübit açılımından önce sadeleşmesi için hem Python DefaultInitPassManager hem de Rust crates/transpiler/src/transpiler.rs içinde InverseCancellation çalıştırır; ASV levels benchmark'ıyla doğrulandı.",
+    },
+  },
+  {
+    repo: "llama.cpp",
+    number: 33624,
+    url: "https://github.com/ggml-org/llama.cpp/pull/33624",
+    state: "merged",
+    merged: "2026-12-14",
+    what: {
+      en: "Uses non-negative Euclidean modulo in circular GGML_OP_PAD coordinate wrapping across CUDA, CPU, Vulkan, Metal, and WebGPU shaders so padding larger than a tensor dimension wraps into [0, size) instead of reading out of bounds.",
+      de: "Nutzt nicht-negatives euklidisches Modulo beim zirkulären GGML_OP_PAD-Wrapping in CUDA-, CPU-, Vulkan-, Metal- und WebGPU-Shadern, sodass Padding größer als die Tensor-Dimension nach [0, size) wrappt statt außerhalb des Speichers zu lesen.",
+      tr: "CUDA, CPU, Vulkan, Metal ve WebGPU shader'larında dairesel GGML_OP_PAD koordinat sarmalamasında negatif olmayan Öklid modülü kullanır; böylece tensör boyutundan büyük padding bellek dışından okumak yerine [0, size) aralığına sarılır.",
+    },
+  },
+  {
     repo: "ExtremeWeatherBench",
     number: 448,
     url: "https://github.com/brightbandtech/ExtremeWeatherBench/pull/448",
@@ -183,17 +207,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Preserves double-precision convergence in optimize.minimize(method='trust-constr') near minima with nonzero objective values by checking KKT optimality decrease under merit-function roundoff and removing the projected_cg squared-norm floor.",
       de: "Erhält die Double-Precision-Konvergenz in optimize.minimize(method='trust-constr') nahe Minima mit nicht verschwindendem Zielfunktionswert durch Prüfung der KKT-Optimalität bei Rundungsgrenzen und Entfernen der unteren Schranke in projected_cg.",
       tr: "Sıfırdan farklı amaç değerine sahip yerel minimumlar yakınında optimize.minimize(method='trust-constr') için çift duyarlıklı yakınsamayı korur: merit fonksiyonu yuvarlama tabanında KKT optimallik azalışını kontrol eder ve projected_cg kare-norm alt sınırını kaldırır.",
-    },
-  },
-  {
-    repo: "rerun",
-    number: 13068,
-    url: "https://github.com/rerun-io/rerun/pull/13068",
-    state: "open",
-    what: {
-      en: "Avoids retaining already-superseded static chunks in Rust ChunkStore when out-of-order writes win no component slots, reclaiming volatile lineage references while preserving static transforms.",
-      de: "Verhindert das dauerhafte Behalten bereits überholter statischer Chunks im Rust-ChunkStore, wenn verspätete Schreibvorgänge keinen Komponentenplatz gewinnen, und gibt flüchtige Lineage-Referenzen frei.",
-      tr: "Sıra dışı yazmalar hiçbir bileşen yuvasını kazanmadığında zaten geçersiz kalmış statik chunk'ların Rust ChunkStore içinde kalıcı tutulmasını önler, geçici lineage referanslarını temizler ve statik dönüşümleri korur.",
     },
   },
   {
@@ -340,17 +353,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
-    repo: "qiskit",
-    number: 17753,
-    url: "https://github.com/Qiskit/qiskit/pull/17753",
-    state: "open",
-    what: {
-      en: "Runs InverseCancellation before 3-qubit unrolling in both Python DefaultInitPassManager and Rust crates/transpiler/src/transpiler.rs so adjacent multi-qubit self-inverse gates cancel early, verified with ASV levels benchmarks.",
-      de: "Führt InverseCancellation vor dem 3-Qubit-Unrolling sowohl im Python-DefaultInitPassManager als auch in Rust (crates/transpiler/src/transpiler.rs) aus, damit benachbarte selbstinverse Mehrqubit-Gatter frühzeitig gekürzt werden; per ASV-Benchmark geprüft.",
-      tr: "Bitişik çok kübitli öz-ters kapıların 3-kübit açılımından önce sadeleşmesi için hem Python DefaultInitPassManager hem de Rust crates/transpiler/src/transpiler.rs içinde InverseCancellation çalıştırır; ASV levels benchmark'ıyla doğrulandı.",
-    },
-  },
-  {
     repo: "mathlib4",
     number: 47065,
     url: "https://github.com/leanprover-community/mathlib4/pull/47065",
@@ -473,18 +475,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
-    repo: "llama.cpp",
-    number: 33624,
-    url: "https://github.com/ggml-org/llama.cpp/pull/33624",
-    state: "open",
-    approved: true,
-    what: {
-      en: "Uses non-negative Euclidean modulo in circular GGML_OP_PAD coordinate wrapping across CUDA, CPU, Vulkan, Metal and WebGPU so padding larger than a tensor dimension wraps into [0, size) instead of reading out of bounds (Vulkan approved).",
-      de: "Nutzt nicht-negatives euklidisches Modulo beim zirkulären GGML_OP_PAD-Wrapping in CUDA, CPU, Vulkan, Metal und WebGPU, sodass Padding größer als die Tensor-Dimension nach [0, size) wrappt statt außerhalb des Speichers zu lesen (Vulkan approved).",
-      tr: "CUDA, CPU, Vulkan, Metal ve WebGPU'da dairesel GGML_OP_PAD koordinat sarmalamasında negatif olmayan Öklid modülü kullanır; böylece tensör boyutundan büyük padding bellek dışından okumak yerine [0, size) aralığına sarılır (Vulkan onaylandı).",
-    },
-  },
-  {
     repo: "transformers",
     number: 51462,
     url: "https://github.com/huggingface/transformers/pull/51462",
@@ -504,17 +494,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Validates routed_experts shape and router bounds atomically before mutating trace.nodes.",
       de: "Prüft Form und Router-Grenzen von routed_experts atomar vor einer Änderung von trace.nodes.",
       tr: "trace.nodes üzerinde değişiklik yapmadan önce routed_experts boyutunu ve router sınırlarını atomik olarak doğrular.",
-    },
-  },
-  {
-    repo: "supabase/mcp",
-    number: 676,
-    url: "https://github.com/supabase/mcp/pull/676",
-    state: "open",
-    what: {
-      en: "Avoids double JSON-encoding execute_sql results in mcp-server-supabase.",
-      de: "Vermeidet doppeltes JSON-Encoding der Ergebnisse von execute_sql in mcp-server-supabase.",
-      tr: "mcp-server-supabase içinde execute_sql sonuçlarının iki kez JSON olarak kodlanmasını önler.",
     },
   },
   {

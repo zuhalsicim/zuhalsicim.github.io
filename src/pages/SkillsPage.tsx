@@ -47,7 +47,7 @@ interface SkillsCopy {
 const COPY: Readonly<Record<Lang, SkillsCopy>> = {
   en: {
     backHome: "Back to portfolio",
-    kicker: "Verified inventory · 14 Dec 2026",
+    kicker: "Verified inventory · 15 Dec 2026",
     title: "Skills & proof atlas",
     lead: "Every technical skill paired directly with its upstream pull requests, self-archived Zenodo code snapshots, live browser simulators, thesis code, or production work.",
     kpiMerged: "Merged upstream PRs",
@@ -77,7 +77,7 @@ const COPY: Readonly<Record<Lang, SkillsCopy>> = {
   },
   de: {
     backHome: "Zurück zum Portfolio",
-    kicker: "Geprüfte Übersicht · 14. Dez. 2026",
+    kicker: "Geprüfte Übersicht · 15. Dez. 2026",
     title: "Kompetenzen & Nachweise",
     lead: "Jede technische Kompetenz direkt verknüpft mit gemergten Upstream-PRs, selbst archivierten Zenodo-Snapshots, interaktiven Browser-Simulatoren, Thesis-Code oder Produktivarbeit.",
     kpiMerged: "Gemergte Upstream-PRs",
@@ -107,7 +107,7 @@ const COPY: Readonly<Record<Lang, SkillsCopy>> = {
   },
   tr: {
     backHome: "Portfolyoya dön",
-    kicker: "Doğrulanmış envanter · 14 Ara 2026",
+    kicker: "Doğrulanmış envanter · 15 Ara 2026",
     title: "Beceriler ve kanıt atlası",
     lead: "Her teknik beceri, doğrudan ilgili upstream pull request, kendi arşivlediğim Zenodo kod anlık görüntüleri, canlı tarayıcı simülatörü, tez kodu veya production deneyimi ile eşleştirilmiştir.",
     kpiMerged: "Merge edilen PR",
