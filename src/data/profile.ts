@@ -241,13 +241,13 @@ export const ALTERNATE_NAMES = ["Zuhal Sicim", "Zuhal Sicim Karadavut", ...HANDL
 
 /** One sentence about me for machines: the Person record and llms.txt both use it. */
 export const ABOUT =
-  "Computer scientist and software engineer in Marburg, Germany (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), working on AI for Science, numerical reliability, formal verification, and security-by-design systems, with fixes merged into SciPy, Qiskit, Slint, PhiFlow (TUM), raytrax and vmecpp (Proxima Fusion), earthkit-data (ECMWF), e3j (InstaDeep), kraftkit (Unikraft), pyopencl, solver-benchmark, and ClickHouse mcp-clickhouse.";
+  "Computer scientist and software engineer in Marburg, Germany (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), working on AI for Science, numerical reliability, formal verification, and security-by-design systems, with fixes merged into SciPy, Qiskit, Slint, parselmouth (prefix.dev), PhiFlow (TUM), raytrax and vmecpp (Proxima Fusion), earthkit-data (ECMWF), e3j (InstaDeep), kraftkit (Unikraft), pyopencl, solver-benchmark, and ClickHouse mcp-clickhouse.";
 
 export const ABOUT_DE =
-  "Informatikerin und Softwareentwicklerin in Marburg (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), Schwerpunkt AI for Science, numerische Zuverlässigkeit, formale Verifikation und Security-by-Design-Systeme, mit in SciPy, Qiskit, Slint, PhiFlow (TUM), raytrax und vmecpp (Proxima Fusion), earthkit-data (ECMWF), e3j (InstaDeep), kraftkit (Unikraft), pyopencl, solver-benchmark und ClickHouse mcp-clickhouse gemergten Fixes.";
+  "Informatikerin und Softwareentwicklerin in Marburg (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), Schwerpunkt AI for Science, numerische Zuverlässigkeit, formale Verifikation und Security-by-Design-Systeme, mit in SciPy, Qiskit, Slint, parselmouth (prefix.dev), PhiFlow (TUM), raytrax und vmecpp (Proxima Fusion), earthkit-data (ECMWF), e3j (InstaDeep), kraftkit (Unikraft), pyopencl, solver-benchmark und ClickHouse mcp-clickhouse gemergten Fixes.";
 
 export const ABOUT_TR =
-  "Marburg, Almanya'da yaşayan bilgisayar bilimci ve yazılım mühendisi (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU); AI for Science, nümerik güvenilirlik, formel doğrulama ve security-by-design sistemler üzerine çalışıyor; SciPy, Qiskit, Slint, PhiFlow (TUM), raytrax ve vmecpp (Proxima Fusion), earthkit-data (ECMWF), e3j (InstaDeep), kraftkit (Unikraft), pyopencl, solver-benchmark ve ClickHouse mcp-clickhouse repolarına merge edilen düzeltmeleri bulunuyor.";
+  "Marburg, Almanya'da yaşayan bilgisayar bilimci ve yazılım mühendisi (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU); AI for Science, nümerik güvenilirlik, formel doğrulama ve security-by-design sistemler üzerine çalışıyor; SciPy, Qiskit, Slint, parselmouth (prefix.dev), PhiFlow (TUM), raytrax ve vmecpp (Proxima Fusion), earthkit-data (ECMWF), e3j (InstaDeep), kraftkit (Unikraft), pyopencl, solver-benchmark ve ClickHouse mcp-clickhouse repolarına merge edilen düzeltmeleri bulunuyor.";
 
 export const ROLE: Localized<string> = {
   en: "Software Engineer & Computer Scientist: Python Backend Systems, AI for Science & Formal Verification",
@@ -381,9 +381,9 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       tr: "Upstream açık kaynak",
     },
     body: {
-      en: `${String(MERGED_PR_COUNT)} merged fixes (SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947, solver-benchmark #691, ClickHouse #275, and 2 additional fixes) and ${String(OPEN_PR_COUNT)} open PRs (${String(APPROVED_PR_COUNT)} approved, including SonarSource #83 and PrunaAI #805/#807) across ExtremeWeatherBench #448, SciPy #27114, mpi-dsg/clawvm #1, Apache DataFusion #28195, MONAI #9369, CPython #163371, Qiskit #17750, JAX, Diffrax, NVIDIA/warp, and Lean 4 Mathlib.`,
-      de: `${String(MERGED_PR_COUNT)} gemergte Fixes (SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947, solver-benchmark #691, ClickHouse #275 und 2 weitere Fixes) sowie ${String(OPEN_PR_COUNT)} offene PRs (${String(APPROVED_PR_COUNT)} approved, darunter SonarSource #83 und PrunaAI #805/#807) in ExtremeWeatherBench #448, SciPy #27114, mpi-dsg/clawvm #1, Apache DataFusion #28195, MONAI #9369, CPython #163371, Qiskit #17750, JAX, Diffrax, NVIDIA/warp und Lean 4 Mathlib.`,
-      tr: `${String(MERGED_PR_COUNT)} merge edilmiş düzeltme (SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947, solver-benchmark #691, ClickHouse #275 ve 2 ek düzeltme) ile ExtremeWeatherBench #448, SciPy #27114, mpi-dsg/clawvm #1, Apache DataFusion #28195, MONAI #9369, CPython #163371, Qiskit #17750, JAX, Diffrax, NVIDIA/warp ve Lean 4 Mathlib repolarında ${String(OPEN_PR_COUNT)} açık PR (${String(APPROVED_PR_COUNT)} onaylı: SonarSource #83 ve PrunaAI #805/#807 dahil).`,
+      en: `${String(MERGED_PR_COUNT)} merged fixes (parselmouth #105, SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947, solver-benchmark #691, ClickHouse #275, and 2 additional fixes) and ${String(OPEN_PR_COUNT)} open PRs (${String(APPROVED_PR_COUNT)} approved, including SonarSource #83 and PrunaAI #805/#807) across steno #505, hax #2425, libcrux #1716, boltz #758, o11y-bench #84, SciPy #27114, mpi-dsg/clawvm #1, Apache DataFusion #28195, MONAI #9369, CPython #163371, Qiskit #17750, JAX, Diffrax, NVIDIA/warp, and Lean 4 Mathlib.`,
+      de: `${String(MERGED_PR_COUNT)} gemergte Fixes (parselmouth #105, SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947, solver-benchmark #691, ClickHouse #275 und 2 weitere Fixes) sowie ${String(OPEN_PR_COUNT)} offene PRs (${String(APPROVED_PR_COUNT)} approved, darunter SonarSource #83 und PrunaAI #805/#807) in steno #505, hax #2425, libcrux #1716, boltz #758, o11y-bench #84, SciPy #27114, mpi-dsg/clawvm #1, Apache DataFusion #28195, MONAI #9369, CPython #163371, Qiskit #17750, JAX, Diffrax, NVIDIA/warp und Lean 4 Mathlib.`,
+      tr: `${String(MERGED_PR_COUNT)} merge edilmiş düzeltme (parselmouth #105, SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947, solver-benchmark #691, ClickHouse #275 ve 2 ek düzeltme) ile steno #505, hax #2425, libcrux #1716, boltz #758, o11y-bench #84, SciPy #27114, mpi-dsg/clawvm #1, Apache DataFusion #28195, MONAI #9369, CPython #163371, Qiskit #17750, JAX, Diffrax, NVIDIA/warp ve Lean 4 Mathlib repolarında ${String(OPEN_PR_COUNT)} açık PR (${String(APPROVED_PR_COUNT)} onaylı: SonarSource #83 ve PrunaAI #805/#807 dahil).`,
     },
     href: "#open-source",
     linkLabel: {
@@ -497,6 +497,70 @@ export const MORE_REPOS: readonly MoreRepo[] = [
       en: "Constructive Lean 4 proof kernel paired with a zero-unsafe 128-bit exact rational Rust propagator to verify modular probabilistic consistency and interval-uncertainty bounds without floating-point rounding drift.",
       de: "Konstruktiver Lean-4-Beweiskern kombiniert mit einem unsafe-freien 128-Bit-Rational-Propagator in Rust, der modulare probabilistische Konsistenz und Intervall-Unsicherheitsschranken ohne Gleitkomma-Rundungsdrift prüft.",
       tr: "Kayan nokta yuvarlama sapması olmadan modüler olasılıksal tutarlılığı ve aralık belirsizliği sınırlarını doğrulamak için yapıcı bir Lean 4 ispat çekirdeğini unsafe içermeyen 128-bit kesin rasyonel Rust motoruyla birleştirir.",
+    },
+  },
+  {
+    name: "libcrux-lean4-verify",
+    what: {
+      en: "75 constructive Lean 4.36.0 theorems (zero sorry, zero Classical.choice) verifying libcrux-ml-kem modular arithmetic bounds and libcrux-secrets primitives alongside a zero-unsafe exhaustive Rust oracle.",
+      de: "75 konstruktive Lean-4.36.0-Theoreme (null sorry, null Classical.choice) zur Verifikation modularer Arithmetikgrenzen in libcrux-ml-kem und von libcrux-secrets-Primitiven samt unsafe-freiem erschöpfendem Rust-Orakel.",
+      tr: "Unsafe içermeyen kapsamlı bir Rust kâhiniyle birlikte libcrux-ml-kem modüler aritmetik sınırlarını ve libcrux-secrets ilkellerini doğrulayan 75 yapıcı Lean 4.36.0 teoremi (sıfır sorry, sıfır Classical.choice).",
+    },
+  },
+  {
+    name: "gpu-suballoc-lean4",
+    what: {
+      en: "57 constructive Lean 4.36.0 theorems and 16,000 zero-unsafe Rust stress operations verifying GPU sub-allocator alignment, Vulkan bufferImageGranularity separation, VRAM non-overlap, and free-list coalescing.",
+      de: "57 konstruktive Lean-4.36.0-Theoreme und 16.000 unsafe-freie Rust-Stressoperationen zur Verifikation von GPU-Suballokator-Alignment, Vulkan-bufferImageGranularity-Trennung, VRAM-Überlappungsfreiheit und Free-List-Coalescing.",
+      tr: "GPU alt ayırıcı hizalamasını, Vulkan bufferImageGranularity ayrımını, VRAM çakışmazlığını ve serbest liste birleştirmesini doğrulayan 57 yapıcı Lean 4.36.0 teoremi ve 16.000 unsafe içermeyen Rust stres işlemi.",
+    },
+  },
+  {
+    name: "l4virtio-ring-lean4",
+    what: {
+      en: "32 constructive Lean 4.36.0 theorems and 6,000 adversarial zero-unsafe Rust trials verifying L4Re l4virtio split-virtqueue ring math, DMA containment, TOCTOU snapshotting, and cross-port non-interference.",
+      de: "32 konstruktive Lean-4.36.0-Theoreme und 6.000 adversarielle unsafe-freie Rust-Läufe zur Verifikation der L4Re-l4virtio-Split-Virtqueue-Ringarithmetik, DMA-Eingrenzung, TOCTOU-Snapshots und Port-Nichtinterferenz.",
+      tr: "L4Re l4virtio split-virtqueue halka matematiğini, DMA sınırlandırmasını, TOCTOU anlık görüntülemeyi ve portlar arası etkileşimsizliği doğrulayan 32 yapıcı Lean 4.36.0 teoremi ve 6.000 çekişmeli güvenli Rust denemesi.",
+    },
+  },
+  {
+    name: "beamng-jbeam-stability-verifier",
+    what: {
+      en: "24 explicit 2000 Hz Verlet, Gershgorin, and 3D modal JBeam structural stability and sim-racing force-feedback telemetry verification checks.",
+      de: "24 explizite 2000-Hz-Verlet-, Gershgorin- und 3D-Modal-Prüfungen für JBeam-Strukturstabilität und Sim-Racing-Force-Feedback-Telemetrie.",
+      tr: "JBeam yapısal kararlılığı ve sim-racing force-feedback telemetrisi için 24 açık 2000 Hz Verlet, Gershgorin ve 3B modal doğrulama kontrolü.",
+    },
+  },
+  {
+    name: "monty-diff-fuzz",
+    what: {
+      en: "Deterministic differential fuzzer and delta minimizer comparing pydantic-monty against CPython across 2,000 seeds, surfacing 5 semantic divergences.",
+      de: "Deterministischer Differential-Fuzzer und Delta-Minimierer, der pydantic-monty über 2.000 Seeds gegen CPython vergleicht und 5 semantische Abweichungen aufdeckt.",
+      tr: "pydantic-monty ile CPython'ı 2.000 tohum boyunca karşılaştırıp 5 anlamsal ayrışmayı ortaya çıkaran deterministik diferansiyel fuzzer ve delta küçültücü.",
+    },
+  },
+  {
+    name: "boltz-invariants-gate",
+    what: {
+      en: "5 deterministic Python and NumPy verification gates for Boltz-2 YAML constraints, paired MSA uniqueness, C-alpha L/D and sp3 chirality, template axis normalization, and batch seed reproducibility.",
+      de: "5 deterministische Python- und NumPy-Prüfgates für Boltz-2-YAML-Constraints, eindeutige gekoppelte MSAs, C-alpha-L/D- und sp3-Chiralität, Template-Achsennormierung und Batch-Seed-Reproduzierbarkeit.",
+      tr: "Boltz-2 YAML kısıtları, eşlenmiş MSA tekilliği, C-alfa L/D ve sp3 kiralitesi, şablon ekseni normalizasyonu ve toplu tohum tekrarlanabilirliği için 5 deterministik Python ve NumPy doğrulama kapısı.",
+    },
+  },
+  {
+    name: "thermal-conservation-env",
+    what: {
+      en: "Physics-gated scientific RL environment built on Prime Intellect verifiers v1 with a 96-cell Crank-Nicolson finite-volume heat solver that penalizes unverified quantized surrogates.",
+      de: "Physikgeprüfte wissenschaftliche RL-Umgebung auf Basis von Prime Intellect verifiers v1 mit einem 96-Zellen-Crank-Nicolson-Wärmesolver, die ungeprüfte quantisierte Surrogate abstraft.",
+      tr: "Doğrulanmamış nicemlenmiş vekil modelleri cezalandıran 96 hücreli Crank-Nicolson sonlu hacim ısı çözücüsüyle Prime Intellect verifiers v1 üzerine kurulu fizik kapılı bilimsel RL ortamı.",
+    },
+  },
+  {
+    name: "ringtest-eval-audit",
+    what: {
+      en: "Cluster-aware, judge-error-propagating statistical evaluation harness for multi-variant biomedical peer-review benchmarks using manuscript cluster bootstrap and Rogan-Gladen calibration.",
+      de: "Cluster-bewusstes statistisches Evaluations-Harness mit Richterfehler-Fortpflanzung für mehrvariantige biomedizinische Peer-Review-Benchmarks mittels Manuskript-Cluster-Bootstrap und Rogan-Gladen-Kalibrierung.",
+      tr: "Makale küme bootstrap'i ve Rogan-Gladen kalibrasyonu kullanarak çok varyantlı biyomedikal hakem değerlendirme benchmark'ları için küme duyarlı ve hakem hatası yayan istatistiksel değerlendirme aracı.",
     },
   },
   {

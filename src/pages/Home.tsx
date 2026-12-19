@@ -49,7 +49,7 @@ const ORDERED_PROJECTS: readonly Project[] = [
   ...projectList.filter((project) => !FLAGSHIP_SET.has(project.slug)),
 ];
 
-const FEATURED_REPO_COUNT = 4;
+const FEATURED_REPO_COUNT = 8;
 
 function ProjectCard({
   project,

@@ -81,7 +81,7 @@ export const TECH_CHIPS: readonly TechChip[] = [
   { id: "mimic", label: "MIMIC-IV", query: "mimic-iv", group: "sciml" },
   { id: "latex", label: "LaTeX / DOI", query: "latex", group: "sciml" },
 
-  // Databases & Formal (12)
+  // Databases & Formal (11)
   { id: "postgresql", label: "PostgreSQL", query: "postgresql", group: "data", badge: "work" },
   { id: "sqlite", label: "SQLite", query: "sqlite", group: "data" },
   { id: "duckdb", label: "DuckDB", query: "duckdb", group: "data" },
@@ -95,7 +95,6 @@ export const TECH_CHIPS: readonly TechChip[] = [
   },
   { id: "mongodb", label: "MongoDB", query: "mongodb", group: "data", badge: "work" },
   { id: "redis", label: "Redis", query: "redis", group: "data", badge: "work" },
-  { id: "opensearch", label: "OpenSearch", query: "opensearch", group: "data", badge: "work" },
   { id: "sqlalchemy", label: "SQLAlchemy", query: "sqlalchemy", group: "data", badge: "work" },
   { id: "alembic", label: "Alembic", query: "alembic", group: "data", badge: "work" },
   { id: "etl", label: "Data Pipelines / ETL", query: "etl", group: "data", badge: "work" },
@@ -218,19 +217,6 @@ function TechLogo({ id }: { readonly id: string }) {
             d="M2.5 10.2L10 14l7.5-3.8M2.5 13.4L10 17.2l7.5-3.8"
             stroke="#DC2626"
             strokeWidth="1.4"
-          />
-        </svg>
-      );
-    case "opensearch":
-      return (
-        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
-          <circle cx="9" cy="9" r="5.5" stroke="#005EB8" strokeWidth="1.7" />
-          <path d="M13.2 13.2L17 17" stroke="#005EB8" strokeWidth="1.9" strokeLinecap="round" />
-          <path
-            d="M6.8 8.8a2.3 2.3 0 0 1 3.6-1.9"
-            stroke="#00A4E4"
-            strokeWidth="1.4"
-            strokeLinecap="round"
           />
         </svg>
       );

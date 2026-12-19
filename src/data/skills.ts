@@ -303,6 +303,10 @@ export const SKILLS: readonly SkillItem[] = [
       { label: "PhiFlow #223", url: "https://github.com/tum-pbs/PhiFlow/pull/223" },
       { label: "diffrax #811", url: "https://github.com/patrick-kidger/diffrax/pull/811" },
       { label: "Live RK4 Gate", url: "https://zuhalsicimkaradavut.com/dynamics-release-gate/" },
+      {
+        label: "beamng-jbeam-stability-verifier",
+        url: "https://github.com/zuhalsicim/beamng-jbeam-stability-verifier",
+      },
     ],
   },
   {
@@ -619,6 +623,11 @@ export const SKILLS: readonly SkillItem[] = [
         url: "https://github.com/marketplace/actions/protein-geometry-audit-gate",
       },
       { label: "winnow #318", url: "https://github.com/instadeepai/winnow/pull/318" },
+      { label: "boltz #758", url: "https://github.com/jwohlwend/boltz/pull/758" },
+      {
+        label: "boltz-invariants-gate",
+        url: "https://github.com/zuhalsicim/boltz-invariants-gate",
+      },
     ],
   },
 
@@ -634,12 +643,12 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "lean",
     prov: ["repo", "open", "academic"],
     summary: {
-      en: "80 constructive Lean 4 theorems with 0 sorry (55 in Scientia Finita + 25 on SQL three-valued logic rewrites checked against SQLite3, DuckDB, and sqlglot), plus upstream Mathlib PR.",
-      de: "80 konstruktive Lean-4-Theoreme ohne sorry (55 in Scientia Finita + 25 zu dreiwertigen SQL-Rewrites gegen SQLite3, DuckDB und sqlglot) sowie Upstream-Mathlib-PR.",
-      tr: "0 sorry ile 80 yapıcı Lean 4 teoremi (Scientia Finita'da 55 + SQLite3, DuckDB ve sqlglot ile doğrulanan üç değerli SQL mantığında 25) ve upstream Mathlib PR'ı.",
+      en: "Constructive Lean 4.36.0 proof suites with zero sorry and zero Classical.choice across cryptography (libcrux-lean4-verify: 75 theorems), GPU sub-allocation (gpu-suballoc-lean4: 57), VirtIO rings (l4virtio-ring-lean4: 32), probabilistic consistency (71), cellular automata (55), and SQL three-valued logic, plus upstream Mathlib and hax PRs.",
+      de: "Konstruktive Lean-4.36.0-Beweissuiten ohne sorry und ohne Classical.choice für Kryptographie (libcrux-lean4-verify: 75 Theoreme), GPU-Suballokation (gpu-suballoc-lean4: 57), VirtIO-Ringe (l4virtio-ring-lean4: 32), probabilistische Konsistenz (71), zelluläre Automaten (55) und dreiwertige SQL-Logik sowie Upstream-PRs an Mathlib und hax.",
+      tr: "Kriptografi (libcrux-lean4-verify: 75 teorem), GPU alt ayırma (gpu-suballoc-lean4: 57), VirtIO halkaları (l4virtio-ring-lean4: 32), olasılıksal tutarlılık (71), hücresel otomatlar (55) ve üç değerli SQL mantığı genelinde sıfır sorry ve sıfır Classical.choice ile yapıcı Lean 4.36.0 ispat paketleri, ayrıca upstream Mathlib ve hax PR'ları.",
     },
     keywords:
-      "lean 4 mathlib formal proof theorem verification static analysis ast sql 3vl kleene null sqlite duckdb sqlglot",
+      "lean 4 mathlib hax libcrux virtio formal proof theorem verification static analysis ast sql 3vl kleene null sqlite duckdb sqlglot",
     proofs: [
       { label: "Scientia Finita (DOI)", url: "https://doi.org/10.5281/zenodo.24733979" },
       { label: "SQL Scorecard (DOI)", url: "https://doi.org/10.5281/zenodo.24952532" },
@@ -654,8 +663,24 @@ export const SKILLS: readonly SkillItem[] = [
         url: "https://github.com/zuhalsicim/prob-consistency-guard",
       },
       {
+        label: "libcrux-lean4-verify",
+        url: "https://github.com/zuhalsicim/libcrux-lean4-verify",
+      },
+      {
+        label: "gpu-suballoc-lean4",
+        url: "https://github.com/zuhalsicim/gpu-suballoc-lean4",
+      },
+      {
+        label: "l4virtio-ring-lean4",
+        url: "https://github.com/zuhalsicim/l4virtio-ring-lean4",
+      },
+      {
         label: "clawvm #1 (MPI-SWS)",
         url: "https://github.com/mpi-dsg/clawvm/pull/1",
+      },
+      {
+        label: "hax #2425",
+        url: "https://github.com/pereq-dev/hax/pull/2425",
       },
       {
         label: "mathlib4 #47065",
@@ -675,12 +700,11 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "postgres",
     prov: ["work", "own", "repo", "academic"],
     summary: {
-      en: "Daily production PostgreSQL (alongside MongoDB, Redis, OpenSearch); enforced database-layer RLS and a v1.1.0 Postgres RLS migration guard blocking 252 of 252 cross-tenant attacks (72 reads, 180 writes) vs 108 ORM-only leaks.",
-      de: "Täglicher Produktiveinsatz von PostgreSQL (neben MongoDB, Redis, OpenSearch); Datenbank-RLS samt v1.1.0-Postgres-RLS-Migrations-Guard blockiert 252 von 252 Cross-Tenant-Angriffen (72 Reads, 180 Writes) vs. 108 ORM-Lecks.",
-      tr: "Günlük production PostgreSQL (MongoDB, Redis, OpenSearch ile); veritabanı katmanında RLS ve v1.1.0 Postgres RLS migrasyon korumasıyla 252/252 kiracılar arası saldırıyı engeller (yalnızca ORM filtresiyle 108 sızıntıya karşı).",
+      en: "Daily production PostgreSQL (alongside MongoDB and Redis); enforced database-layer RLS and a v1.1.0 Postgres RLS migration guard blocking 252 of 252 cross-tenant attacks (72 reads, 180 writes) vs 108 ORM-only leaks.",
+      de: "Täglicher Produktiveinsatz von PostgreSQL (neben MongoDB und Redis); Datenbank-RLS samt v1.1.0-Postgres-RLS-Migrations-Guard blockiert 252 von 252 Cross-Tenant-Angriffen (72 Reads, 180 Writes) vs. 108 ORM-Lecks.",
+      tr: "Günlük production PostgreSQL (MongoDB ve Redis ile); veritabanı katmanında RLS ve v1.1.0 Postgres RLS migrasyon korumasıyla 252/252 kiracılar arası saldırıyı engeller (yalnızca ORM filtresiyle 108 sızıntıya karşı).",
     },
-    keywords:
-      "postgresql postgres sql rls row level security mongodb redis opensearch multi tenant",
+    keywords: "postgresql postgres sql rls row level security mongodb redis multi tenant",
     proofs: [
       { label: "tenant-guard", url: "https://github.com/zuhalsicim/tenant-guard" },
       {

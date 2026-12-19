@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Zuhal Karadavut
 
 import { describe, expect, it } from "vitest";
+import { TECH_CHIPS } from "../components/TechLogoWall.tsx";
 import { parseClaim } from "../lib/claim.ts";
 import { numbersIn } from "../lib/numbers.ts";
 import { SQL_PRINTED } from "./live.ts";
@@ -546,6 +547,25 @@ describe("voice canon, verbatim bio, and privacy guardrails", () => {
       expect(text, `em-dash found in: ${text}`).not.toContain("—");
       expect(text, `exclamation mark found in: ${text}`).not.toContain("!");
       expect(text, `phone number leaked in: ${text}`).not.toMatch(/\+49\s*163|8041780/);
+      expect(text, `OpenSearch found in: ${text}`).not.toMatch(/opensearch/i);
+    }
+    for (const chip of TECH_CHIPS) {
+      expect(chip.label).not.toMatch(/opensearch/i);
+      expect(chip.query).not.toMatch(/opensearch/i);
+    }
+  });
+
+  it("includes the six Dec 19 flagship repositories in MORE_REPOS", () => {
+    const names = new Set(MORE_REPOS.map((repo) => repo.name));
+    for (const expected of [
+      "libcrux-lean4-verify",
+      "gpu-suballoc-lean4",
+      "l4virtio-ring-lean4",
+      "beamng-jbeam-stability-verifier",
+      "monty-diff-fuzz",
+      "boltz-invariants-gate",
+    ]) {
+      expect(names.has(expected), expected).toBe(true);
     }
   });
 
