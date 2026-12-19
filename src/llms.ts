@@ -117,6 +117,7 @@ export function llmsTxt(): string {
       (slug) =>
         `${link(`${slug} (Turkish)`, `${SITE_URL}/tr/notes/${slug}/`)}: Turkish edition of the engineering note`,
     ),
+    `${link("PhysDeck, the interactive 6-deck WebGPU simulation studio", `${SITE_URL}/physdeck/`)}: play 2D lattice-Boltzmann fluid flow, time-reversible HPP lattice gas, 2000 Hz JBeam suspension and FFB spectra, 16 MB Vulkan VRAM sub-allocation, sparse Radon tomography, and float32 stagnation stencils live in the browser`,
     `${link("Tunnel-Taught, the browser wind tunnel", `${SITE_URL}/tunnel-taught/`)}: draw a fairing and measure its drag`,
     `${link("Dynamics Release Gate (v1.1.0), live Ritchie 2023 power-grid simulator", `${SITE_URL}/dynamics-release-gate/`)}: interactive browser RK4 power-grid tipping simulator, TipBox early-warning ROC gate, CausalDynamics context-budget harness, and symplectic vs RK4 energy-drift diagnostic`,
     `${link("Why Float32 Eats Small Updates", `${SITE_URL}/float32/`)}: interactive IEEE-754 number-line microscope and live 1D diffusion race`,

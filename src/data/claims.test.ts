@@ -555,9 +555,12 @@ describe("voice canon, verbatim bio, and privacy guardrails", () => {
     }
   });
 
-  it("includes the six Dec 19 flagship repositories in MORE_REPOS", () => {
+  it("includes the Dec 19 flagship trilogy and six domain verification repositories in MORE_REPOS", () => {
     const names = new Set(MORE_REPOS.map((repo) => repo.name));
     for (const expected of [
+      "vericore",
+      "physdeck",
+      "invaria",
       "libcrux-lean4-verify",
       "gpu-suballoc-lean4",
       "l4virtio-ring-lean4",
@@ -567,6 +570,8 @@ describe("voice canon, verbatim bio, and privacy guardrails", () => {
     ]) {
       expect(names.has(expected), expected).toBe(true);
     }
+    const physdeck = MORE_REPOS.find((repo) => repo.name === "physdeck");
+    expect(physdeck?.liveUrl).toBe("https://zuhalsicimkaradavut.com/physdeck/");
   });
 
   it("tracks 15+ merged upstream code PRs without counting showcase merges, and links tunnel-taught cookbook and Kaggle", () => {
