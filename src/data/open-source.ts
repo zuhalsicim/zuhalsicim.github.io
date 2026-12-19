@@ -16,7 +16,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-15";
+export const PR_STATES_CHECKED = "2026-12-19";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -185,6 +185,18 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Uses non-negative Euclidean modulo in circular GGML_OP_PAD coordinate wrapping across CUDA, CPU, Vulkan, Metal, and WebGPU shaders so padding larger than a tensor dimension wraps into [0, size) instead of reading out of bounds.",
       de: "Nutzt nicht-negatives euklidisches Modulo beim zirkulären GGML_OP_PAD-Wrapping in CUDA-, CPU-, Vulkan-, Metal- und WebGPU-Shadern, sodass Padding größer als die Tensor-Dimension nach [0, size) wrappt statt außerhalb des Speichers zu lesen.",
       tr: "CUDA, CPU, Vulkan, Metal ve WebGPU shader'larında dairesel GGML_OP_PAD koordinat sarmalamasında negatif olmayan Öklid modülü kullanır; böylece tensör boyutundan büyük padding bellek dışından okumak yerine [0, size) aralığına sarılır.",
+    },
+  },
+  {
+    repo: "parselmouth",
+    number: 105,
+    url: "https://github.com/prefix-dev/parselmouth/pull/105",
+    state: "merged",
+    merged: "2026-12-16",
+    what: {
+      en: "Maps packages built for free-threaded Python and for Python 3.15 on Windows to their PyPI names; they had none.",
+      de: "Ordnet Pakete für free-threaded Python und für Python 3.15 unter Windows ihren PyPI-Namen zu; bisher hatten sie keine.",
+      tr: "Free-threaded Python ve Windows'ta Python 3.15 için derlenen paketleri PyPI adlarına eşler; daha önce eşleşmeleri yoktu.",
     },
   },
   {
@@ -540,17 +552,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Keeps metric order deterministic and prints partial-item counts in ExperimentResult.format().",
       de: "Hält die Reihenfolge der Metriken deterministisch und gibt Teilmengen-Anzahlen in ExperimentResult.format() aus.",
       tr: "ExperimentResult.format() içinde metrik sırasını deterministik tutar ve kısmi öğe sayılarını yazdırır.",
-    },
-  },
-  {
-    repo: "parselmouth",
-    number: 105,
-    url: "https://github.com/prefix-dev/parselmouth/pull/105",
-    state: "open",
-    what: {
-      en: "Maps packages built for free-threaded Python and for Python 3.15 on Windows to their PyPI names; they had none.",
-      de: "Ordnet Pakete für free-threaded Python und für Python 3.15 unter Windows ihren PyPI-Namen zu; bisher hatten sie keine.",
-      tr: "Free-threaded Python ve Windows'ta Python 3.15 için derlenen paketleri PyPI adlarına eşler; daha önce eşleşmeleri yoktu.",
     },
   },
   {
