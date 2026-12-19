@@ -998,7 +998,7 @@ export const SKILLS: readonly SkillItem[] = [
     },
     domain: "engineering",
     icon: "linux",
-    prov: ["work", "repo", "open"],
+    prov: ["merged", "work", "repo", "open"],
     summary: {
       en: "Daily Linux/Bash diagnostics, Git rebase/bisect and upstream maintenance, LaTeX & self-archived Zenodo code snapshots, GitHub Actions verification checks, binary/audio/scientific format parsers, and Python packaging.",
       de: "Tägliche Linux-/Bash-Diagnose, Git-Rebase/-Bisect und Upstream-Pflege, LaTeX- & selbst archivierte Zenodo-Code-Snapshots, GitHub-Actions-Prüfungen, Binär-/Audio-Parser und Python-Packaging.",
@@ -1011,7 +1011,11 @@ export const SKILLS: readonly SkillItem[] = [
         label: "mistral-common #529",
         url: "https://github.com/mistralai/mistral-common/pull/529",
       },
-      { label: "parselmouth #105", url: "https://github.com/prefix-dev/parselmouth/pull/105" },
+      {
+        label: "parselmouth #105",
+        url: "https://github.com/prefix-dev/parselmouth/pull/105",
+        merged: true,
+      },
       {
         label: "trlc #322 (BMW)",
         url: "https://github.com/bmw-software-engineering/trlc/pull/322",

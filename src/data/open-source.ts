@@ -16,7 +16,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-15";
+export const PR_STATES_CHECKED = "2026-12-19";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -185,6 +185,73 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Uses non-negative Euclidean modulo in circular GGML_OP_PAD coordinate wrapping across CUDA, CPU, Vulkan, Metal, and WebGPU shaders so padding larger than a tensor dimension wraps into [0, size) instead of reading out of bounds.",
       de: "Nutzt nicht-negatives euklidisches Modulo beim zirkulären GGML_OP_PAD-Wrapping in CUDA-, CPU-, Vulkan-, Metal- und WebGPU-Shadern, sodass Padding größer als die Tensor-Dimension nach [0, size) wrappt statt außerhalb des Speichers zu lesen.",
       tr: "CUDA, CPU, Vulkan, Metal ve WebGPU shader'larında dairesel GGML_OP_PAD koordinat sarmalamasında negatif olmayan Öklid modülü kullanır; böylece tensör boyutundan büyük padding bellek dışından okumak yerine [0, size) aralığına sarılır.",
+    },
+  },
+  {
+    repo: "parselmouth",
+    number: 105,
+    url: "https://github.com/prefix-dev/parselmouth/pull/105",
+    state: "merged",
+    merged: "2026-12-16",
+    what: {
+      en: "Maps packages built for free-threaded Python and for Python 3.15 on Windows to their PyPI names; they had none.",
+      de: "Ordnet Pakete für free-threaded Python und für Python 3.15 unter Windows ihren PyPI-Namen zu; bisher hatten sie keine.",
+      tr: "Free-threaded Python ve Windows'ta Python 3.15 için derlenen paketleri PyPI adlarına eşler; daha önce eşleşmeleri yoktu.",
+    },
+  },
+  {
+    repo: "o11y-bench",
+    number: 84,
+    url: "https://github.com/grafana/o11y-bench/pull/84",
+    state: "open",
+    what: {
+      en: "Retries batched LLM-judge grading calls when an evaluation block omits or mismatches a requested criterion_id instead of recording missing criteria as false negatives.",
+      de: "Wiederholt gebündelte LLM-Judge-Bewertungen, wenn ein Auswertungsblock eine angeforderte criterion_id auslässt oder verwechselt, statt fehlende Kriterien als Fehlversuche zu werten.",
+      tr: "Bir değerlendirme bloğu istenen criterion_id değerini atladığında veya yanlış eşlediğinde eksik ölçütleri yanlış negatif saymak yerine toplu LLM-hakem çağrılarını yeniden dener.",
+    },
+  },
+  {
+    repo: "steno",
+    number: 505,
+    url: "https://github.com/oxidecomputer/steno/pull/505",
+    state: "open",
+    what: {
+      en: "Adds SecClient::saga_inject_hook to pause or interleave specific saga action and undo nodes deterministically during async distributed saga tests.",
+      de: "Ergänzt SecClient::saga_inject_hook, um einzelne Saga-Aktions- und Undo-Knoten in asynchronen verteilten Saga-Tests deterministisch anzuhalten oder zu verschränken.",
+      tr: "Asenkron dağıtık saga testlerinde belirli aksiyon ve geri alma düğümlerini deterministik olarak duraklatmak veya araya sokmak için SecClient::saga_inject_hook ekler.",
+    },
+  },
+  {
+    repo: "hax",
+    number: 2425,
+    url: "https://github.com/pereq-dev/hax/pull/2425",
+    state: "open",
+    what: {
+      en: "Generalizes forLoopWithInvariant_spec in Lean 4 across all twelve Rust integer scalar types with zero sorry axioms.",
+      de: "Verallgemeinert forLoopWithInvariant_spec in Lean 4 ohne sorry-Axiome auf alle zwölf ganzzahligen Rust-Skalartypen.",
+      tr: "Lean 4 içindeki forLoopWithInvariant_spec belirtimini sıfır sorry aksiyomuyla on iki Rust tamsayı skaler tipinin tamamına genelleştirir.",
+    },
+  },
+  {
+    repo: "libcrux",
+    number: 1716,
+    url: "https://github.com/celabshq/libcrux/pull/1716",
+    state: "open",
+    what: {
+      en: "Adds a constant-time IsAllZero trait for integer and secret slices in libcrux-secrets without data-dependent branches.",
+      de: "Ergänzt ein zeitkonstantes IsAllZero-Trait für Integer- und Secret-Slices in libcrux-secrets ohne datenabhängige Verzweigungen.",
+      tr: "libcrux-secrets içinde veri bağımlı dallanma olmadan tamsayı ve gizli dilimler için sabit zamanlı IsAllZero trait'i ekler.",
+    },
+  },
+  {
+    repo: "boltz",
+    number: 758,
+    url: "https://github.com/jwohlwend/boltz/pull/758",
+    state: "open",
+    what: {
+      en: "Validates constraint residue indices and atom names in token_spec_to_ids so out-of-range pocket specifications raise clear errors.",
+      de: "Prüft Residuen-Indizes und Atomnamen in token_spec_to_ids, damit ungültige Taschen-Spezifikationen klare Fehlermeldungen liefern.",
+      tr: "token_spec_to_ids içinde kısıt kalıntı indekslerini ve atom adlarını doğrulayarak aralık dışı cep tanımları için açık hatalar üretir.",
     },
   },
   {
@@ -540,17 +607,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Keeps metric order deterministic and prints partial-item counts in ExperimentResult.format().",
       de: "Hält die Reihenfolge der Metriken deterministisch und gibt Teilmengen-Anzahlen in ExperimentResult.format() aus.",
       tr: "ExperimentResult.format() içinde metrik sırasını deterministik tutar ve kısmi öğe sayılarını yazdırır.",
-    },
-  },
-  {
-    repo: "parselmouth",
-    number: 105,
-    url: "https://github.com/prefix-dev/parselmouth/pull/105",
-    state: "open",
-    what: {
-      en: "Maps packages built for free-threaded Python and for Python 3.15 on Windows to their PyPI names; they had none.",
-      de: "Ordnet Pakete für free-threaded Python und für Python 3.15 unter Windows ihren PyPI-Namen zu; bisher hatten sie keine.",
-      tr: "Free-threaded Python ve Windows'ta Python 3.15 için derlenen paketleri PyPI adlarına eşler; daha önce eşleşmeleri yoktu.",
     },
   },
   {
