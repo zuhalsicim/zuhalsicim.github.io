@@ -52,6 +52,39 @@ export const DEMOS: readonly Demo[] = [
     },
   },
   {
+    space: "ZuhalSicim/tunnel-taught",
+    project: "tunnel-taught",
+    siteUrl: "https://zuhalsicimkaradavut.com/tunnel-taught/",
+    live: true,
+    what: {
+      en: "Draw a custom aerodynamic fairing around a cargo block in a live 2D WebGPU and CPU lattice-Boltzmann wind tunnel and watch its drag coefficient update in real time.",
+      de: "Eine eigene aerodynamische Verkleidung um einen Frachtblock im 2D-WebGPU- und CPU-Lattice-Boltzmann-Windkanal zeichnen und den Widerstandsbeiwert live messen.",
+      tr: "Canlı 2D WebGPU ve CPU lattice-Boltzmann rüzgar tünelinde kargo bloğu etrafına kendi aerodinamik profilinizi çizin ve sürüklenme katsayısını gerçek zamanlı ölçün.",
+    },
+  },
+  {
+    space: "ZuhalSicim/when-tests-pass",
+    repo: "when-tests-pass",
+    siteUrl: "https://zuhalsicimkaradavut.com/when-tests-pass/",
+    live: true,
+    what: {
+      en: "Probe eight green-CI numerical, SQL three-valued logic, and PostgreSQL row-level-security failure modes live in the browser through a safe Rust-to-WebAssembly kernel.",
+      de: "Acht trotz grüner CI übersehene Fehler aus Numerik, dreiwertiger SQL-Logik und PostgreSQL-Row-Level-Security per sicherem Rust-zu-WebAssembly-Kern im Browser prüfen.",
+      tr: "Yeşil CI altında gizlenen sekiz nümerik, üç değerli SQL mantığı ve PostgreSQL satır düzeyi güvenlik hatasını güvenli Rust-WebAssembly çekirdeğiyle tarayıcıda inceleyin.",
+    },
+  },
+  {
+    space: "ZuhalSicim/dynamics-release-gate",
+    repo: "dynamics-release-gate",
+    siteUrl: "https://zuhalsicimkaradavut.com/dynamics-release-gate/",
+    live: true,
+    what: {
+      en: "Simulate 3-bus power-grid voltage collapse in RK4, inspect pre-collapse early-warning ROC bounds, and compare symplectic Verlet against RK4 orbital energy drift.",
+      de: "Spannungskollaps im 3-Bus-Stromnetz per RK4 simulieren, Frühwarn-ROC-Grenzen vor dem Blackout prüfen und symplektische Verlet-Integration mit RK4-Energiedrift vergleichen.",
+      tr: "3 baralı elektrik şebekesi gerilim çöküşünü RK4 ile simüle edin, çöküş öncesi erken uyarı ROC sınırlarını inceleyin ve simplektik Verlet ile RK4 enerji kaymasını karşılaştırın.",
+    },
+  },
+  {
     space: "ZuhalSicim/sciml-precision-workbench",
     repo: "sciml-precision-audit",
     live: true,

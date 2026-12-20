@@ -121,7 +121,7 @@ export function llmsTxt(): string {
     `${link("PhysDeck, six physical and systems simulations in the browser", `${SITE_URL}/physdeck/`)}: 2D lattice-Boltzmann fluid flow, time-reversible HPP lattice gas, 2000 Hz wheel suspension and FFB spectra, 16 MB Vulkan page sub-allocation, sparse Radon tomography, and float32 stencils`,
     `${link("Invaria, fifteen Python and NumPy checks in WebAssembly", `${SITE_URL}/invaria/`)}: run numerical, physical, biomolecular, statistical, and sandbox parity checks directly in the browser via Pyodide`,
     `${link("Tunnel-Taught, the browser wind tunnel", `${SITE_URL}/tunnel-taught/`)}: draw a fairing and measure its drag`,
-    `${link("Dynamics Release Gate (v1.1.0), live Ritchie 2023 power-grid simulator", `${SITE_URL}/dynamics-release-gate/`)}: interactive browser RK4 power-grid tipping simulator, TipBox early-warning ROC gate, CausalDynamics context-budget harness, and symplectic vs RK4 energy-drift diagnostic`,
+    `${link("Dynamics Release Gate (v1.2.0), live Ritchie 2023 power-grid simulator", `${SITE_URL}/dynamics-release-gate/`)}: interactive browser RK4 power-grid tipping simulator, TipBox early-warning ROC gate, CausalDynamics context-budget harness, and symplectic vs RK4 energy-drift diagnostic`,
     `${link("Why Float32 Eats Small Updates", `${SITE_URL}/float32/`)}: interactive IEEE-754 number-line microscope and live 1D diffusion race`,
     `${link("SQL Three-Valued Logic and Lean 4 Rewrite Guard", `${SITE_URL}/sql-null/`)}: interactive Kleene 3VL sandbox paired with machine-checked Lean 4 proofs`,
     `${link("Five Bugs 655 Ordinary LLM Answers Found in My Physics Reward", `${SITE_URL}/five-judge-bugs/`)}: illustrated catalog of five Judge v1 failure modes in tunnel-taught`,
