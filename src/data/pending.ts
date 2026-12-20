@@ -21,7 +21,7 @@ export const DEMOS: readonly Demo[] = [
   {
     space: "ZuhalSicim/vericore",
     repo: "vericore",
-    siteUrl: "/vericore/",
+    siteUrl: "https://zuhalsicimkaradavut.com/vericore/",
     live: true,
     what: {
       en: "Test eight naive systems implementations against their safe Rust checks in WebAssembly and search all 436 constructive Lean 4.36.0 theorems.",
@@ -32,7 +32,7 @@ export const DEMOS: readonly Demo[] = [
   {
     space: "ZuhalSicim/physdeck",
     repo: "physdeck",
-    siteUrl: "/physdeck/",
+    siteUrl: "https://zuhalsicimkaradavut.com/physdeck/",
     live: true,
     what: {
       en: "Six real-time simulations in the browser: draw walls in a 2D wind tunnel, run a lattice gas backward to t = 0, pluck a 2000 Hz wheel suspension, and inspect a 16 MB GPU page allocator.",
@@ -43,7 +43,7 @@ export const DEMOS: readonly Demo[] = [
   {
     space: "ZuhalSicim/invaria",
     repo: "invaria",
-    siteUrl: "/invaria/",
+    siteUrl: "https://zuhalsicimkaradavut.com/invaria/",
     live: true,
     what: {
       en: "Run fifteen Python and NumPy checks in the browser via WebAssembly for silent failures that survive passing error metrics, from float32 rounding loss to underpowered evaluations.",
