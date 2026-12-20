@@ -73,7 +73,8 @@ export function Layout({ lang, languages, children }: Props) {
       </main>
       <footer className="footer">
         <p>
-          {PERSON.name}, Marburg. <a href={`mailto:${PERSON.email}`}>{PERSON.email}</a>
+          {PERSON.name}, Marburg. <a href={`mailto:${PERSON.email}`}>{PERSON.email}</a> ·{" "}
+          <a href="/for-teams/">{t.forTeams}</a>
         </p>
         <p className="footer-handles">
           {t.handlesLabel}: <span>zuhalsicim</span> · <span>zuhalkaradavut</span> ·{" "}

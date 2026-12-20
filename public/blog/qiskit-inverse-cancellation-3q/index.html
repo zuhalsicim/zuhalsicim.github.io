@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-AuS7UAOxXUf5Qh8bsFUUMm0212S54cQKVQnEA2kCfNQ=&#x27; https://static.cloudflareinsights.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27;; font-src &#x27;self&#x27;; connect-src https://zuhalsicim-results-api.hf.space https://cloudflareinsights.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>
+      Cancelling 3-Qubit Self-Inverse Gates in Qiskit's Rust Transpiler | Zuhal Karadavut
+    </title>
+    <!-- prettier-ignore -->
+    <meta name="description" content="How merged PR Qiskit/qiskit#17753 runs InverseCancellation before 3-qubit unrolling in both Python DefaultInitPassManager and Rust init_stage so adjacent CCX, CCZ, RCCX, CSwap, and C3X pairs cancel directly." />
+    <meta name="author" content="Zuhal Karadavut" />
+    <!-- prettier-ignore -->
+    <link rel="canonical" href="https://zuhalsicimkaradavut.com/blog/qiskit-inverse-cancellation-3q/" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:title"
+      content="Cancelling 3-Qubit Self-Inverse Gates Before Unrolling in Qiskit's Rust Transpiler"
+    />
+    <!-- prettier-ignore -->
+    <meta property="og:description" content="Running InverseCancellation ahead of unroll_3q_or_more in Qiskit's Python and Rust init stages cancels adjacent multi-qubit self-inverse gates before decomposition (merged in Qiskit/qiskit#17753)." />
+    <meta
+      property="og:url"
+      content="https://zuhalsicimkaradavut.com/blog/qiskit-inverse-cancellation-3q/"
+    />
+    <meta property="og:image" content="https://zuhalsicimkaradavut.com/og.png" />
+    <meta
+      property="og:image:alt"
+      content="Technical note on merged Qiskit pull request 17753 running InverseCancellation before 3-qubit gate unrolling."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Cancelling 3-Qubit Self-Inverse Gates Before Unrolling in Qiskit"
+    />
+    <!-- prettier-ignore -->
+    <meta name="twitter:description" content="A small pass-ordering change merged into Qiskit #17753 across both Python and Rust transpiler init stages." />
+    <meta name="twitter:image" content="https://zuhalsicimkaradavut.com/og.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/explorables/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Cancelling 3-Qubit Self-Inverse Gates Before Unrolling in Qiskit's Rust Transpiler",
+        "url": "https://zuhalsicimkaradavut.com/blog/qiskit-inverse-cancellation-3q/",
+        "datePublished": "2026-12-20",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://zuhalsicimkaradavut.com/#website" },
+        "author": {
+          "@type": "Person",
+          "@id": "https://zuhalsicimkaradavut.com/#person",
+          "name": "Zuhal Karadavut",
+          "url": "https://zuhalsicimkaradavut.com/"
+        }
+      }
+    </script>
+    <script>
+      // SPDX-License-Identifier: Apache-2.0
+      // Copyright (c) 2026 Zuhal Karadavut
+
+      // Runs before the first paint: marks that JavaScript is on, applies a stored theme choice and notes
+      // whether the automaton band has already grown in this tab, so neither the controls that need
+      // JavaScript, a dark theme nor the grown band appear late. The build inlines this file into every
+      // page and allows it in the Content-Security-Policy by its SHA-256 hash, so it costs no extra
+      // request and no other inline script can run.
+      document.documentElement.classList.add("js");
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+        // The same key as src/automaton/client.ts.
+        if (sessionStorage.getItem("automaton") === "grown") {
+          document.documentElement.dataset.automaton = "grown";
+        }
+      } catch {
+        // Storage throws in some private windows; the system theme applies then, and the band grows.
+      }
+    </script>
+  </head>
+  <body>
+    <main class="wrap">
+      <nav class="top-nav" aria-label="Breadcrumb">
+        <a href="/">Zuhal Karadavut</a>
+        <span>/</span>
+        <span>Bug Postmortems</span>
+        <span>/</span>
+        <a href="/blog/arrow-signed-zero-topk/">Arrow TopK signed-zero fix</a>
+      </nav>
+
+      <div class="eyebrow">Merged Upstream Fix · Rust, Python &amp; Quantum Compilers</div>
+      <h1>Cancelling 3-Qubit Self-Inverse Gates Before Unrolling in Qiskit's Rust Transpiler</h1>
+      <p class="lede">
+        When two identical Toffoli (<code>CCX</code>), <code>CCZ</code>, <code>RCCX</code>,
+        <code>CSwap</code>, or <code>C3X</code> gates sit side by side in a circuit, they cancel to
+        the identity. Because Qiskit's default <code>init</code> stage unrolled 3+ qubit gates
+        before running inverse cancellation, the compiler decomposed both gates into longer 1-qubit
+        and 2-qubit sequences first and lost the cheap direct cancellation.
+      </p>
+
+      <div class="link-strip">
+        <a class="link-pill primary" href="https://github.com/Qiskit/qiskit/pull/17753"
+          >PR Qiskit/qiskit#17753 (merged)</a
+        >
+        <a class="link-pill" href="https://github.com/Qiskit/qiskit/pull/17750"
+          >Follow-up PR #17750 (open)</a
+        >
+        <a class="link-pill" href="/for-teams/">For teams &amp; hiring</a>
+      </div>
+
+      <div class="summary-box">
+        <strong>Outcome:</strong> Merged into <code>Qiskit/qiskit</code> on 14 December 2026 by
+        Alexander Ivrii. The change covers both Python's <code>DefaultInitPassManager</code> and the
+        standalone Rust/C transpiler's <code>init_stage</code> across optimization levels 1, 2, and
+        3.
+      </div>
+
+      <h2>1. Why Pass Order Mattered</h2>
+      <p>
+        In compiler optimization, pass order often matters as much as the passes themselves.
+        Unrolling a pair of adjacent <code>CCX</code> or <code>C3X</code> gates early turns two
+        obvious self-inverse neighbors into many smaller single- and two-qubit operations spread
+        across wires. Later passes have to work much harder to prove the sequence cancels, or leave
+        unnecessary gates behind.
+      </p>
+      <p>
+        Qiskit also maintains two init-stage paths that must stay aligned: Python's
+        <code>DefaultInitPassManager</code> and the Rust transpiler entry point used by
+        <code>qk_transpile</code> and <code>qk_transpile_stage_init</code>.
+      </p>
+
+      <h2>2. The Change in Rust and Python</h2>
+      <p>
+        In <code>crates/transpiler/src/transpiler.rs</code>, <code>init_stage</code> now runs
+        standard-gate inverse cancellation ahead of <code>unroll_3q_or_more</code> whenever
+        optimization is enabled:
+      </p>
+      <pre class="lean">
+    // Init stage
+    if optimization_level != OptimizationLevel::Level0 {
+        run_inverse_cancellation_standard_gates(dag);
+    }
+    unroll_3q_or_more(dag, target, synthesis_state)?;
+    if optimization_level == OptimizationLevel::Level1 {
+        run_inverse_cancellation_standard_gates(dag);</pre>
+      <p>
+        In <code>qiskit/transpiler/preset_passmanagers/builtin_plugins.py</code>,
+        <code>DefaultInitPassManager.pass_manager</code> mirrors that exact order in both the level
+        1 branch and the level 2/3 branch:
+      </p>
+      <pre class="lean">
+        elif optimization_level in {2, 3}:
+            init = PassManager([InverseCancellation()])
+            init += common.generate_unroll_3q(
+                pass_manager_config.target,
+                pass_manager_config.basis_gates,
+                pass_manager_config.approximation_degree,</pre>
+      <p>Level 0 stays untouched because it is meant to avoid optimization passes.</p>
+
+      <h2>3. Tests Across Both Backends</h2>
+      <p>
+        Both test suites now verify the same five adjacent self-inverse pairs across optimization
+        levels 1, 2, and 3: <code>CCX</code>, <code>CCZ</code>, <code>RCCX</code>,
+        <code>CSwap</code>, and <code>C3X</code>.
+      </p>
+      <ul class="prose-list">
+        <li>
+          Rust test <code>test_init_cancels_3q_self_inverse_gates_before_unroll</code> in
+          <code>crates/transpiler/src/transpiler.rs</code> asserts
+          <code>transpiled.data().is_empty()</code> on <code>build_universal_star_target()</code>
+          for every gate and optimization level 1 through 3.
+        </li>
+        <li>
+          Python test <code>test_init_cancels_3q_self_inverse_gates_before_unroll</code> in
+          <code>test/python/transpiler/test_preset_passmanagers.py</code> asserts
+          <code>len(transpiled.data) == 0</code> on a 5-qubit <code>GenericBackendV2</code>.
+        </li>
+      </ul>
+
+      <h2>4. What Happens Next</h2>
+      <p>
+        Running inverse cancellation in <code>init</code> handles pairs that are already adjacent
+        before unrolling. A separate open follow-up PR,
+        <a href="https://github.com/Qiskit/qiskit/pull/17750">Qiskit/qiskit#17750</a>, runs
+        <code>InverseCancellation</code> inside the level 2 and 3 optimization loops so inverse
+        pairs created by earlier simplification steps cancel too.
+      </p>
+
+      <footer>
+        Written by <a href="/">Zuhal Karadavut</a> ·
+        <a href="/for-teams/">For teams &amp; hiring</a> ·
+        <a href="/blog/arrow-signed-zero-topk/">Arrow TopK signed-zero note</a> · PR
+        <a href="https://github.com/Qiskit/qiskit/pull/17753">Qiskit/qiskit#17753</a> (merged 14
+        December 2026).
+      </footer>
+    </main>
+  </body>
+</html>

@@ -199,6 +199,24 @@ export interface Article {
 /** Set once articles are online. Copies on DEV name these URLs as their canonical ones. */
 export const ARTICLES: readonly Article[] = [
   {
+    url: "https://zuhalsicimkaradavut.com/blog/arrow-signed-zero-topk/",
+    title: {
+      en: "Why Apache Arrow TopK Dynamic Filters Drop Negative-Zero Float Rows",
+      de: "Why Apache Arrow TopK Dynamic Filters Drop Negative-Zero Float Rows (auf Englisch)",
+      tr: "Why Apache Arrow TopK Dynamic Filters Drop Negative-Zero Float Rows (İngilizce)",
+    },
+    published: "2026-12-20",
+  },
+  {
+    url: "https://zuhalsicimkaradavut.com/blog/qiskit-inverse-cancellation-3q/",
+    title: {
+      en: "Cancelling 3-Qubit Self-Inverse Gates Before Unrolling in Qiskit's Rust Transpiler",
+      de: "Cancelling 3-Qubit Self-Inverse Gates Before Unrolling in Qiskit's Rust Transpiler (auf Englisch)",
+      tr: "Cancelling 3-Qubit Self-Inverse Gates Before Unrolling in Qiskit's Rust Transpiler (İngilizce)",
+    },
+    published: "2026-12-20",
+  },
+  {
     url: "https://dev.to/zuhalsicim/building-a-browser-webgpu-wind-tunnel-that-matches-nvidia-warp-to-00001-drag-p8k",
     title: {
       en: "Building a Browser WebGPU Wind Tunnel That Matches NVIDIA Warp to 0.0001 Drag",
