@@ -82,6 +82,7 @@ export function sitemap(lastmodFor?: (path: string) => string): string {
     },
   );
   const staticExplorables = [
+    "/for-teams/",
     "/vericore/",
     "/physdeck/",
     "/invaria/",
@@ -93,6 +94,8 @@ export function sitemap(lastmodFor?: (path: string) => string): string {
     "/five-judge-bugs/",
     "/blog/aerotransformer-precision-audit/",
     "/blog/esm2-precision-audit/",
+    "/blog/arrow-signed-zero-topk/",
+    "/blog/qiskit-inverse-cancellation-3q/",
   ].map((path) => `<url><loc>${SITE_URL}${path}</loc><lastmod>${dateOf(path)}</lastmod></url>`);
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',

@@ -88,6 +88,7 @@ function sourcePathsForRoute(routePath: string): string[] {
   }
   if (
     routePath.startsWith("/blog/") ||
+    routePath === "/for-teams/" ||
     routePath === "/float32/" ||
     routePath === "/sql-null/" ||
     routePath === "/five-judge-bugs/"

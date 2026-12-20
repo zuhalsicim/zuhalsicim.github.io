@@ -90,6 +90,7 @@ export function llmsTxt(): string {
       const item = link(label, profile.href);
       return profile.handle === undefined ? item : `${item}: ${profile.handle}`;
     }),
+    link("For teams and hiring (10-second summary)", `${SITE_URL}/for-teams/`),
     link("CV (PDF, English)", `${SITE_URL}${PERSON.cv}`),
     link("Lebenslauf (PDF, German)", `${SITE_URL}${PERSON.cvDe}`),
     link(PERSON.email, `mailto:${PERSON.email}`),

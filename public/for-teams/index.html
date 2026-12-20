@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-AuS7UAOxXUf5Qh8bsFUUMm0212S54cQKVQnEA2kCfNQ=&#x27; https://static.cloudflareinsights.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27;; font-src &#x27;self&#x27;; connect-src https://zuhalsicim-results-api.hf.space https://cloudflareinsights.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>For Teams and Hiring | Zuhal Karadavut</title>
+    <!-- prettier-ignore -->
+    <meta name="description" content="A concise summary for engineering leaders, researchers, and recruiters: production Python and PostgreSQL experience, 15 merged upstream PRs in SciPy, Qiskit, Slint, and PhiFlow, formal Lean 4 and Rust systems, interactive labs, and Germany payroll logistics." />
+    <meta name="author" content="Zuhal Karadavut" />
+    <link rel="canonical" href="https://zuhalsicimkaradavut.com/for-teams/" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="For Teams and Hiring | Zuhal Karadavut" />
+    <!-- prettier-ignore -->
+    <meta property="og:description" content="Production Python, FastAPI, PostgreSQL, and OpenShift engineer with 15 merged upstream fixes (SciPy, Qiskit, Slint, PhiFlow, raytrax, vmecpp, parselmouth), Lean 4 and Rust verification work, and live simulation labs." />
+    <meta property="og:url" content="https://zuhalsicimkaradavut.com/for-teams/" />
+    <meta property="og:image" content="https://zuhalsicimkaradavut.com/og.png" />
+    <meta
+      property="og:image:alt"
+      content="Zuhal Karadavut portfolio summary covering scientific computing, formal verification, and production software engineering."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="For Teams and Hiring | Zuhal Karadavut" />
+    <!-- prettier-ignore -->
+    <meta name="twitter:description" content="Production Python and PostgreSQL engineer in Germany with 15 merged upstream PRs, formal Lean 4 and Rust verification work, interactive browser labs, and direct contact details." />
+    <meta name="twitter:image" content="https://zuhalsicimkaradavut.com/og.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/explorables/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://zuhalsicimkaradavut.com/for-teams/",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://zuhalsicimkaradavut.com/#website" },
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://zuhalsicimkaradavut.com/#person",
+          "name": "Zuhal Karadavut",
+          "alternateName": ["Zuhal Sicim", "zuhalsicim", "zuhalkaradavut"],
+          "email": "mailto:sicimzuhal@gmail.com",
+          "url": "https://zuhalsicimkaradavut.com/",
+          "jobTitle": "Software Engineer",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Marburg",
+            "addressRegion": "Hesse",
+            "addressCountry": "DE"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Philipps-Universität Marburg"
+          },
+          "knowsLanguage": ["de", "en", "tr"],
+          "knowsAbout": [
+            "Python",
+            "FastAPI",
+            "PostgreSQL",
+            "Row-Level Security",
+            "Rust",
+            "Lean 4",
+            "Scientific Machine Learning",
+            "Numerical Solvers",
+            "Formal Verification",
+            "JAX",
+            "NVIDIA Warp",
+            "WebGPU",
+            "Kubernetes",
+            "OpenShift",
+            "Computational Imaging",
+            "Biomedical Data"
+          ],
+          "sameAs": [
+            "https://github.com/zuhalsicim",
+            "https://www.linkedin.com/in/zuhal-sicim-70908b167",
+            "https://orcid.org/0009-0008-0228-3282",
+            "https://huggingface.co/ZuhalSicim",
+            "https://x.com/zuhalsicim",
+            "https://bsky.app/profile/did:plc:coo2sbjk23pqqift2ujo5lqh",
+            "https://dev.to/zuhalsicim",
+            "https://www.xing.com/profile/Zuhal_Karadavut",
+            "https://scholar.google.com/citations?user=pVUq4UUAAAAJ"
+          ]
+        }
+      }
+    </script>
+    <script>
+      // SPDX-License-Identifier: Apache-2.0
+      // Copyright (c) 2026 Zuhal Karadavut
+
+      // Runs before the first paint: marks that JavaScript is on, applies a stored theme choice and notes
+      // whether the automaton band has already grown in this tab, so neither the controls that need
+      // JavaScript, a dark theme nor the grown band appear late. The build inlines this file into every
+      // page and allows it in the Content-Security-Policy by its SHA-256 hash, so it costs no extra
+      // request and no other inline script can run.
+      document.documentElement.classList.add("js");
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+        // The same key as src/automaton/client.ts.
+        if (sessionStorage.getItem("automaton") === "grown") {
+          document.documentElement.dataset.automaton = "grown";
+        }
+      } catch {
+        // Storage throws in some private windows; the system theme applies then, and the band grows.
+      }
+    </script>
+  </head>
+  <body>
+    <main class="wrap">
+      <nav class="top-nav" aria-label="Breadcrumb">
+        <a href="/">Zuhal Karadavut</a>
+        <span>/</span>
+        <span>For teams and hiring</span>
+        <span>/</span>
+        <a href="/skills/">Skills atlas</a>
+      </nav>
+
+      <div class="eyebrow">Overview · For Engineering Leaders, Researchers, and Recruiters</div>
+      <h1>Zuhal Karadavut: Ten-Second Summary</h1>
+      <p class="lede">
+        I am a software engineer in Marburg, Germany, building production Python and PostgreSQL
+        services by day and spending my free time on numerical solvers, scientific machine learning,
+        formal verification in Lean 4 and Rust, and database security. This page gathers the facts
+        most teams ask for before a first conversation.
+      </p>
+
+      <div class="link-strip">
+        <a class="link-pill primary" href="mailto:sicimzuhal@gmail.com">sicimzuhal@gmail.com</a>
+        <a class="link-pill" href="/Zuhal_Karadavut_CV.pdf">CV (PDF, English)</a>
+        <a class="link-pill" href="/Zuhal_Karadavut_Lebenslauf.pdf">Lebenslauf (PDF, German)</a>
+        <a class="link-pill" href="https://github.com/zuhalsicim">GitHub</a>
+        <a class="link-pill" href="https://www.linkedin.com/in/zuhal-sicim-70908b167">LinkedIn</a>
+        <a class="link-pill" href="https://orcid.org/0009-0008-0228-3282">ORCID</a>
+        <a class="link-pill" href="/">Full portfolio</a>
+      </div>
+
+      <div class="summary-box">
+        <strong>What I am looking for:</strong> A full-time engineering or applied research
+        engineering role in scientific computing, numerical simulation, computational biology or
+        medical imaging, formal verification and database internals, or security-by-design
+        public-interest software. I prefer remote work from Germany (German entity or German EOR
+        payroll), and I am open to hybrid or relocation within Germany for a small, thoughtful team.
+      </div>
+
+      <h2>1. Production Experience</h2>
+      <p>
+        Full-time software engineer at Inosoft AG in Marburg, Germany. Daily stack: Python, async
+        FastAPI, PostgreSQL, Linux, Docker, Kubernetes, Red Hat OpenShift, Git, and automated CI.
+      </p>
+      <ul class="prose-list">
+        <li>
+          <strong>OpenShift memory leak root cause:</strong> Traced rising production pod memory
+          under live load through logs and runtime metrics, found the leak path, and shipped a real
+          fix instead of raising limits or scheduling restarts.
+        </li>
+        <li>
+          <strong>OCR extraction verification boundary:</strong> Built a deterministic check on the
+          critical path of a scanned-table extraction backend so silent extraction errors against
+          the source document are caught before reaching users.
+        </li>
+      </ul>
+
+      <h2>2. Merged and Reviewed Upstream Open Source</h2>
+      <p>
+        Fifteen merged upstream code pull requests (plus three approved open pull requests) across
+        scientific solvers, compilers, packaging tools, and data systems. Full machine-checked list
+        with links lives in <a href="/#open-source">Open-source contributions</a> and
+        <a href="/llms.txt">llms.txt</a>.
+      </p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Area</th>
+              <th scope="col">Merged upstream fixes</th>
+              <th scope="col">Approved or notable open PRs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Numerical solvers &amp; physics</td>
+              <td>
+                <a href="https://github.com/scipy/scipy/pull/26906">scipy #26906</a>,
+                <a href="https://github.com/tum-pbs/PhiFlow/pull/219">PhiFlow #219</a>,
+                <a href="https://github.com/proximafusion/raytrax/pull/110">raytrax #110</a>,
+                <a href="https://github.com/proximafusion/vmecpp/pull/1116">vmecpp #1116</a>,
+                <a href="https://github.com/ecmwf/earthkit-data/pull/1247">earthkit-data #1247</a>,
+                <a href="https://github.com/instadeepai/e3j/pull/14">e3j #14</a>,
+                <a href="https://github.com/inducer/pyopencl/pull/947">pyopencl #947</a>
+              </td>
+              <td>
+                <a href="https://github.com/scipy/scipy/pull/27114">scipy #27114</a>,
+                <a href="https://github.com/NVIDIA/warp/pull/2485">warp #2485</a>,
+                <a href="https://github.com/NVIDIA/warp/pull/2527">#2527</a>,
+                <a href="https://github.com/jax-ml/jax/pull/43265">jax #43265</a>,
+                <a href="https://github.com/patrick-kidger/diffrax/pull/811">diffrax #811</a>
+              </td>
+            </tr>
+            <tr>
+              <td>Compilers, Rust &amp; formal</td>
+              <td>
+                <a href="https://github.com/Qiskit/qiskit/pull/17753">qiskit #17753</a>,
+                <a href="https://github.com/slint-ui/slint/pull/15457">slint #15457</a>,
+                <a href="https://github.com/unikraft/kraftkit/pull/2993">kraftkit #2993</a>
+              </td>
+              <td>
+                <a href="https://github.com/SonarSource/sonar-scanner-cargo/pull/83"
+                  >sonar-scanner-cargo #83</a
+                >
+                (approved),
+                <a href="https://github.com/oxidecomputer/steno/pull/505">steno #505</a>,
+                <a href="https://github.com/celabshq/libcrux/pull/1716">libcrux #1716</a>,
+                <a href="https://github.com/pereq-dev/hax/pull/2425">hax #2425</a>,
+                <a href="https://github.com/leanprover-community/mathlib4/pull/47065"
+                  >mathlib4 #47065</a
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>Data, bio &amp; packaging</td>
+              <td>
+                <a href="https://github.com/prefix-dev/parselmouth/pull/105">parselmouth #105</a>,
+                <a href="https://github.com/ClickHouse/mcp-clickhouse/pull/275"
+                  >mcp-clickhouse #275</a
+                >,
+                <a href="https://github.com/open-energy-transition/solver-benchmark/pull/691"
+                  >solver-benchmark #691</a
+                >
+              </td>
+              <td>
+                <a href="https://github.com/apache/datafusion/pull/28195">datafusion #28195</a>,
+                <a href="https://github.com/jwohlwend/boltz/pull/758">boltz #758</a>,
+                <a href="https://github.com/Project-MONAI/MONAI/pull/9369">MONAI #9369</a>,
+                <a href="https://github.com/python/cpython/pull/163371">cpython #163371</a>,
+                <a href="https://github.com/mpi-dsg/clawvm/pull/1">clawvm #1</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Two additional merged upstream fixes and two approved evaluation PRs (<a
+          href="https://github.com/PrunaAI/pruna/pull/805"
+          >PrunaAI #805</a
+        >, <a href="https://github.com/PrunaAI/pruna/pull/807">#807</a>) are listed in the full
+        <a href="/#open-source">PR index</a>.
+      </p>
+
+      <h2>3. Interactive Labs and Selected Technical Writing</h2>
+      <p>
+        Rather than leaving claims in slides, I publish small browser labs and bug postmortems where
+        you can reproduce the failure mode directly.
+      </p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Work</th>
+              <th scope="col">What it tests or proves</th>
+              <th scope="col">Stack</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="/tunnel-taught/">Tunnel-Taught</a></td>
+              <td>
+                2D lattice-Boltzmann wind tunnel matched to Schaefer and Turek, measuring how grid
+                discretization shifts drag rankings (listed in Liquid AI Cookbook)
+              </td>
+              <td>NVIDIA Warp, WebGPU, TS</td>
+            </tr>
+            <tr>
+              <td><a href="/float32/">Why Float32 Eats Small Updates</a></td>
+              <td>
+                Interactive IEEE-754 microscope and 1D diffusion race showing when small state
+                updates vanish under float32 rounding
+              </td>
+              <td>IEEE-754, Canvas, JS</td>
+            </tr>
+            <tr>
+              <td><a href="/sql-null/">SQL 3VL and Lean 4 Guard</a></td>
+              <td>
+                Three-valued logic sandbox paired with constructive Lean 4 proofs for
+                <code>NOT IN</code> vs <code>NOT EXISTS</code>
+              </td>
+              <td>Lean 4, SQLite, DuckDB</td>
+            </tr>
+            <tr>
+              <td><a href="/five-judge-bugs/">Five Judge Bugs</a></td>
+              <td>
+                Catalog of five simulator reward failure modes uncovered by 655 ordinary language
+                model answers
+              </td>
+              <td>RL rewards, CFD</td>
+            </tr>
+            <tr>
+              <td><a href="/dynamics-release-gate/">Dynamics Release Gate</a></td>
+              <td>
+                Browser RK4 power-grid tipping simulator and symplectic vs RK4 energy-drift check
+              </td>
+              <td>RK4, TypeScript</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://scientia-finita.github.io/">Scientia Finita</a>
+              </td>
+              <td>
+                Bit-parallel Rule 30 engine in safe Rust paired with a WebGPU renderer and
+                constructive Lean 4 proofs
+              </td>
+              <td>Rust, Lean 4, WebGPU</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/zuhalsicim/prob-consistency-guard"
+                  >prob-consistency-guard</a
+                >
+              </td>
+              <td>
+                Exact rational interval-uncertainty verifier backed by constructive Lean 4 theorems
+                and differential checks
+              </td>
+              <td>Rust, Lean 4</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/zuhalsicim/tenant-guard">tenant-guard</a>
+              </td>
+              <td>
+                PostgreSQL row-level security multi-tenant isolation with Keycloak OIDC and an
+                adversarial cross-tenant leakage suite
+              </td>
+              <td>PostgreSQL, OIDC, Helm</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/zuhalsicim/cooling-surrogate">cooling-surrogate</a>
+              </td>
+              <td>
+                Neural thermal surrogate paired with a physics conservation gate catching quantized
+                copies that break invariants after passing bulk error checks
+              </td>
+              <td>PyTorch, SciML</td>
+            </tr>
+            <tr>
+              <td><a href="/when-tests-pass/">when-tests-pass</a></td>
+              <td>
+                Interactive invariant-deduction lab and Rust-to-WASM diagnostic prober exposing
+                eight green-CI failure modes (<a
+                  href="https://github.com/zuhalsicim/when-tests-pass"
+                  >source</a
+                >)
+              </td>
+              <td>Rust, Python, WASM</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Recent Postmortems and Precision Audits</h3>
+      <ul class="prose-list">
+        <li>
+          <a href="/blog/arrow-signed-zero-topk/"
+            >Why Apache Arrow TopK Dynamic Filters Drop Negative-Zero Float Rows</a
+          >
+          (Apache DataFusion <code>#28195</code>, open)
+        </li>
+        <li>
+          <a href="/blog/qiskit-inverse-cancellation-3q/"
+            >Cancelling 3-Qubit Self-Inverse Gates Before Unrolling in Qiskit's Rust Transpiler</a
+          >
+          (Qiskit <code>#17753</code>, merged)
+        </li>
+        <li>
+          <a href="/blog/aerotransformer-precision-audit/"
+            >Why 6 Linear Layers Break Quantized Aerodynamic Surrogates</a
+          >
+          (AeroTransformer, CRMpert)
+        </li>
+        <li>
+          <a href="/blog/esm2-precision-audit/"
+            >ESM-2 Precision Audit: When 2% Perplexity Drift Hides Contact Collapse</a
+          >
+          (protein language models)
+        </li>
+      </ul>
+
+      <h2>4. Technical Calibration</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Tier</th>
+              <th scope="col">Tools and areas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Daily production</td>
+              <td>
+                Python, async FastAPI, REST APIs, PostgreSQL (schema design, RLS), Linux, Docker,
+                Kubernetes, Red Hat OpenShift, GitHub Actions CI
+              </td>
+            </tr>
+            <tr>
+              <td>Independent &amp; upstream</td>
+              <td>
+                Rust (safe, zero-unsafe), Lean 4 (constructive proofs), SciPy, Qiskit, JAX, NumPy,
+                Diffrax, PhiFlow, NVIDIA Warp, WebGPU, PyOpenCL, C/C++20 numerics
+              </td>
+            </tr>
+            <tr>
+              <td>Working literacy</td>
+              <td>
+                TypeScript, React, Bash, SQLite, DuckDB, Apache Arrow, Keycloak / OIDC / JWT, Kani,
+                Z3, CUDA / OpenCL for simulation
+              </td>
+            </tr>
+            <tr>
+              <td>Learning ramp</td>
+              <td>
+                Linux kernel drivers, KVM/virtio, Nix/NixOS, Julia, PHP/MediaWiki, Go, MuJoCo
+                contact solvers (stated plainly rather than claimed)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>5. Logistics, Authorization, and Contact</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <tbody>
+            <tr>
+              <th scope="row">Location</th>
+              <td>Marburg, Hesse, Germany (CET / CEST, flexible overlap hours)</td>
+            </tr>
+            <tr>
+              <th scope="row">Work setup</th>
+              <td>
+                Remote preferred (Germany, EU, or global via German entity or German EOR). Hybrid or
+                relocation within Germany open for strong-fit teams.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Authorization</th>
+              <td>
+                German residence and work permit tied to German payroll (EU Blue Card eligible). No
+                sponsorship needed for German legal entities or German EOR payroll. No B2B freelance
+                contracts.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Education</th>
+              <td>
+                B.Sc. Computer Science, Philipps-Universität Marburg (2025; thesis on clinical
+                text-to-SQL over MIMIC-IV). Prior coursework in Applied CS (HS Fulda) and Electrical
+                Engineering (Turkish-German University, Istanbul).
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Languages</th>
+              <td>German C2 (DSH-3), English C1, Turkish native</td>
+            </tr>
+            <tr>
+              <th scope="row">Availability</th>
+              <td>Target start 01.01.2027 (negotiable earlier or later)</td>
+            </tr>
+            <tr>
+              <th scope="row">Direct contact</th>
+              <td>
+                <a href="mailto:sicimzuhal@gmail.com">sicimzuhal@gmail.com</a> ·
+                <a href="https://www.linkedin.com/in/zuhal-sicim-70908b167">LinkedIn</a> ·
+                <a href="https://github.com/zuhalsicim">GitHub</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        If this fits what you are building, I would be glad to talk. Write directly to
+        <a href="mailto:sicimzuhal@gmail.com">sicimzuhal@gmail.com</a> with a short note about the
+        problem your team is working on.
+      </p>
+
+      <footer>
+        <a href="/">Zuhal Karadavut</a> · <a href="/skills/">Skills &amp; proof atlas</a> ·
+        <a href="/Zuhal_Karadavut_CV.pdf">CV (EN)</a> ·
+        <a href="/Zuhal_Karadavut_Lebenslauf.pdf">Lebenslauf (DE)</a> ·
+        <a href="/llms.txt">llms.txt</a>
+      </footer>
+    </main>
+  </body>
+</html>
