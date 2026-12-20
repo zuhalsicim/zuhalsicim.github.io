@@ -315,6 +315,11 @@ export function Home({ lang }: { lang: Lang }) {
                     <a className="btn-demo" href={`https://huggingface.co/spaces/${demo.space}`}>
                       {t.tryDemo} <span aria-hidden="true">→</span>
                     </a>
+                    {demo.siteUrl && (
+                      <a className="demo-secondary" href={demo.siteUrl}>
+                        zuhalsicimkaradavut.com
+                      </a>
+                    )}
                     {demo.project ? (
                       <a className="demo-secondary" href={`${projectPrefix}/${demo.project}/`}>
                         {t.projectPage}

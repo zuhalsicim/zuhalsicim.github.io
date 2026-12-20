@@ -12,11 +12,45 @@ export interface Demo {
   readonly space: string;
   readonly project?: ProjectSlug;
   readonly repo?: string;
+  readonly siteUrl?: string;
   readonly live: boolean;
   readonly what: Localized<string>;
 }
 
 export const DEMOS: readonly Demo[] = [
+  {
+    space: "ZuhalSicim/vericore",
+    repo: "vericore",
+    siteUrl: "/vericore/",
+    live: true,
+    what: {
+      en: "Test eight naive systems implementations against their safe Rust checks in WebAssembly and search all 436 constructive Lean 4.36.0 theorems.",
+      de: "Acht naive Systemimplementierungen im Browser gegen ihre geprüften Rust-Kerne in WebAssembly testen und alle 436 konstruktiven Lean-4.36.0-Sätze durchsuchen.",
+      tr: "Sekiz yalın sistem uygulamasını tarayıcıda WebAssembly üzerindeki güvenli Rust kontrolleriyle karşılaştırın ve 436 yapıcı Lean 4.36.0 teoremini arayın.",
+    },
+  },
+  {
+    space: "ZuhalSicim/physdeck",
+    repo: "physdeck",
+    siteUrl: "/physdeck/",
+    live: true,
+    what: {
+      en: "Six real-time simulations in the browser: draw walls in a 2D wind tunnel, run a lattice gas backward to t = 0, pluck a 2000 Hz wheel suspension, and inspect a 16 MB GPU page allocator.",
+      de: "Sechs Echtzeit-Simulationen im Browser: Wände im 2D-Windkanal zeichnen, ein Gittergas rückwärts bis t = 0 laufen lassen, eine 2000-Hz-Radaufhängung anregen und einen 16-MB-GPU-Seitenallokator prüfen.",
+      tr: "Tarayıcıda altı gerçek zamanlı simülasyon: 2D rüzgar tünelinde duvar çizin, örgü gazını t = 0 noktasına geri sarın, 2000 Hz süspansiyonu sarsın ve 16 MB GPU sayfa ayırıcısını inceleyin.",
+    },
+  },
+  {
+    space: "ZuhalSicim/invaria",
+    repo: "invaria",
+    siteUrl: "/invaria/",
+    live: true,
+    what: {
+      en: "Run fifteen Python and NumPy checks in the browser via WebAssembly for silent failures that survive passing error metrics, from float32 rounding loss to underpowered evaluations.",
+      de: "Fünfzehn Python- und NumPy-Prüfungen per WebAssembly im Browser für stille Fehler trotz bestandener Standardmetriken, von float32-Rundungsverlust bis zu schwach gepowerten Evaluationen.",
+      tr: "Standart metrikler geçse bile gizlenen float32 yuvarlama kaybı ve düşük güçlü değerlendirmeler için tarayıcıda WebAssembly ile çalışan on beş Python ve NumPy kontrolü.",
+    },
+  },
   {
     space: "ZuhalSicim/sciml-precision-workbench",
     repo: "sciml-precision-audit",

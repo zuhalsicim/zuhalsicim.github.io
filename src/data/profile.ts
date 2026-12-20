@@ -270,11 +270,27 @@ export interface ProofBadge {
 export const PROOF_STRIP: readonly ProofBadge[] = [
   {
     label: {
-      en: "PhysDeck · 6 WebGPU Labs",
-      de: "PhysDeck · 6 WebGPU-Labs",
-      tr: "PhysDeck · 6 WebGPU Lab",
+      en: "VeriCore · Lean 4 & WASM",
+      de: "VeriCore · Lean 4 & WASM",
+      tr: "VeriCore · Lean 4 & WASM",
+    },
+    href: "https://zuhalsicimkaradavut.com/vericore/",
+  },
+  {
+    label: {
+      en: "PhysDeck · 6 Browser Sims",
+      de: "PhysDeck · 6 Browser-Simulationen",
+      tr: "PhysDeck · 6 Tarayıcı Simülasyonu",
     },
     href: "https://zuhalsicimkaradavut.com/physdeck/",
+  },
+  {
+    label: {
+      en: "Invaria · 15 Python Checks",
+      de: "Invaria · 15 Python-Checks",
+      tr: "Invaria · 15 Python Kontrolü",
+    },
+    href: "https://zuhalsicimkaradavut.com/invaria/",
   },
   {
     label: {
@@ -494,27 +510,27 @@ export const MORE_REPOS: readonly MoreRepo[] = [
     name: "vericore",
     liveUrl: "https://zuhalsicimkaradavut.com/vericore/",
     what: {
-      en: "Proof-carrying systems verification workspace pairing 436 constructive Lean 4.36.0 theorems (zero sorry, zero Classical.choice) across nine formal libraries with a nine-crate zero-unsafe, zero-dependency Rust workspace and SHA-256 Merkle / SARIF 2.1.0 certificate CLI unifying constant-time ML-KEM cryptography, Vulkan bufferImageGranularity sub-allocation, L4virtio split-virtqueue DMA rings, exact rational probability intervals, ClawVM and Steno saga recovery, Kleene three-valued SQL rewrites, reversible cellular automata, and pre-unroll quantum self-inverse gate cancellation.",
-      de: "Beweistragender Systems-Verifikations-Workspace mit 436 konstruktiven Lean-4.36.0-Theoremen (null sorry, null Classical.choice) über neun formale Bibliotheken, gepaart mit einem unsafe- und abhängigkeitsfreien Rust-Workspace aus neun Crates sowie einer SHA-256-Merkle- und SARIF-2.1.0-Zertifikats-CLI für konstante ML-KEM-Kryptographie, Vulkan-bufferImageGranularity-Suballokation, L4virtio-DMA-Ringe, exakte rationale Wahrscheinlichkeitsintervalle, ClawVM- und Steno-Saga-Recovery, dreiwertige Kleene-SQL-Rewrites, reversible Zellularautomaten und Quantengatter-Inversenkürzung.",
-      tr: "Sabit zamanlı ML-KEM kriptografisi, Vulkan bufferImageGranularity alt ayırıcısı, L4virtio DMA halkaları, kesin rasyonel olasılık aralıkları, ClawVM ve Steno saga kurtarma, üç değerli Kleene SQL dönüşümleri, tersinir hücresel otomatlar ve kuantum öz-ters kapı sadeleştirmesini birleştiren; dokuz formel kütüphanede 436 yapıcı Lean 4.36.0 teoremini (sıfır sorry, sıfır Classical.choice) dokuz crate'lik unsafe ve dış bağımlılık içermeyen bir Rust çalışma alanı ve SHA-256 Merkle / SARIF 2.1.0 sertifika CLI aracıyla eşleştiren ispat-taşıyıcı doğrulama platformu.",
+      en: "436 constructive Lean 4.36.0 theorems (zero sorry, zero Classical.choice) paired with an unsafe-free, zero-dependency Rust workspace compiled to WebAssembly. Checks constant-time comparisons, Vulkan bufferImageGranularity page separation, L4virtio ring bounds, rational probability intervals, ClawVM and Steno crash recovery, three-valued SQL NULL rewrites, reversible cellular automata, and quantum self-inverse gate cancellation (mirrored on Hugging Face Spaces).",
+      de: "436 konstruktive Lean-4.36.0-Sätze (null sorry, null Classical.choice) kombiniert mit einem unsafe- und abhängigkeitsfreien Rust-Workspace in WebAssembly. Prüft zeitkonstante Vergleiche, Vulkan-bufferImageGranularity-Seitentrennung, L4virtio-Ringgrenzen, rationale Wahrscheinlichkeitsintervalle, ClawVM- und Steno-Recovery, dreiwertige SQL-NULL-Rewrites, reversible Zellularautomaten und Quantengatter-Kürzung (gespiegelt auf Hugging Face Spaces).",
+      tr: "Unsafe ve dış bağımlılık içermeyen, WebAssembly'ye derlenmiş bir Rust çalışma alanıyla eşleştirilmiş 436 yapıcı Lean 4.36.0 teoremi (sıfır sorry, sıfır Classical.choice). Sabit zamanlı karşılaştırmaları, Vulkan bufferImageGranularity sayfa ayrımını, L4virtio halka sınırlarını, rasyonel olasılık aralıklarını, ClawVM ve Steno kurtarmayı, üç değerli SQL NULL dönüşümlerini, tersinir otomatları ve kuantum kapı sadeleştirmesini doğrular (Hugging Face Spaces yansısı).",
     },
   },
   {
     name: "physdeck",
     liveUrl: "https://zuhalsicimkaradavut.com/physdeck/",
     what: {
-      en: "Interactive 60 FPS WebGPU and deterministic CPU browser simulation studio unifying twelve scientific computing and GPU repositories into six playable decks: a D2Q9 lattice-Boltzmann wind tunnel, bit-parallel Rule 30 and time-reversible HPP lattice gas, 2000 Hz soft-body JBeam suspension with a >35 Hz FFT force-feedback rattle oscilloscope, a 16 MB Vulkan VRAM sub-allocator page-hazard heatmap, sparse-angle Radon tomography with Morozov discrepancy monitoring, and shifted-origin float32 climate stencils alongside an 8-GPU backfill cluster scheduler.",
-      de: "Interaktives 60-FPS-WebGPU- und deterministisches CPU-Simulationsstudio im Browser, das zwölf Scientific-Computing- und GPU-Repositories in sechs spielbaren Decks vereint: D2Q9-Lattice-Boltzmann-Windkanal, bitparalleles Rule 30 und zeitreversibles HPP-Gittergas, 2000-Hz-JBeam-Radaufhängung mit >35-Hz-FFT-Force-Feedback-Oszilloskop, 16-MB-Vulkan-VRAM-Suballokator-Seitenheatmap, Sparse-Angle-Radon-Tomographie mit Morozov-Diskrepanzprüfung sowie Shifted-Origin-float32-Klimastencils samt 8-GPU-Backfill-Scheduler.",
-      tr: "On iki bilimsel hesaplama ve GPU reposunu tarayıcıda çalışan altı etkileşimli 60 FPS WebGPU ve deterministik CPU simülasyon masasında birleştiren stüdyo: D2Q9 lattice-Boltzmann rüzgâr tüneli, bit-paralel Rule 30 ve zaman-tersinir HPP örgü gazı, >35 Hz FFT direksiyon titreşim osiloskoplu 2000 Hz JBeam süspansiyon fiziği, 16 MB Vulkan VRAM alt ayırıcı sayfa ısı haritası, Morozov uyuşmazlık denetimli seyrek açılı Radon tomografisi ve kaydırılmış başlangıçlı float32 iklim şablonları ile 8-GPU backfill küme zamanlayıcısı.",
+      en: "Six real-time browser simulations with WebGPU WGSL kernels and deterministic CPU parity: a 2D lattice-Boltzmann wind tunnel, a time-reversible HPP lattice gas and Rule 30 automaton, a 2000 Hz soft-body wheel suspension with a >35 Hz force-feedback FFT trace, a 16 MB Vulkan page-granularity allocator, sparse-angle Radon tomography, and shifted-origin float32 stencils beside an 8-GPU backfill queue (mirrored on Hugging Face Spaces).",
+      de: "Sechs Echtzeit-Simulationen im Browser mit WebGPU-WGSL-Kernen und deterministischem CPU-Pfad: 2D-Lattice-Boltzmann-Windkanal, zeitreversibles HPP-Gittergas samt Rule-30-Automat, 2000-Hz-Radaufhängung mit >35-Hz-Force-Feedback-FFT, 16-MB-Vulkan-Seitenallokator, Sparse-Angle-Radon-Tomographie sowie verschobene float32-Stencils neben einem 8-GPU-Backfill-Scheduler (gespiegelt auf Hugging Face Spaces).",
+      tr: "WebGPU WGSL çekirdekleri ve deterministik CPU eşliğiyle tarayıcıda çalışan altı gerçek zamanlı simülasyon: 2D lattice-Boltzmann rüzgar tüneli, zaman-tersinir HPP örgü gazı ve Rule 30 otomatı, >35 Hz geri besleme FFT izli 2000 Hz süspansiyon modeli, 16 MB Vulkan sayfa ayırıcısı, seyrek açılı Radon tomografisi ve 8-GPU backfill kuyruğuyla birlikte kaydırılmış float32 şablonları (Hugging Face Spaces yansısı).",
     },
   },
   {
     name: "invaria",
     liveUrl: "https://zuhalsicimkaradavut.com/invaria/",
     what: {
-      en: "Unified scientific, physical, biomolecular, statistical, and agent verification control plane consolidating twenty-six domain audit repositories into fifteen typed verification gates across precision, conservation and 2000 Hz stability, stereochemistry and E(3) equivariance, paired score intervals and cluster-adjusted judge power, and Python sandbox / SQL execution parity, backed by atomic JSONL checkpointing, a SHA-256 hash-chained PostgreSQL 16 FORCE ROW LEVEL SECURITY audit ledger, FastAPI Mission Control, a JSON-RPC 2.0 MCP server, and a SARIF 2.1.0 GitHub Action.",
-      de: "Vereinheitlichte Verifikationsplattform für Wissenschaft, Physik, Biomoleküle, Statistik und Agentensicherheit, die sechsundzwanzig Domänen-Audit-Repositories in fünfzehn typisierten Prüfgates bündelt, gestützt durch atomares JSONL-Checkpointing, ein SHA-256-verkettetes PostgreSQL-16-Audit-Ledger mit FORCE ROW LEVEL SECURITY, FastAPI Mission Control, einen JSON-RPC-2.0-MCP-Server und eine SARIF-2.1.0-GitHub-Action.",
-      tr: "Yirmi altı alan denetim reposunu sayısal duyarlılık, fiziksel korunum ve 2000 Hz kararlılık, biyomoleküler stereokimya ve E(3) eşdeğişkenlik, eşleştirilmiş istatistiksel güç ve Python kum havuzu / SQL yürütme eşliği genelinde on beş tipli doğrulama kapısında birleştiren; atomik JSONL kontrol noktaları, SHA-256 zincirli PostgreSQL 16 FORCE ROW LEVEL SECURITY denetim defteri, FastAPI Mission Control, JSON-RPC 2.0 MCP sunucusu ve SARIF 2.1.0 GitHub Action içeren bütünleşik doğrulama düzlemi.",
+      en: "Fifteen typed Python and NumPy checks for silent failures that survive passing error metrics: float32 rounding loss, heat-conservation breaches, 2000 Hz Verlet instability, inverted amino-acid chirality, underpowered paired benchmarks, and sandbox or SQL parity bugs. Runs directly in the browser via Pyodide WebAssembly, from the CLI, over MCP, or with a hash-chained PostgreSQL row-level-security log (mirrored on Hugging Face Spaces).",
+      de: "Fünfzehn typisierte Python- und NumPy-Prüfungen für stille Fehler trotz bestandener Standardmetriken: float32-Rundungsverlust, verletzte Wärmebilanzen, 2000-Hz-Verlet-Instabilität, invertierte Aminosäure-Chiralität, schwach gepowerte Benchmarks sowie Sandbox- und SQL-Abweichungen. Läuft per Pyodide-WebAssembly direkt im Browser, in der CLI, über MCP oder mit Hash-verkettetem PostgreSQL-RLS-Log (gespiegelt auf Hugging Face Spaces).",
+      tr: "Standart hata metrikleri geçse bile gizlenen hatalar için on beş tipli Python ve NumPy kontrolü: float32 yuvarlama kaybı, ısı korunumu ihlali, 2000 Hz Verlet kararsızlığı, ters amino asit kiralitesi, yetersiz istatistiksel güçlü karşılaştırmalar ve kum havuzu veya SQL sapmaları. Pyodide WebAssembly ile doğrudan tarayıcıda, CLI üzerinden, MCP ile veya hash zincirli PostgreSQL RLS günlüğüyle çalışır (Hugging Face Spaces yansısı).",
     },
   },
   {
