@@ -492,6 +492,7 @@ export interface MoreRepo {
 export const MORE_REPOS: readonly MoreRepo[] = [
   {
     name: "vericore",
+    liveUrl: "https://zuhalsicimkaradavut.com/vericore/",
     what: {
       en: "Proof-carrying systems verification workspace pairing 436 constructive Lean 4.36.0 theorems (zero sorry, zero Classical.choice) across nine formal libraries with a nine-crate zero-unsafe, zero-dependency Rust workspace and SHA-256 Merkle / SARIF 2.1.0 certificate CLI unifying constant-time ML-KEM cryptography, Vulkan bufferImageGranularity sub-allocation, L4virtio split-virtqueue DMA rings, exact rational probability intervals, ClawVM and Steno saga recovery, Kleene three-valued SQL rewrites, reversible cellular automata, and pre-unroll quantum self-inverse gate cancellation.",
       de: "Beweistragender Systems-Verifikations-Workspace mit 436 konstruktiven Lean-4.36.0-Theoremen (null sorry, null Classical.choice) über neun formale Bibliotheken, gepaart mit einem unsafe- und abhängigkeitsfreien Rust-Workspace aus neun Crates sowie einer SHA-256-Merkle- und SARIF-2.1.0-Zertifikats-CLI für konstante ML-KEM-Kryptographie, Vulkan-bufferImageGranularity-Suballokation, L4virtio-DMA-Ringe, exakte rationale Wahrscheinlichkeitsintervalle, ClawVM- und Steno-Saga-Recovery, dreiwertige Kleene-SQL-Rewrites, reversible Zellularautomaten und Quantengatter-Inversenkürzung.",
@@ -509,6 +510,7 @@ export const MORE_REPOS: readonly MoreRepo[] = [
   },
   {
     name: "invaria",
+    liveUrl: "https://zuhalsicimkaradavut.com/invaria/",
     what: {
       en: "Unified scientific, physical, biomolecular, statistical, and agent verification control plane consolidating twenty-six domain audit repositories into fifteen typed verification gates across precision, conservation and 2000 Hz stability, stereochemistry and E(3) equivariance, paired score intervals and cluster-adjusted judge power, and Python sandbox / SQL execution parity, backed by atomic JSONL checkpointing, a SHA-256 hash-chained PostgreSQL 16 FORCE ROW LEVEL SECURITY audit ledger, FastAPI Mission Control, a JSON-RPC 2.0 MCP server, and a SARIF 2.1.0 GitHub Action.",
       de: "Vereinheitlichte Verifikationsplattform für Wissenschaft, Physik, Biomoleküle, Statistik und Agentensicherheit, die sechsundzwanzig Domänen-Audit-Repositories in fünfzehn typisierten Prüfgates bündelt, gestützt durch atomares JSONL-Checkpointing, ein SHA-256-verkettetes PostgreSQL-16-Audit-Ledger mit FORCE ROW LEVEL SECURITY, FastAPI Mission Control, einen JSON-RPC-2.0-MCP-Server und eine SARIF-2.1.0-GitHub-Action.",

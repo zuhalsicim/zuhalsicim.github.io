@@ -82,7 +82,9 @@ export function sitemap(lastmodFor?: (path: string) => string): string {
     },
   );
   const staticExplorables = [
+    "/vericore/",
     "/physdeck/",
+    "/invaria/",
     "/when-tests-pass/",
     "/tunnel-taught/",
     "/dynamics-release-gate/",
