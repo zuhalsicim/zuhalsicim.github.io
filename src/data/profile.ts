@@ -302,9 +302,9 @@ export const PROOF_STRIP: readonly ProofBadge[] = [
   },
   {
     label: {
-      en: "Dynamics Release Gate · Live RK4",
-      de: "Dynamics Release Gate · Live-RK4",
-      tr: "Dynamics Release Gate · Canlı RK4",
+      en: "Dynamics Release Gate · Grid Game & RK4",
+      de: "Dynamics Release Gate · Netzspiel & RK4",
+      tr: "Dynamics Release Gate · Şebeke Oyunu & RK4",
     },
     href: "https://zuhalsicimkaradavut.com/dynamics-release-gate/",
   },
@@ -706,9 +706,9 @@ export const MORE_REPOS: readonly MoreRepo[] = [
     name: "dynamics-release-gate",
     liveUrl: "https://zuhalsicimkaradavut.com/dynamics-release-gate/",
     what: {
-      en: "Calibrated three-state capability release gate (SHIP, HOLD, INSUFFICIENT_POWER) for dynamical systems (v1.2.0): live browser Ritchie et al. (2023) 3-bus power-grid RK4 simulator, TipBox early-warning ROC bounds, CausalDynamics context-budget harness, and a symplectic vs RK4 energy-drift diagnostic on Kepler and pendulum benchmarks.",
-      de: "Kalibriertes dreistufiges Release-Gate (SHIP, HOLD, INSUFFICIENT_POWER) für dynamische Systeme (v1.2.0): Live-RK4-Simulator des 3-Bus-Stromnetzes nach Ritchie et al. (2023) im Browser, TipBox-Frühwarn-ROC-Grenzen, CausalDynamics-Kontextbudget-Harness und eine Symplektisch-gegen-RK4-Energiedrift-Diagnose auf Kepler- und Pendel-Benchmarks.",
-      tr: "Dinamik sistemler için kalibre edilmiş üç durumlu yetenek kapısı (SHIP, HOLD, INSUFFICIENT_POWER, v1.2.0): tarayıcıda canlı Ritchie et al. (2023) 3 baralı elektrik şebekesi RK4 simülatörü, TipBox erken uyarı ROC sınırları, CausalDynamics bağlam-bütçe testi ve Kepler ile sarkaç benchmark'larında simplektik-RK4 enerji sapması tanısı.",
+      en: "Calibrated three-state capability release gate (SHIP, HOLD, INSUFFICIENT_POWER) for dynamical systems (v1.3.0): playable real-time 3-bus Grid Operator blackout game and RK4 parameter inspector (Ritchie et al., 2023), TipBox early-warning ROC bounds, CausalDynamics context-budget and confounder audits, and a symplectic vs RK4 energy-drift diagnostic.",
+      de: "Kalibriertes dreistufiges Release-Gate (SHIP, HOLD, INSUFFICIENT_POWER) für dynamische Systeme (v1.3.0): spielbares 3-Bus-Stromnetz-Blackout-Spiel in Echtzeit und RK4-Parameter-Inspektor nach Ritchie et al. (2023), TipBox-Frühwarn-ROC-Grenzen, CausalDynamics-Kontextbudget- und Confounder-Audits sowie eine Symplektisch-gegen-RK4-Energiedrift-Diagnose.",
+      tr: "Dinamik sistemler için kalibre edilmiş üç durumlu yetenek kapısı (SHIP, HOLD, INSUFFICIENT_POWER, v1.3.0): tarayıcıda gerçek zamanlı oynanabilir 3 baralı şebeke kesinti oyunu ve RK4 parametre inceleyicisi (Ritchie et al., 2023), TipBox erken uyarı ROC sınırları, CausalDynamics bağlam-bütçe ve karıştırıcı denetimleri ile simplektik-RK4 enerji sapması tanısı.",
     },
   },
   {

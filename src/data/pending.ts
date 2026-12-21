@@ -79,9 +79,9 @@ export const DEMOS: readonly Demo[] = [
     siteUrl: "https://zuhalsicimkaradavut.com/dynamics-release-gate/",
     live: true,
     what: {
-      en: "Simulate 3-bus power-grid voltage collapse in RK4, inspect pre-collapse early-warning ROC bounds, and compare symplectic Verlet against RK4 orbital energy drift.",
-      de: "Spannungskollaps im 3-Bus-Stromnetz per RK4 simulieren, Frühwarn-ROC-Grenzen vor dem Blackout prüfen und symplektische Verlet-Integration mit RK4-Energiedrift vergleichen.",
-      tr: "3 baralı elektrik şebekesi gerilim çöküşünü RK4 ile simüle edin, çöküş öncesi erken uyarı ROC sınırlarını inceleyin ve simplektik Verlet ile RK4 enerji kaymasını karşılaştırın.",
+      en: "Play the real-time 3-bus Grid Operator blackout game in 60 FPS RK4 without triggering rate-induced voltage collapse, inspect pre-collapse AR1 vs variance ROC bounds, and compare symplectic Verlet against RK4 orbital energy drift.",
+      de: "Das 3-Bus-Stromnetz-Spiel in Echtzeit-RK4 ohne rateninduzierten Spannungskollaps steuern, AR1- und Varianz-Frühwarn-ROC-Grenzen vor dem Blackout prüfen und symplektische Verlet-Integration mit RK4-Energiedrift vergleichen.",
+      tr: "Gerçek zamanlı RK4 ile 3 baralı şebeke operatörü oyununda hız kaynaklı gerilim çöküşünü önleyin, çöküş öncesi AR1 ve varyans ROC sınırlarını inceleyin ve simplektik Verlet ile RK4 enerji kaymasını karşılaştırın.",
     },
   },
   {

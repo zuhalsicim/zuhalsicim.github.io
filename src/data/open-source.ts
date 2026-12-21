@@ -453,6 +453,28 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
+    repo: "CausalDynamics",
+    number: 10,
+    url: "https://github.com/kausable/CausalDynamics/pull/10",
+    state: "open",
+    what: {
+      en: "Fixes check_confounders and process_confounders to sum outgoing causal edges on coupled SCM datasets while keeping incoming Jacobian edges on single dynamical systems.",
+      de: "Korrigiert check_confounders und process_confounders, sodass bei gekoppelten SCM-Datensätzen ausgehende Kanten summiert werden, während bei einzelnen dynamischen Systemen eingehende Jacobi-Kanten erhalten bleiben.",
+      tr: "check_confounders ve process_confounders fonksiyonlarını bağlı SCM veri kümelerinde giden nedensel kenarları toplayacak, tekil dinamik sistemlerde ise gelen Jacobian kenarlarını koruyacak şekilde düzeltir.",
+    },
+  },
+  {
+    repo: "CausalDynamics",
+    number: 11,
+    url: "https://github.com/kausable/CausalDynamics/pull/11",
+    state: "open",
+    what: {
+      en: "Guards zero-variance standardization in propagate_mlp and initialize_x so constant node outputs map cleanly to zero instead of NaN.",
+      de: "Sichert die Standardisierung bei Varianz null in propagate_mlp und initialize_x ab, sodass konstante Knotenausgaben sauber auf null statt auf NaN abgebildet werden.",
+      tr: "propagate_mlp ve initialize_x içindeki sıfır varyanslı standartlaştırmayı koruyarak sabit düğüm çıktılarının NaN yerine sıfıra eşlenmesini sağlar.",
+    },
+  },
+  {
     repo: "trlc",
     number: 322,
     url: "https://github.com/bmw-software-engineering/trlc/pull/322",

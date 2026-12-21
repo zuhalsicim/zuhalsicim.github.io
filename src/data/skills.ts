@@ -406,7 +406,7 @@ export const SKILLS: readonly SkillItem[] = [
     keywords: "kausable causaldynamics tipbox power grid ritchie tipping rk4 auroc scm",
     proofs: [
       {
-        label: "Live Power-Grid Simulator",
+        label: "Grid Operator Game & RK4",
         url: "https://zuhalsicimkaradavut.com/dynamics-release-gate/",
       },
       {
@@ -414,6 +414,8 @@ export const SKILLS: readonly SkillItem[] = [
         url: "https://github.com/zuhalsicim/dynamics-release-gate",
       },
       { label: "CausalDynamics #7", url: "https://github.com/kausable/CausalDynamics/pull/7" },
+      { label: "CausalDynamics #10", url: "https://github.com/kausable/CausalDynamics/pull/10" },
+      { label: "CausalDynamics #11", url: "https://github.com/kausable/CausalDynamics/pull/11" },
       { label: "tipbox #26", url: "https://github.com/juannat7/tipbox/pull/26" },
     ],
   },
