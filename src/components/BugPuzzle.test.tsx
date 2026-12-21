@@ -2,10 +2,17 @@
 // Copyright (c) 2026 Zuhal Karadavut
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { BugPuzzle } from "./BugPuzzle.tsx";
 
-afterEach(cleanup);
+beforeEach(() => {
+  window.localStorage.clear();
+});
+
+afterEach(() => {
+  cleanup();
+  window.localStorage.clear();
+});
 
 describe("BugPuzzle", () => {
   it("gives a hint on a valid line and reveals the failure mode on the buggy line", () => {
@@ -18,6 +25,19 @@ describe("BugPuzzle", () => {
       screen.getByRole("button", { name: /v4 = make_incompressible\(v \+ dt \* rhs2\)/ }),
     );
     expect(screen.getByText(/order 3\.05 instead of 4/i)).toBeTruthy();
+    expect(screen.getByText(/Failing input:/i)).toBeTruthy();
+  });
+
+  it("loads the four extra upstream bugs and tracks first-try solves", async () => {
+    render(<BugPuzzle />);
+
+    const qiskitLine = await screen.findByRole("button", {
+      name: /unroll_3q_or_more\(dag, target, synthesis_state\)\?;/,
+    });
+    fireEvent.click(qiskitLine);
+    expect(screen.getByText(/Qiskit\/qiskit#17753/)).toBeTruthy();
+    expect(screen.getByText("First try")).toBeTruthy();
+    expect(screen.getByText("Solved 1 / 6 · First try: 1")).toBeTruthy();
   });
 
   it("renders German prompts and feedback when lang is de", () => {

@@ -9,6 +9,7 @@ import {
   TUNNEL_NX,
   TUNNEL_NY,
   createWindTunnel,
+  decodeFairingMask,
   type TunnelMetrics,
   type WindPreset,
   type WindTunnelSim,
@@ -22,6 +23,46 @@ interface Props {
 const SUBSTEPS_PER_FRAME = 4;
 const STREAMLINER_PCT = 15;
 const AI_TARGET_PCT = 27;
+const BEST_KEY = "wind-tunnel-best-v1";
+
+function readBestPct(): number | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(BEST_KEY);
+    if (!raw) return null;
+    const n = Number(raw);
+    return Number.isFinite(n) && n > 0 && n < 100 ? n : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveBestPct(pct: number): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(BEST_KEY, String(Math.round(pct * 10) / 10));
+  } catch {
+    // Ignore storage quota or private-mode errors.
+  }
+}
+
+function readSharedChallenge(): {
+  readonly token: string;
+  readonly targetPct: number | null;
+} | null {
+  if (typeof window === "undefined") return null;
+  const hash = window.location.hash;
+  if (!hash.startsWith("#fairing=")) return null;
+  const params = new URLSearchParams(hash.slice(1));
+  const token = params.get("fairing");
+  if (!token || !decodeFairingMask(token)) return null;
+  const dragStr = params.get("drag");
+  const dragNum = dragStr !== null ? Number(dragStr) : NaN;
+  return {
+    token,
+    targetPct: Number.isFinite(dragNum) && dragNum > 0 && dragNum < 90 ? Math.round(dragNum) : null,
+  };
+}
 
 export function WindTunnelLab({ lang, onUnlockBadge }: Props) {
   const copy = LAB_COPY[lang].wind;
@@ -42,6 +83,12 @@ export function WindTunnelLab({ lang, onUnlockBadge }: Props) {
   const [nosePct, setNosePct] = useState(0);
   const [tailPct, setTailPct] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [bestPct, setBestPct] = useState<number | null>(readBestPct);
+  const [challenge] = useState<{
+    readonly token: string;
+    readonly targetPct: number | null;
+  } | null>(readSharedChallenge);
+  const [copiedChallenge, setCopiedChallenge] = useState(false);
   const [metrics, setMetrics] = useState<TunnelMetrics>({
     steps: 0,
     drag: 1.663,
@@ -49,6 +96,7 @@ export function WindTunnelLab({ lang, onUnlockBadge }: Props) {
     reductionPct: 0,
     ratio: 1,
     settled: false,
+    settlePct: 0,
   });
 
   useEffect(() => {
@@ -70,6 +118,10 @@ export function WindTunnelLab({ lang, onUnlockBadge }: Props) {
     if (!ctx) return;
 
     const sim = createWindTunnel();
+    const shared = readSharedChallenge();
+    if (shared) {
+      sim.setGhostFairing(shared.token);
+    }
     // Warm up a small number of steps so the first painted frame already shows live airflow.
     sim.stepMany(24);
     simRef.current = sim;
@@ -121,6 +173,13 @@ export function WindTunnelLab({ lang, onUnlockBadge }: Props) {
         }
         if (next.settled && next.reductionPct >= AI_TARGET_PCT) {
           onUnlockRef.current("beat-ai");
+        }
+        if (next.settled && next.reductionPct > 0) {
+          setBestPct((prev) => {
+            if (prev !== null && next.reductionPct <= prev) return prev;
+            saveBestPct(next.reductionPct);
+            return Math.round(next.reductionPct * 10) / 10;
+          });
         }
       }
     };
@@ -219,6 +278,35 @@ export function WindTunnelLab({ lang, onUnlockBadge }: Props) {
     simRef.current?.applyParametric(nosePct, value);
   };
 
+  const handleCopyChallenge = async () => {
+    const sim = simRef.current;
+    if (!sim) return;
+    const token = sim.encodeFairing();
+    const dragTag =
+      metrics.settled && metrics.reductionPct > 0
+        ? `&drag=${String(Math.round(metrics.reductionPct))}`
+        : "";
+    const url = `${window.location.origin}${window.location.pathname}#fairing=${token}${dragTag}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedChallenge(true);
+      window.setTimeout(() => {
+        setCopiedChallenge(false);
+      }, 1800);
+    } catch {
+      // Ignore clipboard denial in restricted contexts.
+    }
+  };
+
+  const handleLoadChallenge = () => {
+    const sim = simRef.current;
+    if (!sim || !challenge) return;
+    if (sim.importFairing(challenge.token)) {
+      setActivePreset("custom");
+      setPaused(false);
+    }
+  };
+
   const reductionRounded = Math.round(metrics.reductionPct);
   const deltaText =
     reductionRounded > 0
@@ -265,11 +353,23 @@ export function WindTunnelLab({ lang, onUnlockBadge }: Props) {
 
       <div className="drag-scoreboard">
         <div className="drag-score-row">
-          <span className="drag-score-label">{copy.dragLabel}</span>
+          <span className="drag-score-label">
+            {copy.dragLabel}
+            <span className="drag-settle-note">
+              {" "}
+              ·{" "}
+              {metrics.settled
+                ? copy.settledLabel
+                : copy.settling.replace("{pct}", String(metrics.settlePct))}
+            </span>
+          </span>
           <span className="drag-score-value">
             <strong>{deltaText}</strong>{" "}
             <span className="drag-score-sub">
               ({metrics.ratio.toFixed(2)}x {copy.vsBare})
+              {bestPct !== null && (
+                <> · {copy.personalBest.replace("{best}", `-${String(Math.round(bestPct))}%`)}</>
+              )}
             </span>
           </span>
         </div>
@@ -395,6 +495,25 @@ export function WindTunnelLab({ lang, onUnlockBadge }: Props) {
             }}
           />
         </div>
+      </div>
+
+      <div className="lab-challenge-row">
+        <button
+          type="button"
+          className="lab-btn"
+          onClick={() => {
+            void handleCopyChallenge();
+          }}
+        >
+          {copiedChallenge ? copy.copiedChallenge : copy.copyChallenge}
+        </button>
+        {challenge && (
+          <button type="button" className="lab-btn" onClick={handleLoadChallenge}>
+            {challenge.targetPct !== null
+              ? `${copy.challengeTarget.replace("{drag}", String(challenge.targetPct))} · ${copy.loadChallenge}`
+              : copy.loadChallenge}
+          </button>
+        )}
       </div>
 
       <p className="lab-footer-link">

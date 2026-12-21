@@ -46,6 +46,8 @@ interface ShellCopy {
   readonly startFlow: string;
   readonly loading: string;
   readonly noJsFallback: string;
+  readonly soundOff: string;
+  readonly soundOn: string;
 }
 
 const SHELL_COPY: Readonly<Record<Lang, ShellCopy>> = {
@@ -94,6 +96,8 @@ const SHELL_COPY: Readonly<Record<Lang, ShellCopy>> = {
     startFlow: "Start flow",
     loading: "Loading simulation...",
     noJsFallback: "Enable JavaScript to run the live fluid, float32, bug, and optics labs.",
+    soundOff: "Sound off",
+    soundOn: "Sound on",
   },
   de: {
     title: "Interaktives Labor",
@@ -141,6 +145,8 @@ const SHELL_COPY: Readonly<Record<Lang, ShellCopy>> = {
     loading: "Simulation wird geladen...",
     noJsFallback:
       "Aktivieren Sie JavaScript, um die Live-Labore für Strömung, float32, Code-Fehler und Optik auszuführen.",
+    soundOff: "Ton aus",
+    soundOn: "Ton an",
   },
   tr: {
     title: "Etkileşimli laboratuvar",
@@ -188,6 +194,8 @@ const SHELL_COPY: Readonly<Record<Lang, ShellCopy>> = {
     loading: "Simülasyon yükleniyor...",
     noJsFallback:
       "Canlı akışkan, float32, kod hatası ve optik laboratuvarlarını çalıştırmak için JavaScript'i etkinleştirin.",
+    soundOff: "Ses kapalı",
+    soundOn: "Ses açık",
   },
 };
 
@@ -202,6 +210,18 @@ export function Playground({ lang }: { readonly lang: Lang }) {
   const badges = useSyncExternalStore(subscribeBadges, getBadgesSnapshot, getServerBadgesSnapshot);
   const [announcement, setAnnouncement] = useState("");
   const [windRequested, setWindRequested] = useState(false);
+  const [soundOn, setSoundOn] = useState(false);
+
+  // Open the wind tunnel on mount when the visitor arrives via a shared #fairing= link.
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.location.hash.startsWith("#fairing=")) return;
+    const rafId = window.requestAnimationFrame(() => {
+      setWindRequested(true);
+    });
+    return () => {
+      window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   const [WindComp, setWindComp] = useState<ComponentType<LabProps> | null>(null);
   const [Float32Comp, setFloat32Comp] = useState<ComponentType<LabProps> | null>(null);
@@ -211,9 +231,14 @@ export function Playground({ lang }: { readonly lang: Lang }) {
     (id: BadgeId) => {
       if (unlockStoredBadge(id)) {
         setAnnouncement(`${copy.badgeUnlockedPrefix} ${copy.badges[id].name}`);
+        if (soundOn) {
+          void import("../lib/sound.ts").then((mod) => {
+            mod.playCue("unlock");
+          });
+        }
       }
     },
-    [copy.badgeUnlockedPrefix, copy.badges],
+    [copy.badgeUnlockedPrefix, copy.badges, soundOn],
   );
 
   // Auto-load Wind Tunnel only when scrolled into view (and not in reduced-motion mode).
@@ -295,6 +320,22 @@ export function Playground({ lang }: { readonly lang: Lang }) {
           <span className="badge-toast" role="status" aria-live="polite">
             {announcement}
           </span>
+          <button
+            type="button"
+            className="sound-toggle needs-js"
+            aria-pressed={soundOn}
+            onClick={() => {
+              const next = !soundOn;
+              setSoundOn(next);
+              if (next) {
+                void import("../lib/sound.ts").then((mod) => {
+                  mod.playCue("tick");
+                });
+              }
+            }}
+          >
+            {soundOn ? copy.soundOn : copy.soundOff}
+          </button>
         </div>
         <ul className="badge-list">
           {BADGE_IDS.map((id) => {

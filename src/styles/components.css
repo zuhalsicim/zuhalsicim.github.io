@@ -1630,6 +1630,78 @@
   color: var(--ink-2);
 }
 
+.bug-puzzle-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+}
+
+.bug-puzzle-progress {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.bug-copy-btn {
+  min-height: 2.25rem;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.76rem;
+}
+
+.bug-puzzle-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.65rem;
+  margin-bottom: 0.25rem;
+}
+
+.bug-puzzle-head .bug-puzzle-title {
+  margin: 0;
+}
+
+.bug-puzzle-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.bug-tag {
+  padding: 0.12rem 0.5rem;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  background: var(--bg-2);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+.bug-tag.is-ok {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.bug-puzzle-counterexample {
+  margin: 0.5rem 0 0;
+  padding: 0.55rem 0.75rem;
+  border-left: 2px solid var(--ok);
+  border-radius: 0 6px 6px 0;
+  background: var(--bg-2);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.bug-puzzle-counterexample strong {
+  color: var(--ink);
+}
+
 /* Interactive playground and labs */
 .playground {
   margin-top: 2.5rem;
@@ -2110,4 +2182,55 @@
   margin: 0.15rem 0 0;
   font-family: var(--mono);
   font-size: 0.84rem;
+}
+
+.sound-toggle {
+  padding: 0.18rem 0.58rem;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.sound-toggle:hover,
+.sound-toggle:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.sound-toggle[aria-pressed="true"] {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.drag-settle-note {
+  color: var(--ink-2);
+  font-size: 0.76rem;
+}
+
+.lab-challenge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.lab-predict {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.lab-predict-prompt {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--ink);
 }

@@ -52,6 +52,8 @@ export interface TunnelMetrics {
   readonly reductionPct: number;
   readonly ratio: number;
   readonly settled: boolean;
+  /** 0 to 100 progress toward the 90-step settling threshold after the latest shape edit. */
+  readonly settlePct: number;
 }
 
 export interface WindTunnelSim {
@@ -73,8 +75,109 @@ export interface WindTunnelSim {
     mode: "paint" | "erase",
     radius?: number,
   ): boolean;
+  encodeFairing(): string;
+  importFairing(encoded: string): boolean;
+  setGhostFairing(encoded: string | null): boolean;
   getMetrics(): TunnelMetrics;
   renderToRgba(rgba: Uint8ClampedArray): void;
+}
+
+const BUILD_W = BUILD_X_MAX - BUILD_X_MIN + 1;
+const BUILD_H = BUILD_Y_MAX - BUILD_Y_MIN + 1;
+const BUILD_BITS = BUILD_W * BUILD_H;
+
+function bytesToBase64Url(bytes: Uint8Array): string {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+}
+
+function base64UrlToBytes(text: string): Uint8Array | null {
+  if (!/^[A-Za-z0-9\-_]+$/.test(text) || text.length > 4096) return null;
+  const padded = text
+    .replaceAll("-", "+")
+    .replaceAll("_", "/")
+    .padEnd(Math.ceil(text.length / 4) * 4, "=");
+  try {
+    const binary = atob(padded);
+    const out = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i);
+    return out;
+  } catch {
+    return null;
+  }
+}
+
+/** RLE-encodes the build-region fairing bitmap into a compact URL-safe token. */
+export function encodeFairingMask(fairingMask: Uint8Array): string {
+  const runs: number[] = [];
+  let current = 0;
+  let count = 0;
+  for (let i = BUILD_X_MIN; i <= BUILD_X_MAX; i++) {
+    for (let j = BUILD_Y_MIN; j <= BUILD_Y_MAX; j++) {
+      const bit = fairingMask[idx(i, j)] !== 0 ? 1 : 0;
+      if (bit === current && count < 65535) {
+        count += 1;
+      } else {
+        runs.push(count);
+        current = bit;
+        count = 1;
+      }
+    }
+  }
+  runs.push(count);
+  // Varint encode each run length (starts implicitly at value 0).
+  const bytes: number[] = [1];
+  for (const run of runs) {
+    let n = run;
+    while (n >= 0x80) {
+      bytes.push((n & 0x7f) | 0x80);
+      n >>>= 7;
+    }
+    bytes.push(n);
+  }
+  return bytesToBase64Url(new Uint8Array(bytes));
+}
+
+/** Decodes a fairing token into a full-grid mask, returning null on invalid or oversized input. */
+export function decodeFairingMask(encoded: string): Uint8Array | null {
+  const bytes = base64UrlToBytes(encoded);
+  if (!bytes || bytes.length < 2 || bytes[0] !== 1) return null;
+  const runs: number[] = [];
+  let pos = 1;
+  let total = 0;
+  while (pos < bytes.length) {
+    let value = 0;
+    let shift = 0;
+    while (pos < bytes.length) {
+      const b = bytes[pos++] ?? 0;
+      value |= (b & 0x7f) << shift;
+      if ((b & 0x80) === 0) break;
+      shift += 7;
+      if (shift > 21) return null;
+    }
+    if (value < 0 || total + value > BUILD_BITS) return null;
+    runs.push(value);
+    total += value;
+  }
+  if (total !== BUILD_BITS) return null;
+
+  const mask = new Uint8Array(TUNNEL_NX * TUNNEL_NY);
+  let bit = 0;
+  let i = BUILD_X_MIN;
+  let j = BUILD_Y_MIN;
+  for (const run of runs) {
+    for (let s = 0; s < run; s++) {
+      if (bit === 1) mask[idx(i, j)] = 1;
+      j += 1;
+      if (j > BUILD_Y_MAX) {
+        j = BUILD_Y_MIN;
+        i += 1;
+      }
+    }
+    bit = 1 - bit;
+  }
+  return mask;
 }
 
 const PRESET_PARAMS: Readonly<
@@ -172,6 +275,7 @@ function createWindTunnelInternal(baselineDrag: number): InternalWindTunnel {
 
   const cargoMask = buildCargoMask();
   const fairingMask = new Uint8Array(cells);
+  let ghostMask: Uint8Array | null = null;
   const solid = new Uint8Array(cells);
   const walls = new Uint16Array(cells);
 
@@ -564,6 +668,31 @@ function createWindTunnelInternal(baselineDrag: number): InternalWindTunnel {
     return changed;
   }
 
+  function encodeFairing(): string {
+    return encodeFairingMask(fairingMask);
+  }
+
+  function importFairing(encoded: string): boolean {
+    const decoded = decodeFairingMask(encoded);
+    if (!decoded) return false;
+    for (let k = 0; k < cells; k++) {
+      fairingMask[k] = cargoMask[k] !== 0 ? 0 : (decoded[k] ?? 0);
+    }
+    rebuildWallsAndHeal();
+    return true;
+  }
+
+  function setGhostFairing(encoded: string | null): boolean {
+    if (!encoded) {
+      ghostMask = null;
+      return true;
+    }
+    const decoded = decodeFairingMask(encoded);
+    if (!decoded) return false;
+    ghostMask = decoded;
+    return true;
+  }
+
   function getMetrics(): TunnelMetrics {
     const drag = Math.max(0.05, dragEma);
     const ratio = drag / baselineDrag;
@@ -575,6 +704,7 @@ function createWindTunnelInternal(baselineDrag: number): InternalWindTunnel {
       reductionPct,
       ratio,
       settled: stepsSinceShape >= 90,
+      settlePct: Math.min(100, Math.round((stepsSinceShape / 90) * 100)),
     };
   }
 
@@ -661,6 +791,19 @@ function createWindTunnelInternal(baselineDrag: number): InternalWindTunnel {
         rgba[p + 1] = g < 0 ? 0 : g > 255 ? 255 : g;
         rgba[p + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
         rgba[p + 3] = 255;
+
+        if (ghostMask && ghostMask[k] !== 0) {
+          const isGhostEdge =
+            (i > 0 && (ghostMask[idx(i - 1, j)] ?? 0) === 0) ||
+            (i < TUNNEL_NX - 1 && (ghostMask[idx(i + 1, j)] ?? 0) === 0) ||
+            (ghostMask[idx(i, jUp)] ?? 0) === 0 ||
+            (ghostMask[idx(i, jDn)] ?? 0) === 0;
+          if (isGhostEdge && (i + j) % 2 === 0) {
+            rgba[p] = 110;
+            rgba[p + 1] = 231;
+            rgba[p + 2] = 183;
+          }
+        }
       }
     }
   }
@@ -680,6 +823,9 @@ function createWindTunnelInternal(baselineDrag: number): InternalWindTunnel {
     applyPreset,
     applyParametric,
     paintSegment,
+    encodeFairing,
+    importFairing,
+    setGhostFairing,
     getMetrics,
     renderToRgba,
     lastDrag: () => lastInstantDrag,

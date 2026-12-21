@@ -304,7 +304,7 @@ export function Home({ lang }: { lang: Lang }) {
         <section id="demos" className="section-surface" aria-labelledby="demos-title">
           <h2 id="demos-title">{t.demosSection}</h2>
           <ul className="demo-grid">
-            {liveDemos.map((demo) => {
+            {liveDemos.slice(0, 6).map((demo) => {
               const shortName = demo.space.split("/")[1] ?? demo.space;
               return (
                 <li key={demo.space} className="demo-card reveal">
@@ -337,6 +337,53 @@ export function Home({ lang }: { lang: Lang }) {
               );
             })}
           </ul>
+          {liveDemos.length > 6 && (
+            <details className="oss-more">
+              <summary>{t.showMoreDemos.replace("{count}", String(liveDemos.length - 6))}</summary>
+              <div className="oss-more-body">
+                <ul className="demo-grid">
+                  {liveDemos.slice(6).map((demo) => {
+                    const shortName = demo.space.split("/")[1] ?? demo.space;
+                    return (
+                      <li key={demo.space} className="demo-card">
+                        <p className="demo-kicker">{demo.space}</p>
+                        <p className="demo-title">{shortName}</p>
+                        <p className="demo-desc">{demo.what[lang]}</p>
+                        <div className="demo-actions">
+                          <a
+                            className="btn-demo"
+                            href={`https://huggingface.co/spaces/${demo.space}`}
+                          >
+                            {t.tryDemo} <span aria-hidden="true">→</span>
+                          </a>
+                          {demo.siteUrl && (
+                            <a className="demo-secondary" href={demo.siteUrl}>
+                              zuhalsicimkaradavut.com
+                            </a>
+                          )}
+                          {demo.project ? (
+                            <a
+                              className="demo-secondary"
+                              href={`${projectPrefix}/${demo.project}/`}
+                            >
+                              {t.projectPage}
+                            </a>
+                          ) : demo.repo ? (
+                            <a
+                              className="demo-secondary"
+                              href={`https://github.com/zuhalsicim/${demo.repo}`}
+                            >
+                              {t.code}
+                            </a>
+                          ) : null}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </details>
+          )}
         </section>
       )}
 

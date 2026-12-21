@@ -140,6 +140,37 @@ html[data-automaton="grown"] .automaton[data-band="idle"] .automaton-poster,
   outline-color: var(--band-ink);
 }
 
+.automaton-rules {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-left: 0.45rem;
+  vertical-align: baseline;
+}
+
+.automaton-rule-btn {
+  padding: 0.05rem 0.32rem;
+  border: 1px solid rgb(227 232 255 / 26%);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--band-ink);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.automaton-rule-btn:hover,
+.automaton-rule-btn:focus-visible {
+  border-color: var(--band-ink);
+}
+
+.automaton-rule-btn.is-active {
+  background: var(--band-ink);
+  border-color: var(--band-ink);
+  color: var(--band-from);
+}
+
 /* The longer label only where it ends before the cells reach the bottom corner. */
 .automaton-more {
   display: none;

@@ -83,6 +83,7 @@ export function OpticsLab({ lang, onUnlockBadge }: Props) {
 
   const [zMm, setZMm] = useState(10);
   const [windowMode, setWindowMode] = useState<OpticsWindowMode>("wide");
+  const [guess, setGuess] = useState<"clean" | "blur" | "wrap" | null>(null);
 
   const result = useMemo(() => propagateGaussian(zMm, windowMode), [zMm, windowMode]);
 
@@ -104,6 +105,53 @@ export function OpticsLab({ lang, onUnlockBadge }: Props) {
   return (
     <div className="lab-body">
       <p className="lab-intro">{copy.intro}</p>
+
+      <div className="lab-predict" role="group" aria-label={copy.predictPrompt}>
+        <p className="lab-predict-prompt">{copy.predictPrompt}</p>
+        <div className="lab-control-group">
+          <button
+            type="button"
+            className="lab-btn"
+            aria-pressed={guess === "clean"}
+            onClick={() => {
+              setGuess("clean");
+            }}
+          >
+            {copy.predictStayClean}
+          </button>
+          <button
+            type="button"
+            className="lab-btn"
+            aria-pressed={guess === "blur"}
+            onClick={() => {
+              setGuess("blur");
+            }}
+          >
+            {copy.predictBlur}
+          </button>
+          <button
+            type="button"
+            className="lab-btn"
+            aria-pressed={guess === "wrap"}
+            onClick={() => {
+              setGuess("wrap");
+              setZMm(70);
+            }}
+          >
+            {copy.predictWrap}
+          </button>
+        </div>
+        {guess !== null && (
+          <p
+            className={
+              guess === "wrap" ? "bug-puzzle-feedback is-correct" : "bug-puzzle-feedback is-wrong"
+            }
+            role="status"
+          >
+            {guess === "wrap" ? copy.predictRight : copy.predictWrong}
+          </p>
+        )}
+      </div>
 
       <div className="lab-stage-wrap">
         <canvas

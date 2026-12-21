@@ -99,6 +99,7 @@ export function Float32Lab({ lang, onUnlockBadge }: Props) {
 
   const [bgTemp, setBgTemp] = useState(288);
   const [running, setRunning] = useState(true);
+  const [guess, setGuess] = useState<"smooth" | "drift" | "freeze" | null>(null);
   const [snap, setSnap] = useState<Snapshot>(initial.snap);
 
   useEffect(() => {
@@ -173,6 +174,53 @@ export function Float32Lab({ lang, onUnlockBadge }: Props) {
   return (
     <div className="lab-body">
       <p className="lab-intro">{copy.intro}</p>
+
+      <div className="lab-predict" role="group" aria-label={copy.predictPrompt}>
+        <p className="lab-predict-prompt">{copy.predictPrompt}</p>
+        <div className="lab-control-group">
+          <button
+            type="button"
+            className="lab-btn"
+            aria-pressed={guess === "smooth"}
+            onClick={() => {
+              setGuess("smooth");
+            }}
+          >
+            {copy.predictSmooth}
+          </button>
+          <button
+            type="button"
+            className="lab-btn"
+            aria-pressed={guess === "drift"}
+            onClick={() => {
+              setGuess("drift");
+            }}
+          >
+            {copy.predictDrift}
+          </button>
+          <button
+            type="button"
+            className="lab-btn"
+            aria-pressed={guess === "freeze"}
+            onClick={() => {
+              setGuess("freeze");
+              applyTemperature(288);
+            }}
+          >
+            {copy.predictFreeze}
+          </button>
+        </div>
+        {guess !== null && (
+          <p
+            className={
+              guess === "freeze" ? "bug-puzzle-feedback is-correct" : "bug-puzzle-feedback is-wrong"
+            }
+            role="status"
+          >
+            {guess === "freeze" ? copy.predictRight : copy.predictWrong}
+          </p>
+        )}
+      </div>
 
       <div className="lab-stage-wrap">
         <canvas

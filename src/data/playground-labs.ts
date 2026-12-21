@@ -28,6 +28,13 @@ export interface PlaygroundLabCopy {
     readonly legendCargo: string;
     readonly legendFairing: string;
     readonly legendVortex: string;
+    readonly settling: string;
+    readonly settledLabel: string;
+    readonly personalBest: string;
+    readonly copyChallenge: string;
+    readonly copiedChallenge: string;
+    readonly challengeTarget: string;
+    readonly loadChallenge: string;
   };
   readonly float32: {
     readonly intro: string;
@@ -47,6 +54,12 @@ export interface PlaygroundLabCopy {
     readonly legendF64: string;
     readonly legendF32: string;
     readonly caseStudy: string;
+    readonly predictPrompt: string;
+    readonly predictSmooth: string;
+    readonly predictDrift: string;
+    readonly predictFreeze: string;
+    readonly predictRight: string;
+    readonly predictWrong: string;
   };
   readonly optics: {
     readonly intro: string;
@@ -64,6 +77,12 @@ export interface PlaygroundLabCopy {
     readonly legendExact: string;
     readonly legendFft: string;
     readonly caseStudy: string;
+    readonly predictPrompt: string;
+    readonly predictStayClean: string;
+    readonly predictBlur: string;
+    readonly predictWrap: string;
+    readonly predictRight: string;
+    readonly predictWrong: string;
   };
 }
 
@@ -94,6 +113,13 @@ const en: PlaygroundLabCopy = {
     legendCargo: "Fixed cargo",
     legendFairing: "Your fairing",
     legendVortex: "Vortex wake",
+    settling: "Flow settling {pct}%",
+    settledLabel: "Measured",
+    personalBest: "Best: {best}",
+    copyChallenge: "Copy challenge link",
+    copiedChallenge: "Link copied",
+    challengeTarget: "Friend ghost: beat -{drag}%",
+    loadChallenge: "Load friend shape",
   },
   float32: {
     intro:
@@ -115,6 +141,15 @@ const en: PlaygroundLabCopy = {
     legendF64: "Float64 (smooth)",
     legendF32: "Float32 (state)",
     caseStudy: "Read mixed-precision-stencils case study",
+    predictPrompt:
+      "Before pressing run: at 288 K, what happens to a tiny 0.01 K bump updated in float32?",
+    predictSmooth: "Smooths out normally",
+    predictDrift: "Drifts slightly off",
+    predictFreeze: "Freezes dead in place",
+    predictRight:
+      "Spot on. Small updates fall below half a float32 ULP at 288 K and round straight to 0.",
+    predictWrong:
+      "Watch the red line at 288 K: most small updates round straight to 0, so the bump freezes.",
   },
   optics: {
     intro:
@@ -134,6 +169,14 @@ const en: PlaygroundLabCopy = {
     legendExact: "Exact analytical beam",
     legendFft: "FFT propagator",
     caseStudy: "Read differentiable-optics case study",
+    predictPrompt: "Quick guess: what happens to the FFT beam once you push z past 40.4 mm?",
+    predictStayClean: "Stays exact",
+    predictBlur: "Gently blurs out",
+    predictWrap: "Wraps around and spikes",
+    predictRight:
+      "Exact match. Past z_c = 40.4 mm, high spatial frequencies alias and fold back across the window.",
+    predictWrong:
+      "Click 70 mm (Aliased): the beam folds back through the periodic boundary and spikes.",
   },
 };
 
@@ -164,6 +207,13 @@ const de: PlaygroundLabCopy = {
     legendCargo: "Feste Fracht",
     legendFairing: "Ihre Verkleidung",
     legendVortex: "Wirbelschleppe",
+    settling: "Strömung beruhigt sich {pct}%",
+    settledLabel: "Gemessen",
+    personalBest: "Bestwert: {best}",
+    copyChallenge: "Challenge-Link kopieren",
+    copiedChallenge: "Link kopiert",
+    challengeTarget: "Geist-Form: -{drag}% schlagen",
+    loadChallenge: "Freundes-Form laden",
   },
   float32: {
     intro:
@@ -185,6 +235,14 @@ const de: PlaygroundLabCopy = {
     legendF64: "Float64 (glatt)",
     legendF32: "Float32 (Zustand)",
     caseStudy: "Fallstudie zu mixed-precision-stencils lesen",
+    predictPrompt: "Kurze Schätzung: Was passiert bei 288 K mit einem 0,01-K-Puls in float32?",
+    predictSmooth: "Glättet sich normal",
+    predictDrift: "Weicht leicht ab",
+    predictFreeze: "Friert komplett ein",
+    predictRight:
+      "Genau. Kleine Updates liegen bei 288 K unterhalb der halben float32-ULP und runden auf 0.",
+    predictWrong:
+      "Sehen Sie auf die rote Kurve bei 288 K: Fast alle kleinen Updates runden auf 0 und der Puls friert ein.",
   },
   optics: {
     intro:
@@ -204,6 +262,14 @@ const de: PlaygroundLabCopy = {
     legendExact: "Exakter analytischer Strahl",
     legendFft: "FFT-Propagator",
     caseStudy: "Fallstudie zu differentiable-optics lesen",
+    predictPrompt: "Kurze Schätzung: Was passiert mit dem FFT-Strahl jenseits von 40,4 mm?",
+    predictStayClean: "Bleibt exakt",
+    predictBlur: "Wird leicht unscharf",
+    predictWrap: "Klappt um und erzeugt Spitzen",
+    predictRight:
+      "Richtig. Ab z_c = 40,4 mm falten hohe Raumfrequenzen periodisch über den Rand zurück.",
+    predictWrong:
+      "Klicken Sie 70 mm (Aliasing): Der Strahl klappt über den periodischen Rand zurück.",
   },
 };
 
@@ -234,6 +300,13 @@ const tr: PlaygroundLabCopy = {
     legendCargo: "Sabit yük",
     legendFairing: "Kaportanız",
     legendVortex: "Girdap izi",
+    settling: "Akış oturuyor {pct}%",
+    settledLabel: "Ölçüldü",
+    personalBest: "En iyi: {best}",
+    copyChallenge: "Meydan okuma bağlantısı",
+    copiedChallenge: "Bağlantı kopyalandı",
+    challengeTarget: "Arkadaş şekli: -%{drag} geç",
+    loadChallenge: "Arkadaş şeklini yükle",
   },
   float32: {
     intro:
@@ -255,6 +328,14 @@ const tr: PlaygroundLabCopy = {
     legendF64: "Float64 (düzgün)",
     legendF32: "Float32 (durum)",
     caseStudy: "mixed-precision-stencils vaka analizini oku",
+    predictPrompt: "Kısa tahmin: 288 K üzerinde float32 ile güncellenen 0,01 K artışa ne olur?",
+    predictSmooth: "Normal şekilde yayılır",
+    predictDrift: "Biraz kayar",
+    predictFreeze: "Olduğu yerde donar",
+    predictRight:
+      "Doğru. 288 K değerinde küçük güncellemeler yarım float32 ULP altında kalıp 0'a yuvarlanır.",
+    predictWrong:
+      "288 K üzerindeki kırmızı çizgiye bakın: küçük güncellemeler 0'a yuvarlanır ve şekil donar.",
   },
   optics: {
     intro:
@@ -274,6 +355,14 @@ const tr: PlaygroundLabCopy = {
     legendExact: "Kesin analitik ışın",
     legendFft: "FFT yayıcı",
     caseStudy: "differentiable-optics vaka analizini oku",
+    predictPrompt: "Kısa tahmin: z değeri 40,4 mm üstüne çıkınca FFT ışınına ne olur?",
+    predictStayClean: "Kesin kalır",
+    predictBlur: "Hafifçe bulanıklaşır",
+    predictWrap: "Kenardan katlanıp sıçrar",
+    predictRight:
+      "Tam isabet. z_c = 40,4 mm üstünde yüksek frekanslar periyodik sınırdan geri katlanır.",
+    predictWrong:
+      "70 mm (Örtüşmeli) düğmesine basın: ışın periyodik kenardan geri katlanıp sıçrar.",
   },
 };
 

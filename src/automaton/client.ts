@@ -20,6 +20,16 @@ const WHITE = [255, 255, 255] as const;
  */
 export type BandState = "idle" | "running" | "paused" | "done" | "still";
 
+export interface FlipReport {
+  readonly generation: number;
+  readonly changed: number;
+}
+
+export interface AutomatonHandle {
+  readonly stop: () => void;
+  readonly setRule: (rule: number) => void;
+}
+
 function grownBefore(): boolean {
   try {
     return sessionStorage.getItem(GROWN_KEY) === "grown";
@@ -70,18 +80,30 @@ function afterLoadWhenIdle(callback: () => void): () => void {
 export function startAutomaton(
   stage: HTMLElement,
   onState: (state: BandState) => void,
-): () => void {
+  onFlip?: (report: FlipReport) => void,
+): AutomatonHandle {
   if (!("animate" in Element.prototype)) {
     onState("still");
-    return () => undefined;
+    return {
+      stop: () => undefined,
+      setRule: () => undefined,
+    };
   }
-  let stop: () => void = () => undefined;
+  let inner: AutomatonHandle | null = null;
+  let pendingRule = RULE;
   const cancel = afterLoadWhenIdle(() => {
-    stop = run(stage, onState);
+    inner = run(stage, onState, pendingRule, onFlip);
   });
-  return () => {
-    cancel();
-    stop();
+  return {
+    stop: () => {
+      cancel();
+      inner?.stop();
+      inner = null;
+    },
+    setRule: (rule: number) => {
+      pendingRule = rule;
+      inner?.setRule(rule);
+    },
   };
 }
 
@@ -145,7 +167,13 @@ function cancelAll(animations: readonly Animation[]): void {
  * compositor runs: nothing is drawn again while it grows. A click on the grown band flips a cell
  * and shows, in a third layer, the cells that change. Returns the function that removes it all.
  */
-function run(stage: HTMLElement, onState: (state: BandState) => void): () => void {
+function run(
+  stage: HTMLElement,
+  onState: (state: BandState) => void,
+  initialRule: number,
+  onFlip?: (report: FlipReport) => void,
+): AutomatonHandle {
+  let activeRule = initialRule;
   const layers = [makeLayer(stage, "steady"), makeLayer(stage, "glow"), makeLayer(stage, "flip")];
   const [steady, glow, changes] = layers;
   const removeLayers = () => {
@@ -154,7 +182,10 @@ function run(stage: HTMLElement, onState: (state: BandState) => void): () => voi
   if (!steady || !glow || !changes) {
     removeLayers();
     onState("still");
-    return () => undefined;
+    return {
+      stop: () => undefined,
+      setRule: () => undefined,
+    };
   }
 
   let state: BandState = "idle";
@@ -177,12 +208,14 @@ function run(stage: HTMLElement, onState: (state: BandState) => void): () => voi
     const { width, height } = stage.getBoundingClientRect();
     size = { width, height, ratio: Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO) };
     geometry = layout(width, height, size.ratio);
-    rows = grow(RULE, geometry.generations, geometry.margin);
+    rows = grow(activeRule, geometry.generations, geometry.margin);
     for (const { canvas } of [steady, glow, changes]) {
       canvas.width = geometry.width;
       canvas.height = geometry.height;
     }
+    steady.context.clearRect(0, 0, geometry.width, geometry.height);
     paintCells(steady.context, geometry, rows, 0, WHITE);
+    glow.context.clearRect(0, 0, geometry.width, geometry.height);
     glow.context.drawImage(steady.canvas, 0, 0);
     // Set through the CSSOM, which the CSP allows, not as a style attribute, which it blocks.
     glow.outer.style.width = `${String(glowWidth())}px`;
@@ -228,7 +261,12 @@ function run(stage: HTMLElement, onState: (state: BandState) => void): () => voi
     if (!first || generation < 0 || generation >= geometry.generations - 1) return;
     if (Math.abs(row) > geometry.margin) return;
     cancelAll(flipping);
-    const changed = flip(RULE, rows, generation, (first.length - 1) / 2 + row);
+    const changed = flip(activeRule, rows, generation, (first.length - 1) / 2 + row);
+    let changedCount = 0;
+    for (const rowMask of changed) {
+      for (const cell of rowMask) changedCount += cell;
+    }
+    onFlip?.({ generation, changed: changedCount });
     changes.context.clearRect(0, 0, geometry.width, geometry.height);
     paintCells(changes.context, geometry, changed, generation, AUTOMATON.flipColour);
     const { holdSeconds, fadeSeconds } = AUTOMATON.flip;
@@ -255,12 +293,23 @@ function run(stage: HTMLElement, onState: (state: BandState) => void): () => voi
   });
   document.addEventListener("visibilitychange", sync);
 
-  return () => {
-    cancelAll([...growth, ...flipping]);
-    resize.disconnect();
-    stopObserving();
-    document.removeEventListener("visibilitychange", sync);
-    stage.removeEventListener("click", onClick);
-    removeLayers();
+  return {
+    stop: () => {
+      cancelAll([...growth, ...flipping]);
+      resize.disconnect();
+      stopObserving();
+      document.removeEventListener("visibilitychange", sync);
+      stage.removeEventListener("click", onClick);
+      removeLayers();
+    },
+    setRule: (nextRule: number) => {
+      if (nextRule === activeRule) return;
+      activeRule = nextRule;
+      cancelAll(flipping);
+      flipping = [];
+      changes.context.clearRect(0, 0, geometry.width, geometry.height);
+      paint();
+      grown();
+    },
   };
 }

@@ -1,22 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Zuhal Karadavut
 
-import { useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import type { BugCodeLine, BugPuzzleItem } from "../data/bug-puzzles-extra.ts";
 import type { Lang, Localized } from "../data/types.ts";
-
-interface CodeLine {
-  readonly text: string;
-  readonly bug?: boolean;
-  readonly hint: Localized<string>;
-}
-
-interface Puzzle {
-  readonly id: string;
-  readonly title: Localized<string>;
-  readonly prompt: Localized<string>;
-  readonly lines: readonly CodeLine[];
-  readonly explanation: Localized<string>;
-}
 
 const LINE_LABEL: Localized<string> = {
   en: "Line",
@@ -24,7 +11,49 @@ const LINE_LABEL: Localized<string> = {
   tr: "Satır",
 };
 
-const PUZZLES: readonly Puzzle[] = [
+const UI_COPY: Localized<{
+  readonly progress: string;
+  readonly thisWeek: string;
+  readonly firstTry: string;
+  readonly copyScore: string;
+  readonly copied: string;
+  readonly counterexampleLabel: string;
+  readonly sourceLabel: string;
+  readonly loadMore: string;
+}> = {
+  en: {
+    progress: "Solved {solved} / {total} · First try: {first}",
+    thisWeek: "Featured this week",
+    firstTry: "First try",
+    copyScore: "Copy score grid",
+    copied: "Score copied",
+    counterexampleLabel: "Failing input:",
+    sourceLabel: "Verified source",
+    loadMore: "Loading 4 more real bugs...",
+  },
+  de: {
+    progress: "Gelöst {solved} / {total} · Erster Versuch: {first}",
+    thisWeek: "Rätsel der Woche",
+    firstTry: "Erster Versuch",
+    copyScore: "Ergebnis kopieren",
+    copied: "Kopiert",
+    counterexampleLabel: "Gegenbeispiel:",
+    sourceLabel: "Geprüfte Quelle",
+    loadMore: "Lade 4 weitere echte Bugs...",
+  },
+  tr: {
+    progress: "Çözülen {solved} / {total} · İlk deneme: {first}",
+    thisWeek: "Bu haftanın sorusu",
+    firstTry: "İlk deneme",
+    copyScore: "Skor tablosunu kopyala",
+    copied: "Kopyalandı",
+    counterexampleLabel: "Hatalı girdi:",
+    sourceLabel: "Doğrulanmış kaynak",
+    loadMore: "4 gerçek hata daha yükleniyor...",
+  },
+};
+
+const BASE_PUZZLES: readonly BugPuzzleItem[] = [
   {
     id: "rk4",
     title: {
@@ -109,6 +138,12 @@ const PUZZLES: readonly Puzzle[] = [
       de: "Zeile 6 aktualisiert v4 mit rhs2 statt rhs3. Jede Simulation läuft sauber durch, doch beim Halbieren von dt sinkt die zeitliche Konvergenzordnung auf 3,05 statt 4. Der Wechsel auf rhs3 stellte 4,06 wieder her (gemerged in tum-pbs/PhiFlow#219).",
       tr: "6. satır v4'ü rhs3 yerine rhs2 ile güncelliyor. Her simülasyon hatasız tamamlanıyor, ancak dt yarıya indirildiğinde zaman yakınsama mertebesi 4 yerine 3,05 çıkıyor. rhs3'e geçmek mertebeyi 4,06'ya geri getirdi (tum-pbs/PhiFlow#219 içinde merge edildi).",
     },
+    counterexample: {
+      en: "Halving dt on a smooth 2D vortex: measured order 3.05 before fix, 4.06 after switching rhs2 -> rhs3.",
+      de: "Halbieren von dt bei einem glatten 2D-Wirbel: gemessene Ordnung 3,05 vor dem Fix, 4,06 nach rhs2 -> rhs3.",
+      tr: "Düzgün 2D girdapta dt yarıya indirildiğinde: düzeltme öncesi mertebe 3,05, rhs2 -> rhs3 sonrası 4,06.",
+    },
+    sourceUrl: "https://github.com/tum-pbs/PhiFlow/pull/219",
   },
   {
     id: "pcm24",
@@ -178,8 +213,92 @@ const PUZZLES: readonly Puzzle[] = [
       de: "Zeile 5 ruft sf.write ohne subtype=f.subtype auf, sodass soundfile für WAV standardmäßig PCM_16 wählt. Samples um 2^-20 werden auf 0,0 gerundet oder auf das 32-Fache ihrer echten Amplitude angehoben (behoben in mistralai/mistral-common#529).",
       tr: "5. satır sf.write çağrısında subtype=f.subtype bilgisini iletmiyor; bu yüzden soundfile WAV çıktısını varsayılan olarak PCM_16'ya düşürüyor. 2^-20 civarındaki örnekler 0,0'a yuvarlanıyor veya gerçek genliklerinin 32 katına sıçrıyor (mistralai/mistral-common#529 içinde düzeltildi).",
     },
+    counterexample: {
+      en: "24-bit PCM input sample 2^-20: silently written as 0.0 or quantized to 32x amplitude under PCM_16 default.",
+      de: "24-Bit-PCM-Sample 2^-20: stillschweigend als 0,0 geschrieben oder unter PCM_16 auf 32x quantisiert.",
+      tr: "24-bit PCM giriş örneği 2^-20: varsayılan PCM_16 altında sessizce 0,0 veya 32x genliğe yuvarlanır.",
+    },
+    sourceUrl: "https://github.com/mistralai/mistral-common/pull/529",
   },
 ];
+
+const PROGRESS_KEY = "bug-puzzle-progress-v1";
+
+interface ProgressState {
+  readonly solved: Record<string, number>;
+  readonly attempts: Record<string, number>;
+}
+
+const EMPTY_PROGRESS: ProgressState = { solved: {}, attempts: {} };
+let cachedProgressRaw: string | null | undefined;
+let cachedProgress: ProgressState = EMPTY_PROGRESS;
+const progressListeners = new Set<() => void>();
+
+function getProgressSnapshot(): ProgressState {
+  if (typeof window === "undefined") return EMPTY_PROGRESS;
+  try {
+    const raw = window.localStorage.getItem(PROGRESS_KEY);
+    if (raw === cachedProgressRaw) return cachedProgress;
+    cachedProgressRaw = raw;
+    if (!raw) {
+      cachedProgress = EMPTY_PROGRESS;
+      return cachedProgress;
+    }
+    const parsed: unknown = JSON.parse(raw);
+    if (typeof parsed !== "object" || parsed === null) {
+      cachedProgress = EMPTY_PROGRESS;
+      return cachedProgress;
+    }
+    const rec = parsed as { solved?: Record<string, number>; attempts?: Record<string, number> };
+    cachedProgress = {
+      solved: rec.solved && typeof rec.solved === "object" ? rec.solved : {},
+      attempts: rec.attempts && typeof rec.attempts === "object" ? rec.attempts : {},
+    };
+    return cachedProgress;
+  } catch {
+    return EMPTY_PROGRESS;
+  }
+}
+
+function getServerProgressSnapshot(): ProgressState {
+  return EMPTY_PROGRESS;
+}
+
+function subscribeProgress(listener: () => void): () => void {
+  progressListeners.add(listener);
+  if (typeof window === "undefined") {
+    return () => {
+      progressListeners.delete(listener);
+    };
+  }
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === PROGRESS_KEY || event.key === null) listener();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    progressListeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function writeProgress(state: ProgressState): void {
+  const serialized = JSON.stringify(state);
+  cachedProgressRaw = serialized;
+  cachedProgress = state;
+  if (typeof window !== "undefined") {
+    try {
+      window.localStorage.setItem(PROGRESS_KEY, serialized);
+    } catch {
+      // Ignore storage quota or private-mode errors.
+    }
+  }
+  for (const listener of progressListeners) listener();
+}
+
+function weeklyFeaturedIndex(total: number): number {
+  const weekNumber = Math.floor(Date.now() / 604_800_000);
+  return total > 0 ? weekNumber % total : 0;
+}
 
 export function BugPuzzle({
   lang = "en",
@@ -188,22 +307,107 @@ export function BugPuzzle({
   readonly lang?: Lang;
   readonly onSolve?: (solvedCount: number) => void;
 }) {
+  const ui = UI_COPY[lang];
+  const [extra, setExtra] = useState<readonly BugPuzzleItem[] | null>(null);
+  const [featuredIdx, setFeaturedIdx] = useState<number | null>(null);
   const [selected, setSelected] = useState<Record<string, number>>({});
+  const progress = useSyncExternalStore(
+    subscribeProgress,
+    getProgressSnapshot,
+    getServerProgressSnapshot,
+  );
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    void import("../data/bug-puzzles-extra.ts").then((mod) => {
+      if (!active) return;
+      setExtra(mod.EXTRA_PUZZLES);
+      setFeaturedIdx(weeklyFeaturedIndex(BASE_PUZZLES.length + mod.EXTRA_PUZZLES.length));
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const puzzles = extra ? [...BASE_PUZZLES, ...extra] : BASE_PUZZLES;
+
+  const solvedCount = puzzles.filter((p) => {
+    const pick = selected[p.id];
+    const pickedBug = pick !== undefined && p.lines[pick]?.bug === true;
+    return pickedBug || progress.solved[p.id] !== undefined;
+  }).length;
+
+  const firstTryCount = puzzles.filter((p) => progress.solved[p.id] === 1).length;
+
+  const handleCopyScore = async () => {
+    const marks = puzzles
+      .map((p) => {
+        const tries = progress.solved[p.id];
+        if (tries === 1) return "🟩";
+        if (tries !== undefined) return "🟨";
+        return "⬜";
+      })
+      .join("");
+    const text = `Bug Hunt ${String(solvedCount)}/${String(puzzles.length)} (${String(firstTryCount)} first try) ${marks}\nhttps://zuhalsicimkaradavut.com/#playground`;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      window.setTimeout(() => {
+        setCopied(false);
+      }, 1800);
+    } catch {
+      // Ignore clipboard denials in restricted contexts.
+    }
+  };
 
   return (
     <div className="bug-puzzle">
-      {PUZZLES.map((puzzle) => {
+      <div className="bug-puzzle-bar">
+        <span className="bug-puzzle-progress">
+          {ui.progress
+            .replace("{solved}", String(solvedCount))
+            .replace("{total}", String(puzzles.length))
+            .replace("{first}", String(firstTryCount))}
+        </span>
+        <button
+          type="button"
+          className="lab-btn bug-copy-btn"
+          onClick={() => {
+            void handleCopyScore();
+          }}
+        >
+          {copied ? ui.copied : ui.copyScore}
+        </button>
+      </div>
+
+      {puzzles.map((puzzle, pIndex) => {
         const picked = selected[puzzle.id];
-        const chosenLine = picked === undefined ? undefined : puzzle.lines[picked];
-        const solved = chosenLine?.bug === true;
+        const chosenLine: BugCodeLine | undefined =
+          picked === undefined ? undefined : puzzle.lines[picked];
+        const storedTries = progress.solved[puzzle.id];
+        const solved = chosenLine?.bug === true || storedTries !== undefined;
+        const isFeatured = pIndex === featuredIdx;
         return (
           <div key={puzzle.id} className="bug-puzzle-card">
-            <p className="bug-puzzle-title">{puzzle.title[lang]}</p>
+            <div className="bug-puzzle-head">
+              <p className="bug-puzzle-title">{puzzle.title[lang]}</p>
+              <span className="bug-puzzle-tags">
+                {isFeatured && <span className="bug-tag">{ui.thisWeek}</span>}
+                {storedTries === 1 && <span className="bug-tag is-ok">{ui.firstTry}</span>}
+              </span>
+            </div>
             <p className="bug-puzzle-prompt">{puzzle.prompt[lang]}</p>
             <ol className="bug-puzzle-code">
               {puzzle.lines.map((line, index) => {
                 const isPicked = picked === index;
-                const stateClass = isPicked ? (line.bug ? " is-correct" : " is-wrong") : "";
+                const stateClass = isPicked
+                  ? line.bug
+                    ? " is-correct"
+                    : " is-wrong"
+                  : storedTries !== undefined && line.bug
+                    ? " is-correct"
+                    : "";
                 return (
                   <li key={line.text}>
                     <button
@@ -211,14 +415,29 @@ export function BugPuzzle({
                       className={`bug-puzzle-line${stateClass}`}
                       aria-pressed={isPicked}
                       onClick={() => {
-                        const next = { ...selected, [puzzle.id]: index };
-                        setSelected(next);
+                        const nextSelected = { ...selected, [puzzle.id]: index };
+                        setSelected(nextSelected);
+                        const prevAttempts = progress.attempts[puzzle.id] ?? 0;
+                        const nextAttempts = prevAttempts + 1;
+                        const alreadySolved = progress.solved[puzzle.id];
+                        const nextProgress: ProgressState = {
+                          attempts: { ...progress.attempts, [puzzle.id]: nextAttempts },
+                          solved:
+                            line.bug === true && alreadySolved === undefined
+                              ? { ...progress.solved, [puzzle.id]: nextAttempts }
+                              : progress.solved,
+                        };
+                        writeProgress(nextProgress);
+
                         if (onSolve) {
-                          const solvedCount = PUZZLES.filter((p) => {
-                            const pick = next[p.id];
-                            return pick !== undefined && p.lines[pick]?.bug === true;
+                          const totalSolved = puzzles.filter((p) => {
+                            const pick = nextSelected[p.id];
+                            return (
+                              (pick !== undefined && p.lines[pick]?.bug === true) ||
+                              nextProgress.solved[p.id] !== undefined
+                            );
                           }).length;
-                          if (solvedCount > 0) onSolve(solvedCount);
+                          if (totalSolved > 0) onSolve(totalSolved);
                         }
                       }}
                     >
@@ -233,17 +452,39 @@ export function BugPuzzle({
             </ol>
             {chosenLine && (
               <p
-                className={`bug-puzzle-feedback ${solved ? "is-correct" : "is-wrong"}`}
+                className={`bug-puzzle-feedback ${chosenLine.bug === true ? "is-correct" : "is-wrong"}`}
                 role="status"
               >
-                {solved
+                {chosenLine.bug === true
                   ? puzzle.explanation[lang]
                   : `${LINE_LABEL[lang]} ${String((picked ?? 0) + 1)}: ${chosenLine.hint[lang]}`}
+              </p>
+            )}
+            {!chosenLine && solved && (
+              <p className="bug-puzzle-feedback is-correct" role="status">
+                {puzzle.explanation[lang]}
+              </p>
+            )}
+            {solved && puzzle.counterexample && (
+              <p className="bug-puzzle-counterexample">
+                <strong>{ui.counterexampleLabel}</strong> {puzzle.counterexample[lang]}
+                {puzzle.sourceUrl && (
+                  <>
+                    {" "}
+                    <a href={puzzle.sourceUrl}>{ui.sourceLabel} →</a>
+                  </>
+                )}
               </p>
             )}
           </div>
         );
       })}
+
+      {extra === null && (
+        <p className="note" role="status">
+          {ui.loadMore}
+        </p>
+      )}
     </div>
   );
 }

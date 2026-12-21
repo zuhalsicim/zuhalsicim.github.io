@@ -11,6 +11,8 @@ import {
   TUNNEL_NX,
   TUNNEL_NY,
   createWindTunnel,
+  decodeFairingMask,
+  encodeFairingMask,
   measureBareCargoDrag,
 } from "./wind-tunnel.ts";
 
@@ -63,5 +65,24 @@ describe("wind-tunnel D2Q9 solver", () => {
     const cargoPixel = (CARGO_Y0 * TUNNEL_NX + CARGO_X0) * 4;
     expect(rgba[cargoPixel]).toBeGreaterThan(200);
     expect(rgba[cargoPixel + 3]).toBe(255);
+  });
+
+  it("round-trips fairing masks through URL-safe RLE tokens and rejects bad input", () => {
+    const sim = createWindTunnel();
+    sim.applyPreset("teardrop");
+    const token = encodeFairingMask(sim.fairingMask);
+    expect(token).toMatch(/^[A-Za-z0-9\-_]+$/);
+
+    const decoded = decodeFairingMask(token);
+    expect(decoded).not.toBeNull();
+    expect(decoded).toEqual(sim.fairingMask);
+
+    expect(decodeFairingMask("")).toBeNull();
+    expect(decodeFairingMask("!!!not-base64!!!")).toBeNull();
+    expect(decodeFairingMask("AgAA")).toBeNull();
+    expect(decodeFairingMask("A".repeat(4097))).toBeNull();
+    expect(sim.setGhostFairing(token)).toBe(true);
+    expect(sim.setGhostFairing("bad!")).toBe(false);
+    expect(sim.setGhostFairing(null)).toBe(true);
   });
 });
