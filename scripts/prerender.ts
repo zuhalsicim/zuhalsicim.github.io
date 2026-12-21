@@ -90,6 +90,7 @@ function sourcePathsForRoute(routePath: string): string[] {
     routePath.startsWith("/blog/") ||
     routePath === "/for-teams/" ||
     routePath === "/for-games/" ||
+    routePath === "/bugs-log/" ||
     routePath === "/float32/" ||
     routePath === "/sql-null/" ||
     routePath === "/five-judge-bugs/"

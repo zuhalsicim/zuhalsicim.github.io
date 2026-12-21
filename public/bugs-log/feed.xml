@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Bugs &amp; Counterexamples | Zuhal Karadavut</title>
+    <link>https://zuhalsicimkaradavut.com/bugs-log/</link>
+    <description>Short dated notes on real numerical, memory-bounds, and compiler failure modes verified with minimal counterexamples.</description>
+    <language>en</language>
+    <atom:link href="https://zuhalsicimkaradavut.com/bugs-log/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>0 * inf = NaN gradient inside clamped smooth_nr division (MONAI #9369)</title>
+      <link>https://zuhalsicimkaradavut.com/bugs-log/#monai-lncc-nan-grad</link>
+      <guid>https://zuhalsicimkaradavut.com/bugs-log/#monai-lncc-nan-grad</guid>
+      <pubDate>Mon, 21 Dec 2026 11:20:00 +0100</pubDate>
+      <description>Dividing smooth_nr by tiny valid variances overflowed to +inf before clamp, producing NaN gradients while the forward loss stayed -1.0. Fixed by promoting moments before squaring, dividing by std_hi then std_lo, and masking smooth_nr in log space.</description>
+    </item>
+    <item>
+      <title>Wrapping or straddling MMIO requests panicking usbvfiod (#381)</title>
+      <link>https://zuhalsicimkaradavut.com/bugs-log/#usbvfiod-mmio-bounds</link>
+      <guid>https://zuhalsicimkaradavut.com/bugs-log/#usbvfiod-mmio-bounds</guid>
+      <pubDate>Sun, 20 Dec 2026 18:00:00 +0100</pubDate>
+      <description>ConfigSpace forwarded PCI configuration requests straight to RegisterSet without Bus::to_device_request bounds checking, allowing panics on boundary-straddling or wrapping offsets. Fixed by validating [start, end) up front.</description>
+    </item>
+    <item>
+      <title>Rotated links turning cooling voxel volume negative in TemperatureGrid (Genesis #3883)</title>
+      <link>https://zuhalsicimkaradavut.com/bugs-log/#genesis-rotated-aabb</link>
+      <guid>https://zuhalsicimkaradavut.com/bugs-log/#genesis-rotated-aabb</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0100</pubDate>
+      <description>Inverse-transforming opposite world-AABB corners into a rotated link frame yielded negative local extents, cooling an 80 degC box to 21.35 degC in 20 steps instead of 79.99 degC. Fixed in a staged patch using link-frame vertices and exposed boundary area.</description>
+    </item>
+    <item>
+      <title>Dynamic TopK filter silently dropping -0.0 rows across batches (DataFusion #28195)</title>
+      <link>https://zuhalsicimkaradavut.com/bugs-log/#datafusion-signed-zero-topk</link>
+      <guid>https://zuhalsicimkaradavut.com/bugs-log/#datafusion-signed-zero-topk</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 +0100</pubDate>
+      <description>Arrow RowConverter orders -0.0 &lt; +0.0 via totalOrder while DataFusion dynamic filter predicates normalized -0.0 to +0.0, dropping valid rows across batches.</description>
+    </item>
+    <item>
+      <title>3-qubit self-inverse gates decomposed before inverse cancellation (Qiskit #17753, merged)</title>
+      <link>https://zuhalsicimkaradavut.com/bugs-log/#qiskit-3q-inverse-cancel</link>
+      <guid>https://zuhalsicimkaradavut.com/bugs-log/#qiskit-3q-inverse-cancel</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 +0100</pubDate>
+      <description>Running unroll_3q_or_more before InverseCancellation expanded adjacent CCX/CCZ/CSwap pairs before direct cancellation could drop them to an empty DAG.</description>
+    </item>
+    <item>
+      <title>rhs2 typo dropping RK4 fluid solver from 4th order to 3rd (PhiFlow #219, merged)</title>
+      <link>https://zuhalsicimkaradavut.com/bugs-log/#phiflow-rk4-stage4</link>
+      <guid>https://zuhalsicimkaradavut.com/bugs-log/#phiflow-rk4-stage4</guid>
+      <description>Stage 4 of fluid.incompressible_rk4 reused rhs2 instead of rhs3, reducing temporal convergence from 4.06 to 3.05 while smoke tests passed.</description>
+    </item>
+  </channel>
+</rss>

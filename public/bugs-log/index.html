@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-AuS7UAOxXUf5Qh8bsFUUMm0212S54cQKVQnEA2kCfNQ=&#x27; https://static.cloudflareinsights.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27;; font-src &#x27;self&#x27;; connect-src https://zuhalsicim-results-api.hf.space https://cloudflareinsights.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Bugs &amp; Counterexamples Log | Zuhal Karadavut</title>
+    <!-- prettier-ignore -->
+    <meta name="description" content="Short, dated notes on subtle numerical, systems, and compiler bugs verified with minimal counterexamples across MONAI, usbvfiod, Genesis, DataFusion, Qiskit, and PhiFlow." />
+    <meta name="author" content="Zuhal Karadavut" />
+    <link rel="canonical" href="https://zuhalsicimkaradavut.com/bugs-log/" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Bugs &amp; Counterexamples Log (RSS)"
+      href="https://zuhalsicimkaradavut.com/bugs-log/feed.xml"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Bugs &amp; Counterexamples Log | Zuhal Karadavut" />
+    <!-- prettier-ignore -->
+    <meta property="og:description" content="Short 3-line notes on real numerical, memory-bounds, and compiler failure modes found and reproduced in open-source codebases." />
+    <meta property="og:url" content="https://zuhalsicimkaradavut.com/bugs-log/" />
+    <meta property="og:image" content="https://zuhalsicimkaradavut.com/og.png" />
+    <meta
+      property="og:image:alt"
+      content="Zuhal Karadavut bugs and counterexamples log with RSS feed."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bugs &amp; Counterexamples Log | Zuhal Karadavut" />
+    <!-- prettier-ignore -->
+    <meta name="twitter:description" content="Short dated notes on real numerical, bounds, and compiler bugs verified with minimal counterexamples." />
+    <meta name="twitter:image" content="https://zuhalsicimkaradavut.com/og.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/explorables/style.css" />
+    <script>
+      // SPDX-License-Identifier: Apache-2.0
+      // Copyright (c) 2026 Zuhal Karadavut
+
+      // Runs before the first paint: marks that JavaScript is on, applies a stored theme choice and notes
+      // whether the automaton band has already grown in this tab, so neither the controls that need
+      // JavaScript, a dark theme nor the grown band appear late. The build inlines this file into every
+      // page and allows it in the Content-Security-Policy by its SHA-256 hash, so it costs no extra
+      // request and no other inline script can run.
+      document.documentElement.classList.add("js");
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+        // The same key as src/automaton/client.ts.
+        if (sessionStorage.getItem("automaton") === "grown") {
+          document.documentElement.dataset.automaton = "grown";
+        }
+      } catch {
+        // Storage throws in some private windows; the system theme applies then, and the band grows.
+      }
+    </script>
+  </head>
+  <body>
+    <main class="wrap">
+      <nav class="top-nav" aria-label="Breadcrumb">
+        <a href="/">Zuhal Karadavut</a>
+        <span>/</span>
+        <span>Bugs &amp; counterexamples</span>
+        <span>/</span>
+        <a href="/for-teams/">For teams &amp; hiring</a>
+      </nav>
+
+      <div class="eyebrow">Field Log · Short Notes · RSS Available</div>
+      <h1>Bugs &amp; Counterexamples</h1>
+      <p class="lede">
+        Three-line records of real failure modes I hit while reading, testing, or verifying
+        scientific, compiler, and systems code. Each entry names the exact breaking case and links
+        to the upstream pull request or fix.
+      </p>
+
+      <div class="link-strip">
+        <a class="link-pill primary" href="/bugs-log/feed.xml">Subscribe via RSS</a>
+        <a class="link-pill" href="/for-teams/">For teams &amp; hiring</a>
+        <a class="link-pill" href="/for-games/">For game studios</a>
+        <a class="link-pill" href="/notes/dead-ends-and-rejected-fixes/">Dead ends &amp; holds</a>
+      </div>
+
+      <article id="monai-lncc-nan-grad" class="card">
+        <div class="eyebrow">2026-12-21 · PyTorch / Medical Imaging · Open PR</div>
+        <h2><code>0 * inf = NaN</code> gradient inside clamped <code>smooth_nr</code> division</h2>
+        <p>
+          In <code>LocalNormalizedCrossCorrelationLoss</code>, dividing
+          <code>(smooth_nr / t_var) / p_var</code> on valid tiny-variance windows
+          (<code>1e-12</code>, <code>smooth_dr=1e-25</code>, <code>smooth_nr=1e-5</code>) overflowed
+          to <code>+inf</code>, turning the backward pass through
+          <code>torch.clamp(..., max=1.0)</code> into <code>NaN</code> even though the forward loss
+          looked valid (<code>-1.0</code>).
+        </p>
+        <p>
+          <strong>Fix:</strong> Promote moments to <code>float32</code> before squaring, normalize
+          by <code>sqrt(t_var)</code> and <code>sqrt(p_var)</code> (larger first), and mask
+          <code>t_var * p_var &lt;= smooth_nr</code> in log space before dividing.
+          <a href="https://github.com/Project-MONAI/MONAI/pull/9369">Project-MONAI/MONAI#9369</a>
+        </p>
+      </article>
+
+      <article id="usbvfiod-mmio-bounds" class="card">
+        <div class="eyebrow">2026-12-20 · Rust / Virtualization · Open PR</div>
+        <h2>Wrapping or straddling MMIO requests panicking <code>usbvfiod</code></h2>
+        <p>
+          <code>ConfigSpace</code> forwarded PCI configuration requests straight to
+          <code>RegisterSet</code> without <code>Bus::to_device_request</code>&apos;s bounds check.
+          A byte-iterating read or write near the region boundary or <code>u64::MAX</code> could
+          overflow or index out of bounds and panic.
+        </p>
+        <p>
+          <strong>Fix:</strong> Validate the full <code>[start, end)</code> slice up front,
+          returning all-ones on invalid reads and ignoring invalid writes atomically.
+          <a href="https://github.com/cyberus-technology/usbvfiod/pull/381"
+            >cyberus-technology/usbvfiod#381</a
+          >
+        </p>
+      </article>
+
+      <article id="genesis-rotated-aabb" class="card">
+        <div class="eyebrow">2026-12-20 · Physics Simulation · Staged Fix</div>
+        <h2>Rotated links turning cooling voxel volume negative in <code>TemperatureGrid</code></h2>
+        <p>
+          Inverse-transforming only the two opposite world-AABB corners into a rotated link frame
+          yielded negative local extents (for example <code>yaw = 90 deg</code>), collapsing the
+          clamped volume to <code>eps</code> and cooling an <code>80 degC</code> box down to
+          <code>21.35 degC</code> in 20 steps instead of the analytical <code>79.99 degC</code>.
+        </p>
+        <p>
+          <strong>Fix:</strong> Compute local bounds directly from link-frame collision vertices and
+          multiply boundary heat flux by exposed surface area. Staged against
+          <a href="https://github.com/Genesis-Embodied-AI/Genesis/issues/3883">Genesis#3883</a>.
+        </p>
+      </article>
+
+      <article id="datafusion-signed-zero-topk" class="card">
+        <div class="eyebrow">2026-12-12 · Rust / Apache Arrow · Open PR</div>
+        <h2>
+          Dynamic <code>TopK</code> filter silently dropping <code>-0.0</code> rows across batches
+        </h2>
+        <p>
+          Arrow&apos;s <code>RowConverter</code> orders <code>-0.0 &lt; +0.0</code> via IEEE 754
+          <code>totalOrder</code>, while DataFusion&apos;s SQL dynamic filter normalized
+          <code>-0.0</code> to <code>+0.0</code>. Single-batch queries passed; multi-batch queries
+          silently discarded valid <code>-0.0</code> rows.
+        </p>
+        <p>
+          <strong>Note &amp; PR:</strong>
+          <a href="/blog/arrow-signed-zero-topk/">Full walkthrough</a> ·
+          <a href="https://github.com/apache/datafusion/pull/28195">apache/datafusion#28195</a>
+        </p>
+      </article>
+
+      <article id="qiskit-3q-inverse-cancel" class="card">
+        <div class="eyebrow">2026-12-14 · Rust / Quantum Transpiler · Merged</div>
+        <h2>3-qubit self-inverse gates decomposed before inverse cancellation</h2>
+        <p>
+          Running <code>unroll_3q_or_more</code> ahead of <code>InverseCancellation</code> turned
+          adjacent <code>CCX</code>, <code>CCZ</code>, and <code>CSwap</code> pairs into longer 1q
+          and 2q sequences before direct cancellation could remove them to an empty DAG.
+        </p>
+        <p>
+          <strong>Note &amp; PR:</strong>
+          <a href="/blog/qiskit-inverse-cancellation-3q/">Full walkthrough</a> ·
+          <a href="https://github.com/Qiskit/qiskit/pull/17753">Qiskit/qiskit#17753</a>
+        </p>
+      </article>
+
+      <article id="phiflow-rk4-stage4" class="card">
+        <div class="eyebrow">2026-12-04 · Python / CFD · Merged</div>
+        <h2><code>rhs2</code> typo dropping RK4 fluid solver from 4th order to 3rd</h2>
+        <p>
+          Stage 4 of <code>fluid.incompressible_rk4</code> reused <code>rhs2</code> instead of
+          <code>rhs3</code>. Smoke tests still passed; only measuring convergence order exposed the
+          drop from <code>4.06</code> down to <code>3.05</code>.
+        </p>
+        <p>
+          <strong>Fix:</strong>
+          <a href="https://github.com/tum-pbs/PhiFlow/pull/219">tum-pbs/PhiFlow#219</a>
+        </p>
+      </article>
+
+      <footer>
+        <a href="/">Zuhal Karadavut</a> · <a href="/for-teams/">For teams &amp; hiring</a> ·
+        <a href="/for-games/">For game studios</a> · <a href="/bugs-log/feed.xml">RSS feed</a> ·
+        <a href="/llms.txt">llms.txt</a>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -102,6 +102,7 @@ export function llmsTxt(): string {
       "For game studios and graphics teams (interactive physics & VRAM labs)",
       `${SITE_URL}/for-games/`,
     ),
+    link("Bugs & counterexamples log (with RSS feed)", `${SITE_URL}/bugs-log/`),
     link("CV (PDF, English)", `${SITE_URL}${PERSON.cv}`),
     link("Lebenslauf (PDF, German)", `${SITE_URL}${PERSON.cvDe}`),
     link(PERSON.email, `mailto:${PERSON.email}`),
