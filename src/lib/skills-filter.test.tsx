@@ -4,7 +4,7 @@
 import { render } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
-import { TECH_CHIPS } from "../components/TechLogoWall.tsx";
+import { TECH_CHIPS } from "../data/tech-chips.ts";
 import { SKILLS } from "../data/skills.ts";
 import { Home } from "../pages/Home.tsx";
 import { SkillsPage } from "../pages/SkillsPage.tsx";

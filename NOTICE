@@ -1,0 +1,13 @@
+zuhalsicim.github.io (https://zuhalsicimkaradavut.com)
+Copyright 2026 Zuhal Karadavut (https://zuhalsicimkaradavut.com | ORCID: 0009-0008-0228-3282)
+
+This repository includes source code, prerendering scripts, numerical browser simulations,
+and automated claim-verification harnesses developed by Zuhal Karadavut
+(https://github.com/zuhalsicim/zuhalsicim.github.io).
+Source code is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Bundled open-source assets and attributions:
+- Inter and IBM Plex Mono web font subsets in src/fonts/ are distributed under the
+  SIL Open Font License 1.1 (see src/fonts/LICENSE-inter.txt and
+  src/fonts/LICENSE-ibm-plex-mono.txt).
+- Brand icon SVG paths in src/components/logos.ts derive from Simple Icons (CC0 1.0).

@@ -286,10 +286,11 @@
           </thead>
           <tbody>
             <tr>
-              <td><a href="https://zuhalsicimkaradavut.com/vericore/">VeriCore v1.1.0</a></td>
+              <td><a href="https://zuhalsicimkaradavut.com/vericore/">VeriCore v1.2.0</a></td>
               <td>
                 861 constructive Lean 4.36.0 theorems across 13 proof libraries paired with 13
-                zero-dependency safe Rust crates, a C11/C++20 header (<code>vericore.h</code>),
+                zero-dependency safe Rust crates (&lt;535L modular internals,
+                <code>Apache-2.0</code>), a C11/C++20 FFI header (<code>vericore.h</code>),
                 WebAssembly kernel, and exploit-aware SARIF 2.1.0 certifier (<a
                   href="https://github.com/zuhalsicim/vericore"
                   >source</a
@@ -298,10 +299,11 @@
               <td>Lean 4, Rust, C/C++20, WASM</td>
             </tr>
             <tr>
-              <td><a href="https://zuhalsicimkaradavut.com/invaria/">Invaria v1.1.0</a></td>
+              <td><a href="https://zuhalsicimkaradavut.com/invaria/">Invaria v1.2.0</a></td>
               <td>
-                22 typed Python invariant checks with zero-copy Array API, DLPack, and Arrow
-                PyCapsule ingestion, <code>eps</code>-free
+                22 typed Python invariant checks across six domains (&lt;535L modular internals,
+                <code>Apache-2.0</code>) with zero-copy Array API, DLPack, and Arrow PyCapsule
+                ingestion, <code>eps</code>-free
                 <code>&lt;JVP(v), u&gt; == &lt;v, VJP(u)&gt;</code> adjoint auditing, 10 drop-in
                 ecosystem adapters, MCP, and PostgreSQL RLS ledger (<a
                   href="https://github.com/zuhalsicim/invaria"
@@ -311,10 +313,11 @@
               <td>Python, Array API, Arrow</td>
             </tr>
             <tr>
-              <td><a href="https://zuhalsicimkaradavut.com/physdeck/">PhysDeck v1.1.0</a></td>
+              <td><a href="https://zuhalsicimkaradavut.com/physdeck/">PhysDeck v1.2.0</a></td>
               <td>
-                Seven real-time WebGPU WGSL + deterministic CPU browser simulations with
-                drag-and-drop
+                Seven real-time WebGPU WGSL + deterministic CPU browser simulations (&lt;535L
+                modular internals, <code>Apache-2.0</code>) with the embeddable
+                <code>&lt;physdeck-trace-viewer&gt;</code> Web Component, drag-and-drop
                 <code>PhysDeckTrace</code> JSON, BeamNG <code>.jbeam</code> 2000 Hz Gershgorin, and
                 4 KB Vulkan sub-allocator trace inspection (<a
                   href="https://github.com/zuhalsicim/physdeck"
@@ -378,8 +381,8 @@
             </tr>
             <tr>
               <td>
-                <a href="https://github.com/zuhalsicim/prob-consistency-guard"
-                  >prob-consistency-guard</a
+                <a href="https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-prob"
+                  >vericore-prob (prob-consistency-guard)</a
                 >
               </td>
               <td>
@@ -410,56 +413,58 @@
             </tr>
             <tr>
               <td>
-                <a href="https://github.com/zuhalsicim/lyapunov-lean4-certificate"
-                  >lyapunov-lean4-certificate</a
+                <a href="https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-cps"
+                  >vericore-cps (lyapunov-lean4-certificate)</a
                 >
               </td>
               <td>
                 Exact rational Sum-of-Squares Lyapunov synthesis and constructive Lean 4.36.0 proof
                 generation for nonlinear and switched systems
               </td>
-              <td>Python, Lean 4</td>
+              <td>Rust, Lean 4</td>
             </tr>
             <tr>
               <td>
-                <a href="https://github.com/zuhalsicim/compositional-grid-synth"
-                  >compositional-grid-synth</a
+                <a href="https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-automata"
+                  >vericore-automata (compositional-grid-synth)</a
                 >
               </td>
               <td>
                 Compositional 2D-grid program synthesis with Lean 4 completeness-proved algebraic
                 and observational search pruning
               </td>
-              <td>Python, Lean 4</td>
+              <td>Rust, Lean 4</td>
             </tr>
             <tr>
               <td>
-                <a href="https://github.com/zuhalsicim/delegated-mcp-ifc-lean4"
-                  >delegated-mcp-ifc-lean4</a
+                <a href="https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-ifc"
+                  >vericore-ifc (delegated-mcp-ifc-lean4)</a
                 >
               </td>
               <td>
                 Multi-agent MCP information-flow and capability-attenuation gateway with Lean 4
                 non-exfiltration proofs
               </td>
-              <td>Python, Lean 4</td>
+              <td>Rust, Lean 4</td>
             </tr>
             <tr>
               <td>
-                <a href="https://github.com/zuhalsicim/fusion-transport-tesseract"
-                  >fusion-transport-tesseract</a
+                <a
+                  href="https://github.com/zuhalsicim/invaria/tree/main/src/invaria/packs/physics_sim"
+                  >invaria/physics_sim (fusion-transport-tesseract)</a
                 >
               </td>
               <td>
                 Conservative 1D spherical flux-limited electron thermal transport in float64 JAX
                 with a Tesseract-compatible differentiable API
               </td>
-              <td>JAX, physics</td>
+              <td>JAX, Python</td>
             </tr>
             <tr>
               <td>
-                <a href="https://github.com/zuhalsicim/multifidelity-fno-cfd"
-                  >multifidelity-fno-cfd</a
+                <a
+                  href="https://github.com/zuhalsicim/invaria/tree/main/src/invaria/packs/physics_sim"
+                  >invaria/physics_sim (multifidelity-fno-cfd)</a
                 >
               </td>
               <td>
@@ -470,13 +475,15 @@
             </tr>
             <tr>
               <td>
-                <a href="https://github.com/zuhalsicim/cad-peg-residual-rl">cad-peg-residual-rl</a>
+                <a href="https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-cps"
+                  >vericore-cps (cad-peg-residual-rl)</a
+                >
               </td>
               <td>
                 CAD-to-simulation tight-clearance peg insertion with PyTorch residual RL and a Lean
                 4 Whitney contact-jamming safety shield
               </td>
-              <td>PyTorch, Lean 4</td>
+              <td>Rust, PyTorch, Lean 4</td>
             </tr>
             <tr>
               <td>
@@ -490,6 +497,96 @@
                 >)
               </td>
               <td>Rust, Python, WASM</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Where Teams Drop These In &amp; How They Compare to Existing Tools</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Library / Tool</th>
+              <th scope="col">Where teams drop it in</th>
+              <th scope="col">Standard alternative</th>
+              <th scope="col">What it adds</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <a href="https://github.com/zuhalsicim/vericore">VeriCore v1.2.0</a>
+              </td>
+              <td>
+                Rust crates, C11/C++20 services (<code>vericore.h</code>), WASM sandboxes, and CI
+                SARIF 2.1.0 gates
+              </td>
+              <td>
+                Bounded <code>Kani</code> / <code>Z3</code> checks or raw <code>lake build</code>
+              </td>
+              <td>
+                Unbounded constructive Lean 4.36.0 proofs (zero <code>sorry</code>, zero
+                <code>Classical.choice</code>) paired with zero-dependency, <code>unsafe</code>-free
+                executable Rust kernels and an exploit-aware axiom/bypass certifier
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/zuhalsicim/invaria">Invaria v1.2.0</a>
+              </td>
+              <td>
+                PyTorch, JAX, NumPy, and Arrow CI pipelines, RL reward verifiers, and MCP tool
+                boundaries
+              </td>
+              <td>
+                <code>pytest.approx</code>, <code>Pandera</code>, or <code>Great Expectations</code>
+              </td>
+              <td>
+                Domain-physical and numerical checks (<code>eps</code>-free JVP/VJP adjoint
+                equality, float32 stagnation counters, conservation balance, stereochemistry, exact
+                paired sign-test power) over zero-copy Array API, DLPack, and Arrow
+                <code>PyCapsule</code>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/zuhalsicim/physdeck">PhysDeck v1.2.0</a>
+              </td>
+              <td>
+                Docs, PR failure artifacts, and browser reproducers via
+                <code>&lt;physdeck-trace-viewer&gt;</code>
+              </td>
+              <td>Static Matplotlib PNGs and CI text logs</td>
+              <td>
+                Interactive 60 FPS WebGPU WGSL + deterministic CPU inspection of
+                <code>PhysDeckTrace</code> JSON, BeamNG <code>.jbeam</code> 2000 Hz instability, and
+                4 KB Vulkan page collisions directly in the browser
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/zuhalsicim/tenant-guard">tenant-guard</a>
+              </td>
+              <td>Multi-tenant FastAPI + PostgreSQL services and SQL migration CI</td>
+              <td>ORM-only <code>WHERE tenant_id = :id</code> filters</td>
+              <td>
+                Database-enforced <code>FORCE ROW LEVEL SECURITY</code> + Keycloak OIDC verification
+                tested against 252 cross-tenant read/write bypass vectors
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/zuhalsicim/sql-rewrite-scorecard"
+                  >sql-rewrite-scorecard</a
+                >
+              </td>
+              <td>Text-to-SQL and query-rewriting pipelines before execution</td>
+              <td><code>sqlglot</code> AST rewrites without schema nullability gates</td>
+              <td>
+                Kleene three-valued logic soundness checks backed by Lean 4 proofs and empirical
+                SQLite3/DuckDB counterexamples for nullable columns
+              </td>
             </tr>
           </tbody>
         </table>

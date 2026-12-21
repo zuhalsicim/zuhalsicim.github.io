@@ -424,9 +424,9 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       tr: "Seçili bağımsız çalışmalar",
     },
     body: {
-      en: "Published sciml-precision-audit (PyPI v0.2.2, DOI 10.5281/zenodo.24952426) and the SciML Precision Workbench, seven GitHub Marketplace verification actions, an ESM-2 protein language model precision audit (DOI 10.5281/zenodo.24952003), and a Lean 4 SQL rewrite scorecard verified against SQLite3, DuckDB, and sqlglot (DOI 10.5281/zenodo.24952532). Built a 2D lattice-Boltzmann fluid solver on NVIDIA Warp and WebGPU (Tunnel-Taught, listed in Liquid AI's official Cookbook) and paired constructive Lean 4 proofs with a bit-parallel Rust engine (Scientia Finita).",
-      de: "Veröffentlichte sciml-precision-audit (PyPI v0.2.2, DOI 10.5281/zenodo.24952426) und die SciML Precision Workbench, sieben GitHub-Marketplace-Prüf-Actions, ein Präzisions-Audit von ESM-2-Proteinsprachmodellen (DOI 10.5281/zenodo.24952003) und eine Lean-4-SQL-Rewrite-Scorecard, geprüft gegen SQLite3, DuckDB und sqlglot (DOI 10.5281/zenodo.24952532). Entwickelte zudem einen 2D-Lattice-Boltzmann-Strömungssolver auf NVIDIA Warp und WebGPU (Tunnel-Taught, aufgenommen in das offizielle Cookbook von Liquid AI) sowie konstruktive Lean-4-Beweise mit bitparalleler Rust-Engine (Scientia Finita).",
-      tr: "sciml-precision-audit (PyPI v0.2.2, DOI 10.5281/zenodo.24952426) ile SciML Precision Workbench'i, yedi GitHub Marketplace doğrulama action'ını, bir ESM-2 protein dil modeli precision denetimini (DOI 10.5281/zenodo.24952003) ve SQLite3, DuckDB ile sqlglot üzerinde doğrulanan bir Lean 4 SQL rewrite scorecard çalışmasını (DOI 10.5281/zenodo.24952532) yayımladım. Ayrıca NVIDIA Warp ve WebGPU üzerinde 2D lattice-Boltzmann akışkan solverı (Tunnel-Taught, Liquid AI resmi Cookbook listesinde) ve yapıcı Lean 4 ispatlarını bit-paralel bir Rust motoruyla birleştiren Scientia Finita'yı geliştirdim.",
+      en: "Published VeriCore, Invaria, and PhysDeck (v1.2.0), sciml-precision-audit (PyPI v0.2.2, DOI 10.5281/zenodo.24952426), seven GitHub Marketplace verification actions, an ESM-2 protein language model precision audit (DOI 10.5281/zenodo.24952003), and a Lean 4 SQL rewrite scorecard verified against SQLite3, DuckDB, and sqlglot (DOI 10.5281/zenodo.24952532). Built a 2D lattice-Boltzmann fluid solver on NVIDIA Warp and WebGPU (Tunnel-Taught, listed in Liquid AI's official Cookbook) and paired constructive Lean 4 proofs with a bit-parallel Rust engine (Scientia Finita).",
+      de: "Veröffentlichte VeriCore, Invaria und PhysDeck (v1.2.0), sciml-precision-audit (PyPI v0.2.2, DOI 10.5281/zenodo.24952426), sieben GitHub-Marketplace-Prüf-Actions, ein Präzisions-Audit von ESM-2-Proteinsprachmodellen (DOI 10.5281/zenodo.24952003) und eine Lean-4-SQL-Rewrite-Scorecard, geprüft gegen SQLite3, DuckDB und sqlglot (DOI 10.5281/zenodo.24952532). Entwickelte zudem einen 2D-Lattice-Boltzmann-Strömungssolver auf NVIDIA Warp und WebGPU (Tunnel-Taught, aufgenommen in das offizielle Cookbook von Liquid AI) sowie konstruktive Lean-4-Beweise mit bitparalleler Rust-Engine (Scientia Finita).",
+      tr: "VeriCore, Invaria ve PhysDeck (v1.2.0) ile sciml-precision-audit paketini (PyPI v0.2.2, DOI 10.5281/zenodo.24952426), yedi GitHub Marketplace doğrulama action'ını, bir ESM-2 protein dil modeli precision denetimini (DOI 10.5281/zenodo.24952003) ve SQLite3, DuckDB ile sqlglot üzerinde doğrulanan bir Lean 4 SQL rewrite scorecard çalışmasını (DOI 10.5281/zenodo.24952532) yayımladım. Ayrıca NVIDIA Warp ve WebGPU üzerinde 2D lattice-Boltzmann akışkan solverı (Tunnel-Taught, Liquid AI resmi Cookbook listesinde) ve yapıcı Lean 4 ispatlarını bit-paralel bir Rust motoruyla birleştiren Scientia Finita'yı geliştirdim.",
     },
     href: "#projects",
     linkLabel: { en: "All projects", de: "Alle Projekte", tr: "Tüm projeler" },
@@ -501,6 +501,7 @@ export const WORK_NOTE: Localized<string> = {
 
 export interface MoreRepo {
   readonly name: string;
+  readonly href?: string;
   readonly liveUrl?: string;
   readonly what: Localized<string>;
 }
@@ -543,189 +544,21 @@ export const MORE_REPOS: readonly MoreRepo[] = [
     },
   },
   {
-    name: "lyapunov-lean4-certificate",
-    what: {
-      en: "Exact rational Sum-of-Squares Lyapunov synthesis, slow-manifold falsification, and constructive Lean 4.36.0 proof generation for nonlinear and switched cyber-physical systems.",
-      de: "Exakte rationale Sum-of-Squares-Lyapunov-Synthese, Slow-Manifold-Falsifikation und konstruktive Lean-4.36.0-Beweiserzeugung für nichtlineare und geschaltete cyber-physische Systeme.",
-      tr: "Doğrusal olmayan ve anahtarlamalı siber-fiziksel sistemler için kesin rasyonel Sum-of-Squares Lyapunov sentezi, yavaş manifold yanlışlama ve yapıcı Lean 4.36.0 ispat üretimi.",
-    },
-  },
-  {
-    name: "compositional-grid-synth",
-    what: {
-      en: "Compositional 2D-grid program synthesis in Python with Lean 4 completeness-proved algebraic and observational search pruning.",
-      de: "Kompositionelle 2D-Gitter-Programmsynthese in Python mit in Lean 4 bewiesenem algebraischem und beobachtungsbasiertem Such-Pruning.",
-      tr: "Lean 4 ile tamlığı kanıtlanmış cebirsel ve gözlemsel arama budaması kullanan Python tabanlı bileşimsel 2B ızgara program sentezi.",
-    },
-  },
-  {
-    name: "delegated-mcp-ifc-lean4",
-    what: {
-      en: "Lean 4 and Python multi-agent MCP information-flow and capability-attenuation gateway with machine-checked non-exfiltration and mutant-rejection proofs.",
-      de: "Lean-4- und Python-Gateway für Informationsfluss- und Fähigkeitsbegrenzung in Multi-Agenten-MCP-Systemen mit maschinengeprüften Nicht-Exfiltrations- und Mutanten-Ablehnungsbeweisen.",
-      tr: "Makine doğrulamalı sızıntı engelleme ve mutant reddi ispatlarına sahip Lean 4 ve Python tabanlı çok ajanlı MCP bilgi akışı ve yetki kısıtlama geçidi.",
-    },
-  },
-  {
-    name: "fusion-transport-tesseract",
-    what: {
-      en: "Conservative 1D spherical flux-limited electron thermal transport in float64 JAX with a Tesseract-compatible differentiable API and inverse pulse-shaping audit.",
-      de: "Konservativer 1D-sphärischer flussbegrenzter Elektronen-Wärmetransport in float64-JAX mit Tesseract-kompatibler differenzierbarer API und inversem Pulsformungs-Audit.",
-      tr: "Tesseract uyumlu türevlenebilir API ve ters darbe şekillendirme denetimiyle float64 JAX içinde korunumlu 1B küresel akı sınırlı elektron ısı taşınımı.",
-    },
-  },
-  {
-    name: "multifidelity-fno-cfd",
-    what: {
-      en: "Fixed-budget multi-fidelity CFD corpus design and Laplace-regularized Fourier Neural Operator conservation gating for 2D Kolmogorov shear flows.",
-      de: "Multi-Fidelity-CFD-Korpusentwurf unter festem Budget und Laplace-regularisiertes Erhaltungs-Gating für Fourier Neural Operators bei 2D-Kolmogorov-Scherströmungen.",
-      tr: "2B Kolmogorov kayma akışları için sabit bütçeli çok sadakatli CFD veri tasarımı ve Laplace düzenlileştirmeli Fourier Neural Operator korunum kapısı.",
-    },
-  },
-  {
-    name: "cad-peg-residual-rl",
-    what: {
-      en: "Parameterized CAD-to-simulation tight-clearance peg insertion with Code-as-Policy trajectories, PyTorch residual RL, and a Lean 4 verified Whitney contact-jamming safety shield.",
-      de: "Parametrisierte CAD-zu-Simulation-Passung mit Code-as-Policy-Trajektorien, PyTorch-Residual-RL und einem in Lean 4 verifizierten Whitney-Kontaktsicherheitsschild.",
-      tr: "Code-as-Policy yörüngeleri, PyTorch artık RL ve Lean 4 doğrulanmış Whitney temas sıkışma güvenlik kalkanı ile parametrik CAD'den simülasyona hassas geçme.",
-    },
-  },
-  {
-    name: "prob-consistency-guard",
-    what: {
-      en: "Constructive Lean 4 proof kernel paired with a zero-unsafe 128-bit exact rational Rust propagator to verify modular probabilistic consistency and interval-uncertainty bounds without floating-point rounding drift.",
-      de: "Konstruktiver Lean-4-Beweiskern kombiniert mit einem unsafe-freien 128-Bit-Rational-Propagator in Rust, der modulare probabilistische Konsistenz und Intervall-Unsicherheitsschranken ohne Gleitkomma-Rundungsdrift prüft.",
-      tr: "Kayan nokta yuvarlama sapması olmadan modüler olasılıksal tutarlılığı ve aralık belirsizliği sınırlarını doğrulamak için yapıcı bir Lean 4 ispat çekirdeğini unsafe içermeyen 128-bit kesin rasyonel Rust motoruyla birleştirir.",
-    },
-  },
-  {
-    name: "libcrux-lean4-verify",
-    what: {
-      en: "75 constructive Lean 4.36.0 theorems (zero sorry, zero Classical.choice) verifying libcrux-ml-kem modular arithmetic bounds and libcrux-secrets primitives alongside a zero-unsafe exhaustive Rust oracle.",
-      de: "75 konstruktive Lean-4.36.0-Theoreme (null sorry, null Classical.choice) zur Verifikation modularer Arithmetikgrenzen in libcrux-ml-kem und von libcrux-secrets-Primitiven samt unsafe-freiem erschöpfendem Rust-Orakel.",
-      tr: "Unsafe içermeyen kapsamlı bir Rust kâhiniyle birlikte libcrux-ml-kem modüler aritmetik sınırlarını ve libcrux-secrets ilkellerini doğrulayan 75 yapıcı Lean 4.36.0 teoremi (sıfır sorry, sıfır Classical.choice).",
-    },
-  },
-  {
-    name: "gpu-suballoc-lean4",
-    what: {
-      en: "57 constructive Lean 4.36.0 theorems and 16,000 zero-unsafe Rust stress operations verifying GPU sub-allocator alignment, Vulkan bufferImageGranularity separation, VRAM non-overlap, and free-list coalescing.",
-      de: "57 konstruktive Lean-4.36.0-Theoreme und 16.000 unsafe-freie Rust-Stressoperationen zur Verifikation von GPU-Suballokator-Alignment, Vulkan-bufferImageGranularity-Trennung, VRAM-Überlappungsfreiheit und Free-List-Coalescing.",
-      tr: "GPU alt ayırıcı hizalamasını, Vulkan bufferImageGranularity ayrımını, VRAM çakışmazlığını ve serbest liste birleştirmesini doğrulayan 57 yapıcı Lean 4.36.0 teoremi ve 16.000 unsafe içermeyen Rust stres işlemi.",
-    },
-  },
-  {
-    name: "l4virtio-ring-lean4",
-    what: {
-      en: "32 constructive Lean 4.36.0 theorems and 6,000 adversarial zero-unsafe Rust trials verifying L4Re l4virtio split-virtqueue ring math, DMA containment, TOCTOU snapshotting, and cross-port non-interference.",
-      de: "32 konstruktive Lean-4.36.0-Theoreme und 6.000 adversarielle unsafe-freie Rust-Läufe zur Verifikation der L4Re-l4virtio-Split-Virtqueue-Ringarithmetik, DMA-Eingrenzung, TOCTOU-Snapshots und Port-Nichtinterferenz.",
-      tr: "L4Re l4virtio split-virtqueue halka matematiğini, DMA sınırlandırmasını, TOCTOU anlık görüntülemeyi ve portlar arası etkileşimsizliği doğrulayan 32 yapıcı Lean 4.36.0 teoremi ve 6.000 çekişmeli güvenli Rust denemesi.",
-    },
-  },
-  {
-    name: "beamng-jbeam-stability-verifier",
-    what: {
-      en: "24 explicit 2000 Hz Verlet, Gershgorin, and 3D modal JBeam structural stability and sim-racing force-feedback telemetry verification checks.",
-      de: "24 explizite 2000-Hz-Verlet-, Gershgorin- und 3D-Modal-Prüfungen für JBeam-Strukturstabilität und Sim-Racing-Force-Feedback-Telemetrie.",
-      tr: "JBeam yapısal kararlılığı ve sim-racing force-feedback telemetrisi için 24 açık 2000 Hz Verlet, Gershgorin ve 3B modal doğrulama kontrolü.",
-    },
-  },
-  {
-    name: "monty-diff-fuzz",
-    what: {
-      en: "Deterministic differential fuzzer and delta minimizer comparing pydantic-monty against CPython across 2,000 seeds, surfacing 5 semantic divergences.",
-      de: "Deterministischer Differential-Fuzzer und Delta-Minimierer, der pydantic-monty über 2.000 Seeds gegen CPython vergleicht und 5 semantische Abweichungen aufdeckt.",
-      tr: "pydantic-monty ile CPython'ı 2.000 tohum boyunca karşılaştırıp 5 anlamsal ayrışmayı ortaya çıkaran deterministik diferansiyel fuzzer ve delta küçültücü.",
-    },
-  },
-  {
-    name: "boltz-invariants-gate",
-    what: {
-      en: "5 deterministic Python and NumPy verification gates for Boltz-2 YAML constraints, paired MSA uniqueness, C-alpha L/D and sp3 chirality, template axis normalization, and batch seed reproducibility.",
-      de: "5 deterministische Python- und NumPy-Prüfgates für Boltz-2-YAML-Constraints, eindeutige gekoppelte MSAs, C-alpha-L/D- und sp3-Chiralität, Template-Achsennormierung und Batch-Seed-Reproduzierbarkeit.",
-      tr: "Boltz-2 YAML kısıtları, eşlenmiş MSA tekilliği, C-alfa L/D ve sp3 kiralitesi, şablon ekseni normalizasyonu ve toplu tohum tekrarlanabilirliği için 5 deterministik Python ve NumPy doğrulama kapısı.",
-    },
-  },
-  {
-    name: "thermal-conservation-env",
-    what: {
-      en: "Physics-gated scientific RL environment built on Prime Intellect verifiers v1 with a 96-cell Crank-Nicolson finite-volume heat solver that penalizes unverified quantized surrogates.",
-      de: "Physikgeprüfte wissenschaftliche RL-Umgebung auf Basis von Prime Intellect verifiers v1 mit einem 96-Zellen-Crank-Nicolson-Wärmesolver, die ungeprüfte quantisierte Surrogate abstraft.",
-      tr: "Doğrulanmamış nicemlenmiş vekil modelleri cezalandıran 96 hücreli Crank-Nicolson sonlu hacim ısı çözücüsüyle Prime Intellect verifiers v1 üzerine kurulu fizik kapılı bilimsel RL ortamı.",
-    },
-  },
-  {
-    name: "ringtest-eval-audit",
-    what: {
-      en: "Cluster-aware, judge-error-propagating statistical evaluation harness for multi-variant biomedical peer-review benchmarks using manuscript cluster bootstrap and Rogan-Gladen calibration.",
-      de: "Cluster-bewusstes statistisches Evaluations-Harness mit Richterfehler-Fortpflanzung für mehrvariantige biomedizinische Peer-Review-Benchmarks mittels Manuskript-Cluster-Bootstrap und Rogan-Gladen-Kalibrierung.",
-      tr: "Makale küme bootstrap'i ve Rogan-Gladen kalibrasyonu kullanarak çok varyantlı biyomedikal hakem değerlendirme benchmark'ları için küme duyarlı ve hakem hatası yayan istatistiksel değerlendirme aracı.",
-    },
-  },
-  {
-    name: "inverse-uq-bench",
-    what: {
-      en: "C++20, OpenMP, GoogleTest, and nanobind 2D P1 FEM solver (L2 order 1.999, H1 0.999) and Zernike Levenberg-Marquardt wavefront inverter paired with PyTorch PINN/ONNX parity (2.98e-7), Split Conformal UQ (recovering coarse-to-fine coverage from 8.3% to 96.7%), GP Bayesian Optimization, CF-1.8 xarray/NetCDF4/Zarr/HDF5 archives, and Slurm/MPI scripts.",
-      de: "C++20-, OpenMP-, GoogleTest- und nanobind-2D-P1-FEM-Solver (L2-Ordnung 1,999, H1 0,999) samt Zernike-Levenberg-Marquardt-Wellenfrontinversion, PyTorch-PINN/ONNX-Parität (2,98e-7), Split-Conformal-UQ (Abdeckung 8,3 % auf 96,7 %), GP-Bayes-Optimierung, CF-1.8-xarray/NetCDF4/Zarr/HDF5-Archiven und Slurm/MPI-Skripten.",
-      tr: "C++20, OpenMP, GoogleTest ve nanobind 2D P1 FEM çözücü (L2 1,999, H1 0,999) ve Zernike Levenberg-Marquardt ters çözücüsü; PyTorch PINN/ONNX paritesi (2,98e-7), Split Conformal UQ (%8,3'ten %96,7'ye), GP Bayes optimizasyonu ve CF-1.8 xarray/NetCDF4/Zarr/HDF5 arşivleri.",
-    },
-  },
-  {
-    name: "verified-bio-ledger",
-    what: {
-      en: "Zero-unsafe Rust biological sequence QC and columnar range filter verified by 4 Kani bounded model-checking proofs and 3 Z3 SMT theorems (plus an explicit off-by-one counterexample), served over Protobuf/gRPC with Biopython FASTA QC, PyArrow/Parquet row-group pruning, DuckDB cross-checks, OpenTelemetry spans, and Prometheus metrics.",
-      de: "Unsafe-freier Rust-Sequenz-QC- und Bereichsfilter mit 4 Kani-Bounded-Model-Checking-Beweisen und 3 Z3-SMT-Theoremen (samt Gegenbeispiel), angebunden über Protobuf/gRPC mit Biopython-FASTA-QC, PyArrow/Parquet-Pruning, DuckDB-Gegenprüfung, OpenTelemetry-Spans und Prometheus-Metriken.",
-      tr: "4 Kani sınırlı model denetimi ispatı ve 3 Z3 SMT teoremiyle doğrulanan güvenli Rust biyolojik dizi kalite kontrolü ve sütun filtresi; Biopython FASTA, PyArrow/Parquet, DuckDB, Protobuf/gRPC, OpenTelemetry ve Prometheus entegrasyonuyla.",
-    },
-  },
-  {
-    name: "geo-med-vision",
-    what: {
-      en: "Bit-exact DICOM and NIfTI 3D volume verification, SimpleITK rigid registration (Dice 0.402 to 0.990), 3D U-Net anisotropic-spacing failure audit (0.926 vs 0.680 Dice), OpenCV Brown-Conrady calibration (0.34 px), PnP-RANSAC (70/70 inliers), sparse LM bundle adjustment (22.08 to 0.395 px), and SVD Kabsch/ICP point-cloud registration.",
-      de: "Bitgenauer DICOM- und NIfTI-3D-Roundtrip, SimpleITK-Registrierung (Dice 0,402 auf 0,990), 3D-U-Net-Audit zu anisotropen Voxeln (0,926 vs. 0,680 Dice), OpenCV-Kalibrierung (0,34 px), PnP-RANSAC (70/70 Inlier), Sparse-LM-Bundle-Adjustment (22,08 auf 0,395 px) und Kabsch/ICP-Punktwolkenregistrierung.",
-      tr: "Bit-kesin DICOM/NIfTI 3D hacim doğrulaması, SimpleITK rijit hizalama (Dice 0,402'den 0,990'a), 3D U-Net anizotropik voksel denetimi, OpenCV kalibrasyonu (0,34 px), PnP-RANSAC, seyrek LM bundle adjustment (22,08'den 0,395 px'e) ve Kabsch/ICP.",
-    },
-  },
-  {
-    name: "mol-equivariant-pipeline",
-    what: {
-      en: "72 RDKit MMFF-converged 3D organic conformers, an E(3)-equivariant GNN verified to 2.98e-7 energy invariance and 2.62e-6 dipole equivariance (8.1x lower rotated error than a raw-coordinate GNN), and an AnnData single-cell perturbation QC ledger (15/15 markers, batch R2 0.983 to 0.0) orchestrated end-to-end in Snakemake.",
-      de: "72 RDKit-MMFF-3D-Konformere, ein E(3)-äquivariantes GNN mit 2,98e-7 Energie-Invarianz und 2,62e-6 Dipol-Äquivarianz (8,1x geringerer Rotationsfehler) sowie ein AnnData-Single-Cell-QC-Ledger (15/15 Marker, Batch-R2 0,983 auf 0,0), vollständig orchestriert in Snakemake.",
-      tr: "72 RDKit MMFF 3D organik konformeri, 2,98e-7 enerji değişmezliği ve 2,62e-6 dipol eşdeğişirliği doğrulanan E(3)-eşdeğişir GNN (8,1x düşük rotasyon hatası) ve Snakemake ile orkestre edilen AnnData tek hücre QC boru hattı.",
-    },
-  },
-  {
-    name: "dist-sciml-lab",
-    what: {
-      en: "2-rank PyTorch DDP Burgers PDE surrogate (0.0 rank drift vs 4.86x misconfigured degradation), 4-device JAX SPMD Mesh sharding (0.0 forward and gradient diff), Dask parallel trajectory sweep (1.39e-17 diff), MLflow round-trip tracking, a race-checked Go worker pool, and validated Terraform AWS Batch/S3 infrastructure.",
-      de: "2-Rank-PyTorch-DDP-Burgers-PDE-Surrogat (0,0 Rank-Drift vs. 4,86x Verschlechterung bei Fehlkonfiguration), 4-Device-JAX-SPMD-Mesh-Sharding (0,0 Vorwärts- und Gradientendiff), Dask-Sweep (1,39e-17 Diff), MLflow-Tracking, Race-geprüfter Go-Worker-Pool und validiertes Terraform-AWS-Batch/S3-IaC.",
-      tr: "2-rank PyTorch DDP Burgers PDE modeli (0,0 rank sapması, hatalı yapılandırmada 4,86x bozulma), 4-cihaz JAX SPMD Mesh sharding (0,0 fark), Dask paralel tarama (1,39e-17 fark), MLflow takibi, Go işçi havuzu ve doğrulanmış Terraform IaC.",
-    },
-  },
-  {
     name: "dynamics-release-gate",
     liveUrl: "https://zuhalsicimkaradavut.com/dynamics-release-gate/",
     what: {
-      en: "Calibrated three-state capability release gate (SHIP, HOLD, INSUFFICIENT_POWER) for dynamical systems (v1.3.0): playable real-time 3-bus Grid Operator blackout game and RK4 parameter inspector (Ritchie et al., 2023), TipBox early-warning ROC bounds, CausalDynamics context-budget and confounder audits, and a symplectic vs RK4 energy-drift diagnostic.",
-      de: "Kalibriertes dreistufiges Release-Gate (SHIP, HOLD, INSUFFICIENT_POWER) für dynamische Systeme (v1.3.0): spielbares 3-Bus-Stromnetz-Blackout-Spiel in Echtzeit und RK4-Parameter-Inspektor nach Ritchie et al. (2023), TipBox-Frühwarn-ROC-Grenzen, CausalDynamics-Kontextbudget- und Confounder-Audits sowie eine Symplektisch-gegen-RK4-Energiedrift-Diagnose.",
-      tr: "Dinamik sistemler için kalibre edilmiş üç durumlu yetenek kapısı (SHIP, HOLD, INSUFFICIENT_POWER, v1.3.0): tarayıcıda gerçek zamanlı oynanabilir 3 baralı şebeke kesinti oyunu ve RK4 parametre inceleyicisi (Ritchie et al., 2023), TipBox erken uyarı ROC sınırları, CausalDynamics bağlam-bütçe ve karıştırıcı denetimleri ile simplektik-RK4 enerji sapması tanısı.",
+      en: "Calibrated three-state capability release gate (SHIP, HOLD, INSUFFICIENT_POWER) for dynamical systems (v1.2.0): playable real-time 3-bus Grid Operator blackout game and RK4 parameter inspector (Ritchie et al., 2023), TipBox early-warning ROC bounds, CausalDynamics context-budget and confounder audits, and a symplectic vs RK4 energy-drift diagnostic.",
+      de: "Kalibriertes dreistufiges Release-Gate (SHIP, HOLD, INSUFFICIENT_POWER) für dynamische Systeme (v1.2.0): spielbares 3-Bus-Stromnetz-Blackout-Spiel in Echtzeit und RK4-Parameter-Inspektor nach Ritchie et al. (2023), TipBox-Frühwarn-ROC-Grenzen, CausalDynamics-Kontextbudget- und Confounder-Audits sowie eine Symplektisch-gegen-RK4-Energiedrift-Diagnose.",
+      tr: "Dinamik sistemler için kalibre edilmiş üç durumlu yetenek kapısı (SHIP, HOLD, INSUFFICIENT_POWER, v1.2.0): tarayıcıda gerçek zamanlı oynanabilir 3 baralı şebeke kesinti oyunu ve RK4 parametre inceleyicisi (Ritchie et al., 2023), TipBox erken uyarı ROC sınırları, CausalDynamics bağlam-bütçe ve karıştırıcı denetimleri ile simplektik-RK4 enerji sapması tanısı.",
     },
   },
   {
     name: "sciml-precision-audit",
-    liveUrl: "https://huggingface.co/spaces/ZuhalSicim/sciml-precision-workbench",
+    liveUrl: "https://zuhalsicimkaradavut.com/invaria/#gate=precision.quantization_collapse",
     what: {
-      en: "PyTorch numerical invariant auditing, layer-group quantization attribution, and selective fp32 guards (DOI 10.5281/zenodo.24952426; companion 5-domain preprint DOI 10.5281/zenodo.24952062; interactive Gradio 5 workbench on Hugging Face Spaces).",
-      de: "PyTorch-Paket für numerische Invarianten-Audits, Layer-Group-Quantisierungs-Attribution und selektive fp32-Guards (DOI 10.5281/zenodo.24952426; begleitendes 5-Domain-Preprint DOI 10.5281/zenodo.24952062; interaktive Gradio-5-Workbench auf Hugging Face Spaces).",
-      tr: "PyTorch için nümerik değişmez denetimi, katman grubu bazlı quantization etki analizi ve seçici fp32 korumaları (DOI 10.5281/zenodo.24952426; eşlik eden 5 alanlı preprint DOI 10.5281/zenodo.24952062; Hugging Face Spaces üzerinde etkileşimli Gradio 5 çalışma ortamı).",
-    },
-  },
-  {
-    name: "esm2-precision-audit",
-    what: {
-      en: "Controlled precision audit of Meta ESM-2 8M and 35M protein language models (v1.1.0, DOI 10.5281/zenodo.24952003) isolating a 241-parameter contact_head bottleneck, a sub-1% fp32 guard, and a protein geometry audit gate.",
-      de: "Kontrolliertes Präzisions-Audit von Meta ESM-2 8M und 35M (v1.1.0, DOI 10.5281/zenodo.24952003), das einen 241-Parameter-contact_head-Engpass, einen Sub-1-%-fp32-Guard und ein Proteingeometrie-Audit-Gate isoliert.",
-      tr: "Meta ESM-2 8M ve 35M protein dil modellerinin kontrollü precision denetimi (v1.1.0, DOI 10.5281/zenodo.24952003): 241 parametrelik contact_head darboğazı, %1 altı fp32 koruması ve protein geometrisi denetim kapısı.",
+      en: "PyTorch numerical invariant auditing, layer-group quantization attribution, and selective fp32 guards (DOI 10.5281/zenodo.24952426; companion 5-domain preprint DOI 10.5281/zenodo.24952062; interactive browser WebAssembly checks in Invaria).",
+      de: "PyTorch-Paket für numerische Invarianten-Audits, Layer-Group-Quantisierungs-Attribution und selektive fp32-Guards (DOI 10.5281/zenodo.24952426; begleitendes 5-Domain-Preprint DOI 10.5281/zenodo.24952062; interaktive WebAssembly-Prüfungen im Browser in Invaria).",
+      tr: "PyTorch için nümerik değişmez denetimi, katman grubu bazlı quantization etki analizi ve seçici fp32 korumaları (DOI 10.5281/zenodo.24952426; eşlik eden 5 alanlı preprint DOI 10.5281/zenodo.24952062; Invaria üzerinde tarayıcı içi etkileşimli WebAssembly kontrolleri).",
     },
   },
   {
@@ -738,75 +571,11 @@ export const MORE_REPOS: readonly MoreRepo[] = [
     },
   },
   {
-    name: "sparse-tomography-lab",
-    what: {
-      en: "Sparse-angle 2D Radon tomography benchmark (v1.1.0, DOI 10.5281/zenodo.24948707) comparing filtered back-projection, SIRT, and Chambolle-Pock total-variation reconstruction under noise with a forward-model sinogram residual gate and thin-SVD null-space audit.",
-      de: "Benchmark für spärliche 2D-Radon-Tomographie (v1.1.0, DOI 10.5281/zenodo.24948707): Vergleich von gefilterter Rückprojektion, SIRT und Chambolle-Pock-TV-Rekonstruktion unter Rauschen mit Vorwärtsmodell-Sinogramm-Residuum-Gate und Thin-SVD-Nullraum-Audit.",
-      tr: "Seyrek açılı 2D Radon tomografi benchmark'ı (v1.1.0, DOI 10.5281/zenodo.24948707): gürültü altında filtered back-projection, SIRT ve Chambolle-Pock total-variation rekonstrüksiyonunu ileri model sinogram kalıntı kapısı ve thin-SVD sıfır uzayı denetimiyle karşılaştırıyor.",
-    },
-  },
-  {
-    name: "lean4-sql-rewrite-guard",
-    what: {
-      en: "Machine-checked Lean 4 proofs for SQL three-valued logic rewrites paired with a schema-grounded rewrite validator (DOI 10.5281/zenodo.24948711).",
-      de: "Maschinengeprüfte Lean-4-Beweise für SQL-Rewrites in dreiwertiger Logik kombiniert mit einem schemageprüften Rewrite-Validator (DOI 10.5281/zenodo.24948711).",
-      tr: "SQL üç değerli mantık rewrite'ları için makine tarafından doğrulanmış Lean 4 ispatları ve şemaya dayalı bir rewrite doğrulayıcısı (DOI 10.5281/zenodo.24948711).",
-    },
-  },
-  {
-    name: "resumable-eval",
-    what: {
-      en: "An LLM benchmark as a Temporal workflow with retries, a fallback model and a budget; it survives a killed worker and a killed server.",
-      de: "Ein LLM-Benchmark als Temporal-Workflow mit Retries, Fallback-Modell und Budget; er übersteht einen beendeten Worker und einen beendeten Server.",
-      tr: "Retry, yedek model ve bütçe kontrollü bir Temporal workflow olarak LLM benchmark'ı; sonlandırılan bir worker'a ve çöken bir sunucuya dayanıyor.",
-    },
-  },
-  {
-    name: "masking-roundtrip",
-    what: {
-      en: "How much personal data gets past rules plus spaCy, and whether the model hands the placeholders back unchanged.",
-      de: "Wie viele personenbezogene Daten an Regeln plus spaCy vorbeikommen und ob das Modell die Platzhalter unverändert zurückgibt.",
-      tr: "Kurallar ve spaCy'den ne kadar kişisel verinin sızdığı ve modelin yer tutucuları değiştirmeden geri verip vermediği üzerine ölçüm.",
-    },
-  },
-  {
-    name: "retrieval-model-choice",
-    what: {
-      en: "e5-small against e5-base on German questions: faster encoding, no proven quality gap.",
-      de: "e5-small gegen e5-base auf deutschen Fragen: schnellere Kodierung, kein nachgewiesener Qualitätsunterschied.",
-      tr: "Almanca sorularda e5-small ile e5-base karşılaştırması: daha hızlı kodlama, kanıtlanmış bir kalite farkı yok.",
-    },
-  },
-  {
     name: "sim-tools-mcp",
     what: {
       en: "MCP tools that let an agent use the cooling solver and its surrogate without ever getting a surrogate number it should not trust.",
       de: "MCP-Tools, mit denen ein Agent den Abkühl-Solver und sein Surrogat nutzt, ohne je eine Surrogat-Zahl zu bekommen, der er nicht trauen sollte.",
       tr: "Bir ajanın soğuma solverını ve surrogate'ini güvenmemesi gereken bir surrogate sayısı almadan kullanmasını sağlayan MCP araçları.",
-    },
-  },
-  {
-    name: "warp-mixed-precision",
-    what: {
-      en: "On an offset diffusion problem on an RTX 3050 GPU, float32 KrylovSolve in NVIDIA Warp loses small updates on a 288 K background; fixed-step iterative refinement restores float64 accuracy.",
-      de: "Bei einem Diffusionsproblem mit Offset auf einer RTX-3050-GPU verliert float32-KrylovSolve in NVIDIA Warp kleine Updates auf einem 288-K-Hintergrund; iterative Nachbesserung mit fester Schrittzahl stellt die float64-Genauigkeit wieder her.",
-      tr: "Bir RTX 3050 GPU üzerinde offset'li difüzyon probleminde NVIDIA Warp içindeki float32 KrylovSolve, 288 K arka planda küçük güncellemeleri kaybediyor; sabit adımlı iterative refinement float64 doğruluğunu geri kazandırıyor.",
-    },
-  },
-  {
-    name: "mailbox-env",
-    what: {
-      en: "Synthetic company mailboxes with hidden business processes as graded agent tasks: the reference solver earns 1 and eight reward-hacking shortcuts earn 0 across all 60 audited instances.",
-      de: "Synthetische Firmenpostfächer mit verborgenen Geschäftsprozessen als bewertete Agenten-Aufgaben: Der Referenz-Solver erzielt 1 und acht Abkürzungen erzielen 0 auf allen 60 geprüften Instanzen.",
-      tr: "Gizli iş süreçleri içeren sentetik şirket posta kutularından oluşan puanlı ajan görevleri: denetlenen 60 örneğin tamamında referans solver 1 alırken sekiz reward-hacking kestirmesi 0 alıyor.",
-    },
-  },
-  {
-    name: "quantum-vs-classical",
-    what: {
-      en: "A quantum classifier and a quantum kernel against tuned classical models on four datasets; the quantum models won on none.",
-      de: "Ein Quanten-Klassifikator und ein Quanten-Kernel gegen getunte klassische Modelle auf vier Datensätzen; die Quantenmodelle gewannen auf keinem.",
-      tr: "Dört veri setinde bir kuantum sınıflandırıcı ve kuantum çekirdeğinin ayarlanmış klasik modellere karşı testi; kuantum modelleri hiçbirinde kazanmadı.",
     },
   },
   {
@@ -818,7 +587,270 @@ export const MORE_REPOS: readonly MoreRepo[] = [
     },
   },
   {
+    name: "lyapunov-lean4-certificate",
+    href: "https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-cps",
+    what: {
+      en: "Exact rational Sum-of-Squares Lyapunov synthesis, slow-manifold falsification, and constructive Lean 4.36.0 proof generation for nonlinear and switched cyber-physical systems.",
+      de: "Exakte rationale Sum-of-Squares-Lyapunov-Synthese, Slow-Manifold-Falsifikation und konstruktive Lean-4.36.0-Beweiserzeugung für nichtlineare und geschaltete cyber-physische Systeme.",
+      tr: "Doğrusal olmayan ve anahtarlamalı siber-fiziksel sistemler için kesin rasyonel Sum-of-Squares Lyapunov sentezi, yavaş manifold yanlışlama ve yapıcı Lean 4.36.0 ispat üretimi.",
+    },
+  },
+  {
+    name: "compositional-grid-synth",
+    href: "https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-automata",
+    what: {
+      en: "Compositional 2D-grid program synthesis in Python with Lean 4 completeness-proved algebraic and observational search pruning.",
+      de: "Kompositionelle 2D-Gitter-Programmsynthese in Python mit in Lean 4 bewiesenem algebraischem und beobachtungsbasiertem Such-Pruning.",
+      tr: "Lean 4 ile tamlığı kanıtlanmış cebirsel ve gözlemsel arama budaması kullanan Python tabanlı bileşimsel 2B ızgara program sentezi.",
+    },
+  },
+  {
+    name: "delegated-mcp-ifc-lean4",
+    href: "https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-ifc",
+    what: {
+      en: "Lean 4 and Python multi-agent MCP information-flow and capability-attenuation gateway with machine-checked non-exfiltration and mutant-rejection proofs.",
+      de: "Lean-4- und Python-Gateway für Informationsfluss- und Fähigkeitsbegrenzung in Multi-Agenten-MCP-Systemen mit maschinengeprüften Nicht-Exfiltrations- und Mutanten-Ablehnungsbeweisen.",
+      tr: "Makine doğrulamalı sızıntı engelleme ve mutant reddi ispatlarına sahip Lean 4 ve Python tabanlı çok ajanlı MCP bilgi akışı ve yetki kısıtlama geçidi.",
+    },
+  },
+  {
+    name: "fusion-transport-tesseract",
+    href: "https://github.com/zuhalsicim/invaria/tree/main/src/invaria/packs/physics_sim",
+    what: {
+      en: "Conservative 1D spherical flux-limited electron thermal transport in float64 JAX with a Tesseract-compatible differentiable API and inverse pulse-shaping audit.",
+      de: "Konservativer 1D-sphärischer flussbegrenzter Elektronen-Wärmetransport in float64-JAX mit Tesseract-kompatibler differenzierbarer API und inversem Pulsformungs-Audit.",
+      tr: "Tesseract uyumlu türevlenebilir API ve ters darbe şekillendirme denetimiyle float64 JAX içinde korunumlu 1B küresel akı sınırlı elektron ısı taşınımı.",
+    },
+  },
+  {
+    name: "multifidelity-fno-cfd",
+    href: "https://github.com/zuhalsicim/invaria/tree/main/src/invaria/packs/physics_sim",
+    what: {
+      en: "Fixed-budget multi-fidelity CFD corpus design and Laplace-regularized Fourier Neural Operator conservation gating for 2D Kolmogorov shear flows.",
+      de: "Multi-Fidelity-CFD-Korpusentwurf unter festem Budget und Laplace-regularisiertes Erhaltungs-Gating für Fourier Neural Operators bei 2D-Kolmogorov-Scherströmungen.",
+      tr: "2B Kolmogorov kayma akışları için sabit bütçeli çok sadakatli CFD veri tasarımı ve Laplace düzenlileştirmeli Fourier Neural Operator korunum kapısı.",
+    },
+  },
+  {
+    name: "cad-peg-residual-rl",
+    href: "https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-cps",
+    what: {
+      en: "Parameterized CAD-to-simulation tight-clearance peg insertion with Code-as-Policy trajectories, PyTorch residual RL, and a Lean 4 verified Whitney contact-jamming safety shield.",
+      de: "Parametrisierte CAD-zu-Simulation-Passung mit Code-as-Policy-Trajektorien, PyTorch-Residual-RL und einem in Lean 4 verifizierten Whitney-Kontaktsicherheitsschild.",
+      tr: "Code-as-Policy yörüngeleri, PyTorch artık RL ve Lean 4 doğrulanmış Whitney temas sıkışma güvenlik kalkanı ile parametrik CAD'den simülasyona hassas geçme.",
+    },
+  },
+  {
+    name: "prob-consistency-guard",
+    href: "https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-prob",
+    what: {
+      en: "Constructive Lean 4 proof kernel paired with a zero-unsafe 128-bit exact rational Rust propagator to verify modular probabilistic consistency and interval-uncertainty bounds without floating-point rounding drift.",
+      de: "Konstruktiver Lean-4-Beweiskern kombiniert mit einem unsafe-freien 128-Bit-Rational-Propagator in Rust, der modulare probabilistische Konsistenz und Intervall-Unsicherheitsschranken ohne Gleitkomma-Rundungsdrift prüft.",
+      tr: "Kayan nokta yuvarlama sapması olmadan modüler olasılıksal tutarlılığı ve aralık belirsizliği sınırlarını doğrulamak için yapıcı bir Lean 4 ispat çekirdeğini unsafe içermeyen 128-bit kesin rasyonel Rust motoruyla birleştirir.",
+    },
+  },
+  {
+    name: "libcrux-lean4-verify",
+    href: "https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-crypto",
+    what: {
+      en: "75 constructive Lean 4.36.0 theorems (zero sorry, zero Classical.choice) verifying libcrux-ml-kem modular arithmetic bounds and libcrux-secrets primitives alongside a zero-unsafe exhaustive Rust oracle.",
+      de: "75 konstruktive Lean-4.36.0-Theoreme (null sorry, null Classical.choice) zur Verifikation modularer Arithmetikgrenzen in libcrux-ml-kem und von libcrux-secrets-Primitiven samt unsafe-freiem erschöpfendem Rust-Orakel.",
+      tr: "Unsafe içermeyen kapsamlı bir Rust kâhiniyle birlikte libcrux-ml-kem modüler aritmetik sınırlarını ve libcrux-secrets ilkellerini doğrulayan 75 yapıcı Lean 4.36.0 teoremi (sıfır sorry, sıfır Classical.choice).",
+    },
+  },
+  {
+    name: "gpu-suballoc-lean4",
+    href: "https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-gpu-alloc",
+    what: {
+      en: "57 constructive Lean 4.36.0 theorems and 16,000 zero-unsafe Rust stress operations verifying GPU sub-allocator alignment, Vulkan bufferImageGranularity separation, VRAM non-overlap, and free-list coalescing.",
+      de: "57 konstruktive Lean-4.36.0-Theoreme und 16.000 unsafe-freie Rust-Stressoperationen zur Verifikation von GPU-Suballokator-Alignment, Vulkan-bufferImageGranularity-Trennung, VRAM-Überlappungsfreiheit und Free-List-Coalescing.",
+      tr: "GPU alt ayırıcı hizalamasını, Vulkan bufferImageGranularity ayrımını, VRAM çakışmazlığını ve serbest liste birleştirmesini doğrulayan 57 yapıcı Lean 4.36.0 teoremi ve 16.000 unsafe içermeyen Rust stres işlemi.",
+    },
+  },
+  {
+    name: "l4virtio-ring-lean4",
+    href: "https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-virtio",
+    what: {
+      en: "32 constructive Lean 4.36.0 theorems and 6,000 adversarial zero-unsafe Rust trials verifying L4Re l4virtio split-virtqueue ring math, DMA containment, TOCTOU snapshotting, and cross-port non-interference.",
+      de: "32 konstruktive Lean-4.36.0-Theoreme und 6.000 adversarielle unsafe-freie Rust-Läufe zur Verifikation der L4Re-l4virtio-Split-Virtqueue-Ringarithmetik, DMA-Eingrenzung, TOCTOU-Snapshots und Port-Nichtinterferenz.",
+      tr: "L4Re l4virtio split-virtqueue halka matematiğini, DMA sınırlandırmasını, TOCTOU anlık görüntülemeyi ve portlar arası etkileşimsizliği doğrulayan 32 yapıcı Lean 4.36.0 teoremi ve 6.000 çekişmeli güvenli Rust denemesi.",
+    },
+  },
+  {
+    name: "beamng-jbeam-stability-verifier",
+    href: "https://github.com/zuhalsicim/physdeck",
+    what: {
+      en: "24 explicit 2000 Hz Verlet, Gershgorin, and 3D modal JBeam structural stability and sim-racing force-feedback telemetry verification checks.",
+      de: "24 explizite 2000-Hz-Verlet-, Gershgorin- und 3D-Modal-Prüfungen für JBeam-Strukturstabilität und Sim-Racing-Force-Feedback-Telemetrie.",
+      tr: "JBeam yapısal kararlılığı ve sim-racing force-feedback telemetrisi için 24 açık 2000 Hz Verlet, Gershgorin ve 3B modal doğrulama kontrolü.",
+    },
+  },
+  {
+    name: "monty-diff-fuzz",
+    href: "https://github.com/zuhalsicim/invaria",
+    what: {
+      en: "Deterministic differential fuzzer and delta minimizer comparing pydantic-monty against CPython across 2,000 seeds, surfacing 5 semantic divergences.",
+      de: "Deterministischer Differential-Fuzzer und Delta-Minimierer, der pydantic-monty über 2.000 Seeds gegen CPython vergleicht und 5 semantische Abweichungen aufdeckt.",
+      tr: "pydantic-monty ile CPython'ı 2.000 tohum boyunca karşılaştırıp 5 anlamsal ayrışmayı ortaya çıkaran deterministik diferansiyel fuzzer ve delta küçültücü.",
+    },
+  },
+  {
+    name: "boltz-invariants-gate",
+    href: "https://github.com/zuhalsicim/invaria",
+    what: {
+      en: "5 deterministic Python and NumPy verification gates for Boltz-2 YAML constraints, paired MSA uniqueness, C-alpha L/D and sp3 chirality, template axis normalization, and batch seed reproducibility.",
+      de: "5 deterministische Python- und NumPy-Prüfgates für Boltz-2-YAML-Constraints, eindeutige gekoppelte MSAs, C-alpha-L/D- und sp3-Chiralität, Template-Achsennormierung und Batch-Seed-Reproduzierbarkeit.",
+      tr: "Boltz-2 YAML kısıtları, eşlenmiş MSA tekilliği, C-alfa L/D ve sp3 kiralitesi, şablon ekseni normalizasyonu ve toplu tohum tekrarlanabilirliği için 5 deterministik Python ve NumPy doğrulama kapısı.",
+    },
+  },
+  {
+    name: "thermal-conservation-env",
+    href: "https://github.com/zuhalsicim/invaria",
+    what: {
+      en: "Physics-gated scientific RL environment built on Prime Intellect verifiers v1 with a 96-cell Crank-Nicolson finite-volume heat solver that penalizes unverified quantized surrogates.",
+      de: "Physikgeprüfte wissenschaftliche RL-Umgebung auf Basis von Prime Intellect verifiers v1 mit einem 96-Zellen-Crank-Nicolson-Wärmesolver, die ungeprüfte quantisierte Surrogate abstraft.",
+      tr: "Doğrulanmamış nicemlenmiş vekil modelleri cezalandıran 96 hücreli Crank-Nicolson sonlu hacim ısı çözücüsüyle Prime Intellect verifiers v1 üzerine kurulu fizik kapılı bilimsel RL ortamı.",
+    },
+  },
+  {
+    name: "ringtest-eval-audit",
+    href: "https://github.com/zuhalsicim/invaria",
+    what: {
+      en: "Cluster-aware, judge-error-propagating statistical evaluation harness for multi-variant biomedical peer-review benchmarks using manuscript cluster bootstrap and Rogan-Gladen calibration.",
+      de: "Cluster-bewusstes statistisches Evaluations-Harness mit Richterfehler-Fortpflanzung für mehrvariantige biomedizinische Peer-Review-Benchmarks mittels Manuskript-Cluster-Bootstrap und Rogan-Gladen-Kalibrierung.",
+      tr: "Makale küme bootstrap'i ve Rogan-Gladen kalibrasyonu kullanarak çok varyantlı biyomedikal hakem değerlendirme benchmark'ları için küme duyarlı ve hakem hatası yayan istatistiksel değerlendirme aracı.",
+    },
+  },
+  {
+    name: "inverse-uq-bench",
+    href: "https://github.com/zuhalsicim/invaria",
+    what: {
+      en: "C++20, OpenMP, GoogleTest, and nanobind 2D P1 FEM solver (L2 order 1.999, H1 0.999) and Zernike Levenberg-Marquardt wavefront inverter paired with PyTorch PINN/ONNX parity (2.98e-7), Split Conformal UQ (recovering coarse-to-fine coverage from 8.3% to 96.7%), GP Bayesian Optimization, CF-1.8 xarray/NetCDF4/Zarr/HDF5 archives, and Slurm/MPI scripts.",
+      de: "C++20-, OpenMP-, GoogleTest- und nanobind-2D-P1-FEM-Solver (L2-Ordnung 1,999, H1 0,999) samt Zernike-Levenberg-Marquardt-Wellenfrontinversion, PyTorch-PINN/ONNX-Parität (2,98e-7), Split-Conformal-UQ (Abdeckung 8,3 % auf 96,7 %), GP-Bayes-Optimierung, CF-1.8-xarray/NetCDF4/Zarr/HDF5-Archiven und Slurm/MPI-Skripten.",
+      tr: "C++20, OpenMP, GoogleTest ve nanobind 2D P1 FEM çözücü (L2 1,999, H1 0,999) ve Zernike Levenberg-Marquardt ters çözücüsü; PyTorch PINN/ONNX paritesi (2,98e-7), Split Conformal UQ (%8,3'ten %96,7'ye), GP Bayes optimizasyonu ve CF-1.8 xarray/NetCDF4/Zarr/HDF5 arşivleri.",
+    },
+  },
+  {
+    name: "verified-bio-ledger",
+    href: "https://github.com/zuhalsicim/vericore",
+    what: {
+      en: "Zero-unsafe Rust biological sequence QC and columnar range filter verified by 4 Kani bounded model-checking proofs and 3 Z3 SMT theorems (plus an explicit off-by-one counterexample), served over Protobuf/gRPC with Biopython FASTA QC, PyArrow/Parquet row-group pruning, DuckDB cross-checks, OpenTelemetry spans, and Prometheus metrics.",
+      de: "Unsafe-freier Rust-Sequenz-QC- und Bereichsfilter mit 4 Kani-Bounded-Model-Checking-Beweisen und 3 Z3-SMT-Theoremen (samt Gegenbeispiel), angebunden über Protobuf/gRPC mit Biopython-FASTA-QC, PyArrow/Parquet-Pruning, DuckDB-Gegenprüfung, OpenTelemetry-Spans und Prometheus-Metriken.",
+      tr: "4 Kani sınırlı model denetimi ispatı ve 3 Z3 SMT teoremiyle doğrulanan güvenli Rust biyolojik dizi kalite kontrolü ve sütun filtresi; Biopython FASTA, PyArrow/Parquet, DuckDB, Protobuf/gRPC, OpenTelemetry ve Prometheus entegrasyonuyla.",
+    },
+  },
+  {
+    name: "geo-med-vision",
+    href: "https://github.com/zuhalsicim/invaria",
+    what: {
+      en: "Bit-exact DICOM and NIfTI 3D volume verification, SimpleITK rigid registration (Dice 0.402 to 0.990), 3D U-Net anisotropic-spacing failure audit (0.926 vs 0.680 Dice), OpenCV Brown-Conrady calibration (0.34 px), PnP-RANSAC (70/70 inliers), sparse LM bundle adjustment (22.08 to 0.395 px), and SVD Kabsch/ICP point-cloud registration.",
+      de: "Bitgenauer DICOM- und NIfTI-3D-Roundtrip, SimpleITK-Registrierung (Dice 0,402 auf 0,990), 3D-U-Net-Audit zu anisotropen Voxeln (0,926 vs. 0,680 Dice), OpenCV-Kalibrierung (0,34 px), PnP-RANSAC (70/70 Inlier), Sparse-LM-Bundle-Adjustment (22,08 auf 0,395 px) und Kabsch/ICP-Punktwolkenregistrierung.",
+      tr: "Bit-kesin DICOM/NIfTI 3D hacim doğrulaması, SimpleITK rijit hizalama (Dice 0,402'den 0,990'a), 3D U-Net anizotropik voksel denetimi, OpenCV kalibrasyonu (0,34 px), PnP-RANSAC, seyrek LM bundle adjustment (22,08'den 0,395 px'e) ve Kabsch/ICP.",
+    },
+  },
+  {
+    name: "mol-equivariant-pipeline",
+    href: "https://github.com/zuhalsicim/invaria",
+    what: {
+      en: "72 RDKit MMFF-converged 3D organic conformers, an E(3)-equivariant GNN verified to 2.98e-7 energy invariance and 2.62e-6 dipole equivariance (8.1x lower rotated error than a raw-coordinate GNN), and an AnnData single-cell perturbation QC ledger (15/15 markers, batch R2 0.983 to 0.0) orchestrated end-to-end in Snakemake.",
+      de: "72 RDKit-MMFF-3D-Konformere, ein E(3)-äquivariantes GNN mit 2,98e-7 Energie-Invarianz und 2,62e-6 Dipol-Äquivarianz (8,1x geringerer Rotationsfehler) sowie ein AnnData-Single-Cell-QC-Ledger (15/15 Marker, Batch-R2 0,983 auf 0,0), vollständig orchestriert in Snakemake.",
+      tr: "72 RDKit MMFF 3D organik konformeri, 2,98e-7 enerji değişmezliği ve 2,62e-6 dipol eşdeğişirliği doğrulanan E(3)-eşdeğişir GNN (8,1x düşük rotasyon hatası) ve Snakemake ile orkestre edilen AnnData tek hücre QC boru hattı.",
+    },
+  },
+  {
+    name: "dist-sciml-lab",
+    href: "https://github.com/zuhalsicim/invaria",
+    what: {
+      en: "2-rank PyTorch DDP Burgers PDE surrogate (0.0 rank drift vs 4.86x misconfigured degradation), 4-device JAX SPMD Mesh sharding (0.0 forward and gradient diff), Dask parallel trajectory sweep (1.39e-17 diff), MLflow round-trip tracking, a race-checked Go worker pool, and validated Terraform AWS Batch/S3 infrastructure.",
+      de: "2-Rank-PyTorch-DDP-Burgers-PDE-Surrogat (0,0 Rank-Drift vs. 4,86x Verschlechterung bei Fehlkonfiguration), 4-Device-JAX-SPMD-Mesh-Sharding (0,0 Vorwärts- und Gradientendiff), Dask-Sweep (1,39e-17 Diff), MLflow-Tracking, Race-geprüfter Go-Worker-Pool und validiertes Terraform-AWS-Batch/S3-IaC.",
+      tr: "2-rank PyTorch DDP Burgers PDE modeli (0,0 rank sapması, hatalı yapılandırmada 4,86x bozulma), 4-cihaz JAX SPMD Mesh sharding (0,0 fark), Dask paralel tarama (1,39e-17 fark), MLflow takibi, Go işçi havuzu ve doğrulanmış Terraform IaC.",
+    },
+  },
+  {
+    name: "esm2-precision-audit",
+    href: "https://github.com/zuhalsicim/invaria",
+    liveUrl: "https://huggingface.co/spaces/ZuhalSicim/esm2-precision-explorer",
+    what: {
+      en: "Controlled precision audit of Meta ESM-2 8M and 35M protein language models (v1.1.0, DOI 10.5281/zenodo.24952003) isolating a 241-parameter contact_head bottleneck, a sub-1% fp32 guard, and a protein geometry audit gate.",
+      de: "Kontrolliertes Präzisions-Audit von Meta ESM-2 8M und 35M (v1.1.0, DOI 10.5281/zenodo.24952003), das einen 241-Parameter-contact_head-Engpass, einen Sub-1-%-fp32-Guard und ein Proteingeometrie-Audit-Gate isoliert.",
+      tr: "Meta ESM-2 8M ve 35M protein dil modellerinin kontrollü precision denetimi (v1.1.0, DOI 10.5281/zenodo.24952003): 241 parametrelik contact_head darboğazı, %1 altı fp32 koruması ve protein geometrisi denetim kapısı.",
+    },
+  },
+  {
+    name: "sparse-tomography-lab",
+    href: "https://github.com/zuhalsicim/physdeck",
+    what: {
+      en: "Sparse-angle 2D Radon tomography benchmark (v1.1.0, DOI 10.5281/zenodo.24948707) comparing filtered back-projection, SIRT, and Chambolle-Pock total-variation reconstruction under noise with a forward-model sinogram residual gate and thin-SVD null-space audit.",
+      de: "Benchmark für spärliche 2D-Radon-Tomographie (v1.1.0, DOI 10.5281/zenodo.24948707): Vergleich von gefilterter Rückprojektion, SIRT und Chambolle-Pock-TV-Rekonstruktion unter Rauschen mit Vorwärtsmodell-Sinogramm-Residuum-Gate und Thin-SVD-Nullraum-Audit.",
+      tr: "Seyrek açılı 2D Radon tomografi benchmark'ı (v1.1.0, DOI 10.5281/zenodo.24948707): gürültü altında filtered back-projection, SIRT ve Chambolle-Pock total-variation rekonstrüksiyonunu ileri model sinogram kalıntı kapısı ve thin-SVD sıfır uzayı denetimiyle karşılaştırıyor.",
+    },
+  },
+  {
+    name: "lean4-sql-rewrite-guard",
+    href: "https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-sql",
+    what: {
+      en: "Machine-checked Lean 4 proofs for SQL three-valued logic rewrites paired with a schema-grounded rewrite validator (DOI 10.5281/zenodo.24948711).",
+      de: "Maschinengeprüfte Lean-4-Beweise für SQL-Rewrites in dreiwertiger Logik kombiniert mit einem schemageprüften Rewrite-Validator (DOI 10.5281/zenodo.24948711).",
+      tr: "SQL üç değerli mantık rewrite'ları için makine tarafından doğrulanmış Lean 4 ispatları ve şemaya dayalı bir rewrite doğrulayıcısı (DOI 10.5281/zenodo.24948711).",
+    },
+  },
+  {
+    name: "resumable-eval",
+    href: "https://github.com/zuhalsicim/invaria",
+    what: {
+      en: "An LLM benchmark as a Temporal workflow with retries, a fallback model and a budget; it survives a killed worker and a killed server.",
+      de: "Ein LLM-Benchmark als Temporal-Workflow mit Retries, Fallback-Modell und Budget; er übersteht einen beendeten Worker und einen beendeten Server.",
+      tr: "Retry, yedek model ve bütçe kontrollü bir Temporal workflow olarak LLM benchmark'ı; sonlandırılan bir worker'a ve çöken bir sunucuya dayanıyor.",
+    },
+  },
+  {
+    name: "masking-roundtrip",
+    href: "https://github.com/zuhalsicim/invaria",
+    what: {
+      en: "How much personal data gets past rules plus spaCy, and whether the model hands the placeholders back unchanged.",
+      de: "Wie viele personenbezogene Daten an Regeln plus spaCy vorbeikommen und ob das Modell die Platzhalter unverändert zurückgibt.",
+      tr: "Kurallar ve spaCy'den ne kadar kişisel verinin sızdığı ve modelin yer tutucuları değiştirmeden geri verip vermediği üzerine ölçüm.",
+    },
+  },
+  {
+    name: "retrieval-model-choice",
+    href: "https://github.com/zuhalsicim/invaria",
+    what: {
+      en: "e5-small against e5-base on German questions: faster encoding, no proven quality gap.",
+      de: "e5-small gegen e5-base auf deutschen Fragen: schnellere Kodierung, kein nachgewiesener Qualitätsunterschied.",
+      tr: "Almanca sorularda e5-small ile e5-base karşılaştırması: daha hızlı kodlama, kanıtlanmış bir kalite farkı yok.",
+    },
+  },
+  {
+    name: "warp-mixed-precision",
+    href: "https://github.com/zuhalsicim/mixed-precision-stencils",
+    what: {
+      en: "On an offset diffusion problem on an RTX 3050 GPU, float32 KrylovSolve in NVIDIA Warp loses small updates on a 288 K background; fixed-step iterative refinement restores float64 accuracy.",
+      de: "Bei einem Diffusionsproblem mit Offset auf einer RTX-3050-GPU verliert float32-KrylovSolve in NVIDIA Warp kleine Updates auf einem 288-K-Hintergrund; iterative Nachbesserung mit fester Schrittzahl stellt die float64-Genauigkeit wieder her.",
+      tr: "Bir RTX 3050 GPU üzerinde offset'li difüzyon probleminde NVIDIA Warp içindeki float32 KrylovSolve, 288 K arka planda küçük güncellemeleri kaybediyor; sabit adımlı iterative refinement float64 doğruluğunu geri kazandırıyor.",
+    },
+  },
+  {
+    name: "mailbox-env",
+    href: "https://github.com/zuhalsicim/invaria",
+    what: {
+      en: "Synthetic company mailboxes with hidden business processes as graded agent tasks: the reference solver earns 1 and eight reward-hacking shortcuts earn 0 across all 60 audited instances.",
+      de: "Synthetische Firmenpostfächer mit verborgenen Geschäftsprozessen als bewertete Agenten-Aufgaben: Der Referenz-Solver erzielt 1 und acht Abkürzungen erzielen 0 auf allen 60 geprüften Instanzen.",
+      tr: "Gizli iş süreçleri içeren sentetik şirket posta kutularından oluşan puanlı ajan görevleri: denetlenen 60 örneğin tamamında referans solver 1 alırken sekiz reward-hacking kestirmesi 0 alıyor.",
+    },
+  },
+  {
+    name: "quantum-vs-classical",
+    href: "https://github.com/zuhalsicim/invaria",
+    what: {
+      en: "A quantum classifier and a quantum kernel against tuned classical models on four datasets; the quantum models won on none.",
+      de: "Ein Quanten-Klassifikator und ein Quanten-Kernel gegen getunte klassische Modelle auf vier Datensätzen; die Quantenmodelle gewannen auf keinem.",
+      tr: "Dört veri setinde bir kuantum sınıflandırıcı ve kuantum çekirdeğinin ayarlanmış klasik modellere karşı testi; kuantum modelleri hiçbirinde kazanmadı.",
+    },
+  },
+  {
     name: "battery-fade-explorer",
+    href: "https://github.com/zuhalsicim/invaria",
     what: {
       en: "With half a cell's life known, a recent-trend line misses end of life by 13.5 discharges on average, a whole-history line by 47. Four NASA cells; FastAPI, Angular, ECharts.",
       de: "Wenn die halbe Lebensdauer einer Zelle bekannt ist, verfehlt eine Trendlinie der letzten Entladungen das Lebensende im Mittel um 13,5 Entladungen, eine Linie über die ganze Historie um 47. Vier NASA-Zellen; FastAPI, Angular, ECharts.",
@@ -827,6 +859,7 @@ export const MORE_REPOS: readonly MoreRepo[] = [
   },
   {
     name: "ChessMania",
+    href: "https://github.com/zuhalsicim/physdeck",
     what: {
       en: "Chess in Godot with four modes (Standard, Fischer, Tamerlane, Total War). A game jam, team of three.",
       de: "Schach in Godot mit vier Modi (Standard, Fischer, Tamerlane, Total War). Ein Game Jam, Team zu dritt.",
@@ -835,6 +868,7 @@ export const MORE_REPOS: readonly MoreRepo[] = [
   },
   {
     name: "results-api",
+    href: "https://github.com/zuhalsicim/invaria/tree/main/src/invaria/api",
     what: {
       en: "Read-only API over the public result files, backing the live summary check for sql-under-compression.",
       de: "Nur-Lese-API über die öffentlichen Ergebnisdateien, die den Live-Check für sql-under-compression speist.",

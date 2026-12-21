@@ -24,9 +24,9 @@ export const DEMOS: readonly Demo[] = [
     siteUrl: "https://zuhalsicimkaradavut.com/vericore/",
     live: true,
     what: {
-      en: "Test eight naive systems implementations against their safe Rust checks in WebAssembly and search all 436 constructive Lean 4.36.0 theorems.",
-      de: "Acht naive Systemimplementierungen im Browser gegen ihre geprüften Rust-Kerne in WebAssembly testen und alle 436 konstruktiven Lean-4.36.0-Sätze durchsuchen.",
-      tr: "Sekiz yalın sistem uygulamasını tarayıcıda WebAssembly üzerindeki güvenli Rust kontrolleriyle karşılaştırın ve 436 yapıcı Lean 4.36.0 teoremini arayın.",
+      en: "Test ten systems and cyber-physical domains against their safe Rust checks in WebAssembly and search all 861 constructive Lean 4.36.0 theorems.",
+      de: "Zehn System- und cyber-physische Domänen im Browser gegen ihre geprüften Rust-Kerne in WebAssembly testen und alle 861 konstruktiven Lean-4.36.0-Sätze durchsuchen.",
+      tr: "On sistem ve siber-fiziksel alanı tarayıcıda WebAssembly üzerindeki güvenli Rust kontrolleriyle karşılaştırın ve 861 yapıcı Lean 4.36.0 teoremini arayın.",
     },
   },
   {
@@ -35,9 +35,9 @@ export const DEMOS: readonly Demo[] = [
     siteUrl: "https://zuhalsicimkaradavut.com/physdeck/",
     live: true,
     what: {
-      en: "Six real-time simulations in the browser: draw walls in a 2D wind tunnel, run a lattice gas backward to t = 0, pluck a 2000 Hz wheel suspension, and inspect a 16 MB GPU page allocator.",
-      de: "Sechs Echtzeit-Simulationen im Browser: Wände im 2D-Windkanal zeichnen, ein Gittergas rückwärts bis t = 0 laufen lassen, eine 2000-Hz-Radaufhängung anregen und einen 16-MB-GPU-Seitenallokator prüfen.",
-      tr: "Tarayıcıda altı gerçek zamanlı simülasyon: 2D rüzgar tünelinde duvar çizin, örgü gazını t = 0 noktasına geri sarın, 2000 Hz süspansiyonu sarsın ve 16 MB GPU sayfa ayırıcısını inceleyin.",
+      en: "Seven real-time simulations in the browser: draw walls in a 2D wind tunnel, run a lattice gas backward to t = 0, pluck a 2000 Hz wheel suspension, inspect a 16 MB GPU page allocator, plus a universal PhysDeckTrace and BeamNG .jbeam failure-vs-repair inspector.",
+      de: "Sieben Echtzeit-Simulationen im Browser: Wände im 2D-Windkanal zeichnen, ein Gittergas rückwärts bis t = 0 laufen lassen, eine 2000-Hz-Radaufhängung anregen, einen 16-MB-GPU-Seitenallokator prüfen sowie ein universeller PhysDeckTrace- und BeamNG-.jbeam-Inspektor.",
+      tr: "Tarayıcıda yedi gerçek zamanlı simülasyon: 2D rüzgar tünelinde duvar çizin, örgü gazını t = 0 noktasına geri sarın, 2000 Hz süspansiyonu sarsın, 16 MB GPU sayfa ayırıcısını inceleyin; ayrıca evrensel bir PhysDeckTrace ve BeamNG .jbeam hata-onarım inceleyicisi.",
     },
   },
   {
@@ -46,9 +46,9 @@ export const DEMOS: readonly Demo[] = [
     siteUrl: "https://zuhalsicimkaradavut.com/invaria/",
     live: true,
     what: {
-      en: "Run fifteen Python and NumPy checks in the browser via WebAssembly for silent failures that survive passing error metrics, from float32 rounding loss to underpowered evaluations.",
-      de: "Fünfzehn Python- und NumPy-Prüfungen per WebAssembly im Browser für stille Fehler trotz bestandener Standardmetriken, von float32-Rundungsverlust bis zu schwach gepowerten Evaluationen.",
-      tr: "Standart metrikler geçse bile gizlenen float32 yuvarlama kaybı ve düşük güçlü değerlendirmeler için tarayıcıda WebAssembly ile çalışan on beş Python ve NumPy kontrolü.",
+      en: "Run twenty-two Python and NumPy checks across six domains in the browser via WebAssembly for silent failures that survive passing error metrics, from float32 rounding loss to underpowered evaluations.",
+      de: "Zweiundzwanzig Python- und NumPy-Prüfungen über sechs Domänen per WebAssembly im Browser für stille Fehler trotz bestandener Standardmetriken, von float32-Rundungsverlust bis zu schwach gepowerten Evaluationen.",
+      tr: "Standart metrikler geçse bile gizlenen float32 yuvarlama kaybı ve düşük güçlü değerlendirmeler için tarayıcıda WebAssembly ile çalışan altı alandaki yirmi iki Python ve NumPy kontrolü.",
     },
   },
   {
@@ -87,7 +87,7 @@ export const DEMOS: readonly Demo[] = [
   {
     space: "ZuhalSicim/sciml-precision-workbench",
     repo: "sciml-precision-audit",
-    live: true,
+    live: false,
     what: {
       en: "Interactive Gradio 5 workbench built on sciml-precision-audit 0.2.2 with five tabs: surrogate quantization and selective fp32 guards, climate stencil underflow, symplectic vs RK4 orbital drift, live ESM-2 8M audit, and a custom CSV/JSON release gate.",
       de: "Interaktive Gradio-5-Workbench auf Basis von sciml-precision-audit 0.2.2 mit fünf Reitern: Surrogat-Quantisierung und selektiver fp32-Guard, Klimastencil-Underflow, symplektische vs. RK4-Bahndrift, Live-Audit von ESM-2 8M und ein eigenes CSV/JSON-Release-Gate.",
@@ -126,7 +126,7 @@ export const DEMOS: readonly Demo[] = [
   },
   {
     space: "ZuhalSicim/esm2-precision-explorer",
-    repo: "esm2-precision-audit",
+    repo: "invaria",
     live: true,
     what: {
       en: "Inspect layer-by-layer quantization sensitivity in Meta ESM-2 8M and 35M protein language models and compare perplexity drift against contact prediction collapse.",
@@ -147,7 +147,7 @@ export const DEMOS: readonly Demo[] = [
   {
     space: "ZuhalSicim/sql-under-compression-explorer",
     project: "sql-under-compression",
-    live: true,
+    live: false,
     what: {
       en: "Every answer of the four precisions, question by question, with the paired comparison.",
       de: "Jede Antwort der vier Präzisionen, Frage für Frage, mit dem gepaarten Vergleich.",
@@ -157,7 +157,7 @@ export const DEMOS: readonly Demo[] = [
   {
     space: "ZuhalSicim/release-gate",
     project: "release-gate",
-    live: true,
+    live: false,
     what: {
       en: "The release gate on the real benchmark files: change the policy and watch the decision.",
       de: "Das Release-Gate auf den echten Benchmark-Dateien: die Policy ändern und die Entscheidung beobachten.",
@@ -167,7 +167,7 @@ export const DEMOS: readonly Demo[] = [
   {
     space: "ZuhalSicim/gpu-fleet-scheduling",
     project: "gpu-fleet-scheduling",
-    live: true,
+    live: false,
     what: {
       en: "Replay two days of the trace under two schedulers side by side.",
       de: "Zwei Tage des Traces unter zwei Schedulern nebeneinander abspielen.",
@@ -177,7 +177,7 @@ export const DEMOS: readonly Demo[] = [
   {
     space: "ZuhalSicim/gpu-inference-lab",
     project: "spec-decode-under-load",
-    live: true,
+    live: false,
     what: {
       en: "Interactive GPU Inference Lab: explore all 82 A100 vLLM speculative-decoding runs (crossover load, TPOT, cost) and Blackwell / T4 / RTX 3050 CUDA 4-bit GEMV rooflines.",
       de: "Interaktives GPU Inference Lab: alle 82 A100-vLLM-Läufe zu spekulativem Dekodieren (Umschlags-Last, TPOT, Kosten) sowie Blackwell-/T4-/RTX-3050-CUDA-4-Bit-GEMV-Rooflines.",
@@ -324,24 +324,6 @@ export const ARTICLES: readonly Article[] = [
       tr: "Kaba bir akışkan ızgarasında reward hacking testi (ve bulunmaması)",
     },
     published: "2026-12-07",
-  },
-  {
-    url: "https://huggingface.co/blog/ZuhalSicim/speculative-decoding-under-load-a100",
-    title: {
-      en: "Highest Acceptance Rate Is Not Fastest Serving: 82 A100 vLLM Runs and a 1,289 GB/s Blackwell INT4 CUDA Kernel",
-      de: "Highest Acceptance Rate Is Not Fastest Serving: 82 A100 vLLM Runs and a 1,289 GB/s Blackwell INT4 CUDA Kernel (auf Englisch)",
-      tr: "Highest Acceptance Rate Is Not Fastest Serving: 82 A100 vLLM Runs and a 1,289 GB/s Blackwell INT4 CUDA Kernel (İngilizce)",
-    },
-    published: "2026-12-03",
-  },
-  {
-    url: "https://x.com/zuhalsicim/status/2128487717335871592",
-    title: {
-      en: "X Article: Highest Acceptance Rate Is Not Fastest Serving (82 A100 vLLM Runs & 1,289 GB/s Blackwell INT4 CUDA)",
-      de: "X-Artikel: Highest Acceptance Rate Is Not Fastest Serving (82 A100 vLLM Runs & 1,289 GB/s Blackwell INT4 CUDA, auf Englisch)",
-      tr: "X Yazısı: Highest Acceptance Rate Is Not Fastest Serving (82 A100 vLLM Runs & 1,289 GB/s Blackwell INT4 CUDA, İngilizce)",
-    },
-    published: "2026-12-03",
   },
   {
     url: "https://huggingface.co/blog/ZuhalSicim/4-bit-loss-200-questions-could-not-see",

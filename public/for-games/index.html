@@ -105,7 +105,7 @@
           >Open WebGPU Wind Tunnel</a
         >
         <a class="link-pill" href="https://zuhalsicimkaradavut.com/physdeck/"
-          >Open PhysDeck (6 live sims)</a
+          >Open PhysDeck v1.2.0 (7 live sims)</a
         >
         <a class="link-pill" href="/Zuhal_Karadavut_CV.pdf">CV (EN)</a>
         <a class="link-pill" href="/Zuhal_Karadavut_Lebenslauf.pdf">Lebenslauf (DE)</a>
@@ -184,8 +184,8 @@
         <h2 id="vram-title">Lab 2: 16 MB GPU VRAM sub-allocator sandbox</h2>
         <p>
           A miniature linear GPU heap modeled after my verified allocator work (<a
-            href="https://github.com/zuhalsicim/gpu-suballoc-lean4"
-            >gpu-suballoc-lean4</a
+            href="https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-gpu-alloc"
+            >vericore-gpu-alloc</a
           >, 57 Lean 4.36.0 theorems checking zero overlap and alignment). Allocate aligned
           textures, meshes, scratch buffers, and render targets, trigger fragmentation, and click
           any block to free it.
@@ -248,35 +248,38 @@
           <tbody>
             <tr>
               <td>
-                <a href="https://github.com/zuhalsicim/beamng-jbeam-stability-verifier"
-                  >beamng-jbeam-stability-verifier</a
+                <a href="https://github.com/zuhalsicim/physdeck"
+                  >PhysDeck JBeam Verifier (v1.2.0)</a
                 >
               </td>
               <td>
-                24 automated JBeam 2000 Hz soft-body stability and sim-racing force-feedback checks
-                with 26 passing tests and strict typing.
+                24 automated JBeam 2000 Hz soft-body Verlet, Gershgorin, and sim-racing
+                force-feedback checks with drag-and-drop <code>.jbeam</code> failure-vs-repair
+                inspection.
               </td>
-              <td>Python, physics</td>
+              <td>TypeScript, WebGPU, physics</td>
             </tr>
             <tr>
               <td>
-                <a href="https://github.com/zuhalsicim/gpu-suballoc-lean4">gpu-suballoc-lean4</a>
+                <a href="https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-gpu-alloc"
+                  >vericore-gpu-alloc (v1.2.0)</a
+                >
               </td>
               <td>
                 57 constructive Lean 4.36.0 theorems and 16,000 zero-unsafe Rust operations
-                verifying alignment and non-overlap invariants for Traverse Research's
-                <code>gpu-allocator</code>.
+                verifying alignment, Vulkan <code>bufferImageGranularity</code> separation, and
+                non-overlap invariants for GPU sub-allocation.
               </td>
               <td>Rust, Lean 4, Vulkan</td>
             </tr>
             <tr>
-              <td><a href="https://zuhalsicimkaradavut.com/physdeck/">PhysDeck</a></td>
+              <td><a href="https://zuhalsicimkaradavut.com/physdeck/">PhysDeck v1.2.0</a></td>
               <td>
-                Six real-time browser simulations: 2D wind tunnel, time-reversible HPP lattice gas,
-                2000 Hz wheel suspension, 16 MB GPU page allocator, sparse tomography, and float32
-                stencils.
+                Seven real-time WebGPU WGSL and deterministic CPU simulations, headless TypeScript
+                solvers, and <code>&lt;physdeck-trace-viewer&gt;</code> Web Component
+                (<code>v1.2.0</code>, <code>Apache-2.0</code>).
               </td>
-              <td>JS, Canvas, physics</td>
+              <td>WebGPU, WGSL, TypeScript</td>
             </tr>
             <tr>
               <td><a href="https://zuhalsicimkaradavut.com/tunnel-taught/">Tunnel-Taught</a></td>
@@ -336,6 +339,57 @@
                 packed-bitplane renderer and 55 Lean 4 proofs.
               </td>
               <td>Rust, WebGPU, Lean 4</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Where Game &amp; Graphics Teams Use These</h2>
+      <div class="table-wrap">
+        <table class="data-table games-table">
+          <thead>
+            <tr>
+              <th scope="col">Module</th>
+              <th scope="col">Engine / pipeline problem</th>
+              <th scope="col">Usual practice</th>
+              <th scope="col">Verified guard</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <a href="https://github.com/zuhalsicim/physdeck">PhysDeck v1.2.0</a>
+              </td>
+              <td>Soft-body vehicle rig tuning and force-feedback oscillation</td>
+              <td>Crash-only runtime driving tests after authoring <code>.jbeam</code> files</td>
+              <td>
+                Static 2000 Hz Gershgorin stability bounds, 35 Hz FFB FFT spectra, and side-by-side
+                failure-vs-repair playback in <code>&lt;physdeck-trace-viewer&gt;</code>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-gpu-alloc"
+                  >vericore-gpu-alloc</a
+                >
+              </td>
+              <td>Linear/optimal buffer aliasing on shared Vulkan memory pages</td>
+              <td>Ad-hoc runtime <code>bufferImageGranularity</code> asserts during scene loads</td>
+              <td>
+                57 constructive Lean 4.36.0 theorems + zero-dependency Rust/C11 FFI verifier proving
+                page-granularity separation, non-overlap, and coalescing conservation
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/zuhalsicim/tunnel-taught">Tunnel-Taught</a>
+              </td>
+              <td>Browser WebGPU fluid shaders drifting from reference GPU solvers</td>
+              <td>Visual-only smoke tests without benchmark drag intervals</td>
+              <td>
+                WebGPU WGSL vs NVIDIA Warp D2Q9 parity validated against Schaefer and Turek cylinder
+                bands with sub-cell offset spread gating
+              </td>
             </tr>
           </tbody>
         </table>

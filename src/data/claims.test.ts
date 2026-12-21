@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Zuhal Karadavut
 
 import { describe, expect, it } from "vitest";
-import { TECH_CHIPS } from "../components/TechLogoWall.tsx";
+import { TECH_CHIPS } from "./tech-chips.ts";
 import { parseClaim } from "../lib/claim.ts";
 import { numbersIn } from "../lib/numbers.ts";
 import { SQL_PRINTED } from "./live.ts";

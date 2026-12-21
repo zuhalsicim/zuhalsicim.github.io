@@ -493,7 +493,7 @@ export function Home({ lang }: { lang: Lang }) {
         <ul className="plain">
           {featuredRepos.map((repo) => (
             <li key={repo.name}>
-              <a href={`https://github.com/zuhalsicim/${repo.name}`}>{repo.name}</a>:{" "}
+              <a href={repo.href ?? `https://github.com/zuhalsicim/${repo.name}`}>{repo.name}</a>:{" "}
               {repo.what[lang]}
               {repo.liveUrl && (
                 <>
@@ -510,8 +510,10 @@ export function Home({ lang }: { lang: Lang }) {
             <ul className="plain more-repos-list">
               {secondaryRepos.map((repo) => (
                 <li key={repo.name}>
-                  <a href={`https://github.com/zuhalsicim/${repo.name}`}>{repo.name}</a>:{" "}
-                  {repo.what[lang]}
+                  <a href={repo.href ?? `https://github.com/zuhalsicim/${repo.name}`}>
+                    {repo.name}
+                  </a>
+                  : {repo.what[lang]}
                   {repo.liveUrl && (
                     <>
                       {" "}

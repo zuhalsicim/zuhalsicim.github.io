@@ -176,8 +176,8 @@ export const SKILLS: readonly SkillItem[] = [
       { label: "diffrax #811", url: "https://github.com/patrick-kidger/diffrax/pull/811" },
       { label: "Live RK4 Gate", url: "https://zuhalsicimkaradavut.com/dynamics-release-gate/" },
       {
-        label: "beamng-jbeam-stability-verifier",
-        url: "https://github.com/zuhalsicim/beamng-jbeam-stability-verifier",
+        label: "PhysDeck JBeam Verifier",
+        url: "https://github.com/zuhalsicim/physdeck",
       },
     ],
   },
@@ -204,8 +204,8 @@ export const SKILLS: readonly SkillItem[] = [
       },
       { label: "sciml-precision-audit (DOI)", url: "https://doi.org/10.5281/zenodo.24952426" },
       {
-        label: "SciML Precision Workbench",
-        url: "https://huggingface.co/spaces/ZuhalSicim/sciml-precision-workbench",
+        label: "Invaria Quantization Check",
+        url: "https://zuhalsicimkaradavut.com/invaria/#gate=precision.quantization_collapse",
       },
       {
         label: "SciML Precision Audit Gate",
@@ -311,7 +311,7 @@ export const SKILLS: readonly SkillItem[] = [
     proofs: [
       { label: "pyopencl #947", url: "https://github.com/inducer/pyopencl/pull/947", merged: true },
       { label: "Live Wind Tunnel", url: "https://zuhalsicimkaradavut.com/tunnel-taught/" },
-      { label: "PhysDeck v1.1.0 (7 Sims)", url: "https://zuhalsicimkaradavut.com/physdeck/" },
+      { label: "PhysDeck v1.2.0 (7 Sims)", url: "https://zuhalsicimkaradavut.com/physdeck/" },
       { label: "tunnel-taught (DOI)", url: "https://doi.org/10.5281/zenodo.24893080" },
       {
         label: "Liquid AI Cookbook #162",
@@ -345,7 +345,7 @@ export const SKILLS: readonly SkillItem[] = [
       "pytorch deep learning neural network surrogate cooling conservation gate int8 quantization mcp sim-tools",
     proofs: [
       { label: "cooling-surrogate (DOI)", url: "https://doi.org/10.5281/zenodo.24948715" },
-      { label: "Invaria v1.1.0", url: "https://zuhalsicimkaradavut.com/invaria/" },
+      { label: "Invaria v1.2.0", url: "https://zuhalsicimkaradavut.com/invaria/" },
       { label: "cooling-surrogate", url: "https://github.com/zuhalsicim/cooling-surrogate" },
       { label: "Live HF Space", url: "https://huggingface.co/spaces/ZuhalSicim/cooling-surrogate" },
       {
@@ -384,8 +384,8 @@ export const SKILLS: readonly SkillItem[] = [
       },
       { label: "sparse-tomography-lab (DOI)", url: "https://doi.org/10.5281/zenodo.24948707" },
       {
-        label: "sparse-tomography-lab",
-        url: "https://github.com/zuhalsicim/sparse-tomography-lab",
+        label: "PhysDeck Radon Tomography",
+        url: "https://github.com/zuhalsicim/physdeck",
       },
     ],
   },
@@ -412,10 +412,13 @@ export const SKILLS: readonly SkillItem[] = [
         merged: true,
       },
       {
-        label: "battery-fade-explorer",
-        url: "https://github.com/zuhalsicim/battery-fade-explorer",
+        label: "Invaria Battery Degradation",
+        url: "https://github.com/zuhalsicim/invaria/tree/main/src/invaria/packs/physics_sim",
       },
-      { label: "gpu-fleet-scheduling", url: "https://github.com/zuhalsicim/gpu-fleet-scheduling" },
+      {
+        label: "PhysDeck 8-GPU Backfill Queue",
+        url: "https://github.com/zuhalsicim/physdeck/tree/main/src/solvers",
+      },
     ],
   },
   {
@@ -437,11 +440,14 @@ export const SKILLS: readonly SkillItem[] = [
     proofs: [
       { label: "Qiskit #17753", url: "https://github.com/Qiskit/qiskit/pull/17753", merged: true },
       {
-        label: "cancel-before-synthesis",
-        url: "https://github.com/zuhalsicim/cancel-before-synthesis",
+        label: "vericore-circuit (Lean 4 & Rust)",
+        url: "https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-circuit",
       },
       { label: "Qiskit #17750", url: "https://github.com/Qiskit/qiskit/pull/17750" },
-      { label: "quantum-vs-classical", url: "https://github.com/zuhalsicim/quantum-vs-classical" },
+      {
+        label: "Invaria Quantum Gate",
+        url: "https://github.com/zuhalsicim/invaria/tree/main/src/invaria/packs/geometry_quantum",
+      },
     ],
   },
 
@@ -501,8 +507,8 @@ export const SKILLS: readonly SkillItem[] = [
       { label: "winnow #318", url: "https://github.com/instadeepai/winnow/pull/318" },
       { label: "boltz #758", url: "https://github.com/jwohlwend/boltz/pull/758" },
       {
-        label: "boltz-invariants-gate",
-        url: "https://github.com/zuhalsicim/boltz-invariants-gate",
+        label: "Invaria Stereochemistry Gate",
+        url: "https://github.com/zuhalsicim/invaria/tree/main/src/invaria/packs/bio_imaging",
       },
     ],
   },
@@ -519,38 +525,45 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "lean",
     prov: ["repo", "open", "academic"],
     summary: {
-      en: "861 exported constructive Lean 4.36.0 theorems across 13 libraries in VeriCore v1.1.0 (zero sorry, zero Classical.choice) paired with 13 zero-unsafe, zero-dependency Rust crates and a C11/C++20 header across cryptography, GPU sub-allocation, VirtIO rings, exact rational probability, CPS Lyapunov certificates, and SQL three-valued logic, plus upstream Mathlib and hax PRs.",
-      de: "861 konstruktive Lean-4.36.0-Theoreme über 13 Bibliotheken in VeriCore v1.1.0 (ohne sorry, ohne Classical.choice) samt 13 unsafe- und abhängigkeitsfreien Rust-Crates und C11/C++20-Header für Kryptographie, GPU-Suballokation, VirtIO-Ringe, exakte Wahrscheinlichkeit, CPS-Lyapunov-Zertifikate und dreiwertige SQL-Logik sowie Upstream-PRs an Mathlib und hax.",
-      tr: "VeriCore v1.1.0 içinde 13 kütüphanede 861 yapıcı Lean 4.36.0 teoremi (sıfır sorry, sıfır Classical.choice), 13 bağımlılıksız güvenli Rust paketi ve kriptografi, GPU alt ayırma, VirtIO halkaları, kesin olasılık, CPS Lyapunov sertifikaları ve üç değerli SQL mantığı için C11/C++20 başlığı; ayrıca upstream Mathlib ve hax PR'ları.",
+      en: "861 exported constructive Lean 4.36.0 theorems across 13 libraries in VeriCore v1.2.0 (zero sorry, zero Classical.choice) paired with 13 zero-unsafe, zero-dependency Rust crates and a C11/C++20 header across cryptography, GPU sub-allocation, VirtIO rings, exact rational probability, CPS Lyapunov certificates, and SQL three-valued logic, plus upstream Mathlib and hax PRs.",
+      de: "861 konstruktive Lean-4.36.0-Theoreme über 13 Bibliotheken in VeriCore v1.2.0 (ohne sorry, ohne Classical.choice) samt 13 unsafe- und abhängigkeitsfreien Rust-Crates und C11/C++20-Header für Kryptographie, GPU-Suballokation, VirtIO-Ringe, exakte Wahrscheinlichkeit, CPS-Lyapunov-Zertifikate und dreiwertige SQL-Logik sowie Upstream-PRs an Mathlib und hax.",
+      tr: "VeriCore v1.2.0 içinde 13 kütüphanede 861 yapıcı Lean 4.36.0 teoremi (sıfır sorry, sıfır Classical.choice), 13 bağımlılıksız güvenli Rust paketi ve kriptografi, GPU alt ayırma, VirtIO halkaları, kesin olasılık, CPS Lyapunov sertifikaları ve üç değerli SQL mantığı için C11/C++20 başlığı; ayrıca upstream Mathlib ve hax PR'ları.",
     },
     keywords:
       "lean 4 mathlib hax libcrux virtio formal proof theorem verification static analysis ast sql 3vl kleene null sqlite duckdb sqlglot vericore",
     proofs: [
-      { label: "VeriCore v1.1.0 (WASM)", url: "https://zuhalsicimkaradavut.com/vericore/" },
+      { label: "VeriCore v1.2.0 (WASM)", url: "https://zuhalsicimkaradavut.com/vericore/" },
       { label: "vericore (GitHub)", url: "https://github.com/zuhalsicim/vericore" },
       { label: "Scientia Finita (DOI)", url: "https://doi.org/10.5281/zenodo.24733979" },
+      {
+        label: "sql-rewrite-scorecard",
+        url: "https://github.com/zuhalsicim/sql-rewrite-scorecard",
+      },
       { label: "SQL Scorecard (DOI)", url: "https://doi.org/10.5281/zenodo.24952532" },
-      { label: "lean4-sql-rewrite-guard", url: "https://doi.org/10.5281/zenodo.24948711" },
+      {
+        label: "vericore-sql",
+        url: "https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-sql",
+      },
       {
         label: "SQL 3VL Rewrite Guard",
         url: "https://github.com/marketplace/actions/sql-3vl-rewrite-guard",
       },
       { label: "SQL 3VL Sandbox", url: "https://zuhalsicimkaradavut.com/sql-null/" },
       {
-        label: "prob-consistency-guard",
-        url: "https://github.com/zuhalsicim/prob-consistency-guard",
+        label: "vericore-prob",
+        url: "https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-prob",
       },
       {
-        label: "libcrux-lean4-verify",
-        url: "https://github.com/zuhalsicim/libcrux-lean4-verify",
+        label: "vericore-crypto",
+        url: "https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-crypto",
       },
       {
-        label: "gpu-suballoc-lean4",
-        url: "https://github.com/zuhalsicim/gpu-suballoc-lean4",
+        label: "vericore-gpu-alloc",
+        url: "https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-gpu-alloc",
       },
       {
-        label: "l4virtio-ring-lean4",
-        url: "https://github.com/zuhalsicim/l4virtio-ring-lean4",
+        label: "vericore-virtio",
+        url: "https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-virtio",
       },
       {
         label: "clawvm #1 (MPI-SWS)",
@@ -639,7 +652,11 @@ export const SKILLS: readonly SkillItem[] = [
     },
     keywords: "statistics sign test mcnemar bootstrap power analysis release gate calibration ci",
     proofs: [
-      { label: "release-gate (134 tests)", url: "https://github.com/zuhalsicim/release-gate" },
+      {
+        label: "Invaria Paired Release Gate",
+        url: "https://github.com/zuhalsicim/invaria/tree/main/src/invaria/packs/stats_eval",
+      },
+      { label: "how-many-questions", url: "https://github.com/zuhalsicim/how-many-questions" },
       { label: "how-many-questions (DOI)", url: "https://doi.org/10.5281/zenodo.24711637" },
       {
         label: "Release Gate for Model Evals",
@@ -681,7 +698,10 @@ export const SKILLS: readonly SkillItem[] = [
         label: "sonar-scanner-cargo #83 (approved)",
         url: "https://github.com/SonarSource/sonar-scanner-cargo/pull/83",
       },
-      { label: "masking-roundtrip", url: "https://github.com/zuhalsicim/masking-roundtrip" },
+      {
+        label: "Invaria PII Masking Gate",
+        url: "https://github.com/zuhalsicim/invaria/tree/main/src/invaria/packs/agent_data_safety",
+      },
       {
         label: "restatedev/sdk-python #327",
         url: "https://github.com/restatedev/sdk-python/pull/327",
@@ -708,7 +728,10 @@ export const SKILLS: readonly SkillItem[] = [
     keywords:
       "python fastapi rest api microservices pydantic sqlalchemy alembic etl data pipelines pytest ci/cd docling pandas async pypi",
     proofs: [
-      { label: "results-api (99.55% cov)", url: "https://github.com/zuhalsicim/results-api" },
+      {
+        label: "Invaria FastAPI Service",
+        url: "https://github.com/zuhalsicim/invaria/tree/main/src/invaria/api",
+      },
       { label: "PyPI Packages", url: "https://pypi.org/user/zuhalsicim/" },
       { label: "SciPy #26906", url: "https://github.com/scipy/scipy/pull/26906", merged: true },
       { label: "Qiskit #17753", url: "https://github.com/Qiskit/qiskit/pull/17753", merged: true },
@@ -749,7 +772,10 @@ export const SKILLS: readonly SkillItem[] = [
     },
     keywords: "fastapi rest api ocr middleware opentelemetry tracing langfuse logging",
     proofs: [
-      { label: "results-api", url: "https://github.com/zuhalsicim/results-api" },
+      {
+        label: "Invaria FastAPI Dashboard",
+        url: "https://github.com/zuhalsicim/invaria/tree/main/src/invaria/api",
+      },
       { label: "tenant-guard", url: "https://github.com/zuhalsicim/tenant-guard" },
       {
         label: "langfuse-python #2175",
@@ -778,9 +804,12 @@ export const SKILLS: readonly SkillItem[] = [
     },
     keywords: "kubernetes k8s openshift oc kubectl helm docker compose kind oom containers",
     proofs: [
-      { label: "results-api (Helm in kind)", url: "https://github.com/zuhalsicim/results-api" },
       { label: "tenant-guard (Compose)", url: "https://github.com/zuhalsicim/tenant-guard" },
-      { label: "release-gate (Compose CI)", url: "https://github.com/zuhalsicim/release-gate" },
+      { label: "Invaria Container & Ledger", url: "https://github.com/zuhalsicim/invaria" },
+      {
+        label: "dynamics-release-gate",
+        url: "https://github.com/zuhalsicim/dynamics-release-gate",
+      },
     ],
   },
   {
@@ -817,7 +846,12 @@ export const SKILLS: readonly SkillItem[] = [
       tr: "Yeniden deneme, yedek model ve bütçe sınırıyla kesintiye dayanıklı iş akışı: CI'da 1.034 sorunun 400'ünden sonra sonlandırılan worker bit düzeyinde özdeş tamamlar.",
     },
     keywords: "temporal durable workflow retry crash recovery resumable eval",
-    proofs: [{ label: "resumable-eval", url: "https://github.com/zuhalsicim/resumable-eval" }],
+    proofs: [
+      {
+        label: "Invaria Eval Suite",
+        url: "https://github.com/zuhalsicim/invaria/tree/main/src/invaria/packs/stats_eval",
+      },
+    ],
   },
   {
     id: "typescript-react-a11y",
@@ -874,8 +908,8 @@ export const SKILLS: readonly SkillItem[] = [
       },
       { label: "Scientia-finita/automata", url: "https://github.com/Scientia-finita/automata" },
       {
-        label: "prob-consistency-guard",
-        url: "https://github.com/zuhalsicim/prob-consistency-guard",
+        label: "vericore-prob (Rust & Lean 4)",
+        url: "https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-prob",
       },
       {
         label: "DataFusion #28195",
@@ -948,10 +982,13 @@ export const SKILLS: readonly SkillItem[] = [
         url: "https://github.com/unikraft/kraftkit/pull/2993",
         merged: true,
       },
-      { label: "dist-sciml-lab (Go)", url: "https://github.com/zuhalsicim/dist-sciml-lab" },
       {
-        label: "battery-fade-explorer",
-        url: "https://github.com/zuhalsicim/battery-fade-explorer",
+        label: "Invaria Degradation & Parity",
+        url: "https://github.com/zuhalsicim/invaria",
+      },
+      {
+        label: "PhysDeck Interactive Studio",
+        url: "https://github.com/zuhalsicim/physdeck",
       },
     ],
   },
@@ -978,8 +1015,8 @@ export const SKILLS: readonly SkillItem[] = [
       { label: "Education Profile", url: "/#education" },
       { label: "Power Grid (tipbox #26)", url: "https://github.com/juannat7/tipbox/pull/26" },
       {
-        label: "differentiable-optics",
-        url: "https://github.com/zuhalsicim/differentiable-optics",
+        label: "differentiable-optics (DOI)",
+        url: "https://doi.org/10.5281/zenodo.24948713",
       },
     ],
   },
@@ -1043,7 +1080,7 @@ export const SKILLS: readonly SkillItem[] = [
     },
     keywords: "java swing spinfood matching algorithm godot gdscript chessmania minimax ai",
     proofs: [
-      { label: "ChessMania (Godot)", url: "https://github.com/zuhalsicim/ChessMania" },
+      { label: "PhysDeck Real-Time Physics", url: "https://github.com/zuhalsicim/physdeck" },
       { label: "For Game Studios", url: "https://zuhalsicimkaradavut.com/for-games/" },
     ],
   },
@@ -1067,7 +1104,10 @@ export const SKILLS: readonly SkillItem[] = [
     proofs: [
       { label: "MONAI #9369", url: "https://github.com/Project-MONAI/MONAI/pull/9369" },
       { label: "ismrmrd-python #102", url: "https://github.com/ismrmrd/ismrmrd-python/pull/102" },
-      { label: "geo-med-vision", url: "https://github.com/zuhalsicim/geo-med-vision" },
+      {
+        label: "Invaria 3D Bio & Imaging",
+        url: "https://github.com/zuhalsicim/invaria/tree/main/src/invaria/packs/bio_imaging",
+      },
     ],
   },
   {
@@ -1081,17 +1121,16 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "bio",
     prov: ["repo"],
     summary: {
-      en: "RDKit MMFF 3D conformers, E(3)-equivariant GNN rotation and translation invariance checks (consolidated into Invaria v1.1.0), and AnnData single-cell perturbation QC workflows in Snakemake.",
-      de: "RDKit-MMFF-3D-Konformere, E(3)-Invarianz- und Äquivarianzprüfungen (konsolidiert in Invaria v1.1.0) sowie AnnData-Single-Cell-QC-Workflows in Snakemake.",
-      tr: "RDKit MMFF 3D konformerleri, E(3)-GNN rotasyon değişmezliği denetimleri (Invaria v1.1.0 içinde birleştirildi) ve Snakemake ile AnnData tek hücre QC iş akışı.",
+      en: "RDKit MMFF 3D conformers, E(3)-equivariant GNN rotation and translation invariance checks (consolidated into Invaria v1.2.0), and AnnData single-cell perturbation QC workflows in Snakemake.",
+      de: "RDKit-MMFF-3D-Konformere, E(3)-Invarianz- und Äquivarianzprüfungen (konsolidiert in Invaria v1.2.0) sowie AnnData-Single-Cell-QC-Workflows in Snakemake.",
+      tr: "RDKit MMFF 3D konformerleri, E(3)-GNN rotasyon değişmezliği denetimleri (Invaria v1.2.0 içinde birleştirildi) ve Snakemake ile AnnData tek hücre QC iş akışı.",
     },
     keywords:
       "rdkit cheminformatics conformers egnn equivariant gnn graph neural network geometric deep learning anndata single-cell scrna h5ad snakemake bioinformatics workflow",
     proofs: [
-      { label: "Invaria v1.1.0 (bio.e3)", url: "https://github.com/zuhalsicim/invaria" },
       {
-        label: "mol-equivariant-pipeline",
-        url: "https://github.com/zuhalsicim/mol-equivariant-pipeline",
+        label: "Invaria v1.2.0 (bio_imaging)",
+        url: "https://github.com/zuhalsicim/invaria/tree/main/src/invaria/packs/bio_imaging",
       },
     ],
   },
@@ -1113,7 +1152,10 @@ export const SKILLS: readonly SkillItem[] = [
     keywords:
       "fem finite element pinn onnx onnxruntime scikit-learn sklearn uq uncertainty quantification conformal gaussian process bayesian optimization zernike levenberg marquardt cmake nanobind openmp slurm hpc c++20",
     proofs: [
-      { label: "inverse-uq-bench", url: "https://github.com/zuhalsicim/inverse-uq-bench" },
+      {
+        label: "Invaria Wavefront & UQ",
+        url: "https://github.com/zuhalsicim/invaria/tree/main/src/invaria/packs/geometry_quantum",
+      },
       {
         label: "PhysDeck Wave Optics",
         url: "https://zuhalsicimkaradavut.com/physdeck/#deck=wave-tomography&seed=42",
@@ -1131,16 +1173,19 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "bio",
     prov: ["repo"],
     summary: {
-      en: "Zero-copy Python Array API, DLPack, and Apache Arrow PyCapsule ingestion in Invaria v1.1.0 alongside float64 CF-1.8 xarray, NetCDF4, Zarr, HDF5, Biopython FASTA, and Parquet/DuckDB pipelines.",
-      de: "Zero-Copy-Ingestion über Python Array API, DLPack und Apache Arrow PyCapsule in Invaria v1.1.0 neben float64-CF-1.8-Archiven in xarray, NetCDF4, Zarr, HDF5, Biopython-FASTA und Parquet/DuckDB.",
-      tr: "Invaria v1.1.0 içinde sıfır kopyalı Python Array API, DLPack ve Apache Arrow PyCapsule desteği ile xarray, NetCDF4, Zarr, HDF5, Biopython FASTA ve Parquet/DuckDB boru hatları.",
+      en: "Zero-copy Python Array API, DLPack, and Apache Arrow PyCapsule ingestion in Invaria v1.2.0 alongside float64 CF-1.8 xarray, NetCDF4, Zarr, HDF5, Biopython FASTA, and Parquet/DuckDB pipelines.",
+      de: "Zero-Copy-Ingestion über Python Array API, DLPack und Apache Arrow PyCapsule in Invaria v1.2.0 neben float64-CF-1.8-Archiven in xarray, NetCDF4, Zarr, HDF5, Biopython-FASTA und Parquet/DuckDB.",
+      tr: "Invaria v1.2.0 içinde sıfır kopyalı Python Array API, DLPack ve Apache Arrow PyCapsule desteği ile xarray, NetCDF4, Zarr, HDF5, Biopython FASTA ve Parquet/DuckDB boru hatları.",
     },
     keywords:
       "xarray netcdf netcdf4 zarr hdf5 parquet pyarrow duckdb biopython fasta etl data pipeline",
     proofs: [
-      { label: "Invaria v1.1.0", url: "https://github.com/zuhalsicim/invaria" },
-      { label: "inverse-uq-bench", url: "https://github.com/zuhalsicim/inverse-uq-bench" },
-      { label: "verified-bio-ledger", url: "https://github.com/zuhalsicim/verified-bio-ledger" },
+      { label: "Invaria v1.2.0", url: "https://github.com/zuhalsicim/invaria" },
+      {
+        label: "sciml-precision-audit",
+        url: "https://github.com/zuhalsicim/sciml-precision-audit",
+      },
+      { label: "VeriCore v1.2.0", url: "https://github.com/zuhalsicim/vericore" },
     ],
   },
   {
@@ -1161,8 +1206,11 @@ export const SKILLS: readonly SkillItem[] = [
     keywords:
       "kani rust formal verification z3 smt solver grpc protobuf prometheus opentelemetry observability parquet duckdb",
     proofs: [
-      { label: "VeriCore v1.1.0", url: "https://github.com/zuhalsicim/vericore" },
-      { label: "verified-bio-ledger", url: "https://github.com/zuhalsicim/verified-bio-ledger" },
+      { label: "VeriCore v1.2.0", url: "https://github.com/zuhalsicim/vericore" },
+      {
+        label: "Invaria Ledger & Telemetry",
+        url: "https://github.com/zuhalsicim/invaria/tree/main/src/invaria/storage",
+      },
     ],
   },
   {
@@ -1183,8 +1231,11 @@ export const SKILLS: readonly SkillItem[] = [
     keywords:
       "distributed training pytorch ddp gloo jax sharding spmd mesh dask ray mlflow experiment tracking airflow golang go concurrency worker pool terraform iac aws batch",
     proofs: [
-      { label: "Invaria v1.1.0", url: "https://github.com/zuhalsicim/invaria" },
-      { label: "dist-sciml-lab", url: "https://github.com/zuhalsicim/dist-sciml-lab" },
+      { label: "Invaria v1.2.0", url: "https://github.com/zuhalsicim/invaria" },
+      {
+        label: "sciml-precision-audit",
+        url: "https://github.com/zuhalsicim/sciml-precision-audit",
+      },
     ],
   },
 
@@ -1200,45 +1251,46 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "cpp",
     prov: ["own", "merged", "open", "repo"],
     summary: {
-      en: "C since 2019; C++20 2D P1 FEM solver with OpenMP, GoogleTest, and nanobind (inverse-uq-bench); Fortran/C integrator debugging in SciPy; LLVM 24 plugin-arg fix; ggml circular pad modulo fix. Earlier CUDA 4-bit GEMV benchmark kept as an archive reference.",
-      de: "C seit 2019; C++20-2D-P1-FEM-Löser mit OpenMP, GoogleTest und nanobind (inverse-uq-bench); Fortran/C-Integrator-Debugging in SciPy; LLVM-24-Plugin-Fix; ggml-Circular-Pad-Fix. Früheres CUDA-4-Bit-GEMV-Benchmark bleibt als Archivreferenz.",
-      tr: "2019'dan beri C; OpenMP, GoogleTest ve nanobind ile C++20 2B P1 FEM çözücü (inverse-uq-bench); SciPy içinde Fortran/C integratör hata ayıklama; LLVM 24 eklenti ve ggml düzeltmeleri. Önceki CUDA 4-bit GEMV ölçümü arşiv referansı olarak tutulur.",
+      en: "C since 2019; C11/C++20 FFI header in VeriCore v1.2.0; C++20 2D P1 FEM solver with OpenMP, GoogleTest, and nanobind; Fortran/C integrator debugging in SciPy; LLVM 24 plugin-arg fix; ggml circular pad modulo fix; finite-precision GPU stencil profiling.",
+      de: "C seit 2019; C11/C++20-FFI-Header in VeriCore v1.2.0; C++20-2D-P1-FEM-Löser mit OpenMP, GoogleTest und nanobind; Fortran/C-Integrator-Debugging in SciPy; LLVM-24-Plugin-Fix; ggml-Circular-Pad-Fix; GPU-Stencil-Profiling endlicher Präzision.",
+      tr: "2019'dan beri C; VeriCore v1.2.0 içinde C11/C++20 FFI başlığı; OpenMP, GoogleTest ve nanobind ile C++20 2B P1 FEM çözücü; SciPy içinde Fortran/C integratör hata ayıklama; LLVM 24 eklenti ve ggml düzeltmeleri; sonlu duyarlılıklı GPU şablon ölçümü.",
     },
     keywords: "c c++ c++20 openmp nanobind fem llvm docc vulkan cuda gpu kernel ggml llama.cpp",
     proofs: [
-      { label: "inverse-uq-bench", url: "https://github.com/zuhalsicim/inverse-uq-bench" },
+      { label: "VeriCore C11/C++20 FFI", url: "https://github.com/zuhalsicim/vericore" },
       { label: "docc #1314 (LLVM 24)", url: "https://github.com/daisytuner/docc/pull/1314" },
       {
         label: "llama.cpp #33624",
         url: "https://github.com/ggml-org/llama.cpp/pull/33624",
         merged: true,
       },
-      { label: "int4-gemv-cuda", url: "https://github.com/zuhalsicim/int4-gemv-cuda" },
+      { label: "Scientia-finita/physics", url: "https://github.com/Scientia-finita/physics" },
+      {
+        label: "mixed-precision-stencils",
+        url: "https://github.com/zuhalsicim/mixed-precision-stencils",
+      },
     ],
   },
   {
     id: "earlier-llm-systems",
     name: {
-      en: "Quantization, Retrieval & Serving Benchmarks (Earlier Studies)",
-      de: "Quantisierung, Retrieval & Serving-Benchmarks (frühere Studien)",
-      tr: "Kuantizasyon, Erişim ve Servis Kıstasları (Önceki Çalışmalar)",
+      en: "Quantization, Retrieval & Evaluation Benchmarks (Earlier Studies)",
+      de: "Quantisierung, Retrieval & Evaluations-Benchmarks (frühere Studien)",
+      tr: "Kuantizasyon, Erişim ve Değerlendirme Kıstasları (Önceki Çalışmalar)",
     },
     domain: "secondary",
     icon: "gpu",
     prov: ["work", "repo", "open"],
     summary: {
-      en: "Earlier measured systems studies: 82 A100 vLLM EAGLE-3 runs, Spider 1,034-question quantization sign test, FinQA table-aware chunking (+11.7 recall@5), and MXFP4 GGUF loader patch.",
-      de: "Frühere Messstudien: 82 A100-vLLM-EAGLE-3-Läufe, Spider-Quantisierungs-Vorzeichentest über 1.034 Fragen, FinQA-Tabellen-Chunking (+11,7 Recall@5) und MXFP4-GGUF-Loader-Patch.",
-      tr: "Önceki ölçümlü sistem çalışmaları: 82 A100 vLLM EAGLE-3 koşusu, 1.034 soruluk Spider kuantizasyon işaret testi, FinQA tablo duyarlı parçalama (+11,7 recall@5) ve MXFP4 GGUF yaması.",
+      en: "Earlier measured systems studies: Spider 1,034-question quantization sign test, FinQA table-aware chunking (+11.7 recall@5), deterministic diffuser RNG evaluation reset, and MXFP4 GGUF loader patch.",
+      de: "Frühere Messstudien: Spider-Quantisierungs-Vorzeichentest über 1.034 Fragen, FinQA-Tabellen-Chunking (+11,7 Recall@5), deterministischer Diffuser-RNG-Reset und MXFP4-GGUF-Loader-Patch.",
+      tr: "Önceki ölçümlü sistem çalışmaları: 1.034 soruluk Spider kuantizasyon işaret testi, FinQA tablo duyarlı parçalama (+11,7 recall@5), deterministik diffuser RNG sıfırlaması ve MXFP4 GGUF yaması.",
     },
     keywords: "vllm eagle quantization spider finqa chunking transformers gguf serving pruna",
     proofs: [
-      {
-        label: "spec-decode-under-load",
-        url: "https://github.com/zuhalsicim/spec-decode-under-load",
-      },
+      { label: "Invaria v1.2.0 (stats & RAG)", url: "https://github.com/zuhalsicim/invaria" },
       { label: "sql-under-compression (DOI)", url: "https://doi.org/10.5281/zenodo.24711638" },
-      { label: "table-aware-chunking", url: "https://github.com/zuhalsicim/table-aware-chunking" },
+      { label: "how-many-questions", url: "https://github.com/zuhalsicim/how-many-questions" },
       {
         label: "pruna #805 (approved)",
         url: "https://github.com/PrunaAI/pruna/pull/805",

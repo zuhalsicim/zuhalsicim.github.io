@@ -71,7 +71,13 @@ function sourcePathsForRoute(routePath: string): string[] {
     return ["src/pages/Home.tsx", "src/data/profile.ts", "src/data/open-source.ts"];
   }
   if (routePath.endsWith("/skills/") || routePath === "/skills/") {
-    return ["src/pages/SkillsPage.tsx", "src/data/skills.ts", "src/components/TechLogoWall.tsx"];
+    return [
+      "src/pages/SkillsPage.tsx",
+      "src/data/skills.ts",
+      "src/data/tech-chips.ts",
+      "src/components/TechLogoWall.tsx",
+      "src/components/tech-logos",
+    ];
   }
   const projectMatch = /^(?:\/(?:de|tr))?\/projects\/([^/]+)\/$/.exec(routePath);
   if (projectMatch?.[1]) {
@@ -84,7 +90,7 @@ function sourcePathsForRoute(routePath: string): string[] {
   }
   const noteMatch = /^(?:\/(?:de|tr))?\/notes\/([^/]+)\/$/.exec(routePath);
   if (noteMatch?.[1]) {
-    return ["src/pages/NotePage.tsx", "src/head.tsx"];
+    return ["src/pages/NotePage.tsx", "src/pages/notes", "src/head.tsx"];
   }
   if (
     routePath.startsWith("/blog/") ||

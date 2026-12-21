@@ -1,0 +1,309 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright (c) 2026 Zuhal Karadavut */
+
+.oss-published {
+  margin: 0.85rem 0 1.15rem;
+}
+
+.oss th,
+.oss td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.75rem 0.6rem 0.75rem 0;
+  border-top: 1px solid var(--hair);
+}
+
+.oss thead th {
+  border-top: 0;
+  padding-top: 0;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+.oss td:first-child {
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: var(--step--1);
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  color: var(--ink-2);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.state-merged {
+  color: var(--ok);
+}
+
+.state-merged::before {
+  content: "";
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: var(--ok);
+  flex-shrink: 0;
+}
+
+.state-open::before {
+  content: "";
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: var(--amber);
+  flex-shrink: 0;
+}
+
+.oss td:last-child {
+  padding-right: 0;
+}
+
+.state-date {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.oss-more,
+.more-repos-details {
+  margin-top: 1.15rem;
+}
+
+.oss-more summary,
+.more-repos-details summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.oss-more summary::-webkit-details-marker,
+.more-repos-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.oss-more summary::before,
+.more-repos-details summary::before {
+  content: "▸";
+  font-family: var(--sans);
+  color: var(--accent);
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.oss-more[open] summary::before,
+.more-repos-details[open] summary::before {
+  content: "▾";
+}
+
+.oss-more summary:hover,
+.oss-more summary:focus-visible,
+.more-repos-details summary:hover,
+.more-repos-details summary:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.oss-more-body {
+  margin-top: 1.15rem;
+}
+
+.more-repos-list {
+  margin-top: 0.85rem;
+}
+
+@media (max-width: 40rem) {
+  .oss thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .oss tr,
+  .oss td {
+    display: block;
+  }
+
+  .oss tr {
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--hair);
+  }
+
+  .oss td {
+    border: 0;
+    padding: 0.15rem 0;
+  }
+}
+
+.cv {
+  font-family: var(--mono);
+  font-size: var(--step--1);
+}
+
+.chart {
+  margin: 1.2rem 0 0;
+  max-width: 30rem;
+}
+
+.chart figcaption {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  margin-bottom: 0.3rem;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--mono);
+}
+
+.mark {
+  outline: none;
+}
+
+.mark-hit {
+  fill: transparent;
+  rx: 6px;
+}
+
+.mark:focus-visible .mark-hit {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.mark-name,
+.legend {
+  font-size: 12px;
+  fill: var(--ink-2);
+}
+
+.mark-value {
+  font-size: 12px;
+  fill: var(--ink);
+}
+
+.mark-source {
+  font-size: 11px;
+  fill: var(--accent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.mark:hover .mark-source,
+.mark:focus-visible .mark-source {
+  opacity: 1;
+}
+
+.bar,
+.dot {
+  fill: var(--accent);
+  transition: opacity 0.2s ease;
+}
+
+.bar-left {
+  fill: var(--ink-3);
+}
+
+.mark:hover .bar,
+.mark:hover .dot {
+  opacity: 0.75;
+}
+
+.whisker {
+  stroke: var(--ink-2);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.reference line {
+  stroke: var(--ink-3);
+  stroke-dasharray: 3 3;
+}
+
+.reference text {
+  font-size: 11px;
+  fill: var(--ink-2);
+}
+
+.live {
+  margin-top: 1.2rem;
+  font-family: var(--mono);
+  font-size: var(--step--1);
+}
+
+.live h3 {
+  font-size: var(--step--1);
+  margin: 0 0 0.4rem;
+}
+
+.live th,
+.live td {
+  text-align: left;
+  padding: 0.2rem 1rem 0.2rem 0;
+}
+
+/* Reserves three lines, the longest status on a narrow phone, so the answer never moves the page. */
+.live-status {
+  min-height: 4.8em;
+  color: var(--ink-2);
+}
+
+.segmented {
+  display: inline-flex;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+}
+
+.segmented label {
+  position: relative;
+}
+
+.segmented input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.segmented span {
+  display: block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  color: var(--ink-2);
+}
+
+.segmented input:checked + span {
+  background: var(--bg-2);
+  color: var(--ink);
+}
+
+.segmented input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

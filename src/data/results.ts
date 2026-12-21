@@ -29,9 +29,9 @@ export const RESULTS: readonly Result[] = [
   {
     id: "scientia-finita",
     claim: {
-      en: "Independent finite-state and low-level systems experiments (Scientia Finita): constructive Lean 4 proofs ({55 theorems|proofs}, {0|proofs} sorry, {0|proofs} Classical.choice), a safe Rust SWAR reversible cellular automaton ({182.11 Gcells/s|automata}, {0.0 bits|automata} loss in 2D HppGas), and NVIDIA L4 ({24 GB|l4}) GPU kernels streaming the {28,672 by 8,192|l4} Llama-{70|l4}B gate in int4 at {251.14 GB/s|l4} ({3.69 times|l4} faster than f16) with mixed-precision CG at {2.37e-11|l4} error.",
-      de: "Eigenständige System- und Verifikationsexperimente zu endlichen Zuständen (Scientia Finita): konstruktive Lean-4-Beweise ({55 Sätze|proofs}, {0|proofs} sorry, {0|proofs} Classical.choice), ein sicherer reversibler Rust-SWAR-Zellularautomat ({182,11 Gcells/s|automata}, {0,0 Bits|automata} Verlust in 2D-HppGas) sowie NVIDIA-L4-GPU-Kernels ({24 GB|l4}), die das {28.672 mal 8.192|l4} Llama-{70|l4}B-Gatter in int4 mit {251,14 GB/s|l4} ({3,69-mal|l4} schneller als f16) streamen und mit gemischtgenauem CG {2,37e-11|l4} Fehler erreichen.",
-      tr: "Sonlu durumlu sistemler ve düşük seviye doğrulama deneyleri (Scientia Finita): yapıcı Lean 4 ispatları ({55 teorem|proofs}, {0|proofs} sorry, {0|proofs} Classical.choice), güvenli bir tersinir Rust SWAR hücresel otomatı ({182,11 Gcells/s|automata}, 2D HppGas'ta {0,0 bit|automata} kayıp) ve {28.672 x 8.192|l4} Llama-{70|l4}B kapısını int4 ile {251,14 GB/s|l4} hızında (f16'dan {3,69 kat|l4} hızlı) işleyip mixed-precision CG'de {2,37e-11|l4} hataya ulaşan NVIDIA L4 ({24 GB|l4}) GPU kernelleri.",
+      en: "Independent finite-state and numerical precision experiments (Scientia Finita): constructive Lean 4 proofs ({55 theorems|proofs}, {0|proofs} sorry, {0|proofs} Classical.choice), a safe Rust SWAR reversible cellular automaton ({182.11 Gcells/s|automata}, {0.0 bits|automata} loss in 2D HppGas), and NVIDIA L4 ({24 GB|l4}, {48 MB|l4} L2) shifted-float32 stencils reaching {8.33 Gsites/s|l4} in L2 ({1,024 by 1,024|l4}, {2.47 times|l4} faster than float64) and {1.75 Gsites/s|l4} from DRAM ({4,096 by 4,096|l4}, {1.98 times|l4} faster) alongside mixed-precision CG defect correction at {2.37e-11|l4} error.",
+      de: "Eigenständige Experimente zu endlichen Zuständen und numerischer Präzision (Scientia Finita): konstruktive Lean-4-Beweise ({55 Sätze|proofs}, {0|proofs} sorry, {0|proofs} Classical.choice), ein sicherer reversibler Rust-SWAR-Zellularautomat ({182,11 Gcells/s|automata}, {0,0 Bits|automata} Verlust in 2D-HppGas) sowie verschobene float32-Stencils auf einer NVIDIA L4 ({24 GB|l4}, {48 MB|l4} L2) mit {8,33 Gsites/s|l4} im L2 ({1.024 mal 1.024|l4}, {2,47-mal|l4} schneller als float64) und {1,75 Gsites/s|l4} aus dem DRAM ({4.096 mal 4.096|l4}, {1,98-mal|l4} schneller) samt gemischtgenauer CG-Defektkorrektur bei {2,37e-11|l4} Fehler.",
+      tr: "Sonlu durumlu sistemler ve nümerik duyarlılık deneyleri (Scientia Finita): yapıcı Lean 4 ispatları ({55 teorem|proofs}, {0|proofs} sorry, {0|proofs} Classical.choice), güvenli bir tersinir Rust SWAR hücresel otomatı ({182,11 Gcells/s|automata}, 2D HppGas'ta {0,0 bit|automata} kayıp) ve NVIDIA L4 ({24 GB|l4}, {48 MB|l4} L2) üzerinde L2 içinde {8,33 Gsites/s|l4} ({1.024 x 1.024|l4}, float64'ten {2,47 kat|l4} hızlı), DRAM üzerinden {1,75 Gsites/s|l4} ({4.096 x 4.096|l4}, {1,98 kat|l4} hızlı) hızına ve mixed-precision CG defekt düzeltmesinde {2,37e-11|l4} hataya ulaşan kaydırılmış float32 şablonları.",
     },
     sources: {
       proofs: {
@@ -142,14 +142,8 @@ export const RESULTS: readonly Result[] = [
       de: "Über {82|summary} Läufe mit vLLM 0.33.0 und Qwen3-8B auf einer NVIDIA A100 ({40 GB|env}) erreicht BF16-EAGLE-3 ({3|tables} Entwurfs-Tokens) auf MT-Bench im Einzelstrom das {2,03-Fache|tables} ({154 gegenüber 76 Tokens/s|tables}) und lohnt sich bis {112|tables} parallele Anfragen; {1|tables} Entwurfs-Token gewinnt noch bei Last {128|tables} ({5.011 gegenüber 4.722 Tokens/s|tables}). Ein Qwen3-0.6B-Entwurfsmodell bremst jede Last ({0,39- bis 0,94-mal|tables}) trotz längster akzeptierter Entwürfe ({3,22 Tokens/Schritt|tables}), und mit VLLM_BATCH_INVARIANT=1 bleibt EAGLE-3 auf {1.034 von 1.034|tables} Spider-SQL-Fragen tokenidentisch ({1,56-mal|tables} schneller bei Last {8|tables}).",
       tr: "Bir NVIDIA A100 ({40 GB|env}) üzerinde vLLM 0.33.0 ile yapılan {82|summary} Qwen3-8B koşusunda BF16 EAGLE-3 ({3|tables} taslak token) MT-Bench tek akışta {2,03 kat|tables} hıza ({76'ya karşı 154 token/s|tables}) ulaşıyor ve {112|tables} eşzamanlı isteğe kadar avantajını koruyor; {1|tables} taslak token {128|tables} yükte bile kazanıyor ({4.722'ye karşı 5.011 token/s|tables}). Ayrı bir Qwen3-0.6B taslak modeli, en uzun kabul edilen taslaklara ({adım başına 3,22 token|tables}) rağmen her yükte yavaşlatıyor ({0,39 ile 0,94 kat|tables}); VLLM_BATCH_INVARIANT=1 ise EAGLE-3'ü {1.034 Spider SQL sorusunun 1.034'ünde|tables} token bazında birebir tutuyor ({8|tables} yükte {1,56 kat|tables} daha hızlı).",
     },
-    sources: {
-      ...PROJECTS["spec-decode-under-load"].sources,
-      dataset: {
-        label: "dataset, Hugging Face",
-        url: "https://huggingface.co/datasets/ZuhalSicim/spec-decode-under-load",
-      },
-    },
-    proof: ["tables", "summary", "env", "ci", "dataset"],
+    sources: PROJECTS["spec-decode-under-load"].sources,
+    proof: ["tables", "summary", "env", "ci"],
     project: "spec-decode-under-load",
     chart: true,
   },

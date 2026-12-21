@@ -130,9 +130,9 @@ export function llmsTxt(): string {
       (slug) =>
         `${link(`${slug} (Turkish)`, `${SITE_URL}/tr/notes/${slug}/`)}: Turkish edition of the engineering note`,
     ),
-    `${link("VeriCore, eight systems bugs checked in Lean 4 and WebAssembly", `${SITE_URL}/vericore/`)}: compare naive implementations against safe Rust kernels in WebAssembly and search 436 constructive Lean 4.36.0 theorems`,
-    `${link("PhysDeck, six physical and systems simulations in the browser", `${SITE_URL}/physdeck/`)}: 2D lattice-Boltzmann fluid flow, time-reversible HPP lattice gas, 2000 Hz wheel suspension and FFB spectra, 16 MB Vulkan page sub-allocation, sparse Radon tomography, and float32 stencils`,
-    `${link("Invaria, fifteen Python and NumPy checks in WebAssembly", `${SITE_URL}/invaria/`)}: run numerical, physical, biomolecular, statistical, and sandbox parity checks directly in the browser via Pyodide`,
+    `${link("VeriCore (v1.2.0), ten systems and cyber-physical domains checked in Lean 4 and WebAssembly", `${SITE_URL}/vericore/`)}: compare naive implementations against safe Rust kernels in WebAssembly and search 861 constructive Lean 4.36.0 theorems`,
+    `${link("PhysDeck (v1.2.0), seven physical and systems simulations in the browser", `${SITE_URL}/physdeck/`)}: 2D lattice-Boltzmann fluid flow, time-reversible HPP lattice gas, 2000 Hz wheel suspension and FFB spectra, 16 MB Vulkan page sub-allocation, sparse Radon tomography, float32 stencils, and a universal PhysDeckTrace and BeamNG .jbeam inspector (<physdeck-trace-viewer>)`,
+    `${link("Invaria (v1.2.0), twenty-two Python and NumPy checks across six domains in WebAssembly", `${SITE_URL}/invaria/`)}: run numerical, physical, biomolecular, geometric, statistical, and agent-safety invariant checks directly in the browser via Pyodide`,
     `${link("Tunnel-Taught, the browser wind tunnel", `${SITE_URL}/tunnel-taught/`)}: draw a fairing and measure its drag`,
     `${link("Dynamics Release Gate (v1.2.0), live Ritchie 2023 power-grid simulator", `${SITE_URL}/dynamics-release-gate/`)}: interactive browser RK4 power-grid tipping simulator, TipBox early-warning ROC gate, CausalDynamics context-budget harness, and symplectic vs RK4 energy-drift diagnostic`,
     `${link("Why Float32 Eats Small Updates", `${SITE_URL}/float32/`)}: interactive IEEE-754 number-line microscope and live 1D diffusion race`,
@@ -142,7 +142,9 @@ export function llmsTxt(): string {
       (slug) =>
         `${link(`Handle alias @${slug}`, `${SITE_URL}/${slug}/`)}: concise overview page for ${slug}`,
     ),
-    ...MORE_REPOS.map((repo) => `${link(repo.name, `${GITHUB}/${repo.name}`)}: ${repo.what.en}`),
+    ...MORE_REPOS.map(
+      (repo) => `${link(repo.name, repo.href ?? `${GITHUB}/${repo.name}`)}: ${repo.what.en}`,
+    ),
   ];
 
   return [

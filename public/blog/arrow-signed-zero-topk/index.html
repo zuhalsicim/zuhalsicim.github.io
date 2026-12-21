@@ -248,6 +248,19 @@ fn needs_inclusive_float_zero_bound(value: &amp;ScalarValue, descending: bool) -
         heap ordering and filter evaluation turns an optimization into silent data loss.
       </p>
 
+      <div class="summary-box">
+        <strong>Drop into your codebase (<code>v1.2.0</code>, Apache-2.0):</strong> Probe IEEE 754
+        signed-zero <code>TopK</code> filter mismatches alongside Kleene three-valued SQL rewrites
+        in <a href="https://github.com/zuhalsicim/when-tests-pass">when-tests-pass</a> and
+        <a href="https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-sql"
+          >VeriCore's <code>vericore-sql</code> crate</a
+        >
+        (<a href="https://zuhalsicimkaradavut.com/vericore/">live WebAssembly studio</a>). For
+        Python and Apache Arrow pipelines,
+        <a href="https://github.com/zuhalsicim/invaria">Invaria v1.2.0</a> ingests Arrow
+        <code>PyCapsule</code> batches zero-copy to catch silent predicate and boundary drift in CI.
+      </div>
+
       <footer>
         Written by <a href="/">Zuhal Karadavut</a> ·
         <a href="/for-teams/">For teams &amp; hiring</a> ·
