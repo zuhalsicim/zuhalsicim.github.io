@@ -86,6 +86,8 @@
         <a href="/">Zuhal Karadavut</a>
         <span>/</span>
         <span>For game studios</span>
+        <span>/</span>
+        <a href="/skills/">Skills atlas</a>
       </nav>
 
       <p class="eyebrow">Physics · GPU Memory · Rendering · Games</p>
@@ -98,23 +100,24 @@
         sim-racing rig at home.
       </p>
 
-      <div class="cta-row">
-        <a class="cta-primary" href="https://zuhalsicimkaradavut.com/tunnel-taught/"
+      <div class="link-strip">
+        <a class="link-pill primary" href="https://zuhalsicimkaradavut.com/tunnel-taught/"
           >Open WebGPU Wind Tunnel</a
         >
-        <a class="cta-secondary" href="https://zuhalsicimkaradavut.com/physdeck/"
+        <a class="link-pill" href="https://zuhalsicimkaradavut.com/physdeck/"
           >Open PhysDeck (6 live sims)</a
         >
-        <a class="cta-secondary" href="/Zuhal_Karadavut_CV.pdf">CV (EN)</a>
-        <a class="cta-secondary" href="/Zuhal_Karadavut_Lebenslauf.pdf">Lebenslauf (DE)</a>
+        <a class="link-pill" href="/Zuhal_Karadavut_CV.pdf">CV (EN)</a>
+        <a class="link-pill" href="/Zuhal_Karadavut_Lebenslauf.pdf">Lebenslauf (DE)</a>
+        <a class="link-pill" href="/for-teams/">For teams &amp; hiring</a>
       </div>
 
       <section class="panel" aria-labelledby="susp-title">
         <h2 id="susp-title">Lab 1: Break a 2000 Hz car suspension</h2>
         <p>
           A quarter-car wheel corner (35 kg unsprung mass) hitting a 12 cm curb. Switch to
-          <strong>Explicit Euler (60 Hz)</strong> and trigger a single
-          <strong>20 fps frame spike</strong> to watch energy blow up, then switch to
+          <strong>Explicit Euler (60 Hz)</strong> and trigger a
+          <strong>20 fps frame drop (50 ms/frame)</strong> to watch energy blow up, then switch to
           <strong>Substepped Semi-Implicit (2000 Hz)</strong>
           and hit the same curb cleanly.
         </p>
@@ -125,7 +128,7 @@
             Substepped Semi-Implicit (2000 Hz)
           </button>
           <button type="button" class="btn" id="susp-curb">Hit curb</button>
-          <button type="button" class="btn" id="susp-spike">20 fps frame spike (50 ms)</button>
+          <button type="button" class="btn" id="susp-spike">20 fps drop (50 ms/frame)</button>
           <button type="button" class="btn" id="susp-reset">Reset</button>
         </div>
 
@@ -173,7 +176,7 @@
           </div>
         </div>
         <p class="lab-status" id="susp-note" role="status">
-          Tip: Explicit Euler looks fine until stiffness rises or a single frame hitches.
+          Tip: Explicit Euler stays calm until stiffness climbs or frame time spikes.
         </p>
       </section>
 
@@ -223,7 +226,7 @@
           </div>
           <div class="stat-box">
             <span class="stat-label">Invariants</span>
-            <span class="stat-val is-ok" id="vram-inv">0 overlaps · aligned</span>
+            <span class="stat-val is-ok" id="vram-inv">0 overlaps · ok</span>
           </div>
         </div>
         <p class="lab-status" id="vram-status" role="status">
@@ -233,8 +236,8 @@
       </section>
 
       <h2>Selected game, graphics, and physics work</h2>
-      <div class="proof-table-wrap">
-        <table class="proof-table">
+      <div class="table-wrap">
+        <table class="data-table games-table">
           <thead>
             <tr>
               <th scope="col">Project / PR</th>
@@ -352,7 +355,7 @@
         <a href="mailto:sicimzuhal@gmail.com">sicimzuhal@gmail.com</a>.
       </p>
 
-      <footer class="games-footer">
+      <footer>
         <a href="/">Zuhal Karadavut</a> · <a href="/for-teams/">For teams &amp; hiring</a> ·
         <a href="/skills/">Skills &amp; proof atlas</a> ·
         <a href="/#playground">Main playground</a> · <a href="/llms.txt">llms.txt</a>

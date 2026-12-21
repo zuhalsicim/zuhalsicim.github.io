@@ -2218,6 +2218,16 @@
   gap: 0.45rem;
 }
 
+.lab-btn.is-copied {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+main section[id],
+main h2[id] {
+  scroll-margin-top: 4.5rem;
+}
+
 .lab-predict {
   display: flex;
   flex-direction: column;

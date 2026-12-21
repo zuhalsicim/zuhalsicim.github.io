@@ -141,11 +141,16 @@ html[data-automaton="grown"] .automaton[data-band="idle"] .automaton-poster,
 }
 
 .automaton-rules {
+  position: absolute;
+  top: 0.7rem;
+  left: var(--gutter);
   display: inline-flex;
   align-items: center;
-  gap: 0.2rem;
-  margin-left: 0.45rem;
-  vertical-align: baseline;
+  gap: 0.22rem;
+  padding: 0.16rem 0.28rem;
+  border: 1px solid rgb(227 232 255 / 24%);
+  border-radius: 999px;
+  background: rgb(7 15 54 / 78%);
 }
 
 .automaton-rule-btn {

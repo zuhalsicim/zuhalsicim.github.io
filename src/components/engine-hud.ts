@@ -53,22 +53,69 @@ function closeHud(): void {
   root = null;
 }
 
+const HUD_LABELS = {
+  en: {
+    title: "ENGINE HUD · F3",
+    aria: "Engine performance HUD",
+    close: "Close HUD",
+    frame: "Frame",
+    dom: "DOM nodes",
+    js: "JS (all chunks)",
+    cls: "CLS",
+    canvases: "Canvases",
+    automaton: "Automaton",
+    hint: "F3 / Esc closes · 0 KB until opened",
+  },
+  de: {
+    title: "ENGINE-HUD · F3",
+    aria: "Engine-Performance-HUD",
+    close: "HUD schließen",
+    frame: "Frame",
+    dom: "DOM-Knoten",
+    js: "JS (alle Chunks)",
+    cls: "CLS",
+    canvases: "Canvases",
+    automaton: "Automat",
+    hint: "F3 / Esc schließt · 0 KB bis geöffnet",
+  },
+  tr: {
+    title: "ENGINE HUD · F3",
+    aria: "Performans HUD katmanı",
+    close: "HUD kapat",
+    frame: "Kare",
+    dom: "DOM düğümü",
+    js: "JS (tüm parçalar)",
+    cls: "CLS",
+    canvases: "Canvas",
+    automaton: "Otomat",
+    hint: "F3 / Esc kapatır · açılana dek 0 KB",
+  },
+} as const;
+
+function getLabels() {
+  const lang = document.documentElement.lang;
+  if (lang === "de") return HUD_LABELS.de;
+  if (lang === "tr") return HUD_LABELS.tr;
+  return HUD_LABELS.en;
+}
+
 function openHud(): void {
   if (root) return;
+  const labels = getLabels();
 
   const panel = document.createElement("aside");
   panel.className = "engine-hud";
-  panel.setAttribute("aria-label", "Engine performance HUD");
+  panel.setAttribute("aria-label", labels.aria);
 
   const head = document.createElement("div");
   head.className = "hud-head";
   const title = document.createElement("span");
   title.className = "hud-title";
-  title.textContent = "ENGINE HUD · F3";
+  title.textContent = labels.title;
   const closeBtn = document.createElement("button");
   closeBtn.type = "button";
   closeBtn.className = "hud-close";
-  closeBtn.setAttribute("aria-label", "Close HUD");
+  closeBtn.setAttribute("aria-label", labels.close);
   closeBtn.textContent = "x";
   closeBtn.addEventListener("click", closeHud);
   head.append(title, closeBtn);
@@ -79,16 +126,16 @@ function openHud(): void {
   canvas.height = 40;
   canvas.setAttribute("aria-hidden", "true");
 
-  const fpsRow = makeRow("Frame");
-  const domRow = makeRow("DOM nodes");
-  const jsRow = makeRow("JS loaded");
-  const clsRow = makeRow("CLS");
-  const canvasRow = makeRow("Canvases");
-  const bandRow = makeRow("Automaton");
+  const fpsRow = makeRow(labels.frame);
+  const domRow = makeRow(labels.dom);
+  const jsRow = makeRow(labels.js);
+  const clsRow = makeRow(labels.cls);
+  const canvasRow = makeRow(labels.canvases);
+  const bandRow = makeRow(labels.automaton);
 
   const hint = document.createElement("p");
   hint.className = "hud-hint";
-  hint.textContent = "F3 / Esc closes · 0 KB until opened";
+  hint.textContent = labels.hint;
 
   panel.append(
     head,

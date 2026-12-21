@@ -17,6 +17,8 @@ const UI_COPY: Localized<{
   readonly firstTry: string;
   readonly copyScore: string;
   readonly copied: string;
+  readonly shareTitle: string;
+  readonly shareFirstTry: string;
   readonly counterexampleLabel: string;
   readonly sourceLabel: string;
   readonly loadMore: string;
@@ -27,6 +29,8 @@ const UI_COPY: Localized<{
     firstTry: "First try",
     copyScore: "Copy score grid",
     copied: "Score copied",
+    shareTitle: "Bug Hunt",
+    shareFirstTry: "first try",
     counterexampleLabel: "Failing input:",
     sourceLabel: "Verified source",
     loadMore: "Loading 4 more real bugs...",
@@ -37,6 +41,8 @@ const UI_COPY: Localized<{
     firstTry: "Erster Versuch",
     copyScore: "Ergebnis kopieren",
     copied: "Kopiert",
+    shareTitle: "Bug-Suche",
+    shareFirstTry: "erster Versuch",
     counterexampleLabel: "Gegenbeispiel:",
     sourceLabel: "Geprüfte Quelle",
     loadMore: "Lade 4 weitere echte Bugs...",
@@ -47,6 +53,8 @@ const UI_COPY: Localized<{
     firstTry: "İlk deneme",
     copyScore: "Skor tablosunu kopyala",
     copied: "Kopyalandı",
+    shareTitle: "Hata Avı",
+    shareFirstTry: "ilk deneme",
     counterexampleLabel: "Hatalı girdi:",
     sourceLabel: "Doğrulanmış kaynak",
     loadMore: "4 gerçek hata daha yükleniyor...",
@@ -349,7 +357,7 @@ export function BugPuzzle({
         return "⬜";
       })
       .join("");
-    const text = `Bug Hunt ${String(solvedCount)}/${String(puzzles.length)} (${String(firstTryCount)} first try) ${marks}\nhttps://zuhalsicimkaradavut.com/#playground`;
+    const text = `${ui.shareTitle} ${String(solvedCount)}/${String(puzzles.length)} (${String(firstTryCount)} ${ui.shareFirstTry}) ${marks}\nhttps://zuhalsicimkaradavut.com/#playground`;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);

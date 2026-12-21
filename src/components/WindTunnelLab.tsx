@@ -547,7 +547,7 @@ export function WindTunnelLab({ lang, onUnlockBadge }: Props) {
       <div className="lab-challenge-row">
         <button
           type="button"
-          className="lab-btn"
+          className={copiedChallenge ? "lab-btn is-copied" : "lab-btn"}
           onClick={() => {
             void handleCopyChallenge();
           }}

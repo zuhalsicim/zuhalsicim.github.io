@@ -98,6 +98,7 @@ const en = {
   automatonAlt:
     "Rule 30 grown from a single cell, time running to the right: a wedge of light cells on a blue gradient, striped along its top edge and irregular below, with empty triangles of many sizes.",
   automatonCaption: "Rule 30",
+  ruleWord: "Rule",
   automatonCaptionMore: " · Click any cell to flip",
   liveTitle: "Correct answers at each precision",
   liveChecking: "Checking these numbers against the results API.",
@@ -205,6 +206,7 @@ const de: Strings = {
   automatonAlt:
     "Regel 30, aus einer einzigen Zelle gewachsen, die Zeit läuft nach rechts: ein Keil heller Zellen auf blauem Verlauf, am oberen Rand gestreift und darunter unregelmäßig, mit leeren Dreiecken in vielen Größen.",
   automatonCaption: "Regel 30",
+  ruleWord: "Regel",
   automatonCaptionMore: " · Zelle anklicken zum Umkehren",
   liveTitle: "Richtige Antworten je Präzision",
   liveChecking: "Diese Zahlen werden mit der Ergebnis-API abgeglichen.",
@@ -310,6 +312,7 @@ const tr: Strings = {
   automatonAlt:
     "Tek bir hücreden büyüyen Kural 30, zaman sağa doğru akıyor: mavi geçişli bir zeminde açık renkli hücrelerden oluşan bir kama, üst kenarı çizgili, altı düzensiz ve farklı boyutlarda boş üçgenlerle dolu.",
   automatonCaption: "Kural 30",
+  ruleWord: "Kural",
   automatonCaptionMore: " · Çevirmek için bir hücreye tıklayın",
   liveTitle: "Her precision seviyesindeki doğru cevaplar",
   liveChecking: "Bu sayılar sonuç API'si ile karşılaştırılıyor.",

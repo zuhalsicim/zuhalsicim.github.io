@@ -34,7 +34,7 @@ function initSuspensionLab() {
   let x = 0;
   let v = 0;
   let road = 0;
-  let pendingSpike = false;
+  let spikeFrames = 0;
   let peak = 0;
   let exploded = false;
   let lastSubsteps = 33;
@@ -54,11 +54,11 @@ function initSuspensionLab() {
     road = 0;
     peak = 0;
     exploded = false;
-    pendingSpike = false;
+    spikeFrames = 0;
     xHist.fill(0);
     roadHist.fill(0);
     eHist.fill(0);
-    setStatus("Reset. Hit the curb or trigger a 20 fps frame spike.", "");
+    setStatus("Reset. Hit the curb or run a sustained 20 fps frame drop.", "");
   }
 
   function stepPhysics(dtFrame) {
@@ -250,7 +250,13 @@ function initSuspensionLab() {
   btnSpike?.addEventListener("click", () => {
     if (exploded) reset();
     road = 0.12;
-    pendingSpike = true;
+    spikeFrames = 16;
+    setStatus(
+      mode === "euler"
+        ? "Running 20 fps frames (dt = 50 ms) in Explicit Euler..."
+        : "Running 20 fps frames (dt = 50 ms) in 2000 Hz substepping: stays stable.",
+      mode === "sub" ? "is-ok" : "",
+    );
   });
   btnReset?.addEventListener("click", reset);
 
@@ -269,17 +275,14 @@ function initSuspensionLab() {
   road = 0.12;
   let lastTs = performance.now();
   function tick(ts) {
-    const dt = pendingSpike ? 0.05 : Math.min(0.025, Math.max(0.008, (ts - lastTs) / 1000));
-    lastTs = ts;
-    if (pendingSpike) {
-      pendingSpike = false;
-      setStatus(
-        mode === "euler"
-          ? "Injected one 50 ms frame hitch into Explicit Euler."
-          : "Injected one 50 ms frame hitch into 2000 Hz substepping: stayed stable.",
-        mode === "sub" ? "is-ok" : "",
-      );
+    let dt;
+    if (spikeFrames > 0) {
+      dt = 0.05;
+      spikeFrames -= 1;
+    } else {
+      dt = Math.min(0.025, Math.max(0.008, (ts - lastTs) / 1000));
     }
+    lastTs = ts;
     stepPhysics(dt);
     draw();
     window.requestAnimationFrame(tick);
@@ -480,7 +483,7 @@ function initVramLab() {
     if (invEl) {
       const ok = inv.overlaps === 0 && inv.misaligned === 0;
       invEl.textContent = ok
-        ? "0 overlaps · all aligned"
+        ? "0 overlaps · ok"
         : `${inv.overlaps} overlap / ${inv.misaligned} align`;
       invEl.className = ok ? "stat-val is-ok" : "stat-val is-bad";
     }

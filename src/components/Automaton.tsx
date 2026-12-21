@@ -54,32 +54,30 @@ export function Automaton({ lang }: { lang: Lang }) {
         <div className="automaton-poster" />
       </div>
       <figcaption className="automaton-caption">
-        <a href="#rule-30">
-          {rule === 30 ? t.automatonCaption : `Rule ${String(rule)}`}
+        <a href="#rule-30" title={t.automatonCaptionMore.replace(/^\s*·\s*/, "")}>
+          {rule === 30 ? t.automatonCaption : `${t.ruleWord} ${String(rule)}`}
           <span className="automaton-more">
-            {flipInfo
-              ? ` · gen ${String(flipInfo.generation)} -> ${String(flipInfo.changed)}`
-              : t.automatonCaptionMore}
+            {flipInfo ? ` · ${String(flipInfo.generation)}→${String(flipInfo.changed)}` : ""}
           </span>
         </a>
-        {state === "done" && (
-          <span className="automaton-rules needs-js needs-motion" role="group" aria-label="Rule">
-            {RULES.map((r) => (
-              <button
-                key={r}
-                type="button"
-                className={r === rule ? "automaton-rule-btn is-active" : "automaton-rule-btn"}
-                aria-pressed={r === rule}
-                onClick={() => {
-                  selectRule(r);
-                }}
-              >
-                {String(r)}
-              </button>
-            ))}
-          </span>
-        )}
       </figcaption>
+      {state === "done" && (
+        <div className="automaton-rules needs-js needs-motion" role="group" aria-label={t.ruleWord}>
+          {RULES.map((r) => (
+            <button
+              key={r}
+              type="button"
+              className={r === rule ? "automaton-rule-btn is-active" : "automaton-rule-btn"}
+              aria-pressed={r === rule}
+              onClick={() => {
+                selectRule(r);
+              }}
+            >
+              {String(r)}
+            </button>
+          ))}
+        </div>
+      )}
     </figure>
   );
 }

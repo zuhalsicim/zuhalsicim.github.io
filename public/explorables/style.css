@@ -472,11 +472,13 @@ figcaption code,
   padding: 9px 11px;
   border-bottom: 1px solid var(--border);
   text-align: left;
-  white-space: nowrap;
+  white-space: normal;
+  vertical-align: top;
 }
 .data-table th.num,
 .data-table td.num {
   text-align: right;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .data-table thead th {
@@ -555,4 +557,133 @@ figcaption code,
   input[type="range"] {
     min-height: 36px;
   }
+}
+
+/* Dark theme support matching the main portfolio (system preference and stored toggle). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f1114;
+    --card: #161920;
+    --ink: #e8e6e1;
+    --muted: #a9adb4;
+    --border: #2a2e35;
+    --red: #ff8a75;
+    --amber: #f0b35c;
+    --teal: #5eead4;
+    --blue: #8ea2ff;
+  }
+  :root:not([data-theme="light"]) p code,
+  :root:not([data-theme="light"]) li code,
+  :root:not([data-theme="light"]) td code,
+  :root:not([data-theme="light"]) figcaption code,
+  :root:not([data-theme="light"]) .summary-box code,
+  :root:not([data-theme="light"]) .meta-line code {
+    background: #232731;
+    color: #e8e6e1;
+  }
+  :root:not([data-theme="light"]) .summary-box,
+  :root:not([data-theme="light"]) .verdict.kept,
+  :root:not([data-theme="light"]) .gate.allowed,
+  :root:not([data-theme="light"]) .fix-tag,
+  :root:not([data-theme="light"]) .data-table tr.row-guard td,
+  :root:not([data-theme="light"]) .query-card.match {
+    background: rgba(94, 234, 212, 0.1);
+    border-color: rgba(94, 234, 212, 0.35);
+  }
+  :root:not([data-theme="light"]) .verdict.lost,
+  :root:not([data-theme="light"]) .gate.blocked,
+  :root:not([data-theme="light"]) .tag,
+  :root:not([data-theme="light"]) button.chip.is-null,
+  :root:not([data-theme="light"]) .data-table tr.row-warn td,
+  :root:not([data-theme="light"]) .query-card.mismatch {
+    background: rgba(255, 138, 117, 0.1);
+    border-color: rgba(255, 138, 117, 0.35);
+  }
+  :root:not([data-theme="light"]) .query-card,
+  :root:not([data-theme="light"]) .out,
+  :root:not([data-theme="light"]) canvas,
+  :root:not([data-theme="light"]) svg.diagram {
+    background: #12151a;
+    color: var(--ink);
+  }
+  :root:not([data-theme="light"]) button.btn:hover,
+  :root:not([data-theme="light"]) .link-pill:hover {
+    background: rgba(94, 234, 212, 0.12);
+    border-color: var(--teal);
+  }
+  :root:not([data-theme="light"]) button.btn.primary,
+  :root:not([data-theme="light"]) button.btn.active,
+  :root:not([data-theme="light"]) .link-pill.primary,
+  :root:not([data-theme="light"]) .link-pill.primary:hover {
+    background: var(--teal);
+    color: #0f1114;
+    border-color: var(--teal);
+  }
+  :root:not([data-theme="light"]) pre.lean {
+    border: 1px solid var(--border);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1114;
+  --card: #161920;
+  --ink: #e8e6e1;
+  --muted: #a9adb4;
+  --border: #2a2e35;
+  --red: #ff8a75;
+  --amber: #f0b35c;
+  --teal: #5eead4;
+  --blue: #8ea2ff;
+}
+:root[data-theme="dark"] p code,
+:root[data-theme="dark"] li code,
+:root[data-theme="dark"] td code,
+:root[data-theme="dark"] figcaption code,
+:root[data-theme="dark"] .summary-box code,
+:root[data-theme="dark"] .meta-line code {
+  background: #232731;
+  color: #e8e6e1;
+}
+:root[data-theme="dark"] .summary-box,
+:root[data-theme="dark"] .verdict.kept,
+:root[data-theme="dark"] .gate.allowed,
+:root[data-theme="dark"] .fix-tag,
+:root[data-theme="dark"] .data-table tr.row-guard td,
+:root[data-theme="dark"] .query-card.match {
+  background: rgba(94, 234, 212, 0.1);
+  border-color: rgba(94, 234, 212, 0.35);
+}
+:root[data-theme="dark"] .verdict.lost,
+:root[data-theme="dark"] .gate.blocked,
+:root[data-theme="dark"] .tag,
+:root[data-theme="dark"] button.chip.is-null,
+:root[data-theme="dark"] .data-table tr.row-warn td,
+:root[data-theme="dark"] .query-card.mismatch {
+  background: rgba(255, 138, 117, 0.1);
+  border-color: rgba(255, 138, 117, 0.35);
+}
+:root[data-theme="dark"] .query-card,
+:root[data-theme="dark"] .out,
+:root[data-theme="dark"] canvas,
+:root[data-theme="dark"] svg.diagram {
+  background: #12151a;
+  color: var(--ink);
+}
+:root[data-theme="dark"] button.btn:hover,
+:root[data-theme="dark"] .link-pill:hover {
+  background: rgba(94, 234, 212, 0.12);
+  border-color: var(--teal);
+}
+:root[data-theme="dark"] button.btn.primary,
+:root[data-theme="dark"] button.btn.active,
+:root[data-theme="dark"] .link-pill.primary,
+:root[data-theme="dark"] .link-pill.primary:hover {
+  background: var(--teal);
+  color: #0f1114;
+  border-color: var(--teal);
+}
+:root[data-theme="dark"] pre.lean {
+  border: 1px solid var(--border);
 }
