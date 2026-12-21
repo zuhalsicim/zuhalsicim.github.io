@@ -74,17 +74,19 @@ profiles. It is built from the same data as the pages (`src/llms.ts`), so the tw
 ## Security
 
 The Content-Security-Policy sits in a `<meta>` tag, because GitHub Pages cannot set headers.
-Everything is blocked by default; scripts, styles, images and fonts may come from this origin only,
-the one connection allowed is to the results API, objects, workers and forms are off, and Trusted
-Types stop any string from being injected as HTML. The one inline script, which applies a stored theme before the first paint, is allowed by
+Everything is blocked by default; styles, images and fonts may come from this origin only, scripts
+from this origin and the Cloudflare analytics host, the only connections allowed are to the results
+API and Cloudflare's analytics endpoint, objects, workers and forms are off, and Trusted Types stop
+any string from being injected as HTML. The one inline script, which applies a stored theme before the first paint, is allowed by
 its SHA-256 hash.
 
 A meta policy cannot carry `frame-ancestors`, `report-to` or `sandbox`, and Pages sends no
 `X-Content-Type-Options` or `Permissions-Policy`. The site has no forms, logins or cookies, so
 framing it cannot trick a visitor into an action. Pages enforces HTTPS.
 
-There is no third-party code: no analytics, no tracking, no CDN, no external fonts, and so nothing
-to consent to.
+The one piece of third-party code is the Cloudflare Web Analytics beacon (`index.html`), which
+counts page views and load timings and, according to Cloudflare, uses no cookies. Beyond that there
+is no tag manager, no CDN and no external fonts.
 
 The lockfile is committed and `npm audit` is clean. Dependencies were installed with a
 two-week delay and Dependabot waits seven days before proposing a release. Every GitHub Action is
