@@ -360,7 +360,7 @@ word that fits (`src/lib/description.ts`).
 The key file in `public/` lets the site tell Bing, Yandex, Seznam and Naver about changed pages
 with one request to `api.indexnow.org` after a deploy; no account is needed. Google does not take
 IndexNow, so the site is verified in Google Search Console and the sitemap is submitted there.
-Rejected: a third-party SEO plugin, which would add code the CSP and the no-tracking rule forbid.
+Rejected: a third-party SEO plugin, which would add code the CSP forbids.
 
 ### A Bluesky handle on my domain
 
@@ -391,10 +391,12 @@ into an action. `upgrade-insecure-requests` is left out: Pages forces HTTPS alre
 broke WebKit against the local test server. Rejected: header scanners, which would report what
 Pages cannot fix.
 
-### No third-party code, no tracking
+### One third-party script, no tag manager
 
-No analytics, no tag manager, no CDN, no fonts or scripts from other origins. The referrer policy
-is `strict-origin-when-cross-origin`. There is nothing to ask consent for.
+The only script from another origin is the Cloudflare Web Analytics beacon (added in 324fc19), which
+counts page views and load timings and, according to Cloudflare, uses no cookies. The CSP allows
+exactly its two hosts and nothing else. No tag manager, no CDN, no fonts from other origins. The
+referrer policy is `strict-origin-when-cross-origin`.
 
 ### Dependencies installed with a two-week delay
 
