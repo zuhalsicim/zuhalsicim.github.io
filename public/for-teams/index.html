@@ -197,6 +197,9 @@
               </td>
               <td>
                 <a href="https://github.com/scipy/scipy/pull/27114">scipy #27114</a>,
+                <a href="https://github.com/pasteurlabs/tesseract-jax/pull/334"
+                  >tesseract-jax #334</a
+                >, <a href="https://github.com/pasqal-io/emulators/pull/298">emulators #298</a>,
                 <a href="https://github.com/NVIDIA/warp/pull/2485">warp #2485</a>,
                 <a href="https://github.com/NVIDIA/warp/pull/2527">#2527</a>,
                 <a href="https://github.com/jax-ml/jax/pull/43265">jax #43265</a>,
@@ -218,6 +221,8 @@
                 <a href="https://github.com/oxidecomputer/steno/pull/505">steno #505</a>,
                 <a href="https://github.com/celabshq/libcrux/pull/1716">libcrux #1716</a>,
                 <a href="https://github.com/pereq-dev/hax/pull/2425">hax #2425</a>,
+                <a href="https://github.com/cyberus-technology/usbvfiod/pull/381">usbvfiod #381</a>,
+                <a href="https://github.com/rerun-io/rerun/pull/13091">rerun #13091</a>,
                 <a href="https://github.com/leanprover-community/mathlib4/pull/47065"
                   >mathlib4 #47065</a
                 >
@@ -246,11 +251,23 @@
         </table>
       </div>
       <p>
-        Two additional merged upstream fixes and two approved evaluation PRs (<a
-          href="https://github.com/PrunaAI/pruna/pull/805"
-          >PrunaAI #805</a
-        >, <a href="https://github.com/PrunaAI/pruna/pull/807">#807</a>) are listed in the full
-        <a href="/#open-source">PR index</a>.
+        Approved evaluation PRs include
+        <a href="https://github.com/PrunaAI/pruna/pull/805">PrunaAI #805</a> and
+        <a href="https://github.com/PrunaAI/pruna/pull/807">#807</a>; recent Python/AI PRs include
+        <a href="https://github.com/EleutherAI/sparsify/pull/158">sparsify #158</a>,
+        <a href="https://github.com/arcprize/arc-agi-3-benchmarking/pull/69"
+          >arc-agi-3-benchmarking #69</a
+        >, and
+        <a href="https://github.com/Beneficial-AI-Foundation/ai-formalization-news/pull/45"
+          >ai-formalization-news #45</a
+        >. See the full <a href="/#open-source">PR index</a> for all entries and dates.
+      </p>
+      <p>
+        <strong>How I verify work:</strong> I use coding agents to map unfamiliar codebases and
+        draft adversarial tests, while compilers, differential fuzzers, numerical baselines, and
+        Lean 4 proof kernels decide what ships. I also publish
+        <a href="/notes/dead-ends-and-rejected-fixes/">dead ends and rejected fixes</a> alongside
+        merged results.
       </p>
 
       <h2>3. Interactive Labs and Selected Technical Writing</h2>
@@ -352,6 +369,76 @@
                 copies that break invariants after passing bulk error checks
               </td>
               <td>PyTorch, SciML</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/zuhalsicim/lyapunov-lean4-certificate"
+                  >lyapunov-lean4-certificate</a
+                >
+              </td>
+              <td>
+                Exact rational Sum-of-Squares Lyapunov synthesis and constructive Lean 4.36.0 proof
+                generation for nonlinear and switched systems
+              </td>
+              <td>Python, Lean 4</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/zuhalsicim/compositional-grid-synth"
+                  >compositional-grid-synth</a
+                >
+              </td>
+              <td>
+                Compositional 2D-grid program synthesis with Lean 4 completeness-proved algebraic
+                and observational search pruning
+              </td>
+              <td>Python, Lean 4</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/zuhalsicim/delegated-mcp-ifc-lean4"
+                  >delegated-mcp-ifc-lean4</a
+                >
+              </td>
+              <td>
+                Multi-agent MCP information-flow and capability-attenuation gateway with Lean 4
+                non-exfiltration proofs
+              </td>
+              <td>Python, Lean 4</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/zuhalsicim/fusion-transport-tesseract"
+                  >fusion-transport-tesseract</a
+                >
+              </td>
+              <td>
+                Conservative 1D spherical flux-limited electron thermal transport in float64 JAX
+                with a Tesseract-compatible differentiable API
+              </td>
+              <td>JAX, physics</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/zuhalsicim/multifidelity-fno-cfd"
+                  >multifidelity-fno-cfd</a
+                >
+              </td>
+              <td>
+                Fixed-budget multi-fidelity CFD corpus design and Laplace-regularized FNO
+                conservation gating for 2D Kolmogorov shear flows
+              </td>
+              <td>PyTorch, CFD</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/zuhalsicim/cad-peg-residual-rl">cad-peg-residual-rl</a>
+              </td>
+              <td>
+                CAD-to-simulation tight-clearance peg insertion with PyTorch residual RL and a Lean
+                4 Whitney contact-jamming safety shield
+              </td>
+              <td>PyTorch, Lean 4</td>
             </tr>
             <tr>
               <td>
@@ -458,9 +545,8 @@
             <tr>
               <th scope="row">Authorization</th>
               <td>
-                German residence and work permit tied to German payroll (EU Blue Card eligible). No
-                sponsorship needed for German legal entities or German EOR payroll. No B2B freelance
-                contracts.
+                German residence and work permit tied to German payroll. No visa sponsorship needed
+                for German legal entities or German EOR payroll. No B2B freelance contracts.
               </td>
             </tr>
             <tr>
@@ -477,7 +563,7 @@
             </tr>
             <tr>
               <th scope="row">Availability</th>
-              <td>Target start 01.01.2027 (negotiable earlier or later)</td>
+              <td>Target start early 2027 (negotiable earlier or later)</td>
             </tr>
             <tr>
               <th scope="row">Direct contact</th>

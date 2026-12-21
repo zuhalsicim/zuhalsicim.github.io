@@ -1174,32 +1174,28 @@ export const SKILLS: readonly SkillItem[] = [
   {
     id: "cpp-llvm-cuda",
     name: {
-      en: "C / C++, LLVM & CUDA Kernels",
-      de: "C / C++, LLVM & CUDA-Kernel",
-      tr: "C / C++, LLVM ve CUDA Çekirdekleri",
+      en: "C / C++20, Numerical Code & Compilers",
+      de: "C / C++20, Numerischer Code & Compiler",
+      tr: "C / C++20, Nümerik Kod ve Derleyiciler",
     },
     domain: "secondary",
     icon: "cpp",
     prov: ["own", "merged", "open", "repo"],
     summary: {
-      en: "C since 2019; hand-written 4-bit CUDA GEMV kernel (26.9 vs 95.9 us at batch 1 on Blackwell, 9.9x lower worst-case error vs tinygemm); LLVM 24 plugin-arg fix; ggml circular pad modulo fix.",
-      de: "C seit 2019; handgeschriebener 4-Bit-CUDA-GEMV-Kernel (26,9 vs. 95,9 us bei Batch 1 auf Blackwell, 9,9x geringerer Maximalfehler vs. tinygemm); LLVM-24-Plugin-Fix; ggml-Circular-Pad-Fix.",
-      tr: "2019'dan beri C; elle yazılmış 4-bit CUDA GEMV çekirdeği (Blackwell batch 1'de 26,9 vs 95,9 us, tinygemm'e karşı 9,9x düşük en kötü durum hatası); LLVM 24 eklenti ve ggml düzeltmeleri.",
+      en: "C since 2019; C++20 2D P1 FEM solver with OpenMP, GoogleTest, and nanobind (inverse-uq-bench); Fortran/C integrator debugging in SciPy; LLVM 24 plugin-arg fix; ggml circular pad modulo fix. Earlier CUDA 4-bit GEMV benchmark kept as an archive reference.",
+      de: "C seit 2019; C++20-2D-P1-FEM-Löser mit OpenMP, GoogleTest und nanobind (inverse-uq-bench); Fortran/C-Integrator-Debugging in SciPy; LLVM-24-Plugin-Fix; ggml-Circular-Pad-Fix. Früheres CUDA-4-Bit-GEMV-Benchmark bleibt als Archivreferenz.",
+      tr: "2019'dan beri C; OpenMP, GoogleTest ve nanobind ile C++20 2B P1 FEM çözücü (inverse-uq-bench); SciPy içinde Fortran/C integratör hata ayıklama; LLVM 24 eklenti ve ggml düzeltmeleri. Önceki CUDA 4-bit GEMV ölçümü arşiv referansı olarak tutulur.",
     },
-    keywords: "c c++ cuda llvm gemv llama.cpp ggml docc vulkan gpu kernel",
+    keywords: "c c++ c++20 openmp nanobind fem llvm docc vulkan cuda gpu kernel ggml llama.cpp",
     proofs: [
-      { label: "int4-gemv-cuda", url: "https://github.com/zuhalsicim/int4-gemv-cuda" },
-      {
-        label: "llama.cpp #33312",
-        url: "https://github.com/ggml-org/llama.cpp/pull/33312",
-        merged: true,
-      },
+      { label: "inverse-uq-bench", url: "https://github.com/zuhalsicim/inverse-uq-bench" },
+      { label: "docc #1314 (LLVM 24)", url: "https://github.com/daisytuner/docc/pull/1314" },
       {
         label: "llama.cpp #33624",
         url: "https://github.com/ggml-org/llama.cpp/pull/33624",
         merged: true,
       },
-      { label: "docc #1314 (LLVM 24)", url: "https://github.com/daisytuner/docc/pull/1314" },
+      { label: "int4-gemv-cuda", url: "https://github.com/zuhalsicim/int4-gemv-cuda" },
     ],
   },
   {

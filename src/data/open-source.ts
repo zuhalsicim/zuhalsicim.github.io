@@ -16,7 +16,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-19";
+export const PR_STATES_CHECKED = "2026-12-21";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -610,7 +610,84 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
-    repo: "restate sdk-python",
+    repo: "tesseract-jax",
+    number: 334,
+    url: "https://github.com/pasteurlabs/tesseract-jax/pull/334",
+    state: "open",
+    what: {
+      en: "Omits symbolic-zero tangents from JVP dispatch binds so useless zero arrays are not instantiated during automatic differentiation.",
+      de: "Lässt symbolische Null-Tangenten aus JVP-Dispatch-Binds weg, damit bei automatischer Differentiation keine unnötigen Null-Arrays erzeugt werden.",
+      tr: "Otomatik türev alma sırasında gereksiz sıfır dizilerinin oluşturulmaması için sembolik sıfır teğetlerini JVP dağıtım bağlarından çıkarır.",
+    },
+  },
+  {
+    repo: "sparsify",
+    number: 158,
+    url: "https://github.com/EleutherAI/sparsify/pull/158",
+    state: "open",
+    what: {
+      en: "Passes other=0.0 to masked Triton loads in the xformers embedding bag kernel so out-of-bounds lanes do not read garbage values.",
+      de: "Übergibt other=0.0 an maskierte Triton-Loads im xformers-Embedding-Bag-Kernel, damit Rand-Lanes keine uninitialisierten Werte lesen.",
+      tr: "Sınır dışı hatların tanımsız değer okumaması için xformers embedding bag çekirdeğindeki maskeli Triton yüklemelerine other=0.0 geçirir.",
+    },
+  },
+  {
+    repo: "emulators",
+    number: 298,
+    url: "https://github.com/pasqal-io/emulators/pull/298",
+    state: "open",
+    what: {
+      en: "Returns emu-sv Fidelity and Energy observable results on CPU instead of failing on missing device handling.",
+      de: "Gibt emu-sv-Fidelity- und Energy-Observablen auf der CPU zurück, statt an fehlender Gerätebehandlung zu scheitern.",
+      tr: "Eksik aygıt işleme nedeniyle hata vermek yerine emu-sv Fidelity ve Energy gözlemlenebilir sonuçlarını CPU üzerinde döndürür.",
+    },
+  },
+  {
+    repo: "rerun",
+    number: 13091,
+    url: "https://github.com/rerun-io/rerun/pull/13091",
+    state: "open",
+    what: {
+      en: "Fixes non-MSAA quad cutouts for points, depth clouds, and lines in re_renderer (Vulkan readback and Naga MSL verified).",
+      de: "Behebt Non-MSAA-Quad-Cutouts für Punkte, Tiefenwolken und Linien in re_renderer (Vulkan-Readback und Naga-MSL geprüft).",
+      tr: "re_renderer içinde noktalar, derinlik bulutları ve çizgiler için MSAA olmayan dörtgen kesimlerini düzeltir (Vulkan ve Naga MSL doğrulandı).",
+    },
+  },
+  {
+    repo: "usbvfiod",
+    number: 381,
+    url: "https://github.com/cyberus-technology/usbvfiod/pull/381",
+    state: "open",
+    what: {
+      en: "Handles out-of-bounds MMIO requests in RegisterSet without panicking across configuration-space and wrapping ranges.",
+      de: "Behandelt Out-of-Bounds-MMIO-Zugriffe in RegisterSet ohne Panic über Konfigurationsraum- und Wraparound-Grenzen hinweg.",
+      tr: "RegisterSet içindeki sınır dışı MMIO isteklerini yapılandırma alanı ve taşan aralıklarda panic üretmeden işler.",
+    },
+  },
+  {
+    repo: "arc-agi-3-benchmarking",
+    number: 69,
+    url: "https://github.com/arcprize/arc-agi-3-benchmarking/pull/69",
+    state: "open",
+    what: {
+      en: "Canonicalizes retired three.arcprize.org scorecard URLs and forwards ROOT_URL to Arcade.",
+      de: "Kanonisiert veraltete three.arcprize.org-Scorecard-URLs und leitet ROOT_URL an Arcade weiter.",
+      tr: "Kullanımdan kaldırılan three.arcprize.org skor kartı URL'lerini standartlaştırır ve ROOT_URL değerini Arcade'e iletir.",
+    },
+  },
+  {
+    repo: "ai-formalization-news",
+    number: 45,
+    url: "https://github.com/Beneficial-AI-Foundation/ai-formalization-news/pull/45",
+    state: "open",
+    what: {
+      en: "Resumes fetching at the first skipped source when the fetch stage runs out of time.",
+      de: "Setzt das Abrufen bei der ersten übersprungenen Quelle fort, wenn das Fetch-Zeitbudget abläuft.",
+      tr: "Fetch aşamasının süresi dolduğunda sonraki çalıştırmayı ilk atlanan kaynaktan sürdürür.",
+    },
+  },
+  {
+    repo: "sdk-python",
     number: 327,
     url: "https://github.com/restatedev/sdk-python/pull/327",
     state: "open",
@@ -618,17 +695,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Adds a dependency license check in CI, for Rust and Python.",
       de: "Fügt der CI eine Lizenzprüfung der Abhängigkeiten hinzu, für Rust und Python.",
       tr: "Rust ve Python bağımlılıkları için CI içine lisans kontrolü ekler.",
-    },
-  },
-  {
-    repo: "awesome-mcp-servers",
-    number: 21572,
-    url: "https://github.com/punkpeye/awesome-mcp-servers/pull/21572",
-    state: "open",
-    what: {
-      en: "Adds sim-tools-mcp (physics-gated thermal solver and surrogate MCP server) under Research.",
-      de: "Ergänzt sim-tools-mcp (physikgeprüfter thermischer Solver- und Surrogat-MCP-Server) im Bereich Research.",
-      tr: "sim-tools-mcp (fizik kapılı termal çözücü ve vekil model MCP sunucusu) sunucusunu Research bölümüne ekler.",
     },
   },
 ];

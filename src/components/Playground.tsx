@@ -71,7 +71,7 @@ const SHELL_COPY: Readonly<Record<Lang, ShellCopy>> = {
       },
       "beat-ai": {
         name: "Beat the AI",
-        hint: "Beat Claude Fable's 27% drag reduction in the wind tunnel.",
+        hint: "Beat the 27% AI fairing drag-reduction baseline in the wind tunnel.",
       },
       sculptor: {
         name: "Custom Sculptor",
@@ -119,7 +119,7 @@ const SHELL_COPY: Readonly<Record<Lang, ShellCopy>> = {
       },
       "beat-ai": {
         name: "KI geschlagen",
-        hint: "Die 27 % Widerstandsreduktion von Claude Fable im Windkanal übertreffen.",
+        hint: "Die 27 % Widerstandsreduktion der KI-Referenzform im Windkanal übertreffen.",
       },
       sculptor: {
         name: "Formgeber",
@@ -168,7 +168,7 @@ const SHELL_COPY: Readonly<Record<Lang, ShellCopy>> = {
       },
       "beat-ai": {
         name: "AI'yi Geç",
-        hint: "Rüzgar tünelinde Claude Fable'ın %27 sürüklenme azaltımını geçin.",
+        hint: "Rüzgar tünelinde %27 sürüklenme azaltımı taban çizgisini geçin.",
       },
       sculptor: {
         name: "Özel Tasarımcı",

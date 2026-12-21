@@ -46,7 +46,14 @@ function section(title: string, items: readonly string[]): string[] {
 export function llmsTxt(): string {
   const [github, huggingFace] = USERNAMES;
 
-  const results = RESULTS.map((result) => {
+  // Prioritize scientific, formal, and database-security results before earlier inference benchmarks.
+  const deprioritizedIds = new Set(["spec-decode", "int4-gemv", "llama-cpp"]);
+  const orderedResults = [
+    ...RESULTS.filter((r) => !deprioritizedIds.has(r.id) && r.id !== "scientia-finita"),
+    ...RESULTS.filter((r) => r.id === "scientia-finita"),
+    ...RESULTS.filter((r) => deprioritizedIds.has(r.id)),
+  ];
+  const results = orderedResults.map((result) => {
     const proof = result.proof.map((id) => {
       const source = sourceOf(result.sources, id);
       return link(source.label, source.url);

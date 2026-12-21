@@ -256,9 +256,9 @@ export const ROLE: Localized<string> = {
 };
 
 export const PLACE: Localized<string> = {
-  en: "Marburg, Germany · Full German work authorization (EU Blue Card, no sponsorship) · Available early 2027 by agreement · German C2 (DSH-3), English C1",
-  de: "Marburg, Deutschland · Volle Arbeitserlaubnis in Deutschland (EU Blue Card, kein Sponsoring) · Verfügbar Anfang 2027 nach Absprache · Deutsch C2 (DSH-3), Englisch C1",
-  tr: "Marburg, Almanya · Almanya'da tam çalışma izni (EU Blue Card, sponsorluk gerekmez) · 2027 başı itibarıyla anlaşmalı başlangıç · Almanca C2 (DSH-3), İngilizce C1",
+  en: "Marburg, Germany · German work permit tied to German payroll (no visa sponsorship needed for DE) · Target start early 2027 (negotiable) · German C2 (DSH-3), English C1",
+  de: "Marburg, Deutschland · Arbeitserlaubnis für deutsche Festanstellung (kein Sponsoring in DE) · Zielstart Anfang 2027 (verhandelbar) · Deutsch C2 (DSH-3), Englisch C1",
+  tr: "Marburg, Almanya · Alman bordrosuyla çalışma izni (Almanya'da sponsorluk gerekmez) · Hedef başlangıç 2027 başı (esnek) · Almanca C2 (DSH-3), İngilizce C1",
 };
 
 export interface ProofBadge {
@@ -405,9 +405,9 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       tr: "Upstream açık kaynak",
     },
     body: {
-      en: `${String(MERGED_PR_COUNT)} merged fixes (parselmouth #105, SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947, solver-benchmark #691, ClickHouse #275, and 2 additional fixes) and ${String(OPEN_PR_COUNT)} open PRs (${String(APPROVED_PR_COUNT)} approved, including SonarSource #83 and PrunaAI #805/#807) across steno #505, hax #2425, libcrux #1716, boltz #758, o11y-bench #84, SciPy #27114, mpi-dsg/clawvm #1, Apache DataFusion #28195, MONAI #9369, CPython #163371, Qiskit #17750, JAX, Diffrax, NVIDIA/warp, and Lean 4 Mathlib.`,
-      de: `${String(MERGED_PR_COUNT)} gemergte Fixes (parselmouth #105, SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947, solver-benchmark #691, ClickHouse #275 und 2 weitere Fixes) sowie ${String(OPEN_PR_COUNT)} offene PRs (${String(APPROVED_PR_COUNT)} approved, darunter SonarSource #83 und PrunaAI #805/#807) in steno #505, hax #2425, libcrux #1716, boltz #758, o11y-bench #84, SciPy #27114, mpi-dsg/clawvm #1, Apache DataFusion #28195, MONAI #9369, CPython #163371, Qiskit #17750, JAX, Diffrax, NVIDIA/warp und Lean 4 Mathlib.`,
-      tr: `${String(MERGED_PR_COUNT)} merge edilmiş düzeltme (parselmouth #105, SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947, solver-benchmark #691, ClickHouse #275 ve 2 ek düzeltme) ile steno #505, hax #2425, libcrux #1716, boltz #758, o11y-bench #84, SciPy #27114, mpi-dsg/clawvm #1, Apache DataFusion #28195, MONAI #9369, CPython #163371, Qiskit #17750, JAX, Diffrax, NVIDIA/warp ve Lean 4 Mathlib repolarında ${String(OPEN_PR_COUNT)} açık PR (${String(APPROVED_PR_COUNT)} onaylı: SonarSource #83 ve PrunaAI #805/#807 dahil).`,
+      en: `${String(MERGED_PR_COUNT)} merged upstream code fixes (including parselmouth #105, SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947, solver-benchmark #691, and ClickHouse #275) and ${String(OPEN_PR_COUNT)} open PRs (${String(APPROVED_PR_COUNT)} approved: SonarSource #83 and PrunaAI #805/#807) across steno, hax, libcrux, boltz, tesseract-jax, sparsify, emulators, rerun, usbvfiod, DataFusion, SciPy, MONAI, CPython, JAX, Diffrax, NVIDIA/warp, and Lean 4 Mathlib.`,
+      de: `${String(MERGED_PR_COUNT)} gemergte Upstream-Fixes (darunter parselmouth #105, SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947, solver-benchmark #691 und ClickHouse #275) sowie ${String(OPEN_PR_COUNT)} offene PRs (${String(APPROVED_PR_COUNT)} approved: SonarSource #83 und PrunaAI #805/#807) in steno, hax, libcrux, boltz, tesseract-jax, sparsify, emulators, rerun, usbvfiod, DataFusion, SciPy, MONAI, CPython, JAX, Diffrax, NVIDIA/warp und Lean 4 Mathlib.`,
+      tr: `${String(MERGED_PR_COUNT)} merge edilmiş upstream düzeltme (parselmouth #105, SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947, solver-benchmark #691 ve ClickHouse #275 dahil) ile steno, hax, libcrux, boltz, tesseract-jax, sparsify, emulators, rerun, usbvfiod, DataFusion, SciPy, MONAI, CPython, JAX, Diffrax, NVIDIA/warp ve Lean 4 Mathlib repolarında ${String(OPEN_PR_COUNT)} açık PR (${String(APPROVED_PR_COUNT)} onaylı: SonarSource #83 ve PrunaAI #805/#807).`,
     },
     href: "#open-source",
     linkLabel: {
@@ -439,9 +439,9 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       tr: "Eğitim & diller",
     },
     body: {
-      en: "B.Sc. Computer Science at Philipps-Universität Marburg (clinical Text-to-SQL thesis on MIMIC-IV, PhysioNet credentialed), prior Electrical Engineering studies at Turkish-German University in Istanbul, top 0.5 % in YKS. German C2 (DSH-3), English C1, Turkish native. Authorized to work full-time in Germany (EU Blue Card eligible); available early 2027 by agreement.",
-      de: "B.Sc. Informatik an der Philipps-Universität Marburg (klinisches Text-to-SQL auf MIMIC-IV, PhysioNet-zugelassen), vorheriges Elektrotechnikstudium an der Türkisch-Deutschen Universität in Istanbul, Top 0,5 % im YKS. Deutsch C2 (DSH-3), Englisch C1, Türkisch Muttersprache. Arbeitsberechtigung für Vollzeitstellen in Deutschland vorhanden (EU Blue Card fähig); verfügbar Anfang 2027 nach Absprache.",
-      tr: "Philipps-Universität Marburg Bilgisayar Bilimleri lisans (MIMIC-IV üzerinde klinik Text-to-SQL tezi, PhysioNet yetkili araştırmacı), öncesinde Türk-Alman Üniversitesi (İstanbul) Elektrik Mühendisliği eğitimi, YKS'de ilk %0,5. Almanca C2 (DSH-3), İngilizce C1, Türkçe anadil. Almanya'da tam zamanlı çalışma yetkisine sahip (EU Blue Card uygunluğu); 2027 başı itibarıyla anlaşmalı başlangıç.",
+      en: "B.Sc. Computer Science at Philipps-Universität Marburg (clinical Text-to-SQL thesis on MIMIC-IV, PhysioNet credentialed), prior Electrical Engineering coursework at Turkish-German University in Istanbul. German C2 (DSH-3), English C1, Turkish native. German work permit tied to German payroll (no visa sponsorship needed in DE); target start early 2027 (negotiable).",
+      de: "B.Sc. Informatik an der Philipps-Universität Marburg (klinisches Text-to-SQL auf MIMIC-IV, PhysioNet-zugelassen), vorheriges Elektrotechnikstudium an der Türkisch-Deutschen Universität in Istanbul. Deutsch C2 (DSH-3), Englisch C1, Türkisch Muttersprache. Arbeitserlaubnis für deutsche Festanstellung vorhanden (kein Sponsoring in DE); Zielstart Anfang 2027 (verhandelbar).",
+      tr: "Philipps-Universität Marburg Bilgisayar Bilimleri lisans (MIMIC-IV üzerinde klinik Text-to-SQL tezi, PhysioNet yetkili araştırmacı), öncesinde Türk-Alman Üniversitesi (İstanbul) Elektrik Mühendisliği dersleri. Almanca C2 (DSH-3), İngilizce C1, Türkçe anadil. Alman bordrosuyla çalışma iznine sahip (Almanya'da sponsorluk gerekmez); hedef başlangıç 2027 başı (esnek).",
     },
     href: "#education",
     linkLabel: { en: "Education & CV", de: "Ausbildung & Lebenslauf", tr: "Eğitim & CV" },
@@ -455,41 +455,41 @@ export const INTRO: Localized<string> = {
 };
 
 export const WORK_INTRO: Localized<string> = {
-  en: "Since November 2025 I build LLM systems in production as a software developer at Inosoft AG in Marburg, in Python: async FastAPI, Pydantic, LangChain, LangGraph, PostgreSQL. Other engineers on the team run my CI evaluation tool on every pull request and operate the production services alongside me.",
-  de: "Seit November 2025 baue ich als Softwareentwicklerin bei der Inosoft AG in Marburg LLM-Systeme für den Produktivbetrieb, in Python: async FastAPI, Pydantic, LangChain, LangGraph, PostgreSQL. Andere Entwickler im Team lassen mein CI-Evaluationswerkzeug bei jedem Pull Request laufen und betreiben die Produktivdienste gemeinsam mit mir.",
-  tr: "Kasım 2025'ten bu yana Marburg'da Inosoft AG bünyesinde yazılım geliştirici olarak Python ile production ortamında LLM sistemleri geliştiriyorum: async FastAPI, Pydantic, LangChain, LangGraph, PostgreSQL. Ekipteki diğer mühendisler geliştirdiğim CI değerlendirme aracını her pull request üzerinde çalıştırıyor ve production servislerini benimle birlikte işletiyor.",
+  en: "Since November 2025 I work full-time as a software engineer at Inosoft AG in Marburg, shipping production Python backend services (async FastAPI, Pydantic, PostgreSQL, Linux, Docker, Kubernetes/OpenShift) with automated CI checks. Other engineers on the team run my regression-testing gate on every pull request and operate the services alongside me.",
+  de: "Seit November 2025 arbeite ich Vollzeit als Softwareentwicklerin bei der Inosoft AG in Marburg und entwickle produktive Python-Backend-Dienste (async FastAPI, Pydantic, PostgreSQL, Linux, Docker, Kubernetes/OpenShift) mit automatisierten CI-Prüfungen. Andere Entwickler im Team lassen mein Regressions-Gate bei jedem Pull Request laufen und betreiben die Dienste gemeinsam mit mir.",
+  tr: "Kasım 2025'ten bu yana Marburg'da Inosoft AG bünyesinde tam zamanlı yazılım mühendisi olarak otomatik CI kontrolleriyle production Python backend servisleri (async FastAPI, Pydantic, PostgreSQL, Linux, Docker, Kubernetes/OpenShift) geliştiriyorum. Ekipteki diğer mühendisler regresyon testi aracımı her pull request üzerinde çalıştırıyor ve servisleri benimle birlikte işletiyor.",
 };
 
 export const WORK: readonly Localized<string>[] = [
   {
-    en: "I built the evaluation tool for our LLM agents: fixed tests plus an LLM judge that I checked against human labels, on a golden dataset I built. It runs in CI on every change, has caught regressions before a release, and is how we compare models and prompt versions before choosing one. It replaced checking answers by hand.",
-    de: "Ich habe das Evaluationswerkzeug für unsere LLM-Agenten gebaut: feste Tests plus ein LLM als Richter, den ich gegen menschliche Labels geprüft habe, auf einem Golden Dataset, das ich aufgebaut habe. Es läuft bei jeder Änderung in der CI, hat Regressionen vor einem Release gefunden, und mit ihm vergleichen wir Modelle und Prompt-Versionen, bevor wir uns entscheiden. Es hat das Prüfen von Hand ersetzt.",
-    tr: "LLM ajanlarımız için değerlendirme aracını geliştirdim: kendi hazırladığım golden dataset üzerinde sabit testler ve insan etiketleriyle doğruladığım bir LLM hakeminden oluşuyor. Her değişiklikte CI içinde çalışıyor, release öncesinde gerilemeleri yakaladı ve model ile prompt sürümlerini seçmeden önce karşılaştırmak için kullandığımız temel araç oldu. Yanıtları elle kontrol etmenin yerini aldı.",
+    en: "I operate parts of our Kubernetes (OpenShift) cluster and run self-hosted open models in-house so sensitive data stays inside our infrastructure without per-request API billing. When memory ran out under production load, I traced the failure in the cluster logs and fixed the root cause instead of raising limits.",
+    de: "Ich betreue Teile unseres Kubernetes-Clusters (OpenShift) und betreibe offene Modelle im eigenen Haus, sodass sensible Daten in unserer Infrastruktur bleiben und keine Kosten pro Anfrage entstehen. Als unter Produktivlast der Speicher ausging, habe ich die Ursache in den Traces gefunden und behoben, statt Limits hochzusetzen.",
+    tr: "Kubernetes (OpenShift) cluster'ımızın bir bölümünü işletiyor ve hassas verilerin kendi altyapımızda kalması ve istek başına API maliyeti oluşmaması için açık modelleri kurum içinde barındırıyorum. Production yükü altında bellek tükendiğinde limit artırmak yerine kök nedeni trace kayıtlarından bulup düzelttim.",
   },
   {
-    en: "I built the search and question tools of an agent, connected over MCP, and co-developed its orchestrator. Staff at customers use it every day: they ask in plain language, and each answer shows the passage it came from.",
-    de: "Ich habe die Such- und Frage-Tools eines Agenten gebaut, angebunden über MCP, und seinen Orchestrator mitentwickelt. Mitarbeitende bei Kunden nutzen ihn täglich: Sie fragen in normaler Sprache, und jede Antwort zeigt die Textstelle, aus der sie stammt.",
-    tr: "MCP üzerinden bağlanan bir ajanın arama ve soru araçlarını geliştirdim ve orkestratörünü birlikte tasarladım. Müşteri çalışanları bunu her gün kullanıyor: düz dilde soru soruyorlar ve her yanıt dayandığı metin pasajını gösteriyor.",
+    en: "For a web app that turns scanned tables into structured data, I chose the architecture, built the Python backend and middleware, and added a deterministic verification boundary so silent extraction failures against the source document are caught before reaching users.",
+    de: "Für eine Web-App, die gescannte Tabellen in strukturierte Daten verwandelt, habe ich die Architektur gewählt, das Python-Backend und die Middleware gebaut und eine deterministische Prüf-Schranke ergänzt, damit stille Extraktionsfehler vor den Nutzern abgefangen werden.",
+    tr: "Taranmış tabloları yapısal veriye dönüştüren bir web uygulamasında mimariyi seçtim, Python backend ve ara katmanı geliştirdim ve kaynak belgeyle uyuşmayan sessiz hataları kullanıcıya ulaşmadan yakalayan deterministik bir doğrulama sınırı ekledim.",
   },
   {
-    en: "I designed a chunking algorithm alone. It cuts documents by structure instead of length, so tables and lists stay whole, and retrieval answers got better. It runs in production.",
-    de: "Einen Chunking-Algorithmus habe ich allein entworfen. Er schneidet Dokumente nach ihrer Struktur statt nach Länge, sodass Tabellen und Listen ganz bleiben, und die Antworten im Retrieval wurden besser. Er läuft produktiv.",
-    tr: "Tek başıma bir chunking algoritması tasarladım. Belgeleri uzunluğa göre değil yapıya göre böldüğü için tablolar ve listeler bütün kalıyor, retrieval yanıtları da belirgin biçimde iyileşti. Şu an production ortamında çalışıyor.",
+    en: "I built the automated evaluation harness for our model workflows: deterministic tests plus a human-calibrated judge on a curated golden dataset. It runs in CI on every change and replaced manual answer checking.",
+    de: "Ich habe das automatisierte Evaluations-Harness für unsere Modell-Workflows gebaut: feste Tests plus eine gegen menschliche Labels kalibrierte Prüfung auf einem Golden Dataset. Es läuft bei jeder Änderung in der CI und ersetzte das Prüfen von Hand.",
+    tr: "Model iş akışlarımız için otomatik değerlendirme aracını geliştirdim: kendi hazırladığım golden dataset üzerinde sabit testler ve insan etiketleriyle kalibre edilmiş bir kontrol içeriyor. Her değişiklikte CI içinde çalışıyor ve elle kontrolün yerini aldı.",
   },
   {
-    en: "I operate parts of our Kubernetes (OpenShift) cluster and run self-hosted open models in-house so sensitive data stays inside our infrastructure without per-request API billing. When memory ran out under production load, I traced the failure in the cluster logs and fixed the root cause.",
-    de: "Ich betreue Teile unseres Kubernetes-Clusters (OpenShift) und betreibe offene Modelle im eigenen Haus, sodass sensible Daten in unserer Infrastruktur bleiben und keine Kosten pro Anfrage entstehen. Als unter Produktivlast der Speicher ausging, habe ich die Ursache in den Traces gefunden und behoben.",
-    tr: "Kubernetes (OpenShift) cluster'ımızın bir bölümünü işletiyor ve hassas verilerin kendi altyapımızda kalması ve istek başına API maliyeti oluşmaması için açık modelleri kurum içinde barındırıyorum. Production yükü altında bellek tükendiğinde sorunu trace kayıtlarından bulup kök nedenini düzelttim.",
+    en: "I designed a structure-aware chunking algorithm alone so tables and lists stay intact instead of splitting at arbitrary lengths; it runs in production and improved downstream retrieval accuracy.",
+    de: "Einen strukturbezogenen Chunking-Algorithmus habe ich allein entworfen, damit Tabellen und Listen ganz bleiben statt an beliebigen Längen zu brechen; er läuft produktiv und verbesserte die Retrieval-Qualität.",
+    tr: "Tabloların ve listelerin rastgele uzunluklarda bölünmemesi için yapıya duyarlı bir chunking algoritmasını tek başıma tasarladım; production ortamında çalışıyor ve retrieval doğruluğunu iyileştirdi.",
   },
   {
-    en: "For a web app that turns scanned tables into data, I chose the architecture and built the AI backend and middleware. It is in use at customers: values are no longer typed off scans, and there are fewer mistakes.",
-    de: "Für eine Web-App, die gescannte Tabellen in Daten verwandelt, habe ich die Architektur gewählt und das KI-Backend und die Middleware gebaut. Sie ist bei Kunden im Einsatz: Werte werden nicht mehr von Scans abgetippt, und es gibt weniger Fehler.",
-    tr: "Taranmış tabloları veriye dönüştüren bir web uygulaması için mimariyi seçtim, AI backend'ini ve ara katmanını geliştirdim. Müşterilerde aktif kullanılıyor: değerler artık taramalardan elle girilmiyor ve hata oranı düştü.",
+    en: "I built MCP search and query tools and co-developed the backend orchestrator so daily users can inspect the exact source passage behind every returned answer.",
+    de: "Ich habe MCP-Such- und Abfragetools gebaut und den Backend-Orkestrator mitentwickelt, sodass Nutzer im Alltag die genaue Quellenstelle hinter jeder Antwort prüfen können.",
+    tr: "Günlük kullanıcıların her yanıtın arkasındaki tam kaynak pasajını görebilmesi için MCP arama ve sorgu araçlarını geliştirdim ve backend orkestratörünü birlikte tasarladım.",
   },
   {
-    en: "I built a step that masks personal data in any language before a text reaches a model, so nobody has to black out names by hand.",
-    de: "Ich habe einen Schritt gebaut, der personenbezogene Daten in jeder Sprache maskiert, bevor ein Text ein Modell erreicht, sodass niemand mehr Namen von Hand schwärzen muss.",
-    tr: "Metin bir modele ulaşmadan önce herhangi bir dildeki kişisel verileri maskeleyen bir adım geliştirdim; böylece kimsenin isimleri elle karartması gerekmiyor.",
+    en: "I built a multilingual personal-data masking step that runs before text reaches external or internal model endpoints, removing manual redaction.",
+    de: "Ich habe einen mehrsprachigen Schritt zur Maskierung personenbezogener Daten gebaut, der läuft, bevor Text ein Modell erreicht, und manuelles Schwärzen ersetzt.",
+    tr: "Metin bir modele ulaşmadan önce çok dilli kişisel verileri maskeleyen bir adım geliştirdim ve elle karartma ihtiyacını ortadan kaldırdım.",
   },
 ];
 
@@ -540,6 +540,54 @@ export const MORE_REPOS: readonly MoreRepo[] = [
       en: "Interactive invariant-deduction bench, compiled safe Rust-to-WebAssembly diagnostic prober, zero-dependency Python 3.12 CLI, and composite GitHub Action covering eight green-CI failure modes across RK4 PDE integrators, binary32 offsets, Arrow signed-zero TopK filters, Kleene three-valued SQL rewrites, -1024 HU CT registration windows, and PostgreSQL FORCE ROW LEVEL SECURITY (DOI 10.5281/zenodo.25073926; mirrored on Hugging Face Spaces).",
       de: "Interaktive Invarianten-Deduktionsumgebung, kompilierter unsafe-freier Rust-zu-WebAssembly-Diagnoseprober, abhängigkeitsfreie Python-3.12-CLI und GitHub Action zu acht Green-CI-Fehlermodi aus RK4-PDE-Integratoren, binary32-Offsets, Arrow-TopK-Filtern mit vorzeichenbehafteter Null, dreiwertiger Kleene-SQL-Logik, -1024-HU-CT-Fenstern und PostgreSQL FORCE ROW LEVEL SECURITY (DOI 10.5281/zenodo.25073926; gespiegelt auf Hugging Face Spaces).",
       tr: "RK4 PDE integratörleri, binary32 offset kaybı, Arrow işaretli sıfır TopK filtreleri, üç değerli Kleene SQL dönüşümleri, -1024 HU BT pencereleri ve PostgreSQL FORCE ROW LEVEL SECURITY genelinde yeşil CI altında gizlenen sekiz hata modunu kapsayan etkileşimli değişmez çıkarım laboratuvarı, güvenli Rust-WebAssembly tanı motoru ve bağımlılıksız Python 3.12 CLI (DOI 10.5281/zenodo.25073926; Hugging Face Spaces yansısı).",
+    },
+  },
+  {
+    name: "lyapunov-lean4-certificate",
+    what: {
+      en: "Exact rational Sum-of-Squares Lyapunov synthesis, slow-manifold falsification, and constructive Lean 4.36.0 proof generation for nonlinear and switched cyber-physical systems.",
+      de: "Exakte rationale Sum-of-Squares-Lyapunov-Synthese, Slow-Manifold-Falsifikation und konstruktive Lean-4.36.0-Beweiserzeugung für nichtlineare und geschaltete cyber-physische Systeme.",
+      tr: "Doğrusal olmayan ve anahtarlamalı siber-fiziksel sistemler için kesin rasyonel Sum-of-Squares Lyapunov sentezi, yavaş manifold yanlışlama ve yapıcı Lean 4.36.0 ispat üretimi.",
+    },
+  },
+  {
+    name: "compositional-grid-synth",
+    what: {
+      en: "Compositional 2D-grid program synthesis in Python with Lean 4 completeness-proved algebraic and observational search pruning.",
+      de: "Kompositionelle 2D-Gitter-Programmsynthese in Python mit in Lean 4 bewiesenem algebraischem und beobachtungsbasiertem Such-Pruning.",
+      tr: "Lean 4 ile tamlığı kanıtlanmış cebirsel ve gözlemsel arama budaması kullanan Python tabanlı bileşimsel 2B ızgara program sentezi.",
+    },
+  },
+  {
+    name: "delegated-mcp-ifc-lean4",
+    what: {
+      en: "Lean 4 and Python multi-agent MCP information-flow and capability-attenuation gateway with machine-checked non-exfiltration and mutant-rejection proofs.",
+      de: "Lean-4- und Python-Gateway für Informationsfluss- und Fähigkeitsbegrenzung in Multi-Agenten-MCP-Systemen mit maschinengeprüften Nicht-Exfiltrations- und Mutanten-Ablehnungsbeweisen.",
+      tr: "Makine doğrulamalı sızıntı engelleme ve mutant reddi ispatlarına sahip Lean 4 ve Python tabanlı çok ajanlı MCP bilgi akışı ve yetki kısıtlama geçidi.",
+    },
+  },
+  {
+    name: "fusion-transport-tesseract",
+    what: {
+      en: "Conservative 1D spherical flux-limited electron thermal transport in float64 JAX with a Tesseract-compatible differentiable API and inverse pulse-shaping audit.",
+      de: "Konservativer 1D-sphärischer flussbegrenzter Elektronen-Wärmetransport in float64-JAX mit Tesseract-kompatibler differenzierbarer API und inversem Pulsformungs-Audit.",
+      tr: "Tesseract uyumlu türevlenebilir API ve ters darbe şekillendirme denetimiyle float64 JAX içinde korunumlu 1B küresel akı sınırlı elektron ısı taşınımı.",
+    },
+  },
+  {
+    name: "multifidelity-fno-cfd",
+    what: {
+      en: "Fixed-budget multi-fidelity CFD corpus design and Laplace-regularized Fourier Neural Operator conservation gating for 2D Kolmogorov shear flows.",
+      de: "Multi-Fidelity-CFD-Korpusentwurf unter festem Budget und Laplace-regularisiertes Erhaltungs-Gating für Fourier Neural Operators bei 2D-Kolmogorov-Scherströmungen.",
+      tr: "2B Kolmogorov kayma akışları için sabit bütçeli çok sadakatli CFD veri tasarımı ve Laplace düzenlileştirmeli Fourier Neural Operator korunum kapısı.",
+    },
+  },
+  {
+    name: "cad-peg-residual-rl",
+    what: {
+      en: "Parameterized CAD-to-simulation tight-clearance peg insertion with Code-as-Policy trajectories, PyTorch residual RL, and a Lean 4 verified Whitney contact-jamming safety shield.",
+      de: "Parametrisierte CAD-zu-Simulation-Passung mit Code-as-Policy-Trajektorien, PyTorch-Residual-RL und einem in Lean 4 verifizierten Whitney-Kontaktsicherheitsschild.",
+      tr: "Code-as-Policy yörüngeleri, PyTorch artık RL ve Lean 4 doğrulanmış Whitney temas sıkışma güvenlik kalkanı ile parametrik CAD'den simülasyona hassas geçme.",
     },
   },
   {
@@ -835,9 +883,9 @@ export const EDUCATION: readonly Localized<string>[] = [
     tr: "Almanca C2 (DSH-3; lisans eğitimimi Almanca tamamladım), İngilizce C1, Türkçe anadil.",
   },
   {
-    en: "Authorized to work full-time in Germany (EU Blue Card eligible); notice period 2 months (available early 2027 by agreement).",
-    de: "Arbeitsberechtigung für Vollzeitstellen in Deutschland vorhanden (EU Blue Card fähig); Kündigungsfrist 2 Monate (verfügbar Anfang 2027 nach Absprache).",
-    tr: "Almanya'da tam zamanlı çalışma yetkisine sahip (EU Blue Card uygunluğu); ihbar süresi 2 ay (2027 başı itibarıyla anlaşmalı başlangıç).",
+    en: "German work permit tied to German payroll (no visa sponsorship needed in DE); target start early 2027 (negotiable).",
+    de: "Arbeitserlaubnis für deutsche Festanstellung vorhanden (kein Sponsoring in DE); Zielstart Anfang 2027 (verhandelbar).",
+    tr: "Alman bordrosuyla çalışma iznine sahip (Almanya'da sponsorluk gerekmez); hedef başlangıç 2027 başı (esnek).",
   },
 ];
 
