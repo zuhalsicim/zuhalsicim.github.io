@@ -27,10 +27,9 @@
   height: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 16px;
+  border-radius: 6px;
   border: 1px solid var(--hair);
   background: var(--bg-2);
-  box-shadow: 0 10px 28px rgb(12 27 88 / 8%);
 }
 
 @media (max-width: 34rem) {
@@ -109,9 +108,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.42rem;
-  padding: 0.25rem 0.68rem;
+  padding: 0.25rem 0.62rem;
   border: 1px solid var(--hair);
-  border-radius: 999px;
+  border-radius: 3px;
   background: var(--bg-2);
   color: var(--ink);
   text-decoration: none;

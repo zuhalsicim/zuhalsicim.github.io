@@ -168,7 +168,7 @@
   --column: 52rem;
   --wide: 64rem;
   --gutter: 1rem;
-  --radius: 12px;
+  --radius: 4px;
 }
 
 @media (prefers-color-scheme: dark) {

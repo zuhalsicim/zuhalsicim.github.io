@@ -8,9 +8,10 @@ main .skills-page {
 }
 
 .skills-header {
-  padding: 1.75rem;
+  padding: 1.5rem 1.6rem;
   border: 1px solid var(--hair);
-  border-radius: 16px;
+  border-top: 2px solid var(--accent);
+  border-radius: 4px;
   background: var(--surface);
 }
 
@@ -85,10 +86,10 @@ main .skills-page {
 
 /* Technology & Tool Logo Wall */
 .tech-wall {
-  margin-top: 1.5rem;
-  padding: 1.25rem 1.4rem;
+  margin-top: 1.35rem;
+  padding: 1.2rem 1.35rem;
   border: 1px solid var(--hair);
-  border-radius: 16px;
+  border-radius: 4px;
   background: var(--surface);
 }
 
@@ -139,7 +140,7 @@ main .skills-page {
   gap: 0.4rem;
   padding: 0.3rem 0.62rem;
   border: 1px solid var(--hair);
-  border-radius: 8px;
+  border-radius: 3px;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--mono);
@@ -192,10 +193,10 @@ main .skills-page {
 
 /* Domain Coverage Bar Chart */
 .skills-coverage {
-  margin-top: 1.5rem;
-  padding: 1.25rem 1.4rem;
+  margin-top: 1.35rem;
+  padding: 1.2rem 1.35rem;
   border: 1px solid var(--hair);
-  border-radius: 16px;
+  border-radius: 4px;
   background: var(--bg-2);
 }
 
@@ -316,7 +317,7 @@ main .skills-page {
 }
 
 .skill-bar-fill-formal {
-  fill: #4f46e5;
+  fill: #1e3a8a;
 }
 
 .skill-bar-fill-security {
@@ -337,10 +338,10 @@ main .skills-page {
 
 /* Filter & Search Controls */
 .skills-controls {
-  margin-top: 1.25rem;
-  padding: 1.15rem 1.3rem;
+  margin-top: 1.15rem;
+  padding: 1.1rem 1.25rem;
   border: 1px solid var(--hair);
-  border-radius: 16px;
+  border-radius: 4px;
   background: var(--surface);
   display: flex;
   flex-direction: column;
@@ -357,13 +358,13 @@ main .skills-page {
 .skills-search {
   flex: 1 1 18rem;
   min-width: 0;
-  padding: 0.55rem 0.85rem;
+  padding: 0.52rem 0.8rem;
   border: 1px solid var(--hair);
-  border-radius: 9px;
+  border-radius: 3px;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--sans);
-  font-size: 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.86rem;
 }
 
 .skills-search::placeholder {
@@ -387,13 +388,13 @@ main .skills-page {
   display: inline-flex;
   align-items: center;
   gap: 0.38rem;
-  padding: 0.34rem 0.72rem;
+  padding: 0.32rem 0.66rem;
   border: 1px solid var(--hair);
-  border-radius: 999px;
+  border-radius: 3px;
   background: var(--bg);
   color: var(--ink-2);
   font-family: var(--mono);
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   cursor: pointer;
   transition:
     border-color 0.15s ease,
@@ -402,7 +403,7 @@ main .skills-page {
 }
 
 .skill-tab-btn {
-  border-radius: 8px;
+  border-radius: 3px;
   color: var(--ink);
 }
 
@@ -461,10 +462,10 @@ main .skills-page {
 .skill-card {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-  padding: 1.15rem 1.2rem;
+  gap: 0.78rem;
+  padding: 1.1rem 1.15rem;
   border: 1px solid var(--hair);
-  border-radius: 14px;
+  border-radius: 4px;
   background: var(--surface);
   transition: border-color 0.15s ease;
 }
@@ -484,9 +485,9 @@ main .skills-page {
 }
 
 .skill-icon-box {
-  width: 2.6rem;
-  height: 2.6rem;
-  border-radius: 10px;
+  width: 2.45rem;
+  height: 2.45rem;
+  border-radius: 4px;
   border: 1px solid var(--hair);
   background: var(--bg);
   display: flex;
@@ -518,11 +519,11 @@ main .skills-page {
 .skill-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.12rem 0.48rem;
-  border-radius: 999px;
+  padding: 0.1rem 0.44rem;
+  border-radius: 3px;
   border: 1px solid var(--hair);
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   line-height: 1.3;
   color: var(--ink-2);
   background: var(--bg);
@@ -564,13 +565,13 @@ main .skills-page {
   display: inline-flex;
   align-items: center;
   gap: 0.36rem;
-  padding: 0.24rem 0.56rem;
+  padding: 0.22rem 0.52rem;
   border: 1px solid var(--hair);
-  border-radius: 7px;
+  border-radius: 3px;
   background: var(--bg);
   color: var(--accent);
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   text-decoration: none;
   line-height: 1.3;
 }
@@ -594,7 +595,7 @@ main .skills-page {
   margin-top: 1.5rem;
   padding: 2rem 1.5rem;
   border: 1px solid var(--hair);
-  border-radius: 14px;
+  border-radius: 4px;
   background: var(--surface);
   text-align: center;
   color: var(--ink-2);
@@ -608,7 +609,7 @@ main .skills-page {
   margin-top: 1.5rem;
   padding: 0.9rem 1.2rem;
   border: 1px solid var(--hair);
-  border-radius: 12px;
+  border-radius: 4px;
   background: var(--bg-2);
   display: flex;
   flex-wrap: wrap;

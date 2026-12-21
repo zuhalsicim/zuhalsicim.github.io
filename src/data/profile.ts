@@ -270,25 +270,25 @@ export interface ProofBadge {
 export const PROOF_STRIP: readonly ProofBadge[] = [
   {
     label: {
-      en: "VeriCore · Lean 4 & WASM",
-      de: "VeriCore · Lean 4 & WASM",
-      tr: "VeriCore · Lean 4 & WASM",
+      en: "VeriCore · 861 Lean 4 Proofs & WASM",
+      de: "VeriCore · 861 Lean-4-Sätze & WASM",
+      tr: "VeriCore · 861 Lean 4 Teoremi & WASM",
     },
     href: "https://zuhalsicimkaradavut.com/vericore/",
   },
   {
     label: {
-      en: "PhysDeck · 6 Browser Sims",
-      de: "PhysDeck · 6 Browser-Simulationen",
-      tr: "PhysDeck · 6 Tarayıcı Simülasyonu",
+      en: "PhysDeck · 7 Browser Sims",
+      de: "PhysDeck · 7 Browser-Simulationen",
+      tr: "PhysDeck · 7 Tarayıcı Simülasyonu",
     },
     href: "https://zuhalsicimkaradavut.com/physdeck/",
   },
   {
     label: {
-      en: "Invaria · 15 Python Checks",
-      de: "Invaria · 15 Python-Checks",
-      tr: "Invaria · 15 Python Kontrolü",
+      en: "Invaria · 22 Python Checks",
+      de: "Invaria · 22 Python-Checks",
+      tr: "Invaria · 22 Python Kontrolü",
     },
     href: "https://zuhalsicimkaradavut.com/invaria/",
   },
@@ -510,27 +510,27 @@ export const MORE_REPOS: readonly MoreRepo[] = [
     name: "vericore",
     liveUrl: "https://zuhalsicimkaradavut.com/vericore/",
     what: {
-      en: "436 constructive Lean 4.36.0 theorems (zero sorry, zero Classical.choice) paired with an unsafe-free, zero-dependency Rust workspace compiled to WebAssembly. Checks constant-time comparisons, Vulkan bufferImageGranularity page separation, L4virtio ring bounds, rational probability intervals, ClawVM and Steno crash recovery, three-valued SQL NULL rewrites, reversible cellular automata, and quantum self-inverse gate cancellation (mirrored on Hugging Face Spaces).",
-      de: "436 konstruktive Lean-4.36.0-Sätze (null sorry, null Classical.choice) kombiniert mit einem unsafe- und abhängigkeitsfreien Rust-Workspace in WebAssembly. Prüft zeitkonstante Vergleiche, Vulkan-bufferImageGranularity-Seitentrennung, L4virtio-Ringgrenzen, rationale Wahrscheinlichkeitsintervalle, ClawVM- und Steno-Recovery, dreiwertige SQL-NULL-Rewrites, reversible Zellularautomaten und Quantengatter-Kürzung (gespiegelt auf Hugging Face Spaces).",
-      tr: "Unsafe ve dış bağımlılık içermeyen, WebAssembly'ye derlenmiş bir Rust çalışma alanıyla eşleştirilmiş 436 yapıcı Lean 4.36.0 teoremi (sıfır sorry, sıfır Classical.choice). Sabit zamanlı karşılaştırmaları, Vulkan bufferImageGranularity sayfa ayrımını, L4virtio halka sınırlarını, rasyonel olasılık aralıklarını, ClawVM ve Steno kurtarmayı, üç değerli SQL NULL dönüşümlerini, tersinir otomatları ve kuantum kapı sadeleştirmesini doğrular (Hugging Face Spaces yansısı).",
+      en: "861 exported constructive Lean 4.36.0 theorems across 13 libraries (zero sorry, zero Classical.choice) paired with a 13-crate unsafe-free, zero-dependency Rust workspace, a C11/C++20 header (include/vericore.h), WebAssembly bindings, and an exploit-aware SARIF 2.1.0 certifier across constant-time crypto, Vulkan bufferImageGranularity, VirtIO/MMIO bounds, rational probability, ClawVM and Steno crash recovery, three-valued SQL NULL rewrites, reversible automata and 2D grid synthesis, quantum gate cancellation, delegated MCP taint, and exact rational SOS Lyapunov and Whitney contact shields.",
+      de: "861 konstruktive Lean-4.36.0-Sätze über 13 Bibliotheken (null sorry, null Classical.choice) kombiniert mit einem 13-Crate-Rust-Workspace ohne unsafe und ohne externe Abhängigkeiten, C11/C++20-Header (include/vericore.h), WebAssembly-Kernel und SARIF-2.1.0-Zertifizierer für zeitkonstante Kryptographie, Vulkan-Seitentrennung, VirtIO-/MMIO-Grenzen, rationale Wahrscheinlichkeit, ClawVM/Steno-Recovery, dreiwertige SQL-Logik, reversible Automaten, Quantengatter-Kürzung, MCP-Informationsfluss sowie exakte SOS-Lyapunov- und Whitney-Kontaktschilde.",
+      tr: "13 kütüphanede 861 yapıcı Lean 4.36.0 teoremi (sıfır sorry, sıfır Classical.choice), dış bağımlılıksız ve unsafe içermeyen 13 Rust paketi, C11/C++20 başlığı (include/vericore.h), WebAssembly çekirdeği ve SARIF 2.1.0 sertifikalayıcısı: sabit zamanlı kriptografi, Vulkan sayfa ayrımı, VirtIO/MMIO sınırları, rasyonel olasılık, ClawVM/Steno kurtarma, üç değerli SQL mantığı, tersinir otomatlar, kuantum kapı sadeleştirmesi, MCP bilgi akışı ve kesin rasyonel SOS Lyapunov ile Whitney temas kalkanlarını doğrular.",
     },
   },
   {
     name: "physdeck",
     liveUrl: "https://zuhalsicimkaradavut.com/physdeck/",
     what: {
-      en: "Six real-time browser simulations with WebGPU WGSL kernels and deterministic CPU parity: a 2D lattice-Boltzmann wind tunnel, a time-reversible HPP lattice gas and Rule 30 automaton, a 2000 Hz soft-body wheel suspension with a >35 Hz force-feedback FFT trace, a 16 MB Vulkan page-granularity allocator, sparse-angle Radon tomography, and shifted-origin float32 stencils beside an 8-GPU backfill queue (mirrored on Hugging Face Spaces).",
-      de: "Sechs Echtzeit-Simulationen im Browser mit WebGPU-WGSL-Kernen und deterministischem CPU-Pfad: 2D-Lattice-Boltzmann-Windkanal, zeitreversibles HPP-Gittergas samt Rule-30-Automat, 2000-Hz-Radaufhängung mit >35-Hz-Force-Feedback-FFT, 16-MB-Vulkan-Seitenallokator, Sparse-Angle-Radon-Tomographie sowie verschobene float32-Stencils neben einem 8-GPU-Backfill-Scheduler (gespiegelt auf Hugging Face Spaces).",
-      tr: "WebGPU WGSL çekirdekleri ve deterministik CPU eşliğiyle tarayıcıda çalışan altı gerçek zamanlı simülasyon: 2D lattice-Boltzmann rüzgar tüneli, zaman-tersinir HPP örgü gazı ve Rule 30 otomatı, >35 Hz geri besleme FFT izli 2000 Hz süspansiyon modeli, 16 MB Vulkan sayfa ayırıcısı, seyrek açılı Radon tomografisi ve 8-GPU backfill kuyruğuyla birlikte kaydırılmış float32 şablonları (Hugging Face Spaces yansısı).",
+      en: "Seven real-time browser simulations pairing WebGPU WGSL compute kernels with deterministic CPU execution: a 2D lattice-Boltzmann wind tunnel, a time-reversible HPP lattice gas and Rule 30 automaton, a 2000 Hz soft-body wheel suspension with a >35 Hz force-feedback FFT trace, a 16 MB Vulkan page-granularity allocator, sparse-angle Radon tomography and 2D FFT wave optics, shifted-origin float32 stencils beside an 8-GPU backfill queue, and a drag-and-drop PhysDeckTrace JSON and BeamNG .jbeam failure-vs-repair inspector.",
+      de: "Sieben Echtzeit-Simulationen im Browser mit WebGPU-WGSL-Kernen und deterministischem CPU-Pfad: 2D-Lattice-Boltzmann-Windkanal, zeitreversibles HPP-Gittergas samt Rule-30-Automat, 2000-Hz-Radaufhängung mit >35-Hz-Force-Feedback-FFT, 16-MB-Vulkan-Seitenallokator, Sparse-Angle-Radon-Tomographie und 2D-FFT-Wellenoptik, verschobene float32-Stencils neben einem 8-GPU-Backfill-Scheduler sowie ein Drag-and-Drop-Inspektor für PhysDeckTrace-JSON und BeamNG-.jbeam-Dateien.",
+      tr: "WebGPU WGSL çekirdekleri ve deterministik CPU eşliğiyle tarayıcıda çalışan yedi gerçek zamanlı simülasyon: 2D lattice-Boltzmann rüzgar tüneli, zaman-tersinir HPP örgü gazı ve Rule 30 otomatı, >35 Hz geri besleme FFT izli 2000 Hz süspansiyon modeli, 16 MB Vulkan sayfa ayırıcısı, seyrek açılı Radon tomografisi ve 2D FFT dalga optiği, 8-GPU backfill kuyruğuyla kaydırılmış float32 şablonları ve sürükle-bırak PhysDeckTrace JSON ile BeamNG .jbeam inceleyicisi.",
     },
   },
   {
     name: "invaria",
     liveUrl: "https://zuhalsicimkaradavut.com/invaria/",
     what: {
-      en: "Fifteen typed Python and NumPy checks for silent failures that survive passing error metrics: float32 rounding loss, heat-conservation breaches, 2000 Hz Verlet instability, inverted amino-acid chirality, underpowered paired benchmarks, and sandbox or SQL parity bugs. Runs directly in the browser via Pyodide WebAssembly, from the CLI, over MCP, or with a hash-chained PostgreSQL row-level-security log (mirrored on Hugging Face Spaces).",
-      de: "Fünfzehn typisierte Python- und NumPy-Prüfungen für stille Fehler trotz bestandener Standardmetriken: float32-Rundungsverlust, verletzte Wärmebilanzen, 2000-Hz-Verlet-Instabilität, invertierte Aminosäure-Chiralität, schwach gepowerte Benchmarks sowie Sandbox- und SQL-Abweichungen. Läuft per Pyodide-WebAssembly direkt im Browser, in der CLI, über MCP oder mit Hash-verkettetem PostgreSQL-RLS-Log (gespiegelt auf Hugging Face Spaces).",
-      tr: "Standart hata metrikleri geçse bile gizlenen hatalar için on beş tipli Python ve NumPy kontrolü: float32 yuvarlama kaybı, ısı korunumu ihlali, 2000 Hz Verlet kararsızlığı, ters amino asit kiralitesi, yetersiz istatistiksel güçlü karşılaştırmalar ve kum havuzu veya SQL sapmaları. Pyodide WebAssembly ile doğrudan tarayıcıda, CLI üzerinden, MCP ile veya hash zincirli PostgreSQL RLS günlüğüyle çalışır (Hugging Face Spaces yansısı).",
+      en: "Twenty-two typed Python invariant checks with zero-copy Python Array API, DLPack, and Apache Arrow PyCapsule ingestion plus drop-in adapters for Tesseract/JAX, PyMC/ArviZ, Inspect AI, EleutherAI, Genesis/Warp, Prime RL verifiers, and Trackio. Catches float32 rounding loss, eps-free JVP/VJP adjoint mismatches, conservation breaches, 2000 Hz Verlet instability, chiral flips, underpowered benchmarks, and sandbox drift, exporting visual failure permalinks straight into PhysDeck.",
+      de: "Zweiundzwanzig typisierte Python-Invariantenprüfungen mit Zero-Copy-Ingestion über Python Array API, DLPack und Apache Arrow PyCapsule sowie Drop-in-Adaptern für Tesseract/JAX, PyMC/ArviZ, Inspect AI, EleutherAI, Genesis/Warp, Prime-RL-Verifiers und Trackio. Erkennt float32-Rundungsverlust, eps-freie JVP/VJP-Adjungiertenfehler, verletzte Erhaltungssätze, 2000-Hz-Verlet-Instabilität, Chiralitätsfehler und schwach gepowerte Benchmarks samt direktem PhysDeck-Trace-Export.",
+      tr: "Sıfır kopyalı Python Array API, DLPack ve Apache Arrow PyCapsule desteği ile Tesseract/JAX, PyMC/ArviZ, Inspect AI, EleutherAI, Genesis/Warp, Prime RL verifiers ve Trackio adaptörlerine sahip yirmi iki tipli Python değişmez kontrolü. float32 yuvarlama kaybını, eps gerektirmeyen JVP/VJP eşlenik hatalarını, korunum ihlallerini, 2000 Hz Verlet kararsızlığını, kiralite hatalarını ve düşük güçlü kıstasları yakalayıp PhysDeck'e doğrudan görsel iz aktarır.",
     },
   },
   {
@@ -831,14 +831,6 @@ export const MORE_REPOS: readonly MoreRepo[] = [
       en: "Chess in Godot with four modes (Standard, Fischer, Tamerlane, Total War). A game jam, team of three.",
       de: "Schach in Godot mit vier Modi (Standard, Fischer, Tamerlane, Total War). Ein Game Jam, Team zu dritt.",
       tr: "Godot'da dört modlu satranç (Standard, Fischer, Tamerlane, Total War). Üç kişilik bir game jam projesi.",
-    },
-  },
-  {
-    name: "Spinfood",
-    what: {
-      en: "Plans a running dinner: from 237 sample registrations it forms 152 pairs and 144 groups. Matching algorithm and Java Swing app, a university team project.",
-      de: "Plant ein Running Dinner: aus 237 Beispielanmeldungen entstehen 152 Paare und 144 Gruppen. Matching-Algorithmus und Java-Swing-App, ein Universitätsprojekt im Team.",
-      tr: "Bir running dinner planlayıcısı: 237 örnek kayıttan 152 çift ve 144 grup oluşturuyor. Eşleştirme algoritması ve Java Swing uygulaması, bir üniversite ekip projesi.",
     },
   },
   {

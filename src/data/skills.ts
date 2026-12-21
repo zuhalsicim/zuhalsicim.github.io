@@ -148,135 +148,7 @@ export const PROVENANCE_ORDER: readonly ProvenanceId[] = [
 ];
 
 export const SKILLS: readonly SkillItem[] = [
-  {
-    id: "geo-med-vision-3d",
-    name: {
-      en: "3D Medical Imaging (DICOM, NIfTI, SimpleITK) & Geometric Vision (OpenCV, Bundle Adjustment, ICP)",
-      de: "3D-Medizinbildgebung (DICOM, NIfTI, SimpleITK) & 3D-Vision (OpenCV, Bundle Adjustment, ICP)",
-      tr: "3D Tıbbi Görüntüleme (DICOM, NIfTI, SimpleITK) ve Geometrik Görü (OpenCV, Bundle Adjustment, ICP)",
-    },
-    domain: "bio",
-    icon: "optics",
-    prov: ["repo", "open", "work"],
-    summary: {
-      en: "Bit-exact DICOM and NIfTI round-trip, SimpleITK rigid 3D registration (Dice 0.402 to 0.990), 3D U-Net anisotropic-spacing audit (0.926 vs 0.680 Dice), OpenCV Brown-Conrady calibration (0.34 px), PnP-RANSAC (70/70 inliers), sparse LM bundle adjustment (22.08 to 0.395 px), and SVD Kabsch/ICP.",
-      de: "Bitgenauer DICOM-/NIfTI-Roundtrip, SimpleITK-3D-Registrierung (Dice 0,402 auf 0,990), 3D-U-Net-Audit zu anisotropen Voxeln (0,926 vs. 0,680 Dice), OpenCV-Kalibrierung (0,34 px), PnP-RANSAC (70/70 Inlier), Sparse-LM-Bundle-Adjustment (22,08 auf 0,395 px) und ICP.",
-      tr: "Bit-kesin DICOM/NIfTI aktarımı, SimpleITK 3D hizalama (Dice 0,402'den 0,990'a), 3D U-Net anizotropik voksel denetimi, OpenCV kalibrasyonu (0,34 px), PnP-RANSAC, seyrek LM bundle adjustment (22,08'den 0,395 px'e) ve ICP.",
-    },
-    keywords:
-      "dicom nifti nibabel pydicom simpleitk monai ismrmrd mri 3d medical imaging segmentation registration opencv computer vision stereo calibration pnp ransac bundle adjustment icp point cloud kabsch",
-    proofs: [
-      { label: "geo-med-vision", url: "https://github.com/zuhalsicim/geo-med-vision" },
-      { label: "MONAI #9369", url: "https://github.com/Project-MONAI/MONAI/pull/9369" },
-      { label: "ismrmrd-python #102", url: "https://github.com/ismrmrd/ismrmrd-python/pull/102" },
-    ],
-  },
-  {
-    id: "mol-equivariant-bio",
-    name: {
-      en: "RDKit 3D Conformers, E(3)-Equivariant GNNs, AnnData & Snakemake",
-      de: "RDKit-3D-Konformere, E(3)-äquivariante GNNs, AnnData & Snakemake",
-      tr: "RDKit 3D Konformerleri, E(3)-Eşdeğişir GNN, AnnData ve Snakemake",
-    },
-    domain: "bio",
-    icon: "bio",
-    prov: ["repo"],
-    summary: {
-      en: "72 RDKit MMFF-converged 3D conformers, E(3)-equivariant GNN verified to 2.98e-7 energy invariance and 2.62e-6 dipole equivariance (8.1x lower rotated MAE than raw-coordinate GNN), AnnData single-cell QC (15/15 perturbation markers, batch R2 0.983 to 0.0), orchestrated in Snakemake.",
-      de: "72 RDKit-MMFF-3D-Konformere, E(3)-äquivariantes GNN mit 2,98e-7 Energie-Invarianz und 2,62e-6 Dipol-Äquivarianz (8,1x kleinerer Rotations-MAE), AnnData-Single-Cell-QC (15/15 Marker, Batch-R2 0,983 auf 0,0) in Snakemake.",
-      tr: "72 RDKit MMFF 3D konformeri, 2,98e-7 enerji değişmezliği ve 2,62e-6 dipol eşdeğişirliği doğrulanan E(3)-GNN (8,1x düşük rotasyon hatası), AnnData tek hücre QC ve Snakemake iş akışı.",
-    },
-    keywords:
-      "rdkit cheminformatics conformers egnn equivariant gnn graph neural network geometric deep learning anndata single-cell scrna h5ad snakemake bioinformatics workflow",
-    proofs: [
-      {
-        label: "mol-equivariant-pipeline",
-        url: "https://github.com/zuhalsicim/mol-equivariant-pipeline",
-      },
-    ],
-  },
-  {
-    id: "dist-sciml-ddp-jax-go",
-    name: {
-      en: "Distributed Training (PyTorch DDP, JAX Sharding), Dask, MLflow, Go & Terraform",
-      de: "Verteiltes Training (PyTorch DDP, JAX Sharding), Dask, MLflow, Go & Terraform",
-      tr: "Dağıtık Eğitim (PyTorch DDP, JAX Sharding), Dask, MLflow, Go ve Terraform",
-    },
-    domain: "science",
-    icon: "warp",
-    prov: ["repo", "work"],
-    summary: {
-      en: "2-rank PyTorch DDP Burgers PDE surrogate (0.0 rank drift vs 4.86x misconfigured degradation), 4-device JAX SPMD Mesh sharding (0.0 forward/grad diff), Dask parallel sweep (1.39e-17 diff), MLflow tracking, race-checked Go worker pool, and validated Terraform AWS Batch/S3 IaC.",
-      de: "2-Rank-PyTorch-DDP-Burgers-Surrogat (0,0 Rank-Drift vs. 4,86x Fehler bei Fehlkonfiguration), 4-Device-JAX-SPMD-Mesh (0,0 Diff), Dask-Sweep (1,39e-17 Diff), MLflow-Tracking, Race-geprüfter Go-Worker-Pool und validiertes Terraform-AWS-Batch-IaC.",
-      tr: "2-rank PyTorch DDP Burgers PDE modeli (0,0 rank sapması), 4-cihaz JAX SPMD Mesh sharding (0,0 fark), Dask paralel tarama, MLflow takibi, yarış-testli Go işçi havuzu ve doğrulanmış Terraform IaC.",
-    },
-    keywords:
-      "distributed training pytorch ddp gloo jax sharding spmd mesh dask ray mlflow experiment tracking airflow golang go concurrency worker pool terraform iac aws batch",
-    proofs: [{ label: "dist-sciml-lab", url: "https://github.com/zuhalsicim/dist-sciml-lab" }],
-  },
-  {
-    id: "fem-pinn-uq-bo",
-    name: {
-      en: "FEM Mesh Convergence, Zernike Optics, PINN/ONNX & Conformal UQ",
-      de: "FEM-Gitterkonvergenz, Zernike-Optik, PINN/ONNX & Konforme UQ",
-      tr: "FEM Ağ Yakınsaması, Zernike Optiği, PINN/ONNX ve Konformal UQ",
-    },
-    domain: "science",
-    icon: "surrogate",
-    prov: ["repo"],
-    summary: {
-      en: "C++20 + OpenMP + GoogleTest + nanobind 2D FEM solver (L2 order 1.999, H1 0.999), Noll Zernike Levenberg-Marquardt wavefront inversion, PINN/ONNX parity (2.98e-7), Split Conformal UQ recovering coverage from 8.3% to 96.7%, and GP Bayesian Optimization (3.2x tighter error).",
-      de: "C++20-/OpenMP-/GoogleTest-/nanobind-2D-FEM-Solver (L2-Ordnung 1,999, H1 0,999), Zernike-Levenberg-Marquardt-Wellenfrontinversion, PINN/ONNX-Parität (2,98e-7), Split-Conformal-UQ (8,3 % auf 96,7 %) und GP-Bayes-Optimierung.",
-      tr: "C++20 + OpenMP + GoogleTest + nanobind 2D FEM çözücü (L2 mertebe 1,999, H1 0,999), Zernike Levenberg-Marquardt dalga cephesi ters çözümü, PINN/ONNX uyumu (2,98e-7), Konformal UQ (%8,3'ten %96,7'ye) ve GP Bayes optimizasyonu.",
-    },
-    keywords:
-      "fem finite element pinn onnx onnxruntime scikit-learn sklearn uq uncertainty quantification conformal gaussian process bayesian optimization zernike levenberg marquardt cmake nanobind openmp slurm hpc c++20",
-    proofs: [{ label: "inverse-uq-bench", url: "https://github.com/zuhalsicim/inverse-uq-bench" }],
-  },
-  {
-    id: "cf-scientific-data-formats",
-    name: {
-      en: "CF-1.8 Scientific Arrays & Bioinformatics Data Pipelines",
-      de: "CF-1.8-Wissenschaftsformate & Bioinformatik-Datenpipelines",
-      tr: "CF-1.8 Bilimsel Diziler ve Biyoinformatik Veri Boru Hatları",
-    },
-    domain: "bio",
-    icon: "bio",
-    prov: ["repo"],
-    summary: {
-      en: "Bit-exact float64 CF-1.8 archives across xarray, NetCDF4, Zarr, and HDF5 plus Biopython FASTA QC and PyArrow/Parquet row-group pruning verified against DuckDB SQL.",
-      de: "Bitgenaue float64-CF-1.8-Archive mit xarray, NetCDF4, Zarr und HDF5 sowie Biopython-FASTA-QC und PyArrow/Parquet-Row-Group-Pruning gegen DuckDB-SQL geprüft.",
-      tr: "xarray, NetCDF4, Zarr ve HDF5 üzerinde bit-kesin float64 CF-1.8 arşivleri ile DuckDB SQL'e karşı doğrulanan Biopython FASTA kalite kontrolü ve PyArrow/Parquet satır grubu budaması.",
-    },
-    keywords:
-      "xarray netcdf netcdf4 zarr hdf5 parquet pyarrow duckdb biopython fasta etl data pipeline",
-    proofs: [
-      { label: "inverse-uq-bench", url: "https://github.com/zuhalsicim/inverse-uq-bench" },
-      { label: "verified-bio-ledger", url: "https://github.com/zuhalsicim/verified-bio-ledger" },
-    ],
-  },
-  {
-    id: "kani-z3-grpc-observability",
-    name: {
-      en: "Kani Rust Proofs, Z3 SMT Verification & gRPC / Prometheus",
-      de: "Kani-Rust-Beweise, Z3-SMT-Verifikation & gRPC / Prometheus",
-      tr: "Kani Rust Kanıtları, Z3 SMT Doğrulaması ve gRPC / Prometheus",
-    },
-    domain: "formal",
-    icon: "lean",
-    prov: ["repo"],
-    summary: {
-      en: "Zero-unsafe Rust biological QC and columnar range filter verified with 4 Kani bounded model-checking proofs, 3 Z3 SMT soundness theorems plus counterexample refutation, and a gRPC/Protobuf service with OpenTelemetry and Prometheus metrics.",
-      de: "Unsafe-freier Rust-Kern mit 4 Kani-Bounded-Model-Checking-Beweisen, 3 Z3-SMT-Korrektheitstheoremen samt Gegenbeispiel sowie gRPC/Protobuf-Dienst mit OpenTelemetry-Spans und Prometheus-Metriken.",
-      tr: "4 Kani sınırlı model denetimi kanıtı, 3 Z3 SMT sağlamlık teoremi + karşıt örnek çürütmesi ve OpenTelemetry ile Prometheus metrikli gRPC/Protobuf servisiyle doğrulanan güvenli Rust çekirdeği.",
-    },
-    keywords:
-      "kani rust formal verification z3 smt solver grpc protobuf prometheus opentelemetry observability parquet duckdb",
-    proofs: [
-      { label: "verified-bio-ledger", url: "https://github.com/zuhalsicim/verified-bio-ledger" },
-    ],
-  },
-  // AI FOR SCIENCE & NUMERICS
+  // AI FOR SCIENCE & NUMERICS (Flagship merged upstream PRs & core mechanisms first)
   {
     id: "ode-pde-solvers",
     name: {
@@ -439,6 +311,7 @@ export const SKILLS: readonly SkillItem[] = [
     proofs: [
       { label: "pyopencl #947", url: "https://github.com/inducer/pyopencl/pull/947", merged: true },
       { label: "Live Wind Tunnel", url: "https://zuhalsicimkaradavut.com/tunnel-taught/" },
+      { label: "PhysDeck v1.1.0 (7 Sims)", url: "https://zuhalsicimkaradavut.com/physdeck/" },
       { label: "tunnel-taught (DOI)", url: "https://doi.org/10.5281/zenodo.24893080" },
       {
         label: "Liquid AI Cookbook #162",
@@ -472,6 +345,7 @@ export const SKILLS: readonly SkillItem[] = [
       "pytorch deep learning neural network surrogate cooling conservation gate int8 quantization mcp sim-tools",
     proofs: [
       { label: "cooling-surrogate (DOI)", url: "https://doi.org/10.5281/zenodo.24948715" },
+      { label: "Invaria v1.1.0", url: "https://zuhalsicimkaradavut.com/invaria/" },
       { label: "cooling-surrogate", url: "https://github.com/zuhalsicim/cooling-surrogate" },
       { label: "Live HF Space", url: "https://huggingface.co/spaces/ZuhalSicim/cooling-surrogate" },
       {
@@ -645,13 +519,15 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "lean",
     prov: ["repo", "open", "academic"],
     summary: {
-      en: "Constructive Lean 4.36.0 proof suites with zero sorry and zero Classical.choice across cryptography (libcrux-lean4-verify: 75 theorems), GPU sub-allocation (gpu-suballoc-lean4: 57), VirtIO rings (l4virtio-ring-lean4: 32), probabilistic consistency (71), cellular automata (55), and SQL three-valued logic, plus upstream Mathlib and hax PRs.",
-      de: "Konstruktive Lean-4.36.0-Beweissuiten ohne sorry und ohne Classical.choice für Kryptographie (libcrux-lean4-verify: 75 Theoreme), GPU-Suballokation (gpu-suballoc-lean4: 57), VirtIO-Ringe (l4virtio-ring-lean4: 32), probabilistische Konsistenz (71), zelluläre Automaten (55) und dreiwertige SQL-Logik sowie Upstream-PRs an Mathlib und hax.",
-      tr: "Kriptografi (libcrux-lean4-verify: 75 teorem), GPU alt ayırma (gpu-suballoc-lean4: 57), VirtIO halkaları (l4virtio-ring-lean4: 32), olasılıksal tutarlılık (71), hücresel otomatlar (55) ve üç değerli SQL mantığı genelinde sıfır sorry ve sıfır Classical.choice ile yapıcı Lean 4.36.0 ispat paketleri, ayrıca upstream Mathlib ve hax PR'ları.",
+      en: "861 exported constructive Lean 4.36.0 theorems across 13 libraries in VeriCore v1.1.0 (zero sorry, zero Classical.choice) paired with 13 zero-unsafe, zero-dependency Rust crates and a C11/C++20 header across cryptography, GPU sub-allocation, VirtIO rings, exact rational probability, CPS Lyapunov certificates, and SQL three-valued logic, plus upstream Mathlib and hax PRs.",
+      de: "861 konstruktive Lean-4.36.0-Theoreme über 13 Bibliotheken in VeriCore v1.1.0 (ohne sorry, ohne Classical.choice) samt 13 unsafe- und abhängigkeitsfreien Rust-Crates und C11/C++20-Header für Kryptographie, GPU-Suballokation, VirtIO-Ringe, exakte Wahrscheinlichkeit, CPS-Lyapunov-Zertifikate und dreiwertige SQL-Logik sowie Upstream-PRs an Mathlib und hax.",
+      tr: "VeriCore v1.1.0 içinde 13 kütüphanede 861 yapıcı Lean 4.36.0 teoremi (sıfır sorry, sıfır Classical.choice), 13 bağımlılıksız güvenli Rust paketi ve kriptografi, GPU alt ayırma, VirtIO halkaları, kesin olasılık, CPS Lyapunov sertifikaları ve üç değerli SQL mantığı için C11/C++20 başlığı; ayrıca upstream Mathlib ve hax PR'ları.",
     },
     keywords:
-      "lean 4 mathlib hax libcrux virtio formal proof theorem verification static analysis ast sql 3vl kleene null sqlite duckdb sqlglot",
+      "lean 4 mathlib hax libcrux virtio formal proof theorem verification static analysis ast sql 3vl kleene null sqlite duckdb sqlglot vericore",
     proofs: [
+      { label: "VeriCore v1.1.0 (WASM)", url: "https://zuhalsicimkaradavut.com/vericore/" },
+      { label: "vericore (GitHub)", url: "https://github.com/zuhalsicim/vericore" },
       { label: "Scientia Finita (DOI)", url: "https://doi.org/10.5281/zenodo.24733979" },
       { label: "SQL Scorecard (DOI)", url: "https://doi.org/10.5281/zenodo.24952532" },
       { label: "lean4-sql-rewrite-guard", url: "https://doi.org/10.5281/zenodo.24948711" },
@@ -1161,14 +1037,154 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "java",
     prov: ["own"],
     summary: {
-      en: "Spinfood Java constraint-matching algorithm and Swing UI (237 registrations into 152 pairs and 144 groups) plus ChessMania Godot/GDScript 4-mode chess with minimax AI.",
-      de: "Spinfood Java-Matching-Algorithmus und Swing-UI (237 Anmeldungen in 152 Paare und 144 Gruppen) sowie ChessMania in Godot/GDScript mit vier Schachmodi und Minimax-KI.",
-      tr: "Spinfood Java kısıt eşleştirme algoritması ve Swing arayüzü (237 kayıttan 152 çift ve 144 grup) ile minimax yapay zekalı 4 modlu Godot/GDScript ChessMania.",
+      en: "Java constraint-matching algorithm and Swing UI (237 registrations into 152 pairs and 144 groups) plus ChessMania Godot/GDScript 4-mode chess with minimax AI.",
+      de: "Java-Matching-Algorithmus und Swing-UI (237 Anmeldungen in 152 Paare und 144 Gruppen) sowie ChessMania in Godot/GDScript mit vier Schachmodi und Minimax-KI.",
+      tr: "Java kısıt eşleştirme algoritması ve Swing arayüzü (237 kayıttan 152 çift ve 144 grup) ile minimax yapay zekalı 4 modlu Godot/GDScript ChessMania.",
     },
     keywords: "java swing spinfood matching algorithm godot gdscript chessmania minimax ai",
     proofs: [
-      { label: "Spinfood (Java)", url: "https://github.com/zuhalsicim/Spinfood" },
       { label: "ChessMania (Godot)", url: "https://github.com/zuhalsicim/ChessMania" },
+      { label: "For Game Studios", url: "/for-games/" },
+    ],
+  },
+  {
+    id: "geo-med-vision-3d",
+    name: {
+      en: "3D Medical Imaging & Vision",
+      de: "3D-Medizinbildgebung & 3D-Vision",
+      tr: "3D Tıbbi Görüntüleme ve Geometrik Görü",
+    },
+    domain: "bio",
+    icon: "optics",
+    prov: ["open", "repo", "work"],
+    summary: {
+      en: "Guarded low-variance CT/MRI windows in MONAI LNCC loss, ISMRMRD header checks, bit-exact DICOM/NIfTI round-trip, SimpleITK 3D registration, OpenCV calibration, PnP-RANSAC, and sparse LM bundle adjustment.",
+      de: "Schutz varianzarmer CT/MRT-Fenster im MONAI-LNCC-Loss, ISMRMRD-Header-Checks, bitgenauer DICOM-/NIfTI-Roundtrip, SimpleITK-3D-Registrierung, OpenCV-Kalibrierung, PnP-RANSAC und Sparse-LM-Bundle-Adjustment.",
+      tr: "MONAI LNCC kaybında düşük varyanslı BT/MR pencere koruması, ISMRMRD kontrolleri, bit-kesin DICOM/NIfTI aktarımı, SimpleITK 3D hizalama, OpenCV kalibrasyonu ve seyrek LM bundle adjustment.",
+    },
+    keywords:
+      "dicom nifti nibabel pydicom simpleitk monai ismrmrd mri 3d medical imaging segmentation registration opencv computer vision stereo calibration pnp ransac bundle adjustment icp point cloud kabsch",
+    proofs: [
+      { label: "MONAI #9369", url: "https://github.com/Project-MONAI/MONAI/pull/9369" },
+      { label: "ismrmrd-python #102", url: "https://github.com/ismrmrd/ismrmrd-python/pull/102" },
+      { label: "geo-med-vision", url: "https://github.com/zuhalsicim/geo-med-vision" },
+    ],
+  },
+  {
+    id: "mol-equivariant-bio",
+    name: {
+      en: "Equivariant Molecules & Single-Cell QC",
+      de: "Äquivariante Moleküle & Single-Cell-QC",
+      tr: "Eşdeğişir Moleküller ve Tek Hücre QC",
+    },
+    domain: "bio",
+    icon: "bio",
+    prov: ["repo"],
+    summary: {
+      en: "RDKit MMFF 3D conformers, E(3)-equivariant GNN rotation and translation invariance checks (consolidated into Invaria v1.1.0), and AnnData single-cell perturbation QC workflows in Snakemake.",
+      de: "RDKit-MMFF-3D-Konformere, E(3)-Invarianz- und Äquivarianzprüfungen (konsolidiert in Invaria v1.1.0) sowie AnnData-Single-Cell-QC-Workflows in Snakemake.",
+      tr: "RDKit MMFF 3D konformerleri, E(3)-GNN rotasyon değişmezliği denetimleri (Invaria v1.1.0 içinde birleştirildi) ve Snakemake ile AnnData tek hücre QC iş akışı.",
+    },
+    keywords:
+      "rdkit cheminformatics conformers egnn equivariant gnn graph neural network geometric deep learning anndata single-cell scrna h5ad snakemake bioinformatics workflow",
+    proofs: [
+      { label: "Invaria v1.1.0 (bio.e3)", url: "https://github.com/zuhalsicim/invaria" },
+      {
+        label: "mol-equivariant-pipeline",
+        url: "https://github.com/zuhalsicim/mol-equivariant-pipeline",
+      },
+    ],
+  },
+  {
+    id: "fem-pinn-uq-bo",
+    name: {
+      en: "Finite Elements & Wavefront Inversion",
+      de: "Finite Elemente & Wellenfrontinversion",
+      tr: "Sonlu Elemanlar ve Dalga Cephesi Ters Çözümü",
+    },
+    domain: "science",
+    icon: "surrogate",
+    prov: ["repo"],
+    summary: {
+      en: "C++20, OpenMP, GoogleTest, and nanobind 2D P1 FEM solver (L2 order 1.999), Noll Zernike Levenberg-Marquardt wavefront inversion, PINN/ONNX parity checks, Split Conformal UQ, and GP Bayesian optimization.",
+      de: "C++20-/OpenMP-/GoogleTest-/nanobind-2D-FEM-Solver (L2-Ordnung 1,999), Zernike-Levenberg-Marquardt-Wellenfrontinversion, PINN/ONNX-Paritätsprüfung, Split-Conformal-UQ und GP-Bayes-Optimierung.",
+      tr: "C++20 + OpenMP + GoogleTest + nanobind 2D FEM çözücü (L2 mertebe 1,999), Zernike Levenberg-Marquardt dalga cephesi ters çözümü, PINN/ONNX uyumu, Konformal UQ ve GP Bayes optimizasyonu.",
+    },
+    keywords:
+      "fem finite element pinn onnx onnxruntime scikit-learn sklearn uq uncertainty quantification conformal gaussian process bayesian optimization zernike levenberg marquardt cmake nanobind openmp slurm hpc c++20",
+    proofs: [
+      { label: "inverse-uq-bench", url: "https://github.com/zuhalsicim/inverse-uq-bench" },
+      {
+        label: "PhysDeck Wave Optics",
+        url: "https://zuhalsicimkaradavut.com/physdeck/#deck=wave-tomography&seed=42",
+      },
+    ],
+  },
+  {
+    id: "cf-scientific-data-formats",
+    name: {
+      en: "Scientific Array & Sequence Formats",
+      de: "Wissenschaftliche Array- & Sequenzformate",
+      tr: "Bilimsel Dizi ve Sekans Formatları",
+    },
+    domain: "bio",
+    icon: "bio",
+    prov: ["repo"],
+    summary: {
+      en: "Zero-copy Python Array API, DLPack, and Apache Arrow PyCapsule ingestion in Invaria v1.1.0 alongside float64 CF-1.8 xarray, NetCDF4, Zarr, HDF5, Biopython FASTA, and Parquet/DuckDB pipelines.",
+      de: "Zero-Copy-Ingestion über Python Array API, DLPack und Apache Arrow PyCapsule in Invaria v1.1.0 neben float64-CF-1.8-Archiven in xarray, NetCDF4, Zarr, HDF5, Biopython-FASTA und Parquet/DuckDB.",
+      tr: "Invaria v1.1.0 içinde sıfır kopyalı Python Array API, DLPack ve Apache Arrow PyCapsule desteği ile xarray, NetCDF4, Zarr, HDF5, Biopython FASTA ve Parquet/DuckDB boru hatları.",
+    },
+    keywords:
+      "xarray netcdf netcdf4 zarr hdf5 parquet pyarrow duckdb biopython fasta etl data pipeline",
+    proofs: [
+      { label: "Invaria v1.1.0", url: "https://github.com/zuhalsicim/invaria" },
+      { label: "inverse-uq-bench", url: "https://github.com/zuhalsicim/inverse-uq-bench" },
+      { label: "verified-bio-ledger", url: "https://github.com/zuhalsicim/verified-bio-ledger" },
+    ],
+  },
+  {
+    id: "kani-z3-grpc-observability",
+    name: {
+      en: "Kani, Z3 & Service Telemetry",
+      de: "Kani, Z3 & Service-Telemetrie",
+      tr: "Kani, Z3 ve Servis Telemetrisi",
+    },
+    domain: "formal",
+    icon: "lean",
+    prov: ["repo"],
+    summary: {
+      en: "Safe Rust range filter verified with Kani bounded model-checking proofs and Z3 SMT soundness theorems plus counterexample refutation, paired with Protobuf/gRPC, OpenTelemetry spans, and Prometheus metrics.",
+      de: "Unsafe-freier Rust-Filter mit Kani-Bounded-Model-Checking-Beweisen und Z3-SMT-Theoremen samt Gegenbeispiel, angebunden über Protobuf/gRPC mit OpenTelemetry-Spans und Prometheus-Metriken.",
+      tr: "Kani sınırlı model denetimi ve Z3 SMT sağlamlık teoremleriyle doğrulanan güvenli Rust filtresi ile OpenTelemetry ve Prometheus metrikli gRPC/Protobuf servisi.",
+    },
+    keywords:
+      "kani rust formal verification z3 smt solver grpc protobuf prometheus opentelemetry observability parquet duckdb",
+    proofs: [
+      { label: "VeriCore v1.1.0", url: "https://github.com/zuhalsicim/vericore" },
+      { label: "verified-bio-ledger", url: "https://github.com/zuhalsicim/verified-bio-ledger" },
+    ],
+  },
+  {
+    id: "dist-sciml-ddp-jax-go",
+    name: {
+      en: "Distributed Training & Cloud Compute",
+      de: "Verteiltes Training & Cloud-Compute",
+      tr: "Dağıtık Eğitim ve Bulut Hesaplama",
+    },
+    domain: "engineering",
+    icon: "warp",
+    prov: ["repo", "work"],
+    summary: {
+      en: "PyTorch DDP and JAX SPMD Mesh sharding parity checks, Dask parallel parameter sweeps, MLflow experiment tracking, a race-checked Go worker pool, and validated Terraform AWS Batch/S3 configurations.",
+      de: "Paritätsprüfungen für PyTorch DDP und JAX-SPMD-Mesh-Sharding, Dask-Parameter-Sweeps, MLflow-Tracking, Race-geprüfter Go-Worker-Pool und validierte Terraform-AWS-Batch-IaC.",
+      tr: "PyTorch DDP ve JAX SPMD Mesh sharding eşlik denetimleri, Dask paralel taramalar, MLflow takibi, yarış-testli Go işçi havuzu ve doğrulanmış Terraform AWS Batch altyapısı.",
+    },
+    keywords:
+      "distributed training pytorch ddp gloo jax sharding spmd mesh dask ray mlflow experiment tracking airflow golang go concurrency worker pool terraform iac aws batch",
+    proofs: [
+      { label: "Invaria v1.1.0", url: "https://github.com/zuhalsicim/invaria" },
+      { label: "dist-sciml-lab", url: "https://github.com/zuhalsicim/dist-sciml-lab" },
     ],
   },
 
