@@ -6,6 +6,7 @@ import { hydrateRoot } from "react-dom/client";
 import { isIslandName, ISLANDS } from "./islands.tsx";
 import { enhanceCopyEmail } from "./lib/copy-email.ts";
 import { enhanceFigures } from "./lib/count-up.ts";
+import { enhanceEngineHud } from "./lib/hud-boot.ts";
 import { enhanceProjectFilters } from "./lib/project-filter.ts";
 import { enhanceReveals } from "./lib/reveal.ts";
 import { enhanceSkillsAtlas } from "./lib/skills-filter.ts";
@@ -37,6 +38,7 @@ if (root?.firstElementChild) {
   enhanceFigures();
   enhanceReveals();
   enhanceCopyEmail();
+  enhanceEngineHud();
 } else if (import.meta.env.DEV) {
   // The dev server sends the empty template, so the whole page renders in the browser there.
   void import("./dev.tsx").then(({ renderForDevelopment }) => {

@@ -35,6 +35,11 @@ export interface PlaygroundLabCopy {
     readonly copiedChallenge: string;
     readonly challengeTarget: string;
     readonly loadChallenge: string;
+    readonly channelLabel: string;
+    readonly channelFinal: string;
+    readonly channelVelocity: string;
+    readonly channelVorticity: string;
+    readonly channelMask: string;
   };
   readonly float32: {
     readonly intro: string;
@@ -120,6 +125,11 @@ const en: PlaygroundLabCopy = {
     copiedChallenge: "Link copied",
     challengeTarget: "Friend ghost: beat -{drag}%",
     loadChallenge: "Load friend shape",
+    channelLabel: "Buffer view",
+    channelFinal: "1 Final",
+    channelVelocity: "2 Velocity",
+    channelVorticity: "3 Vorticity",
+    channelMask: "4 Mask",
   },
   float32: {
     intro:
@@ -214,6 +224,11 @@ const de: PlaygroundLabCopy = {
     copiedChallenge: "Link kopiert",
     challengeTarget: "Geist-Form: -{drag}% schlagen",
     loadChallenge: "Freundes-Form laden",
+    channelLabel: "Puffer-Ansicht",
+    channelFinal: "1 Final",
+    channelVelocity: "2 Tempo",
+    channelVorticity: "3 Wirbel",
+    channelMask: "4 Maske",
   },
   float32: {
     intro:
@@ -307,6 +322,11 @@ const tr: PlaygroundLabCopy = {
     copiedChallenge: "Bağlantı kopyalandı",
     challengeTarget: "Arkadaş şekli: -%{drag} geç",
     loadChallenge: "Arkadaş şeklini yükle",
+    channelLabel: "Tampon görünümü",
+    channelFinal: "1 Sonuç",
+    channelVelocity: "2 Hız",
+    channelVorticity: "3 Girdap",
+    channelMask: "4 Maske",
   },
   float32: {
     intro:

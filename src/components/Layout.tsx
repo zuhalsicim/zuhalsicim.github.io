@@ -74,7 +74,15 @@ export function Layout({ lang, languages, children }: Props) {
       <footer className="footer">
         <p>
           {PERSON.name}, Marburg. <a href={`mailto:${PERSON.email}`}>{PERSON.email}</a> ·{" "}
-          <a href="/for-teams/">{t.forTeams}</a>
+          <a href="/for-teams/">{t.forTeams}</a> · <a href="/for-games/">{t.forGames}</a> ·{" "}
+          <button
+            type="button"
+            className="hud-trigger needs-js"
+            data-hud-trigger=""
+            aria-keyshortcuts="F3"
+          >
+            HUD (F3)
+          </button>
         </p>
         <p className="footer-handles">
           {t.handlesLabel}: <span>zuhalsicim</span> · <span>zuhalkaradavut</span> ·{" "}

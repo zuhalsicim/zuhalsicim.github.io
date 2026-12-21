@@ -11,6 +11,7 @@ import {
   createWindTunnel,
   decodeFairingMask,
   type TunnelMetrics,
+  type WindChannel,
   type WindPreset,
   type WindTunnelSim,
 } from "../sim/wind-tunnel.ts";
@@ -74,11 +75,13 @@ export function WindTunnelLab({ lang, onUnlockBadge }: Props) {
   const lastPointRef = useRef<readonly [number, number] | null>(null);
   const drawingRef = useRef(false);
   const modeRef = useRef<"paint" | "erase">("paint");
+  const channelRef = useRef<WindChannel>("final");
   const pausedRef = useRef(false);
   const visibleRef = useRef(true);
   const onUnlockRef = useRef(onUnlockBadge);
 
   const [toolMode, setToolMode] = useState<"paint" | "erase">("paint");
+  const [channel, setChannel] = useState<WindChannel>("final");
   const [activePreset, setActivePreset] = useState<WindPreset | "custom">("bare");
   const [nosePct, setNosePct] = useState(0);
   const [tailPct, setTailPct] = useState(0);
@@ -106,6 +109,10 @@ export function WindTunnelLab({ lang, onUnlockBadge }: Props) {
   useEffect(() => {
     modeRef.current = toolMode;
   }, [toolMode]);
+
+  useEffect(() => {
+    channelRef.current = channel;
+  }, [channel]);
 
   useEffect(() => {
     pausedRef.current = paused;
@@ -137,7 +144,7 @@ export function WindTunnelLab({ lang, onUnlockBadge }: Props) {
     let frameCount = 0;
 
     const drawFrame = () => {
-      sim.renderToRgba(imageData.data);
+      sim.renderToRgba(imageData.data, channelRef.current);
       offCtx.putImageData(imageData, 0, 0);
       ctx.imageSmoothingEnabled = true;
       ctx.drawImage(offscreen, 0, 0, canvas.width, canvas.height);
@@ -348,6 +355,46 @@ export function WindTunnelLab({ lang, onUnlockBadge }: Props) {
             {copy.legendVortex}
           </span>
           <span className="legend-flow">{copy.flowDirection}</span>
+        </div>
+        <div className="lab-channels" role="group" aria-label={copy.channelLabel}>
+          <span className="lab-channel-label">{copy.channelLabel}</span>
+          {(
+            [
+              ["final", copy.channelFinal],
+              ["velocity", copy.channelVelocity],
+              ["vorticity", copy.channelVorticity],
+              ["mask", copy.channelMask],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              className="lab-channel-btn"
+              aria-pressed={channel === id}
+              onClick={() => {
+                setChannel(id);
+                channelRef.current = id;
+                const canvas = canvasRef.current;
+                const ctx = canvas?.getContext("2d");
+                const sim = simRef.current;
+                if (canvas && ctx && sim) {
+                  const off = document.createElement("canvas");
+                  off.width = TUNNEL_NX;
+                  off.height = TUNNEL_NY;
+                  const octx = off.getContext("2d");
+                  if (octx) {
+                    const img = octx.createImageData(TUNNEL_NX, TUNNEL_NY);
+                    sim.renderToRgba(img.data, id);
+                    octx.putImageData(img, 0, 0);
+                    ctx.imageSmoothingEnabled = true;
+                    ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
+                  }
+                }
+              }}
+            >
+              {label}
+            </button>
+          ))}
         </div>
       </div>
 

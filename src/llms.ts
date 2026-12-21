@@ -91,6 +91,10 @@ export function llmsTxt(): string {
       return profile.handle === undefined ? item : `${item}: ${profile.handle}`;
     }),
     link("For teams and hiring (10-second summary)", `${SITE_URL}/for-teams/`),
+    link(
+      "For game studios and graphics teams (interactive physics & VRAM labs)",
+      `${SITE_URL}/for-games/`,
+    ),
     link("CV (PDF, English)", `${SITE_URL}${PERSON.cv}`),
     link("Lebenslauf (PDF, German)", `${SITE_URL}${PERSON.cvDe}`),
     link(PERSON.email, `mailto:${PERSON.email}`),

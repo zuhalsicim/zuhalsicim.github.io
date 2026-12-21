@@ -43,6 +43,7 @@ const CX = [0, 1, 0, -1, 0, 1, -1, -1, 1] as const;
 const CY = [0, 0, 1, 0, -1, 1, 1, -1, -1] as const;
 
 export type WindPreset = "bare" | "wedge" | "teardrop";
+export type WindChannel = "final" | "velocity" | "vorticity" | "mask";
 
 export interface TunnelMetrics {
   readonly steps: number;
@@ -79,7 +80,8 @@ export interface WindTunnelSim {
   importFairing(encoded: string): boolean;
   setGhostFairing(encoded: string | null): boolean;
   getMetrics(): TunnelMetrics;
-  renderToRgba(rgba: Uint8ClampedArray): void;
+  renderToRgba(rgba: Uint8ClampedArray, channel?: WindChannel): void;
+  lastDrag?: () => number;
 }
 
 const BUILD_W = BUILD_X_MAX - BUILD_X_MIN + 1;
@@ -708,7 +710,7 @@ function createWindTunnelInternal(baselineDrag: number): InternalWindTunnel {
     };
   }
 
-  function renderToRgba(rgba: Uint8ClampedArray): void {
+  function renderToRgba(rgba: Uint8ClampedArray, channel: WindChannel = "final"): void {
     for (let k = 0; k < cells; k++) {
       if (solid[k] !== 0) {
         uxBuf[k] = 0;
@@ -761,30 +763,83 @@ function createWindTunnelInternal(baselineDrag: number): InternalWindTunnel {
 
         const iLeft = i > 0 ? i - 1 : 0;
         const iRight = i < TUNNEL_NX - 1 ? i + 1 : TUNNEL_NX - 1;
-        const dvyDx = ((uyBuf[idx(iRight, j)] ?? 0) - (uyBuf[idx(iLeft, j)] ?? 0)) * 0.5;
-        const dvxDy = ((uxBuf[idx(i, jDn)] ?? 0) - (uxBuf[idx(i, jUp)] ?? 0)) * 0.5;
-        const curl = dvyDx - dvxDy;
-        const speed = Math.hypot(uxBuf[k] ?? 0, uyBuf[k] ?? 0) / (U_IN * 1.55);
-        const s = clamp01(speed);
+        let r: number;
+        let g: number;
+        let b: number;
 
-        // Base deep navy fluid field modulated by speed, overlaid with vivid signed vorticity.
-        let r = 13 + s * 24;
-        let g = 23 + s * 62;
-        let b = 46 + s * 96;
-
-        const cNorm = Math.tanh(curl * 38);
-        if (cNorm > 0) {
-          // Warm amber / coral-gold clockwise vortex.
-          const w = cNorm;
-          r += w * 228;
-          g += w * 132;
-          b += w * 32 - w * 28;
+        if (channel === "mask") {
+          // Binary G-buffer view: buildable domain vs inlet/outlet sponge regions.
+          const inBuild =
+            i >= BUILD_X_MIN && i <= BUILD_X_MAX && j >= BUILD_Y_MIN && j <= BUILD_Y_MAX;
+          if (inBuild) {
+            r = 26;
+            g = 38;
+            b = 62;
+          } else {
+            r = 12;
+            g = 17;
+            b = 29;
+          }
+          if ((i === BUILD_X_MIN || i === BUILD_X_MAX) && j >= BUILD_Y_MIN && j <= BUILD_Y_MAX) {
+            r = 58;
+            g = 86;
+            b = 132;
+          }
+          if ((j === BUILD_Y_MIN || j === BUILD_Y_MAX) && i >= BUILD_X_MIN && i <= BUILD_X_MAX) {
+            r = 58;
+            g = 86;
+            b = 132;
+          }
+        } else if (channel === "velocity") {
+          const speed = Math.hypot(uxBuf[k] ?? 0, uyBuf[k] ?? 0) / (U_IN * 1.55);
+          const s = clamp01(speed);
+          r = 10 + s * s * 220;
+          g = 24 + s * 195;
+          b = 58 + (1 - Math.abs(s - 0.5) * 1.6) * 150 + s * 45;
+        } else if (channel === "vorticity") {
+          const dvyDx = ((uyBuf[idx(iRight, j)] ?? 0) - (uyBuf[idx(iLeft, j)] ?? 0)) * 0.5;
+          const dvxDy = ((uxBuf[idx(i, jDn)] ?? 0) - (uxBuf[idx(i, jUp)] ?? 0)) * 0.5;
+          const curl = dvyDx - dvxDy;
+          const cNorm = Math.tanh(curl * 38);
+          r = 17;
+          g = 22;
+          b = 31;
+          if (cNorm > 0) {
+            r += cNorm * 238;
+            g += cNorm * 138;
+            b += cNorm * 24;
+          } else {
+            const w = -cNorm;
+            r += w * 32;
+            g += w * 188;
+            b += w * 224;
+          }
         } else {
-          // Electric cyan / cobalt counter-clockwise vortex.
-          const w = -cNorm;
-          r += w * 28;
-          g += w * 165;
-          b += w * 210;
+          const dvyDx = ((uyBuf[idx(iRight, j)] ?? 0) - (uyBuf[idx(iLeft, j)] ?? 0)) * 0.5;
+          const dvxDy = ((uxBuf[idx(i, jDn)] ?? 0) - (uxBuf[idx(i, jUp)] ?? 0)) * 0.5;
+          const curl = dvyDx - dvxDy;
+          const speed = Math.hypot(uxBuf[k] ?? 0, uyBuf[k] ?? 0) / (U_IN * 1.55);
+          const s = clamp01(speed);
+
+          // Base deep navy fluid field modulated by speed, overlaid with vivid signed vorticity.
+          r = 13 + s * 24;
+          g = 23 + s * 62;
+          b = 46 + s * 96;
+
+          const cNorm = Math.tanh(curl * 38);
+          if (cNorm > 0) {
+            // Warm amber / coral-gold clockwise vortex.
+            const w = cNorm;
+            r += w * 228;
+            g += w * 132;
+            b += w * 32 - w * 28;
+          } else {
+            // Electric cyan / cobalt counter-clockwise vortex.
+            const w = -cNorm;
+            r += w * 28;
+            g += w * 165;
+            b += w * 210;
+          }
         }
 
         rgba[p] = r < 0 ? 0 : r > 255 ? 255 : r;

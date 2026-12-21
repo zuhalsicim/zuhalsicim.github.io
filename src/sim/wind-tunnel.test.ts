@@ -85,4 +85,25 @@ describe("wind-tunnel D2Q9 solver", () => {
     expect(sim.setGhostFairing("bad!")).toBe(false);
     expect(sim.setGhostFairing(null)).toBe(true);
   });
+
+  it("renders distinct buffers for velocity, vorticity, and mask channels", () => {
+    const sim = createWindTunnel();
+    sim.applyPreset("wedge");
+    sim.stepMany(80);
+    const outFinal = new Uint8ClampedArray(TUNNEL_NX * TUNNEL_NY * 4);
+    const outVel = new Uint8ClampedArray(TUNNEL_NX * TUNNEL_NY * 4);
+    const outVort = new Uint8ClampedArray(TUNNEL_NX * TUNNEL_NY * 4);
+    const outMask = new Uint8ClampedArray(TUNNEL_NX * TUNNEL_NY * 4);
+    sim.renderToRgba(outFinal, "final");
+    sim.renderToRgba(outVel, "velocity");
+    sim.renderToRgba(outVort, "vorticity");
+    sim.renderToRgba(outMask, "mask");
+    expect(outVel).not.toEqual(outFinal);
+    expect(outVort).not.toEqual(outVel);
+    expect(outMask).not.toEqual(outVort);
+    // Cargo pixel stays opaque coral-red across all debug views.
+    const cargoPixel = (CARGO_Y0 * TUNNEL_NX + CARGO_X0) * 4;
+    expect(outMask[cargoPixel]).toBeGreaterThan(200);
+    expect(outVel[cargoPixel + 3]).toBe(255);
+  });
 });

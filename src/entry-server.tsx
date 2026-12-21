@@ -83,6 +83,7 @@ export function sitemap(lastmodFor?: (path: string) => string): string {
   );
   const staticExplorables = [
     "/for-teams/",
+    "/for-games/",
     "/vericore/",
     "/physdeck/",
     "/invaria/",

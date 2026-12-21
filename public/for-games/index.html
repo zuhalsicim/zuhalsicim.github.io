@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-AuS7UAOxXUf5Qh8bsFUUMm0212S54cQKVQnEA2kCfNQ=&#x27; https://static.cloudflareinsights.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27;; font-src &#x27;self&#x27;; connect-src https://cloudflareinsights.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>For Game Studios and Graphics Teams | Zuhal Karadavut</title>
+    <!-- prettier-ignore -->
+    <meta name="description" content="Interactive 2000 Hz wheel-suspension solver, 16 MB GPU VRAM sub-allocator sandbox, WebGPU fluid tunnel, Rust and Lean 4 graphics verification, Vulkan fixes, and Godot 4 work by Zuhal Karadavut." />
+    <meta name="author" content="Zuhal Karadavut" />
+    <link rel="canonical" href="https://zuhalsicimkaradavut.com/for-games/" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="For Game Studios and Graphics Teams | Zuhal Karadavut" />
+    <!-- prettier-ignore -->
+    <meta property="og:description" content="Live 2000 Hz suspension crash lab, 16 MB GPU VRAM allocator sandbox, WebGPU fluid solver, Rust/Vulkan fixes, and Godot 4 ChessMania." />
+    <meta property="og:url" content="https://zuhalsicimkaradavut.com/for-games/" />
+    <meta property="og:image" content="https://zuhalsicimkaradavut.com/og.png" />
+    <meta
+      property="og:image:alt"
+      content="Zuhal Karadavut game-engine, real-time physics, and GPU engineering labs."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="For Game Studios and Graphics Teams | Zuhal Karadavut" />
+    <!-- prettier-ignore -->
+    <meta name="twitter:description" content="Live 2000 Hz suspension solver, 16 MB GPU VRAM allocator sandbox, WebGPU fluid tunnel, Vulkan fixes, and Godot 4 work." />
+    <meta name="twitter:image" content="https://zuhalsicimkaradavut.com/og.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/explorables/style.css" />
+    <link rel="stylesheet" href="/for-games/games.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://zuhalsicimkaradavut.com/for-games/",
+        "inLanguage": "en",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Zuhal Karadavut",
+          "url": "https://zuhalsicimkaradavut.com/",
+          "email": "mailto:sicimzuhal@gmail.com",
+          "knowsAbout": [
+            "Real-Time Physics",
+            "GPU Sub-Allocation",
+            "WebGPU",
+            "Vulkan",
+            "Rust",
+            "Lean 4",
+            "Godot 4",
+            "Numerical Integrators"
+          ]
+        }
+      }
+    </script>
+    <script>
+      // SPDX-License-Identifier: Apache-2.0
+      // Copyright (c) 2026 Zuhal Karadavut
+
+      // Runs before the first paint: marks that JavaScript is on, applies a stored theme choice and notes
+      // whether the automaton band has already grown in this tab, so neither the controls that need
+      // JavaScript, a dark theme nor the grown band appear late. The build inlines this file into every
+      // page and allows it in the Content-Security-Policy by its SHA-256 hash, so it costs no extra
+      // request and no other inline script can run.
+      document.documentElement.classList.add("js");
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+        // The same key as src/automaton/client.ts.
+        if (sessionStorage.getItem("automaton") === "grown") {
+          document.documentElement.dataset.automaton = "grown";
+        }
+      } catch {
+        // Storage throws in some private windows; the system theme applies then, and the band grows.
+      }
+    </script>
+    <script type="module" src="/for-games/app.js"></script>
+  </head>
+  <body>
+    <main class="wrap">
+      <nav class="top-nav" aria-label="Breadcrumb">
+        <a href="/">Zuhal Karadavut</a>
+        <span>/</span>
+        <span>For game studios</span>
+      </nav>
+
+      <p class="eyebrow">Physics · GPU Memory · Rendering · Games</p>
+      <h1>Real-time physics, GPU memory, and game systems</h1>
+      <p class="lede">
+        A focused page for game-engine, rendering, simulation, and sim-racing teams. I build
+        production backend software in Germany during the day, spend my spare time writing Rust,
+        WebGPU, and numerical solvers, play deduction games (The Witness, Return of the Obra Dinn,
+        The Talos Principle), and keep a sim-racing rig at home.
+      </p>
+
+      <div class="cta-row">
+        <a class="cta-primary" href="/tunnel-taught/">Open WebGPU Wind Tunnel</a>
+        <a class="cta-secondary" href="/physdeck/">Open PhysDeck (6 live sims)</a>
+        <a class="cta-secondary" href="/Zuhal_Karadavut_CV.pdf">CV (EN)</a>
+        <a class="cta-secondary" href="/Zuhal_Karadavut_Lebenslauf.pdf">Lebenslauf (DE)</a>
+      </div>
+
+      <section class="panel" aria-labelledby="susp-title">
+        <h2 id="susp-title">Lab 1: Break a 2000 Hz car suspension</h2>
+        <p>
+          A quarter-car wheel corner (35 kg unsprung mass) hitting a 12 cm curb. Switch to
+          <strong>Explicit Euler (60 Hz)</strong> and trigger a single
+          <strong>20 fps frame spike</strong> to watch energy blow up, then switch to
+          <strong>Substepped Semi-Implicit (2000 Hz)</strong>
+          and hit the same curb cleanly.
+        </p>
+
+        <div class="toolbar">
+          <button type="button" class="btn" id="susp-mode-euler">Explicit Euler (60 Hz)</button>
+          <button type="button" class="btn is-active" id="susp-mode-sub">
+            Substepped Semi-Implicit (2000 Hz)
+          </button>
+          <button type="button" class="btn" id="susp-curb">Hit curb</button>
+          <button type="button" class="btn" id="susp-spike">20 fps frame spike (50 ms)</button>
+          <button type="button" class="btn" id="susp-reset">Reset</button>
+        </div>
+
+        <div class="controls">
+          <div class="ctrl">
+            <label for="susp-k">
+              Spring stiffness k
+              <span class="val" id="susp-k-val">90,000 N/m</span>
+            </label>
+            <input id="susp-k" type="range" min="30000" max="220000" step="5000" value="90000" />
+          </div>
+          <div class="ctrl">
+            <label for="susp-c">
+              Damping c
+              <span class="val" id="susp-c-val">1,400 N·s/m</span>
+            </label>
+            <input id="susp-c" type="range" min="300" max="5000" step="100" value="1400" />
+          </div>
+        </div>
+
+        <canvas
+          id="susp-canvas"
+          class="game-canvas"
+          width="820"
+          height="220"
+          aria-label="Live quarter-car wheel suspension displacement and energy chart"
+        ></canvas>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <span class="stat-label">Solver state</span>
+            <span class="stat-val is-ok" id="susp-state">Stable</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Peak |x|</span>
+            <span class="stat-val" id="susp-peak">0.000 m</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Corner energy</span>
+            <span class="stat-val" id="susp-energy">0.0 J</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Substeps / frame</span>
+            <span class="stat-val" id="susp-substeps">33</span>
+          </div>
+        </div>
+        <p class="lab-status" id="susp-note" role="status">
+          Tip: Explicit Euler looks fine until stiffness rises or a single frame hitches.
+        </p>
+      </section>
+
+      <section class="panel" aria-labelledby="vram-title">
+        <h2 id="vram-title">Lab 2: 16 MB GPU VRAM sub-allocator sandbox</h2>
+        <p>
+          A miniature linear GPU heap modeled after my verified allocator work (<a
+            href="https://github.com/zuhalsicim/gpu-suballoc-lean4"
+            >gpu-suballoc-lean4</a
+          >, 57 Lean 4.36.0 theorems checking zero overlap and alignment). Allocate aligned
+          textures, meshes, scratch buffers, and render targets, trigger fragmentation, and click
+          any block to free it.
+        </p>
+
+        <div class="toolbar">
+          <button type="button" class="btn is-active" id="vram-fit-first">First-Fit</button>
+          <button type="button" class="btn" id="vram-fit-best">Best-Fit</button>
+          <button type="button" class="btn" id="vram-add-tex">+ Texture (2 MB, 64 KB)</button>
+          <button type="button" class="btn" id="vram-add-mesh">+ Mesh (1 MB, 256 KB)</button>
+          <button type="button" class="btn" id="vram-add-scratch">+ Scratch (512 KB, 64 KB)</button>
+          <button type="button" class="btn" id="vram-add-rt">+ Target (4 MB, 256 KB)</button>
+          <button type="button" class="btn" id="vram-frag">Trigger fragmentation</button>
+          <button type="button" class="btn" id="vram-free-rand">Free random</button>
+          <button type="button" class="btn" id="vram-reset">Reset</button>
+        </div>
+
+        <canvas
+          id="vram-canvas"
+          class="game-canvas vram-canvas"
+          width="820"
+          height="104"
+          aria-label="16 MB GPU VRAM heap ribbon showing live aligned allocations and free holes"
+        ></canvas>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <span class="stat-label">Used / Free</span>
+            <span class="stat-val" id="vram-used">0.0 / 16.0 MB</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Largest hole</span>
+            <span class="stat-val" id="vram-hole">16.0 MB</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Fragmentation</span>
+            <span class="stat-val" id="vram-frag-pct">0%</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Invariants</span>
+            <span class="stat-val is-ok" id="vram-inv">0 overlaps · aligned</span>
+          </div>
+        </div>
+        <p class="lab-status" id="vram-status" role="status">
+          Click any colored block above or a chip below to free it.
+        </p>
+        <div class="block-list" id="vram-blocks" aria-label="Active allocations"></div>
+      </section>
+
+      <h2>Selected game, graphics, and physics work</h2>
+      <div class="proof-table-wrap">
+        <table class="proof-table">
+          <thead>
+            <tr>
+              <th scope="col">Project / PR</th>
+              <th scope="col">What it checks or builds</th>
+              <th scope="col">Stack</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <a href="https://github.com/zuhalsicim/beamng-jbeam-stability-verifier"
+                  >beamng-jbeam-stability-verifier</a
+                >
+              </td>
+              <td>
+                24 automated JBeam 2000 Hz soft-body stability and sim-racing force-feedback checks
+                with 26 passing tests and strict typing.
+              </td>
+              <td>Python, physics</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/zuhalsicim/gpu-suballoc-lean4">gpu-suballoc-lean4</a>
+              </td>
+              <td>
+                57 constructive Lean 4.36.0 theorems and 16,000 zero-unsafe Rust operations
+                verifying alignment and non-overlap invariants for Traverse Research's
+                <code>gpu-allocator</code>.
+              </td>
+              <td>Rust, Lean 4, Vulkan</td>
+            </tr>
+            <tr>
+              <td><a href="/physdeck/">PhysDeck</a></td>
+              <td>
+                Six real-time browser simulations: 2D wind tunnel, time-reversible HPP lattice gas,
+                2000 Hz wheel suspension, 16 MB GPU page allocator, sparse tomography, and float32
+                stencils.
+              </td>
+              <td>JS, Canvas, physics</td>
+            </tr>
+            <tr>
+              <td><a href="/tunnel-taught/">Tunnel-Taught</a></td>
+              <td>
+                2D lattice-Boltzmann fluid solver on NVIDIA Warp and WebGPU validated against the
+                Schaefer and Turek cylinder benchmark.
+              </td>
+              <td>WebGPU, Warp, Python</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/zuhalsicim/ChessMania">ChessMania</a></td>
+              <td>
+                Godot 4 chess game shipped in a three-person game jam with four modes: Standard,
+                Fischer, Tamerlane, and Total War.
+              </td>
+              <td>Godot 4, GDScript</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/rerun-io/rerun/pull/13091">rerun-io/rerun #13091</a>
+              </td>
+              <td>
+                Fixes non-MSAA quad cutouts for points and strips (open PR), verified with Vulkan
+                readback on RTX 3050, 75/75 <code>re_renderer</code> tests, and clean Naga MSL.
+              </td>
+              <td>Rust, Vulkan, WGSL</td>
+            </tr>
+            <tr>
+              <td>
+                <a href="https://github.com/slint-ui/slint/pull/15457">slint-ui/slint #15457</a>
+              </td>
+              <td>
+                Merged Rust LLR compiler pass pruning unused embedded assets and remapping surviving
+                <code>EmbeddedResourcesIdx</code> handles across Rust, C++, and interpreter outputs.
+              </td>
+              <td>Rust, C++, compilers</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/inducer/pyopencl/pull/947">pyopencl #947</a></td>
+              <td>
+                Merged exact token-matched <code>Platform.has_extension</code> and
+                <code>Device.has_extension</code> helpers to avoid substring false matches.
+              </td>
+              <td>Python, OpenCL</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/tum-pbs/PhiFlow/pull/219">PhiFlow #219</a></td>
+              <td>
+                Merged RK4 stage-4 fluid fix restoring temporal convergence order from 3.05 to 4.06.
+              </td>
+              <td>Python, CFD</td>
+            </tr>
+            <tr>
+              <td><a href="https://doi.org/10.5281/zenodo.24733979">Scientia Finita</a></td>
+              <td>
+                Safe bit-parallel Rust Rule 30 engine (182 Gcells/s) paired with a WebGPU
+                packed-bitplane renderer and 55 Lean 4 proofs.
+              </td>
+              <td>Rust, WebGPU, Lean 4</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="key-note">
+        Tip: on the main portfolio pages, press <code>F3</code> (or click <code>HUD (F3)</code> in
+        the footer) to open a live frame-time, DOM, JS-size, and CLS overlay. On the Wind Tunnel
+        lab, switch between <code>1 Final</code>, <code>2 Velocity</code>, <code>3 Vorticity</code>,
+        and <code>4 Mask</code> buffer views.
+      </p>
+
+      <p>
+        I am based in Hesse, Germany (German C2, English C1, Turkish native), legally authorized to
+        work in Germany with direct German payroll, and targeting a start around 01.01.2027. If this
+        fits what you are building, I would be glad to talk. Write to
+        <a href="mailto:sicimzuhal@gmail.com">sicimzuhal@gmail.com</a>.
+      </p>
+
+      <footer class="games-footer">
+        <a href="/">Zuhal Karadavut</a> · <a href="/for-teams/">For teams &amp; hiring</a> ·
+        <a href="/skills/">Skills &amp; proof atlas</a> ·
+        <a href="/#playground">Main playground</a> · <a href="/llms.txt">llms.txt</a>
+      </footer>
+    </main>
+  </body>
+</html>
