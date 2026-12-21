@@ -635,7 +635,7 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     repo: "tesseract-jax",
     number: 334,
     url: "https://github.com/pasteurlabs/tesseract-jax/pull/334",
-    state: "open",
+    state: "merged",
     what: {
       en: "Omits symbolic-zero tangents from JVP dispatch binds so useless zero arrays are not instantiated during automatic differentiation.",
       de: "Lässt symbolische Null-Tangenten aus JVP-Dispatch-Binds weg, damit bei automatischer Differentiation keine unnötigen Null-Arrays erzeugt werden.",
