@@ -1044,7 +1044,7 @@ export const SKILLS: readonly SkillItem[] = [
     keywords: "java swing spinfood matching algorithm godot gdscript chessmania minimax ai",
     proofs: [
       { label: "ChessMania (Godot)", url: "https://github.com/zuhalsicim/ChessMania" },
-      { label: "For Game Studios", url: "/for-games/" },
+      { label: "For Game Studios", url: "https://zuhalsicimkaradavut.com/for-games/" },
     ],
   },
   {
