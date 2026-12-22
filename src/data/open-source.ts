@@ -16,7 +16,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-21";
+export const PR_STATES_CHECKED = "2026-12-22";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -197,6 +197,41 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Maps packages built for free-threaded Python and for Python 3.15 on Windows to their PyPI names; they had none.",
       de: "Ordnet Pakete für free-threaded Python und für Python 3.15 unter Windows ihren PyPI-Namen zu; bisher hatten sie keine.",
       tr: "Free-threaded Python ve Windows'ta Python 3.15 için derlenen paketleri PyPI adlarına eşler; daha önce eşleşmeleri yoktu.",
+    },
+  },
+  {
+    repo: "tesseract-jax",
+    number: 334,
+    url: "https://github.com/pasteurlabs/tesseract-jax/pull/334",
+    state: "merged",
+    what: {
+      en: "Omits symbolic-zero tangents from JVP dispatch binds so useless zero arrays are not instantiated during automatic differentiation.",
+      de: "Lässt symbolische Null-Tangenten aus JVP-Dispatch-Binds weg, damit bei automatischer Differentiation keine unnötigen Null-Arrays erzeugt werden.",
+      tr: "Otomatik türev alma sırasında gereksiz sıfır dizilerinin oluşturulmaması için sembolik sıfır teğetlerini JVP dağıtım bağlarından çıkarır.",
+    },
+  },
+  {
+    repo: "tipbox",
+    number: 26,
+    url: "https://github.com/juannat7/tipbox/pull/26",
+    state: "merged",
+    merged: "2026-12-21",
+    what: {
+      en: "Adds the Ritchie 2023 3-bus power-grid rate-induced tipping model (r_power_grid).",
+      de: "Fügt das 3-Bus-Stromnetz-Modell nach Ritchie 2023 für rateninduziertes Kippen (r_power_grid) hinzu.",
+      tr: "Ritchie 2023 3 baralı elektrik şebekesi hız kaynaklı devrilme modelini (r_power_grid) ekler.",
+    },
+  },
+  {
+    repo: "ai-formalization-news",
+    number: 45,
+    url: "https://github.com/Beneficial-AI-Foundation/ai-formalization-news/pull/45",
+    state: "merged",
+    merged: "2026-12-22",
+    what: {
+      en: "Resumes fetching at the first skipped source when the fetch stage runs out of time.",
+      de: "Setzt das Abrufen bei der ersten übersprungenen Quelle fort, wenn das Fetch-Zeitbudget abläuft.",
+      tr: "Fetch aşamasının süresi dolduğunda sonraki çalıştırmayı ilk atlanan kaynaktan sürdürür.",
     },
   },
   {
@@ -431,17 +466,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
-    repo: "tipbox",
-    number: 26,
-    url: "https://github.com/juannat7/tipbox/pull/26",
-    state: "open",
-    what: {
-      en: "Adds the Ritchie 2023 3-bus power-grid rate-induced tipping model (r_power_grid).",
-      de: "Fügt das 3-Bus-Stromnetz-Modell nach Ritchie 2023 für rateninduziertes Kippen (r_power_grid) hinzu.",
-      tr: "Ritchie 2023 3 baralı elektrik şebekesi hız kaynaklı devrilme modelini (r_power_grid) ekler.",
-    },
-  },
-  {
     repo: "CausalDynamics",
     number: 7,
     url: "https://github.com/kausable/CausalDynamics/pull/7",
@@ -632,17 +656,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
-    repo: "tesseract-jax",
-    number: 334,
-    url: "https://github.com/pasteurlabs/tesseract-jax/pull/334",
-    state: "merged",
-    what: {
-      en: "Omits symbolic-zero tangents from JVP dispatch binds so useless zero arrays are not instantiated during automatic differentiation.",
-      de: "Lässt symbolische Null-Tangenten aus JVP-Dispatch-Binds weg, damit bei automatischer Differentiation keine unnötigen Null-Arrays erzeugt werden.",
-      tr: "Otomatik türev alma sırasında gereksiz sıfır dizilerinin oluşturulmaması için sembolik sıfır teğetlerini JVP dağıtım bağlarından çıkarır.",
-    },
-  },
-  {
     repo: "sparsify",
     number: 158,
     url: "https://github.com/EleutherAI/sparsify/pull/158",
@@ -695,17 +708,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Canonicalizes retired three.arcprize.org scorecard URLs and forwards ROOT_URL to Arcade.",
       de: "Kanonisiert veraltete three.arcprize.org-Scorecard-URLs und leitet ROOT_URL an Arcade weiter.",
       tr: "Kullanımdan kaldırılan three.arcprize.org skor kartı URL'lerini standartlaştırır ve ROOT_URL değerini Arcade'e iletir.",
-    },
-  },
-  {
-    repo: "ai-formalization-news",
-    number: 45,
-    url: "https://github.com/Beneficial-AI-Foundation/ai-formalization-news/pull/45",
-    state: "open",
-    what: {
-      en: "Resumes fetching at the first skipped source when the fetch stage runs out of time.",
-      de: "Setzt das Abrufen bei der ersten übersprungenen Quelle fort, wenn das Fetch-Zeitbudget abläuft.",
-      tr: "Fetch aşamasının süresi dolduğunda sonraki çalıştırmayı ilk atlanan kaynaktan sürdürür.",
     },
   },
   {
