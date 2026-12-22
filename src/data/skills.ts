@@ -312,6 +312,7 @@ export const SKILLS: readonly SkillItem[] = [
       { label: "pyopencl #947", url: "https://github.com/inducer/pyopencl/pull/947", merged: true },
       { label: "Live Wind Tunnel", url: "https://zuhalsicimkaradavut.com/tunnel-taught/" },
       { label: "PhysDeck v1.2.0 (7 Sims)", url: "https://zuhalsicimkaradavut.com/physdeck/" },
+      { label: "Paper (arXiv:2612.35076)", url: "https://arxiv.org/abs/2612.35076" },
       { label: "tunnel-taught (DOI)", url: "https://doi.org/10.5281/zenodo.24893080" },
       {
         label: "Liquid AI Cookbook #162",
@@ -321,7 +322,6 @@ export const SKILLS: readonly SkillItem[] = [
         label: "Kaggle Notebook",
         url: "https://www.kaggle.com/code/zuhalsicim/tunnel-taught-42-ai-wind-tunnel-5-82-grpo",
       },
-      { label: "NVIDIA/warp #2527", url: "https://github.com/NVIDIA/warp/pull/2527" },
       { label: "NVIDIA/warp #2504", url: "https://github.com/NVIDIA/warp/pull/2504" },
       { label: "AeroTransformer #1", url: "https://github.com/tum-pbs/AeroTransformer/pull/1" },
     ],

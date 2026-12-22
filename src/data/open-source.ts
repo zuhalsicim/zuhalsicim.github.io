@@ -415,17 +415,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
-    repo: "NVIDIA/warp",
-    number: 2527,
-    url: "https://github.com/NVIDIA/warp/pull/2527",
-    state: "open",
-    what: {
-      en: "Records CUDA Mesh.refit(), Mesh.points and Mesh.velocities updates in the active APIC capture stream so wp.capture_save() rejects process-local mesh handles instead of silently dropping them.",
-      de: "Zeichnet CUDA-Updates von Mesh.refit(), Mesh.points und Mesh.velocities im aktiven APIC-Capture-Stream auf, sodass wp.capture_save() prozesslokale Mesh-Handles ablehnt statt sie stillschweigend wegzulassen.",
-      tr: "CUDA Mesh.refit(), Mesh.points ve Mesh.velocities güncellemelerini aktif APIC capture akışına kaydeder; böylece wp.capture_save() sürece özgü mesh handle'larını sessizce düşürmek yerine reddeder.",
-    },
-  },
-  {
     repo: "diffrax",
     number: 811,
     url: "https://github.com/patrick-kidger/diffrax/pull/811",

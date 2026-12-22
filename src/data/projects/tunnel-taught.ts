@@ -16,6 +16,14 @@ export const tunnelTaught: Project = {
   extraLinks: [
     {
       label: {
+        en: "Paper (arXiv:2612.35076)",
+        de: "Paper (arXiv:2612.35076)",
+        tr: "Makale (arXiv:2612.35076)",
+      },
+      href: "https://arxiv.org/abs/2612.35076",
+    },
+    {
+      label: {
         en: "Liquid AI Cookbook (#162)",
         de: "Liquid AI Cookbook (#162)",
         tr: "Liquid AI Cookbook (#162)",
