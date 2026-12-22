@@ -997,9 +997,9 @@ export const SKILLS: readonly SkillItem[] = [
   {
     id: "ee-tdu",
     name: {
-      en: "Electrical Engineering Foundations (TDU Istanbul, 2019-2022)",
-      de: "Grundlagen Elektrotechnik (TDU Istanbul, 2019-2022)",
-      tr: "Elektrik-Elektronik Mühendisliği Temelleri (TAÜ İstanbul, 2019-2022)",
+      en: "Electrical Engineering Foundations (TDU Istanbul, 2019-2021)",
+      de: "Grundlagen Elektrotechnik (TDU Istanbul, 2019-2021)",
+      tr: "Elektrik-Elektronik Mühendisliği Temelleri (TAÜ İstanbul, 2019-2021)",
     },
     domain: "foundations",
     icon: "ee",
