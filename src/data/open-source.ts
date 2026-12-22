@@ -16,7 +16,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-21";
+export const PR_STATES_CHECKED = "2026-12-22";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -200,6 +200,78 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
+    repo: "tesseract-jax",
+    number: 334,
+    url: "https://github.com/pasteurlabs/tesseract-jax/pull/334",
+    state: "merged",
+    merged: "2026-12-21",
+    what: {
+      en: "Omits symbolic-zero tangents from JVP dispatch binds so useless zero arrays are not instantiated during automatic differentiation.",
+      de: "Lässt symbolische Null-Tangenten aus JVP-Dispatch-Binds weg, damit bei automatischer Differentiation keine unnötigen Null-Arrays erzeugt werden.",
+      tr: "Otomatik türev alma sırasında gereksiz sıfır dizilerinin oluşturulmaması için sembolik sıfır teğetlerini JVP dağıtım bağlarından çıkarır.",
+    },
+  },
+  {
+    repo: "tipbox",
+    number: 26,
+    url: "https://github.com/juannat7/tipbox/pull/26",
+    state: "merged",
+    merged: "2026-12-21",
+    what: {
+      en: "Adds the Ritchie 2023 3-bus power-grid rate-induced tipping model (r_power_grid).",
+      de: "Fügt das 3-Bus-Stromnetz-Modell nach Ritchie 2023 für rateninduziertes Kippen (r_power_grid) hinzu.",
+      tr: "Ritchie 2023 3 baralı elektrik şebekesi hız kaynaklı devrilme modelini (r_power_grid) ekler.",
+    },
+  },
+  {
+    repo: "ai-formalization-news",
+    number: 45,
+    url: "https://github.com/Beneficial-AI-Foundation/ai-formalization-news/pull/45",
+    state: "merged",
+    merged: "2026-12-22",
+    what: {
+      en: "Resumes fetching at the first skipped source when the fetch stage runs out of time.",
+      de: "Setzt das Abrufen bei der ersten übersprungenen Quelle fort, wenn das Fetch-Zeitbudget abläuft.",
+      tr: "Fetch aşamasının süresi dolduğunda sonraki çalıştırmayı ilk atlanan kaynaktan sürdürür.",
+    },
+  },
+  {
+    repo: "numpyro",
+    number: 2511,
+    url: "https://github.com/pyro-ppl/numpyro/pull/2511",
+    state: "merged",
+    merged: "2026-12-21",
+    what: {
+      en: "Keeps gradients finite when safe_normalize gets a zero vector, and stops float32 underflow for very small vectors.",
+      de: "Hält Gradienten endlich, wenn safe_normalize einen Nullvektor bekommt, und verhindert float32-Unterlauf bei sehr kleinen Vektoren.",
+      tr: "safe_normalize sıfır vektör aldığında gradyanların sonlu kalmasını sağlar ve çok küçük vektörlerde float32 taşmasını (underflow) önler.",
+    },
+  },
+  {
+    repo: "synthesis-challenge",
+    number: 100,
+    url: "https://github.com/unitaryfoundation/synthesis-challenge/pull/100",
+    state: "merged",
+    merged: "2026-12-21",
+    what: {
+      en: "Stops the pull request diagnosis from crashing above 30 comments and keeps an older, slower run from overwriting a newer comment.",
+      de: "Die Pull-Request-Diagnose stürzt bei mehr als 30 Kommentaren nicht mehr ab, und ein älterer, langsamerer Lauf überschreibt keinen neueren Kommentar.",
+      tr: "Pull request tanılamasının 30'dan fazla yorumda çökmesini ve eski, yavaş bir koşunun yeni yorumun üzerine yazmasını engeller.",
+    },
+  },
+  {
+    repo: "pruna",
+    number: 807,
+    url: "https://github.com/PrunaAI/pruna/pull/807",
+    state: "merged",
+    merged: "2026-12-22",
+    what: {
+      en: "Resets the diffusers generator before each evaluation pass so A/A passes draw from the same seed.",
+      de: "Setzt den Diffusers-Generator vor jedem Evaluationsdurchlauf zurück, sodass A/A-Läufe denselben Seed nutzen.",
+      tr: "Her değerlendirme turundan önce diffusers üretecini sıfırlar; böylece A/A turları aynı seed'den örnek çeker.",
+    },
+  },
+  {
     repo: "o11y-bench",
     number: 84,
     url: "https://github.com/grafana/o11y-bench/pull/84",
@@ -365,6 +437,17 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
+    repo: "diffrax",
+    number: 815,
+    url: "https://github.com/patrick-kidger/diffrax/pull/815",
+    state: "open",
+    what: {
+      en: "Stops VeryChord when the iteration grows without bound, before the numbers overflow and gradients fail.",
+      de: "Bricht VeryChord ab, wenn die Iteration unbegrenzt wächst, bevor die Zahlen überlaufen und Gradienten scheitern.",
+      tr: "İterasyon sınırsız büyüdüğünde, sayılar taşmadan ve gradyanlar bozulmadan önce VeryChord'u durdurur.",
+    },
+  },
+  {
     repo: "PhiFlow",
     number: 222,
     url: "https://github.com/tum-pbs/PhiFlow/pull/222",
@@ -428,17 +511,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Generalizes Differentiable*.div and div_const lemmas in Analysis/Calculus.",
       de: "Verallgemeinert die Lemmata Differentiable*.div und div_const in Analysis/Calculus.",
       tr: "Analysis/Calculus altındaki Differentiable*.div ve div_const lemmalarını genelleştirir.",
-    },
-  },
-  {
-    repo: "tipbox",
-    number: 26,
-    url: "https://github.com/juannat7/tipbox/pull/26",
-    state: "open",
-    what: {
-      en: "Adds the Ritchie 2023 3-bus power-grid rate-induced tipping model (r_power_grid).",
-      de: "Fügt das 3-Bus-Stromnetz-Modell nach Ritchie 2023 für rateninduziertes Kippen (r_power_grid) hinzu.",
-      tr: "Ritchie 2023 3 baralı elektrik şebekesi hız kaynaklı devrilme modelini (r_power_grid) ekler.",
     },
   },
   {
@@ -598,18 +670,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
-    repo: "pruna",
-    number: 807,
-    url: "https://github.com/PrunaAI/pruna/pull/807",
-    state: "open",
-    approved: true,
-    what: {
-      en: "Resets the diffusers generator before each evaluation pass so A/A passes draw from the same seed (approved).",
-      de: "Setzt den Diffusers-Generator vor jedem Evaluationsdurchlauf zurück, sodass A/A-Läufe denselben Seed nutzen (approved).",
-      tr: "Her değerlendirme turundan önce diffusers üretecini sıfırlar; böylece A/A turları aynı seed'den örnek çeker (onaylandı).",
-    },
-  },
-  {
     repo: "langfuse-python",
     number: 2175,
     url: "https://github.com/langfuse/langfuse-python/pull/2175",
@@ -629,17 +689,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Keeps metric order deterministic and prints partial-item counts in ExperimentResult.format().",
       de: "Hält die Reihenfolge der Metriken deterministisch und gibt Teilmengen-Anzahlen in ExperimentResult.format() aus.",
       tr: "ExperimentResult.format() içinde metrik sırasını deterministik tutar ve kısmi öğe sayılarını yazdırır.",
-    },
-  },
-  {
-    repo: "tesseract-jax",
-    number: 334,
-    url: "https://github.com/pasteurlabs/tesseract-jax/pull/334",
-    state: "merged",
-    what: {
-      en: "Omits symbolic-zero tangents from JVP dispatch binds so useless zero arrays are not instantiated during automatic differentiation.",
-      de: "Lässt symbolische Null-Tangenten aus JVP-Dispatch-Binds weg, damit bei automatischer Differentiation keine unnötigen Null-Arrays erzeugt werden.",
-      tr: "Otomatik türev alma sırasında gereksiz sıfır dizilerinin oluşturulmaması için sembolik sıfır teğetlerini JVP dağıtım bağlarından çıkarır.",
     },
   },
   {
@@ -695,17 +744,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Canonicalizes retired three.arcprize.org scorecard URLs and forwards ROOT_URL to Arcade.",
       de: "Kanonisiert veraltete three.arcprize.org-Scorecard-URLs und leitet ROOT_URL an Arcade weiter.",
       tr: "Kullanımdan kaldırılan three.arcprize.org skor kartı URL'lerini standartlaştırır ve ROOT_URL değerini Arcade'e iletir.",
-    },
-  },
-  {
-    repo: "ai-formalization-news",
-    number: 45,
-    url: "https://github.com/Beneficial-AI-Foundation/ai-formalization-news/pull/45",
-    state: "open",
-    what: {
-      en: "Resumes fetching at the first skipped source when the fetch stage runs out of time.",
-      de: "Setzt das Abrufen bei der ersten übersprungenen Quelle fort, wenn das Fetch-Zeitbudget abläuft.",
-      tr: "Fetch aşamasının süresi dolduğunda sonraki çalıştırmayı ilk atlanan kaynaktan sürdürür.",
     },
   },
   {

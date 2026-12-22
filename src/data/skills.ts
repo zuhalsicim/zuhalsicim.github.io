@@ -1280,7 +1280,7 @@ export const SKILLS: readonly SkillItem[] = [
     },
     domain: "secondary",
     icon: "gpu",
-    prov: ["work", "repo", "open"],
+    prov: ["merged", "work", "repo", "open"],
     summary: {
       en: "Earlier measured systems studies: Spider 1,034-question quantization sign test, FinQA table-aware chunking (+11.7 recall@5), deterministic diffuser RNG evaluation reset, and MXFP4 GGUF loader patch.",
       de: "Frühere Messstudien: Spider-Quantisierungs-Vorzeichentest über 1.034 Fragen, FinQA-Tabellen-Chunking (+11,7 Recall@5), deterministischer Diffuser-RNG-Reset und MXFP4-GGUF-Loader-Patch.",
@@ -1296,7 +1296,7 @@ export const SKILLS: readonly SkillItem[] = [
         url: "https://github.com/PrunaAI/pruna/pull/805",
       },
       {
-        label: "pruna #807 (approved)",
+        label: "pruna #807 (merged)",
         url: "https://github.com/PrunaAI/pruna/pull/807",
       },
       {
