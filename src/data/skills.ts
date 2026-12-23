@@ -171,8 +171,16 @@ export const SKILLS: readonly SkillItem[] = [
       { label: "PhiFlow #219", url: "https://github.com/tum-pbs/PhiFlow/pull/219", merged: true },
       { label: "SciPy #27114", url: "https://github.com/scipy/scipy/pull/27114" },
       { label: "CPython #163371", url: "https://github.com/python/cpython/pull/163371" },
-      { label: "PhiFlow #222", url: "https://github.com/tum-pbs/PhiFlow/pull/222" },
-      { label: "PhiFlow #223", url: "https://github.com/tum-pbs/PhiFlow/pull/223" },
+      {
+        label: "PhiFlow #222",
+        url: "https://github.com/tum-pbs/PhiFlow/pull/222",
+        merged: true,
+      },
+      {
+        label: "PhiFlow #223",
+        url: "https://github.com/tum-pbs/PhiFlow/pull/223",
+        merged: true,
+      },
       { label: "diffrax #811", url: "https://github.com/patrick-kidger/diffrax/pull/811" },
       { label: "Live RK4 Gate", url: "https://zuhalsicimkaradavut.com/dynamics-release-gate/" },
       {
@@ -572,6 +580,7 @@ export const SKILLS: readonly SkillItem[] = [
       {
         label: "hax #2425",
         url: "https://github.com/pereq-dev/hax/pull/2425",
+        merged: true,
       },
       {
         label: "mathlib4 #47065",
