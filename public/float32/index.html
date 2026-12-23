@@ -61,8 +61,8 @@
       <div class="eyebrow">Interactive Explorable · IEEE-754 Floating Point</div>
       <h1>Why Float32 Eats Small Updates</h1>
       <p class="lede">
-        In a climate model, diffusing a 0.01 K bump on top of a 288 K background in float32 loses
-        84.5% of all updates to rounding. Even doing the math inside each step in float64 does not
+        In a two-dimensional diffusion stencil, a 0.01 K bump on a 288 K background loses 84.5% of
+        its float32 updates to rounding. Even doing the math inside each step in float64 does not
         save it. Drag the sliders below to watch IEEE-754 rounding happen directly on real 32-bit
         floats.
       </p>
