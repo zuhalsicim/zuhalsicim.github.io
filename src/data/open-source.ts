@@ -16,7 +16,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-22";
+export const PR_STATES_CHECKED = "2026-12-23";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -272,6 +272,42 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
+    repo: "hax",
+    number: 2425,
+    url: "https://github.com/pereq-dev/hax/pull/2425",
+    state: "merged",
+    merged: "2026-12-23",
+    what: {
+      en: "Generalizes forLoopWithInvariant_spec in Lean 4 across all twelve Rust integer scalar types with zero sorry axioms.",
+      de: "Verallgemeinert forLoopWithInvariant_spec in Lean 4 ohne sorry-Axiome auf alle zwölf ganzzahligen Rust-Skalartypen.",
+      tr: "Lean 4 içindeki forLoopWithInvariant_spec belirtimini sıfır sorry aksiyomuyla on iki Rust tamsayı skaler tipinin tamamına genelleştirir.",
+    },
+  },
+  {
+    repo: "PhiFlow",
+    number: 222,
+    url: "https://github.com/tum-pbs/PhiFlow/pull/222",
+    state: "merged",
+    merged: "2026-12-22",
+    what: {
+      en: "Passes field.dx to math.fftfreq in diffuse.fourier so frequency-space diffusion uses physical wavenumbers on uniform and anisotropic grids.",
+      de: "Übergibt field.dx in diffuse.fourier an math.fftfreq, sodass die Diffusion im Frequenzraum auf gleichmäßigen und anisotropen Gittern physikalische Wellenzahlen nutzt.",
+      tr: "diffuse.fourier içinde field.dx değerini math.fftfreq'e aktarır; böylece frekans uzayında difüzyon hem düzgün hem anizotropik ızgaralarda fiziksel dalga sayılarını kullanır.",
+    },
+  },
+  {
+    repo: "PhiFlow",
+    number: 223,
+    url: "https://github.com/tum-pbs/PhiFlow/pull/223",
+    state: "merged",
+    merged: "2026-12-22",
+    what: {
+      en: "Replaces the stale type=CenteredGrid keyword argument with at='center' in implicit finite differences so order-6 implicit laplace and spatial_gradient solve cleanly.",
+      de: "Ersetzt das veraltete Keyword-Argument type=CenteredGrid in impliziten finiten Differenzen durch at='center', sodass implizite Laplace- und Gradienten-Operatoren sechster Ordnung sauber lösen.",
+      tr: "Örtük sonlu farklarda eskimiş type=CenteredGrid parametresini at='center' ile değiştirir; böylece 6. mertebe örtük laplace ve spatial_gradient operatörleri sorunsuz çözülür.",
+    },
+  },
+  {
     repo: "o11y-bench",
     number: 84,
     url: "https://github.com/grafana/o11y-bench/pull/84",
@@ -291,17 +327,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Adds SecClient::saga_inject_hook to pause or interleave specific saga action and undo nodes deterministically during async distributed saga tests.",
       de: "Ergänzt SecClient::saga_inject_hook, um einzelne Saga-Aktions- und Undo-Knoten in asynchronen verteilten Saga-Tests deterministisch anzuhalten oder zu verschränken.",
       tr: "Asenkron dağıtık saga testlerinde belirli aksiyon ve geri alma düğümlerini deterministik olarak duraklatmak veya araya sokmak için SecClient::saga_inject_hook ekler.",
-    },
-  },
-  {
-    repo: "hax",
-    number: 2425,
-    url: "https://github.com/pereq-dev/hax/pull/2425",
-    state: "open",
-    what: {
-      en: "Generalizes forLoopWithInvariant_spec in Lean 4 across all twelve Rust integer scalar types with zero sorry axioms.",
-      de: "Verallgemeinert forLoopWithInvariant_spec in Lean 4 ohne sorry-Axiome auf alle zwölf ganzzahligen Rust-Skalartypen.",
-      tr: "Lean 4 içindeki forLoopWithInvariant_spec belirtimini sıfır sorry aksiyomuyla on iki Rust tamsayı skaler tipinin tamamına genelleştirir.",
     },
   },
   {
@@ -434,28 +459,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Stops VeryChord when the iteration grows without bound, before the numbers overflow and gradients fail.",
       de: "Bricht VeryChord ab, wenn die Iteration unbegrenzt wächst, bevor die Zahlen überlaufen und Gradienten scheitern.",
       tr: "İterasyon sınırsız büyüdüğünde, sayılar taşmadan ve gradyanlar bozulmadan önce VeryChord'u durdurur.",
-    },
-  },
-  {
-    repo: "PhiFlow",
-    number: 222,
-    url: "https://github.com/tum-pbs/PhiFlow/pull/222",
-    state: "open",
-    what: {
-      en: "Passes field.dx to math.fftfreq in diffuse.fourier so frequency-space diffusion uses physical wavenumbers on uniform and anisotropic grids.",
-      de: "Übergibt field.dx in diffuse.fourier an math.fftfreq, sodass die Diffusion im Frequenzraum auf gleichmäßigen und anisotropen Gittern physikalische Wellenzahlen nutzt.",
-      tr: "diffuse.fourier içinde field.dx değerini math.fftfreq'e aktarır; böylece frekans uzayında difüzyon hem düzgün hem anizotropik ızgaralarda fiziksel dalga sayılarını kullanır.",
-    },
-  },
-  {
-    repo: "PhiFlow",
-    number: 223,
-    url: "https://github.com/tum-pbs/PhiFlow/pull/223",
-    state: "open",
-    what: {
-      en: "Replaces the stale type=CenteredGrid keyword argument with at='center' in implicit finite differences so order-6 implicit laplace and spatial_gradient solve cleanly.",
-      de: "Ersetzt das veraltete Keyword-Argument type=CenteredGrid in impliziten finiten Differenzen durch at='center', sodass implizite Laplace- und Gradienten-Operatoren sechster Ordnung sauber lösen.",
-      tr: "Örtük sonlu farklarda eskimiş type=CenteredGrid parametresini at='center' ile değiştirir; böylece 6. mertebe örtük laplace ve spatial_gradient operatörleri sorunsuz çözülür.",
     },
   },
   {
