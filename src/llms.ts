@@ -137,6 +137,7 @@ export function llmsTxt(): string {
     `${link("Dynamics Release Gate (v1.2.0), live Ritchie 2023 power-grid simulator", `${SITE_URL}/dynamics-release-gate/`)}: interactive browser RK4 power-grid tipping simulator, TipBox early-warning ROC gate, CausalDynamics context-budget harness, and symplectic vs RK4 energy-drift diagnostic`,
     `${link("Why Float32 Eats Small Updates", `${SITE_URL}/float32/`)}: interactive IEEE-754 number-line microscope and live 1D diffusion race`,
     `${link("SQL Three-Valued Logic and Lean 4 Rewrite Guard", `${SITE_URL}/sql-null/`)}: interactive Kleene 3VL sandbox paired with machine-checked Lean 4 proofs`,
+    `${link("SQL Rewrite Scorecard in the browser", `${SITE_URL}/sql-rewrite-scorecard/`)}: paste a SQLite or PostgreSQL schema and queries, and see which rewrites can change the rows`,
     `${link("Five Bugs 655 Ordinary LLM Answers Found in My Physics Reward", `${SITE_URL}/five-judge-bugs/`)}: illustrated catalog of five Judge v1 failure modes in tunnel-taught`,
     ...ALIAS_SLUGS.map(
       (slug) =>

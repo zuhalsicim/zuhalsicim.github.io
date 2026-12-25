@@ -86,6 +86,7 @@ export function sitemap(lastmodFor?: (path: string) => string): string {
     "/for-games/",
     "/bugs-log/",
     "/vericore/",
+    "/sql-rewrite-scorecard/",
     "/physdeck/",
     "/invaria/",
     "/when-tests-pass/",

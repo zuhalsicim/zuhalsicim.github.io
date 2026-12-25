@@ -563,7 +563,7 @@ export const MORE_REPOS: readonly MoreRepo[] = [
   },
   {
     name: "sql-rewrite-scorecard",
-    liveUrl: "https://zuhalsicimkaradavut.com/sql-null/",
+    liveUrl: "https://zuhalsicimkaradavut.com/sql-rewrite-scorecard/",
     what: {
       en: "Constructive Lean 4.36.0 verification of 10 SQL three-valued logic rewrites paired with SQLite3, DuckDB, and sqlglot empirical audits (DOI 10.5281/zenodo.24952532; upstream issue tobymao/sqlglot#9542).",
       de: "Konstruktive Lean-4.36.0-Verifikation von 10 SQL-Rewrites in dreiwertiger Logik kombiniert mit empirischen Audits gegen SQLite3, DuckDB und sqlglot (DOI 10.5281/zenodo.24952532; Upstream-Issue tobymao/sqlglot#9542).",
