@@ -438,7 +438,7 @@ export const SKILLS: readonly SkillItem[] = [
     },
     domain: "science",
     icon: "quantum",
-    prov: ["merged", "repo", "open"],
+    prov: ["merged", "repo"],
     summary: {
       en: "Exact pre-synthesis inverse cancellation pass evaluated across 209 MQT Bench circuits and lowered conditionals, merged into Qiskit's Python and Rust transpiler init stages (#17753, ASV-verified), plus a paired negative-result quantum ML study.",
       de: "Exakter Pre-Synthesis-Inverse-Cancellation-Pass über 209 MQT-Bench-Schaltkreise und bedingte Operationen, gemergt in Qiskits Python- und Rust-Transpiler-Init-Stufen (#17753, ASV-geprüft), sowie gepaarte Nullergebnis-Studie zu Quantum ML.",
@@ -451,7 +451,6 @@ export const SKILLS: readonly SkillItem[] = [
         label: "vericore-circuit (Lean 4 & Rust)",
         url: "https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-circuit",
       },
-      { label: "Qiskit #17750", url: "https://github.com/Qiskit/qiskit/pull/17750" },
       {
         label: "Invaria Quantum Gate",
         url: "https://github.com/zuhalsicim/invaria/tree/main/src/invaria/packs/geometry_quantum",
