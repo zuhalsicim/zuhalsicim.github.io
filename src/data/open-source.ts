@@ -16,7 +16,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-23";
+export const PR_STATES_CHECKED = "2026-12-25";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -736,6 +736,237 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Adds a dependency license check in CI, for Rust and Python.",
       de: "Fügt der CI eine Lizenzprüfung der Abhängigkeiten hinzu, für Rust und Python.",
       tr: "Rust ve Python bağımlılıkları için CI içine lisans kontrolü ekler.",
+    },
+  },
+  {
+    repo: "SEPPmail.Cloud-Tools",
+    number: 2,
+    url: "https://github.com/seppmail/SEPPmail.Cloud-Tools/pull/2",
+    state: "open",
+    what: {
+      en: "Preserves GET query parameters, adds request timeouts, and guards None before json.loads.",
+      de: "Erhält GET-Query-Parameter, ergänzt Request-Timeouts und fängt None vor json.loads ab.",
+      tr: "GET sorgu parametrelerini korur, istek zaman aşımı ekler ve json.loads öncesinde None durumunu kontrol eder.",
+    },
+  },
+  {
+    repo: "BITS",
+    number: 24,
+    url: "https://github.com/Senckenberg-DCBiodivIT/BITS/pull/24",
+    state: "open",
+    what: {
+      en: "Locks get_item and cache_persist for thread safety and enforces TTL expiration on cache reads.",
+      de: "Sichert get_item und cache_persist per Lock ab und prüft TTL-Ablaufzeiten beim Lesen aus dem Cache.",
+      tr: "Thread güvenliği için get_item ve cache_persist işlemlerini kilitler ve önbellek okumalarında TTL süresini uygular.",
+    },
+  },
+  {
+    repo: "smartextract-sdk-python",
+    number: 2,
+    url: "https://github.com/dida-do/smartextract-sdk-python/pull/2",
+    state: "open",
+    what: {
+      en: "Writes OAuth token files atomically with mode 0600 and guards oauth_logout edge cases.",
+      de: "Schreibt OAuth-Token-Dateien atomar mit Rechten 0600 und sichert Randfälle in oauth_logout ab.",
+      tr: "OAuth belirteç dosyalarını 0600 izinleriyle atomik olarak yazar ve oauth_logout sınır durumlarını korur.",
+    },
+  },
+  {
+    repo: "phyz",
+    number: 142,
+    url: "https://github.com/muni-works/phyz/pull/142",
+    state: "open",
+    what: {
+      en: "Partitions the full grid range cleanly in phyz-lbm SpatialAverageProjector.",
+      de: "Partitioniert den gesamten Gitterbereich sauber in phyz-lbm SpatialAverageProjector.",
+      tr: "phyz-lbm SpatialAverageProjector içinde tüm ızgara aralığını eksiksiz böler.",
+    },
+  },
+  {
+    repo: "flox",
+    number: 5036,
+    url: "https://github.com/flox/flox/pull/5036",
+    state: "open",
+    what: {
+      en: "Compares manifest outputs per system during v1 to v1.10.0 migration.",
+      de: "Vergleicht Manifest-Ausgaben pro System bei der Migration von v1 auf v1.10.0.",
+      tr: "v1 sürümünden v1.10.0 sürümüne geçişte manifest çıktılarını sistem bazında karşılaştırır.",
+    },
+  },
+  {
+    repo: "django-ormql",
+    number: 30,
+    url: "https://github.com/pretix/django-ormql/pull/30",
+    state: "open",
+    what: {
+      en: "Handles EmptyResultSet when logging SQL queries with DEBUG=True.",
+      de: "Behandelt EmptyResultSet beim Protokollieren von SQL-Abfragen mit DEBUG=True.",
+      tr: "DEBUG=True açıkken SQL sorgularını kaydederken EmptyResultSet durumunu işler.",
+    },
+  },
+  {
+    repo: "intrinsic-core",
+    number: 37,
+    url: "https://github.com/intrinsic-ai/intrinsic-core/pull/37",
+    state: "open",
+    what: {
+      en: "Uses total_seconds() for the gRPC timeout in CameraClient._capture.",
+      de: "Nutzt total_seconds() für den gRPC-Timeout in CameraClient._capture.",
+      tr: "CameraClient._capture içinde gRPC zaman aşımı için total_seconds() kullanır.",
+    },
+  },
+  {
+    repo: "orb-models",
+    number: 185,
+    url: "https://github.com/orbital-materials/orb-models/pull/185",
+    state: "open",
+    what: {
+      en: "Avoids TF32 matrix multiplication when converting atomic shifts to Cartesian coordinates.",
+      de: "Vermeidet TF32-Matrixmultiplikation bei der Umrechnung atomarer Shifts in kartesische Koordinaten.",
+      tr: "Atomik kaymaları Kartezyen koordinatlara dönüştürürken TF32 matris çarpımından kaçınır.",
+    },
+  },
+  {
+    repo: "anb-estimator",
+    number: 19,
+    url: "https://github.com/Alice-Bob-SW/anb-estimator/pull/19",
+    state: "open",
+    what: {
+      en: "Sums Qualtran counts when distinct Bloq keys share the same str(k) representation.",
+      de: "Summiert Qualtran-Zähler, wenn verschiedene Bloq-Schlüssel dieselbe str(k)-Darstellung teilen.",
+      tr: "Farklı Bloq anahtarları aynı str(k) gösterimini paylaştığında Qualtran sayılarını toplar.",
+    },
+  },
+  {
+    repo: "nf-metro",
+    number: 2314,
+    url: "https://github.com/seqeralabs/nf-metro/pull/2314",
+    state: "open",
+    what: {
+      en: "Rasterizes SVG logos in the metro legend with resvg-py.",
+      de: "Rastert SVG-Logos in der Metro-Legende mit resvg-py.",
+      tr: "Metro lejantındaki SVG logolarını resvg-py ile rasterleştirir.",
+    },
+  },
+  {
+    repo: "evals",
+    number: 633,
+    url: "https://github.com/supabase/evals/pull/633",
+    state: "open",
+    what: {
+      en: "Preserves string tool_use error values in the opencode parser.",
+      de: "Erhält String-Fehlerwerte in tool_use im opencode-Parser.",
+      tr: "opencode ayrıştırıcısında metin biçimindeki tool_use hata değerlerini korur.",
+    },
+  },
+  {
+    repo: "planet-auth-python",
+    number: 53,
+    url: "https://github.com/planetlabs/planet-auth-python/pull/53",
+    state: "open",
+    what: {
+      en: "Creates token files with mode 0600 and serializes contents before opening the file.",
+      de: "Legt Token-Dateien mit Rechten 0600 an und serialisiert den Inhalt vor dem Öffnen der Datei.",
+      tr: "Belirteç dosyalarını 0600 izinleriyle oluşturur ve dosyayı açmadan önce içeriği serileştirir.",
+    },
+  },
+  {
+    repo: "QStone",
+    number: 122,
+    url: "https://github.com/riverlane/QStone/pull/122",
+    state: "open",
+    what: {
+      en: "Parses multi-digit qubit indices and slices syndrome columns accurately.",
+      de: "Parst mehrstellige Qubit-Indizes und schneidet Syndrom-Spalten korrekt aus.",
+      tr: "Çok basamaklı kübit indekslerini ayrıştırır ve sendrom sütunlarını doğru dilimler.",
+    },
+  },
+  {
+    repo: "opcard-rs",
+    number: 248,
+    url: "https://github.com/Nitrokey/opcard-rs/pull/248",
+    state: "open",
+    what: {
+      en: "Evicts the cached AES KeyId in clear_aes_cached.",
+      de: "Entfernt die zwischengespeicherte AES-KeyId in clear_aes_cached.",
+      tr: "clear_aes_cached içinde önbelleğe alınmış AES KeyId değerini temizler.",
+    },
+  },
+  {
+    repo: "entitycore",
+    number: 804,
+    url: "https://github.com/openbraininstitute/entitycore/pull/804",
+    state: "open",
+    what: {
+      en: "Preserves field metadata in make_update_schema.",
+      de: "Erhält Feld-Metadaten in make_update_schema.",
+      tr: "make_update_schema içinde alan üst verilerini korur.",
+    },
+  },
+  {
+    repo: "warpcraft-engine",
+    number: 4,
+    url: "https://github.com/Astera-org/warpcraft-engine/pull/4",
+    state: "open",
+    what: {
+      en: "Checks all four mob footprint corners for drownable liquid.",
+      de: "Prüft alle vier Ecken der Mob-Grundfläche auf Flüssigkeiten, in denen Ertrinken möglich ist.",
+      tr: "Boğulmaya yol açan sıvı kontrolünde varlık tabanının dört köşesini de denetler.",
+    },
+  },
+  {
+    repo: "double-blind-eval-registry",
+    number: 12,
+    url: "https://github.com/sg-ai-safety-hub/double-blind-eval-registry/pull/12",
+    state: "open",
+    what: {
+      en: "Rejects non-canonical RFC 4648 base64 padding bits in receipt envelopes.",
+      de: "Weist nicht-kanonische RFC-4648-Base64-Padding-Bits in Receipt-Envelopes zurück.",
+      tr: "Makbuz zarflarında kanonik olmayan RFC 4648 base64 dolgu bitlerini reddeder.",
+    },
+  },
+  {
+    repo: "ai-formalization-news",
+    number: 130,
+    url: "https://github.com/Beneficial-AI-Foundation/ai-formalization-news/pull/130",
+    state: "open",
+    what: {
+      en: "Adds SHA-256 verification support in Lean.",
+      de: "Ergänzt SHA-256-Prüfunterstützung in Lean.",
+      tr: "Lean içinde SHA-256 doğrulama desteği ekler.",
+    },
+  },
+  {
+    repo: "pyine",
+    number: 3,
+    url: "https://github.com/lawzero-org/pyine/pull/3",
+    state: "open",
+    what: {
+      en: "Validates k <= num_total before returning early for num_correct == 0 in compute_pass_at_k.",
+      de: "Prüft k <= num_total vor dem vorzeitigen Rückgabepfad num_correct == 0 in compute_pass_at_k.",
+      tr: "compute_pass_at_k içinde num_correct == 0 erken dönüşünden önce k <= num_total koşulunu doğrular.",
+    },
+  },
+  {
+    repo: "obfuscation-atlas",
+    number: 33,
+    url: "https://github.com/AlignmentResearch/obfuscation-atlas/pull/33",
+    state: "open",
+    what: {
+      en: "Fixes padding invariance and window softmax underflow in rolling_attention.",
+      de: "Behebt Padding-Invarianz und Fenster-Softmax-Underflow in rolling_attention.",
+      tr: "rolling_attention içinde dolgu değişmezliğini ve pencere softmax alt taşmasını düzeltir.",
+    },
+  },
+  {
+    repo: "ai-formalization-news",
+    number: 52,
+    url: "https://github.com/Beneficial-AI-Foundation/ai-formalization-news/pull/52",
+    state: "open",
+    what: {
+      en: "Searches the job log for credentials regardless of how a run exits.",
+      de: "Durchsucht das Job-Log unabhängig vom Beendigungsstatus eines Laufs auf Zugangsdaten.",
+      tr: "Çalıştırma nasıl sonlanırsa sonlansın görev günlüğünde kimlik bilgisi sızıntısı arar.",
     },
   },
 ];
