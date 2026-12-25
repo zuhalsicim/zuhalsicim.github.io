@@ -484,17 +484,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
-    repo: "qiskit",
-    number: 17750,
-    url: "https://github.com/Qiskit/qiskit/pull/17750",
-    state: "open",
-    what: {
-      en: "Runs InverseCancellation inside level 2 and 3 optimization loops so newly adjacent multi-qubit inverse pairs cancel.",
-      de: "Führt InverseCancellation in den Optimierungsschleifen der Stufen 2 und 3 aus, damit neu benachbarte Mehrqubit-Inverspaare sich aufheben.",
-      tr: "Yeni komşu hale gelen çok kübitli ters kapı çiftlerinin sadeleşmesi için Seviye 2 ve 3 optimizasyon döngülerinde InverseCancellation çalıştırır.",
-    },
-  },
-  {
     repo: "mathlib4",
     number: 47065,
     url: "https://github.com/leanprover-community/mathlib4/pull/47065",

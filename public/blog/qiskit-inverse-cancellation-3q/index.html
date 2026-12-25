@@ -107,9 +107,6 @@
         <a class="link-pill primary" href="https://github.com/Qiskit/qiskit/pull/17753"
           >PR Qiskit/qiskit#17753 (merged)</a
         >
-        <a class="link-pill" href="https://github.com/Qiskit/qiskit/pull/17750"
-          >Follow-up PR #17750 (open)</a
-        >
         <a class="link-pill" href="/for-teams/">For teams &amp; hiring</a>
       </div>
 
@@ -185,10 +182,13 @@
       <h2>4. What Happens Next</h2>
       <p>
         Running inverse cancellation in <code>init</code> handles pairs that are already adjacent
-        before unrolling. A separate open follow-up PR,
-        <a href="https://github.com/Qiskit/qiskit/pull/17750">Qiskit/qiskit#17750</a>, runs
-        <code>InverseCancellation</code> inside the level 2 and 3 optimization loops so inverse
-        pairs created by earlier simplification steps cancel too.
+        before unrolling. I also tried the same pass inside the level 2 and 3 optimization loops and
+        closed that PR on 25 December 2026, because it changed nothing across 18 benchmark circuits.
+        Alexander Ivrii's open PR
+        <a href="https://github.com/Qiskit/qiskit/pull/15464">Qiskit/qiskit#15464</a> puts
+        <code>CommutativeOptimization</code> into those loops. In my test, that loop order cancels
+        the example from <a href="https://github.com/Qiskit/qiskit/issues/17265">issue #17265</a>,
+        where an earlier step leaves two Toffoli gates side by side.
       </p>
 
       <div class="summary-box">
