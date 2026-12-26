@@ -237,7 +237,12 @@ export const HANDLES = [
   "zuhalsicimkaradavut",
 ] as const;
 
-export const ALTERNATE_NAMES = ["Zuhal Sicim", "Zuhal Sicim Karadavut", ...HANDLES] as const;
+export const ALTERNATE_NAMES = [
+  "Zuhal Sicim",
+  "Zuhal Sicim Karadavut",
+  "Zuhal Karadavut Sicim",
+  ...HANDLES,
+] as const;
 
 /** One sentence about me for machines: the Person record and llms.txt both use it. */
 export const ABOUT =

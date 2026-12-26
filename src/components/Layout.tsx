@@ -86,7 +86,8 @@ export function Layout({ lang, languages, children }: Props) {
         </p>
         <p className="footer-handles">
           {t.handlesLabel}: <span>zuhalsicim</span> · <span>zuhalkaradavut</span> ·{" "}
-          <span>zuhalsicimkaradavut</span>
+          <span>zuhalsicimkaradavut</span> · <span>Zuhal Sicim</span> ·{" "}
+          <span>Zuhal Sicim Karadavut</span> · <span>Zuhal Karadavut Sicim</span>
         </p>
         <ul className="contact">
           <ProfileItems group="secondary" />

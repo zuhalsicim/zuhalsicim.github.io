@@ -130,7 +130,13 @@ function websiteLd(lang: Lang) {
     "@id": WEBSITE_ID,
     url: `${SITE_URL}/`,
     name: PERSON.name,
-    alternateName: ["Zuhal", "Zuhal Sicim", "Zuhal Sicim Karadavut", "zuhalsicim"],
+    alternateName: [
+      "Zuhal",
+      "Zuhal Sicim",
+      "Zuhal Sicim Karadavut",
+      "Zuhal Karadavut Sicim",
+      "zuhalsicim",
+    ],
     inLanguage: lang,
     publisher: { "@id": PERSON_ID },
   };
@@ -173,7 +179,7 @@ function metaFor(route: Route): PageMeta {
   switch (route.page) {
     case "home": {
       if (route.lang === "tr") {
-        const title = "Zuhal Karadavut | Bilimsel Hesaplama ve Formel Doğrulama";
+        const title = "Zuhal Karadavut (Zuhal Sicim) | Bilimsel Hesaplama ve Formel Doğrulama";
         return {
           title,
           description:
@@ -184,7 +190,7 @@ function metaFor(route: Route): PageMeta {
         };
       }
       if (route.lang === "en") {
-        const title = "Zuhal Karadavut | Scientific Computing & Formal Verification";
+        const title = "Zuhal Karadavut (Zuhal Sicim) | Scientific Computing & Formal Verification";
         return {
           title,
           description:
@@ -194,7 +200,7 @@ function metaFor(route: Route): PageMeta {
           jsonLd: homeGraphLd("en", title),
         };
       }
-      const title = "Zuhal Karadavut | Wissenschaftliches Rechnen & Verifikation";
+      const title = "Zuhal Karadavut (Zuhal Sicim) | Wissenschaftliches Rechnen & Verifikation";
       return {
         title,
         description:
@@ -527,9 +533,12 @@ export function Head({ route }: { route: Route }) {
       <meta name="author" content={PERSON.name} />
       {!meta.index ? (
         <meta name="robots" content="noindex" />
-      ) : meta.robots !== undefined ? (
-        <meta name="robots" content={meta.robots} />
-      ) : null}
+      ) : (
+        <meta
+          name="robots"
+          content={meta.robots ?? "index, follow, max-image-preview:large, max-snippet:-1"}
+        />
+      )}
       {meta.index && <link rel="canonical" href={canonical} />}
       {isHome && REL_ME_HREFS.map((href) => <link key={href} rel="me" href={href} />)}
       {isHome && <link rel="alternate" hrefLang="en" href={`${SITE_URL}/`} />}
