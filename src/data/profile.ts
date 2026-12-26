@@ -776,9 +776,9 @@ export const MORE_REPOS: readonly MoreRepo[] = [
     href: "https://github.com/zuhalsicim/invaria",
     liveUrl: "https://huggingface.co/spaces/ZuhalSicim/esm2-precision-explorer",
     what: {
-      en: "Controlled precision audit of Meta ESM-2 8M and 35M protein language models (v1.1.0, DOI 10.5281/zenodo.24952003) isolating a 241-parameter contact_head bottleneck, a sub-1% fp32 guard, and a protein geometry audit gate.",
-      de: "Kontrolliertes Präzisions-Audit von Meta ESM-2 8M und 35M (v1.1.0, DOI 10.5281/zenodo.24952003), das einen 241-Parameter-contact_head-Engpass, einen Sub-1-%-fp32-Guard und ein Proteingeometrie-Audit-Gate isoliert.",
-      tr: "Meta ESM-2 8M ve 35M protein dil modellerinin kontrollü precision denetimi (v1.1.0, DOI 10.5281/zenodo.24952003): 241 parametrelik contact_head darboğazı, %1 altı fp32 koruması ve protein geometrisi denetim kapısı.",
+      en: "Controlled precision audit of Meta ESM-2 (8M to 15B on single-card Blackwell) and 3D ESMFold (DOI 10.5281/zenodo.24952003), isolating a 241-parameter contact_head bottleneck, 171.2x FFN outlier scaling at 15B, and overconfident W8A8 pLDDT inflation.",
+      de: "Kontrolliertes Präzisions-Audit von Meta ESM-2 (8M bis 15B auf einer Blackwell-GPU) und 3D-ESMFold (DOI 10.5281/zenodo.24952003): 241-Parameter-contact_head-Engpass, 171,2x-FFN-Ausreißer bei 15B und überkonfidente W8A8-pLDDT-Drift.",
+      tr: "Meta ESM-2 (tek Blackwell GPU üzerinde 8M'den 15B'ye) ve 3D ESMFold kontrollü precision denetimi (DOI 10.5281/zenodo.24952003): 241 parametrelik contact_head darboğazı, 15B ölçeğinde 171,2x FFN sivriliği ve yanıltıcı W8A8 pLDDT artışı.",
     },
   },
   {
