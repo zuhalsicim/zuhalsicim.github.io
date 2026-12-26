@@ -10,7 +10,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>ESM-2 Precision Audit: Contact Collapse Under W8A8 | Zuhal Karadavut</title>
     <!-- prettier-ignore -->
-    <meta name="description" content="Auditing ESM-2 8M and 35M across fp32, fp16, bf16, and int8 on 7 UniProt proteins and 56 missense mutations shows W8A8 moves perplexity by 2% while dropping long-range contact Jaccard to 0.42, fixed by guarding 0.74% of linear parameters." />
+    <meta name="description" content="Auditing ESM-2 from 8M to 15B and all-atom 3D ESMFold across fp32, fp16, bf16, fp8, and int8 shows 2% perplexity drift and inflated pLDDT can hide contact collapse and 1.94 A backbone distortion." />
     <meta name="author" content="Zuhal Karadavut" />
     <link rel="canonical" href="https://zuhalsicimkaradavut.com/blog/esm2-precision-audit/" />
     <meta property="og:type" content="article" />
@@ -19,7 +19,7 @@
       content="ESM-2 Precision Audit: When 2% Perplexity Drift Hides Contact Collapse"
     />
     <!-- prettier-ignore -->
-    <meta property="og:description" content="Auditing ESM-2 8M and 35M across fp32, fp16, bf16, and int8 on 7 UniProt proteins and 56 missense mutations shows W8A8 moves perplexity by 2% while dropping long-range contact Jaccard to 0.42, fixed by guarding 0.74% of linear parameters." />
+    <meta property="og:description" content="Auditing ESM-2 from 8M to 15B and all-atom 3D ESMFold across fp32, fp16, bf16, fp8, and int8 shows 2% perplexity drift and inflated pLDDT can hide contact collapse and 1.94 A backbone distortion." />
     <meta property="og:url" content="https://zuhalsicimkaradavut.com/blog/esm2-precision-audit/" />
     <meta
       property="og:image"
@@ -35,7 +35,7 @@
       content="ESM-2 Precision Audit: When 2% Perplexity Drift Hides Contact Collapse"
     />
     <!-- prettier-ignore -->
-    <meta name="twitter:description" content="Auditing ESM-2 8M and 35M across fp32, fp16, bf16, and int8 on 7 UniProt proteins and 56 missense mutations shows W8A8 moves perplexity by 2% while dropping long-range contact Jaccard to 0.42, fixed by guarding 0.74% of linear parameters." />
+    <meta name="twitter:description" content="Auditing ESM-2 from 8M to 15B and all-atom 3D ESMFold across fp32, fp16, bf16, fp8, and int8 shows 2% perplexity drift and inflated pLDDT can hide contact collapse and 1.94 A backbone distortion." />
     <meta
       name="twitter:image"
       content="https://zuhalsicimkaradavut.com/blog/esm2-precision-audit/hero.png"
@@ -122,6 +122,11 @@
         >
         <a
           class="link-pill"
+          href="https://github.com/zuhalsicim/sciml-precision-audit/blob/main/docs/blackwell-esm2-15b-and-esmfold3d.md"
+          >Blackwell 15B &amp; 3D ESMFold Study</a
+        >
+        <a
+          class="link-pill"
           href="https://huggingface.co/collections/ZuhalSicim/silent-failures-in-scientific-ml-6b17000a07f893ece435e6a7"
           >Silent Failures Collection (HF)</a
         >
@@ -143,7 +148,14 @@
         <code>lm_head</code> and <code>contact_head</code> in <code>fp32</code> (1.51% of linear
         parameters on 8M, 0.74% on 35M) lifts Top-L contact Jaccard to <strong>0.776</strong> and
         <strong>0.740</strong> and cuts global mutation inversions to <strong>57</strong> and
-        <strong>45</strong>.
+        <strong>45</strong>. Scaling unsharded on a single 96 GB Blackwell GPU across
+        <code>650M</code>, <code>3B</code>, and <code>15B</code> shows FFN activation outliers
+        climbing to <strong>171.23x</strong> RMS at <code>15B</code> (pushing unscaled
+        <code>fp16</code> contact Jaccard to <strong>0.8889</strong> below per-channel
+        <code>fp8_e4m3</code> at <strong>0.9126</strong> and <code>w8a16_int8</code> at
+        <strong>0.9521</strong>), while all-atom 3D <code>ESMFold</code> under W8A8 distorts the p53
+        backbone to <strong>1.941 A</strong> Kabsch <code>C-alpha</code> RMSD while falsely
+        inflating mean <code>pLDDT</code> from <strong>0.726</strong> to <strong>0.821</strong>.
       </div>
 
       <figure class="hero-figure">
@@ -571,28 +583,302 @@
         <code>0.981</code>.
       </p>
 
+      <h2>5. Single-Card Blackwell Scaling to 15B and All-Atom 3D ESMFold</h2>
+      <p>
+        To verify how these boundary and activation effects scale to frontier structural biology
+        checkpoints without multi-GPU tensor-parallel sharding noise, I evaluated
+        <code>facebook/esm2_t33_650M_UR50D</code> (33 layers),
+        <code>facebook/esm2_t36_3B_UR50D</code> (36 layers), and
+        <code>facebook/esm2_t48_15B_UR50D</code> (48 layers, 30 GB unsharded
+        <code>bf16</code> reference) on a single 96 GB
+        <code>NVIDIA RTX PRO 6000 Blackwell Server Edition</code> (<code>sm_120</code>,
+        <code>torch 2.13.0+cu130</code>) over the same 56 UniProt missense mutations and 7 proteins,
+        and ran all-atom 3D <code>ESMFold</code>
+        (<code>facebook/esmfold_v1</code>) coordinate verification on a Linux CUDA
+        <code>Tesla T4</code> (<code>torch 2.14.1+cu130</code>). Full raw JSON artifacts are
+        archived in
+        <a
+          href="https://github.com/zuhalsicim/sciml-precision-audit/blob/main/docs/blackwell-esm2-15b-and-esmfold3d.md"
+          ><code>sciml-precision-audit/docs/blackwell-esm2-15b-and-esmfold3d.md</code></a
+        >.
+      </p>
+
+      <h3>ESM-2 650M, 3B, and 15B Trunk Scaling (56 UniProt Missense Mutations)</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Checkpoint</th>
+              <th scope="col">Precision Regime</th>
+              <th scope="col" class="num">Missense Spearman rho</th>
+              <th scope="col" class="num">Pairwise Inversions</th>
+              <th scope="col" class="num">Long-Range Top-L Jaccard</th>
+              <th scope="col" class="num">Max Layer Outlier / RMS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>esm2_t33_650M</code> (33L)</td>
+              <td><code>fp32</code> / <code>fp16</code></td>
+              <td class="num">1.0000</td>
+              <td class="num">0.00%</td>
+              <td class="num">1.0000</td>
+              <td class="num">70.45x</td>
+            </tr>
+            <tr>
+              <td><code>esm2_t33_650M</code> (33L)</td>
+              <td><code>fp8_e4m3</code></td>
+              <td class="num">0.9885</td>
+              <td class="num">3.18%</td>
+              <td class="num">0.8885</td>
+              <td class="num">70.40x</td>
+            </tr>
+            <tr>
+              <td><code>esm2_t33_650M</code> (33L)</td>
+              <td><code>w8a16_int8</code></td>
+              <td class="num">0.9993</td>
+              <td class="num">0.58%</td>
+              <td class="num">0.9692</td>
+              <td class="num">70.44x</td>
+            </tr>
+            <tr>
+              <td><code>esm2_t33_650M</code> (33L)</td>
+              <td><code>w8a8_int8</code></td>
+              <td class="num">0.9903</td>
+              <td class="num">2.92%</td>
+              <td class="num">0.8711</td>
+              <td class="num">69.90x</td>
+            </tr>
+            <tr>
+              <td><code>esm2_t36_3B</code> (36L)</td>
+              <td><code>fp32</code></td>
+              <td class="num">1.0000</td>
+              <td class="num">0.00%</td>
+              <td class="num">1.0000</td>
+              <td class="num">115.06x</td>
+            </tr>
+            <tr>
+              <td><code>esm2_t36_3B</code> (36L)</td>
+              <td><code>fp16</code></td>
+              <td class="num">1.0000</td>
+              <td class="num">0.00%</td>
+              <td class="num">0.9940</td>
+              <td class="num">114.87x</td>
+            </tr>
+            <tr>
+              <td><code>esm2_t36_3B</code> (36L)</td>
+              <td><code>fp8_e4m3</code></td>
+              <td class="num">0.9971</td>
+              <td class="num">1.62%</td>
+              <td class="num">0.9015</td>
+              <td class="num">113.79x</td>
+            </tr>
+            <tr>
+              <td><code>esm2_t36_3B</code> (36L)</td>
+              <td><code>w8a16_int8</code></td>
+              <td class="num">0.9995</td>
+              <td class="num">0.45%</td>
+              <td class="num">0.9571</td>
+              <td class="num">114.43x</td>
+            </tr>
+            <tr class="row-warn">
+              <td><code>esm2_t36_3B</code> (36L)</td>
+              <td><code>w8a8_int8</code></td>
+              <td class="num">0.9895</td>
+              <td class="num">3.51%</td>
+              <td class="num">0.7433</td>
+              <td class="num">114.94x</td>
+            </tr>
+            <tr>
+              <td><code>esm2_t48_15B</code> (48L)</td>
+              <td><code>bf16</code> (30 GB ref)</td>
+              <td class="num">1.0000</td>
+              <td class="num">0.00%</td>
+              <td class="num">1.0000</td>
+              <td class="num">171.23x</td>
+            </tr>
+            <tr class="row-warn">
+              <td><code>esm2_t48_15B</code> (48L)</td>
+              <td><code>fp16</code></td>
+              <td class="num">0.9975</td>
+              <td class="num">1.43%</td>
+              <td class="num">0.8889</td>
+              <td class="num">172.13x</td>
+            </tr>
+            <tr>
+              <td><code>esm2_t48_15B</code> (48L)</td>
+              <td><code>fp8_e4m3</code></td>
+              <td class="num">0.9963</td>
+              <td class="num">1.75%</td>
+              <td class="num">0.9126</td>
+              <td class="num">171.66x</td>
+            </tr>
+            <tr class="row-guard">
+              <td><code>esm2_t48_15B</code> (48L)</td>
+              <td><code>w8a16_int8</code></td>
+              <td class="num">0.9995</td>
+              <td class="num">0.45%</td>
+              <td class="num">0.9521</td>
+              <td class="num">171.94x</td>
+            </tr>
+            <tr class="row-warn">
+              <td><code>esm2_t48_15B</code> (48L)</td>
+              <td><code>w8a8_int8</code></td>
+              <td class="num">0.9963</td>
+              <td class="num">2.01%</td>
+              <td class="num">0.8782</td>
+              <td class="num">170.62x</td>
+            </tr>
+            <tr>
+              <td><code>esm2_t48_15B</code> (48L)</td>
+              <td><code>w8a8_surgical_guard</code></td>
+              <td class="num">0.9962</td>
+              <td class="num">1.95%</td>
+              <td class="num">0.8891</td>
+              <td class="num">170.62x</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Hidden-channel FFN outlier ratios grow monotonically with model scale:
+        <code>70.45x</code> RMS at <code>650M</code>, <code>115.06x</code> at <code>3B</code>, and
+        <code>171.23x</code> at <code>15B</code>. At <code>3B</code>, uniform linear
+        <code>w8a8_int8</code> loses 25.7% of long-range Top-L contacts (<code>0.7433</code>
+        Jaccard) while per-channel <code>fp8_e4m3</code> retains <code>0.9015</code>. At
+        <code>15B</code>, those <code>171.23x</code> RMS spikes invert the format ranking: unscaled
+        <code>fp16</code> drops to <code>0.8889</code> Top-L contact Jaccard (1.43% mutation
+        inversions), falling behind both per-channel scaled
+        <code>fp8_e4m3</code> (<code>0.9126</code>) and weight-only
+        <code>w8a16_int8</code> (<code>0.9521</code>, 0.45% inversions).
+      </p>
+
+      <h3>All-Atom 3D ESMFold (<code>facebook/esmfold_v1</code>) Coordinate and pLDDT Drift</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">3D Folding Regime</th>
+              <th scope="col" class="num">Peak VRAM</th>
+              <th scope="col" class="num">Ubiquitin (76 aa) CA RMSD</th>
+              <th scope="col" class="num">Ubiquitin Mean pLDDT</th>
+              <th scope="col" class="num">p53 DBD (101 aa) CA RMSD</th>
+              <th scope="col" class="num">p53 DBD Mean pLDDT (Drift)</th>
+              <th scope="col" class="num">D-Chiral / Clashes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>fp32</code> (<code>esm=fp32, trunk=fp32</code>)</td>
+              <td class="num">13.23 GB</td>
+              <td class="num">0.00000 A</td>
+              <td class="num">0.90476</td>
+              <td class="num">0.00000 A</td>
+              <td class="num">0.72611 (0.00000)</td>
+              <td class="num">0 / 0</td>
+            </tr>
+            <tr class="row-guard">
+              <td><code>esm_fp16_trunk_fp32</code></td>
+              <td class="num">7.88 GB</td>
+              <td class="num">0.00583 A</td>
+              <td class="num">0.90474</td>
+              <td class="num">0.03688 A</td>
+              <td class="num">0.72620 (+0.00009)</td>
+              <td class="num">0 / 0</td>
+            </tr>
+            <tr>
+              <td><code>bf16</code> (<code>esm=bf16, trunk=bf16</code>)</td>
+              <td class="num">6.63 GB</td>
+              <td class="num">0.03155 A</td>
+              <td class="num">0.90250</td>
+              <td class="num">0.15400 A</td>
+              <td class="num">0.73196 (+0.00585)</td>
+              <td class="num">0 / 0</td>
+            </tr>
+            <tr>
+              <td><code>esm_fp8_e4m3_trunk_fp32</code></td>
+              <td class="num">8.72 GB</td>
+              <td class="num">0.03959 A</td>
+              <td class="num">0.90499</td>
+              <td class="num">0.82375 A</td>
+              <td class="num">0.72156 (-0.00455)</td>
+              <td class="num">0 / 0</td>
+            </tr>
+            <tr class="row-warn">
+              <td><code>esm_w8a8_int8_trunk_fp32</code></td>
+              <td class="num">8.16 GB</td>
+              <td class="num">0.45479 A</td>
+              <td class="num">0.90518</td>
+              <td class="num">1.94054 A</td>
+              <td class="num">0.82145 (+0.09534)</td>
+              <td class="num">0 / 0</td>
+            </tr>
+            <tr class="row-warn">
+              <td><code>fp16_full_naive</code> (<code>esm=fp16, trunk=fp16</code>)</td>
+              <td class="num">7.00 GB</td>
+              <td class="num">NaN / Crash</td>
+              <td class="num">NaN</td>
+              <td class="num">NaN / Crash</td>
+              <td class="num">IndexError in compute_tm</td>
+              <td class="num">FAIL</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Propagating stem quantization through the <code>Evoformer</code> and
+        <code>InvariantPointAttention</code> 3D structure module on Human Ubiquitin
+        (<code>1UBQ</code>, 76 residues) and the Human p53 DNA-binding domain (<code>2OCJ</code>,
+        101 residues) uncovered two additional deployment hazards. First, on p53 DBD, dynamic W8A8
+        quantization of the 3B stem distorts 3D backbone <code>C-alpha</code> RMSD to
+        <code>1.941 A</code> (2.36x larger than <code>FP8 E4M3</code> at <code>0.824 A</code>, and
+        11.5x larger on Ubiquitin at <code>0.455 A</code> versus <code>0.040 A</code>) while falsely
+        inflating mean predicted <code>pLDDT</code> from <code>0.726</code> to
+        <code>0.821</code> (+9.5 percentage points). Filtering designed structures solely by
+        <code>pLDDT &gt;= 0.80</code> would pass the distorted W8A8 fold while rejecting the
+        <code>fp32</code> reference fold. Second, casting the full
+        <code>EsmForProteinFolding</code> module to <code>float16</code> overflows
+        <code>TriangularSelfAttention</code>'s <code>self.inf = 1e9</code> mask constant past
+        <code>float16</code> max (<code>65504</code>) to <code>+inf</code>, producing
+        <code>+inf * (mask - 1) = NaN</code> on unmasked pairs and raising an unhandled
+        <code>IndexError</code> inside
+        <code>openfold_utils/loss.py</code> (<code>compute_tm</code>). Keeping the folding trunk in
+        <code>float32</code> (<code>esm_fp16_trunk_fp32</code>) or running full
+        <code>bfloat16</code> avoids the overflow cleanly.
+      </p>
+
       <h2>Limits and Practical Takeaway</h2>
       <p>
-        This audit covers two compact ESM-2 checkpoints (8M and 35M) evaluated on CPU across 7
-        canonical UniProt proteins and 56 missense mutations without quantization-aware training.
-        Larger ESM-2 checkpoints (650M and 3B) share the same architectural head layout, though
-        exact inversion rates should be measured directly on target assay suites before deployment.
+        This audit spans five ESM-2 scales (8M, 35M, 650M, 3B, and 15B) across 7 canonical UniProt
+        proteins and 56 missense mutations, plus all-atom 3D <code>ESMFold</code> coordinate
+        verification on Ubiquitin and p53 DBD without quantization-aware training. At 15B, the 30 GB
+        unsharded <code>bf16</code> checkpoint served as the single-card reference so every
+        comparison ran without cross-GPU sharding variance.
       </p>
-      <p>For teams serving quantized protein language models:</p>
+      <p>For teams serving quantized protein language or structure-prediction models:</p>
       <ol class="prose-list">
         <li>
-          Evaluate zero-shot missense mutation rankings (pairwise inversions, Kendall tau) and
-          long-range (<code>|i - j| &gt;= 24</code>) residue contact maps alongside masked
-          perplexity.
+          Evaluate zero-shot missense mutation rankings (pairwise inversions, Kendall tau or
+          Spearman rho) and long-range (<code>|i - j| &gt;= 24</code>) residue contact maps
+          alongside masked perplexity.
         </li>
         <li>
           Never allow a uniform quantization pass to sweep over <code>contact_head</code> or
           <code>lm_head</code>. Keeping those two boundary heads in <code>fp32</code> costs less
-          than 1.6% of linear parameters and prevents the worst structural and ranking drift.
+          than 1.6% of linear parameters and prevents severe head-level collapse on compact models.
         </li>
         <li>
-          Where memory bandwidth is the bottleneck, prefer <code>fp16</code> or weight-only
-          <code>int8</code> (W8A32) over unguarded dynamic W8A8.
+          At <code>3B</code> to <code>15B</code> scale, prefer weight-only <code>W8A16</code> or
+          per-channel <code>FP8 E4M3</code> over unguarded dynamic W8A8 and unscaled
+          <code>fp16</code> once deep-layer FFN outliers exceed <code>100x</code> RMS.
+        </li>
+        <li>
+          In 3D structure pipelines, never trust <code>pLDDT</code> alone after stem quantization
+          (W8A8 can inflate <code>pLDDT</code> by nearly 10 points while approaching
+          <code>2 A</code> backbone drift), and keep <code>EsmFoldingTrunk</code> in
+          <code>fp32</code> or <code>bf16</code> rather than naive full <code>fp16</code>.
         </li>
       </ol>
 

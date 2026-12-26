@@ -491,14 +491,18 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "bio",
     prov: ["repo", "open"],
     summary: {
-      en: "Isolated a 241-parameter contact_head bottleneck in Meta ESM-2 (8M & 35M) where 2% perplexity drift hid contact collapse with a v1.1.0 protein geometry audit gate; added precursor m/z validation in InstaDeep winnow.",
-      de: "Isolierte einen 241-Parameter-contact_head-Engpass in Meta ESM-2 (8M & 35M), bei dem 2 % Perplexitätsdrift den Kontakt-Kollaps verbarg, samt v1.1.0-Proteingeometrie-Audit-Gate; Precursor-m/z-Prüfung in InstaDeep winnow.",
-      tr: "Meta ESM-2 (8M ve 35M) içinde %2 perplexity sapmasının temas çöküşünü gizlediği 241 parametrelik contact_head darboğazını v1.1.0 protein geometrisi denetim kapısıyla izole etti; InstaDeep winnow için öncül m/z doğrulaması ekledi.",
+      en: "Audited Meta ESM-2 from 8M to 15B (single-card Blackwell) and 3D ESMFold, isolating a 241-parameter contact_head bottleneck, 171.2x FFN outliers at 15B, and overconfident W8A8 pLDDT drift (+0.095 at 1.94 A RMSD); added precursor m/z validation in InstaDeep winnow.",
+      de: "Präzisions-Audit von Meta ESM-2 von 8M bis 15B (Single-Card Blackwell) und 3D-ESMFold: 241-Parameter-contact_head-Engpass, 171,2x-FFN-Ausreißer bei 15B und +0,095 W8A8-pLDDT-Drift bei 1,94 A RMSD; Precursor-m/z-Prüfung in InstaDeep winnow.",
+      tr: "Meta ESM-2 (tek Blackwell kartında 8M'den 15B'ye) ve 3D ESMFold precision denetimi: 241 parametrelik contact_head darboğazı, 15B'de 171,2x FFN sivriliği ve 1,94 A RMSD'de +0,095 W8A8 pLDDT sapması; InstaDeep winnow için öncül m/z doğrulaması.",
     },
     keywords:
-      "esm2 pytorch protein language model proteomics instadeep winnow mztab mgf contact head",
+      "esm2 esmfold blackwell fp8 pytorch protein language model proteomics instadeep winnow mztab mgf contact head",
     proofs: [
       { label: "esm2-precision-audit (DOI)", url: "https://doi.org/10.5281/zenodo.24952003" },
+      {
+        label: "Blackwell 15B & ESMFold Study",
+        url: "https://github.com/zuhalsicim/sciml-precision-audit/blob/main/docs/blackwell-esm2-15b-and-esmfold3d.md",
+      },
       {
         label: "ESM-2 Live Space",
         url: "https://huggingface.co/spaces/ZuhalSicim/esm2-precision-explorer",
