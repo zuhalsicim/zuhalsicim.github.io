@@ -12,7 +12,7 @@ const SITE = "https://zuhalsicimkaradavut.com";
 /** Patterns that must never be published, with the reason. */
 const FORBIDDEN: readonly (readonly [RegExp, string])[] = [
   [/\u2014/, "no em dashes in published copy"],
-  [/lorem ipsum|TODO|FIXME/i, "no placeholder text"],
+  [/lorem ipsum|\b(?:TODO|FIXME)\b/i, "no placeholder text"],
   [/\+49\s*163|8041780/, "no personal telephone number in published copy"],
 ];
 

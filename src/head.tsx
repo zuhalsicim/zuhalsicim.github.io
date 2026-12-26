@@ -24,6 +24,7 @@ const WEBSITE_ID = `${SITE_URL}/#website`;
 
 const EXTRA_SAME_AS = [
   "https://bsky.app/profile/zuhalsicimkaradavut.com",
+  "https://mastodon.social/@Zuhal_Karadavut",
   "https://openalex.org/A5165848826",
   "https://scientia-finita.github.io/",
 ] as const;
@@ -31,6 +32,7 @@ const EXTRA_SAME_AS = [
 const REL_ME_HREFS: readonly string[] = [
   ...PROFILES.filter((profile) => profile.sameAs).map((profile) => profile.href),
   "https://bsky.app/profile/zuhalsicimkaradavut.com",
+  "https://mastodon.social/@Zuhal_Karadavut",
 ];
 
 const OG_LOCALE: Readonly<Record<Lang, string>> = {
