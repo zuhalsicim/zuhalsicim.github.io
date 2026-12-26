@@ -7,6 +7,8 @@ import type { Lang, Localized } from "./types.ts";
 export const PERSON = {
   name: "Zuhal Karadavut",
   birthName: "Sicim",
+  /** Spelled out in full on the home page, so a search for the exact name finds it. */
+  birthFullName: "Zuhal Sicim",
   email: "sicimzuhal@gmail.com",
   cv: "/Zuhal_Karadavut_CV.pdf",
   cvDe: "/Zuhal_Karadavut_Lebenslauf.pdf",

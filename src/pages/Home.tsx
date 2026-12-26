@@ -192,7 +192,7 @@ export function Home({ lang }: { lang: Lang }) {
           <div className="intro-name">
             <h1 id="name">{PERSON.name}</h1>
             <p className="nee">
-              {neeLabel} {PERSON.birthName} · @zuhalsicim
+              {neeLabel} {PERSON.birthFullName} · @zuhalsicim
             </p>
           </div>
           <div className="intro-meta">
