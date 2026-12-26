@@ -308,6 +308,18 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
+    repo: "cvc5",
+    number: 13471,
+    url: "https://github.com/cvc5/cvc5/pull/13471",
+    state: "merged",
+    merged: "2026-12-26",
+    what: {
+      en: "Ends SMT-LIB comments at a carriage return in the lexer so CR-only files do not swallow the following command.",
+      de: "Beendet SMT-LIB-Kommentare im Lexer auch bei einem Wagenrücklauf, sodass CR-Dateien den nächsten Befehl nicht verschlucken.",
+      tr: "Lexer içinde SMT-LIB yorumlarını satır başı karakterinde de sonlandırır; böylece yalnızca CR kullanan dosyalar sonraki komutu yutmaz.",
+    },
+  },
+  {
     repo: "o11y-bench",
     number: 84,
     url: "https://github.com/grafana/o11y-bench/pull/84",

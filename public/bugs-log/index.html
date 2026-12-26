@@ -123,7 +123,7 @@
       </article>
 
       <article id="genesis-rotated-aabb" class="card">
-        <div class="eyebrow">2026-12-20 · Physics Simulation · Staged Fix</div>
+        <div class="eyebrow">2026-12-20 · Physics Simulation · Fixed Upstream</div>
         <h2>Rotated links turning cooling voxel volume negative in <code>TemperatureGrid</code></h2>
         <p>
           Inverse-transforming only the two opposite world-AABB corners into a rotated link frame
@@ -133,9 +133,11 @@
         </p>
         <p>
           <strong>Fix:</strong> Compute local bounds directly from link-frame collision vertices and
-          multiply boundary heat flux by exposed surface area. Staged against
+          multiply boundary heat flux by exposed surface area. Fixed upstream in
+          <a href="https://github.com/Genesis-Embodied-AI/genesis-world/pull/4222">Genesis#4222</a>
+          (resolving
           <a href="https://github.com/Genesis-Embodied-AI/genesis-world/issues/3883">Genesis#3883</a
-          >.
+          >).
         </p>
       </article>
 
