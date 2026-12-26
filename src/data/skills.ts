@@ -586,6 +586,11 @@ export const SKILLS: readonly SkillItem[] = [
         merged: true,
       },
       {
+        label: "cvc5 #13471",
+        url: "https://github.com/cvc5/cvc5/pull/13471",
+        merged: true,
+      },
+      {
         label: "mathlib4 #47065",
         url: "https://github.com/leanprover-community/mathlib4/pull/47065",
       },
