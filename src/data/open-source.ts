@@ -16,7 +16,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-25";
+export const PR_STATES_CHECKED = "2026-12-27";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -1001,6 +1001,50 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Lets user-declared sorts take precedence over builtin parametric sorts during SMT-LIB parsing.",
       de: "Gibt benutzerdefinierten Sorts beim SMT-LIB-Parsing Vorrang vor eingebauten parametrischen Sorts.",
       tr: "SMT-LIB ayrıştırmasında kullanıcı tanımlı türlere yerleşik parametrik türler karşısında öncelik verir.",
+    },
+  },
+  {
+    repo: "zoekt",
+    number: 1335,
+    url: "https://github.com/sourcegraph/zoekt/pull/1335",
+    state: "open",
+    what: {
+      en: "Serializes shard .meta tombstone updates across processes with unix.Flock (with EINTR retry) and Windows LockFileEx, plus a 32-goroutine concurrent tombstone regression test.",
+      de: "Serialisiert Shard-.meta-Tombstone-Aktualisierungen prozessübergreifend mit unix.Flock (mit EINTR-Wiederholung) und Windows LockFileEx, inklusive 32-Goroutine-Regressionstest.",
+      tr: "Shard .meta mezar taşı güncellemelerini süreçler arasında unix.Flock (EINTR yeniden denemeli) ve Windows LockFileEx ile sıralar; 32 goroutine eşzamanlı regresyon testi ekler.",
+    },
+  },
+  {
+    repo: "voyager-sdk",
+    number: 20,
+    url: "https://github.com/axelera-ai-hub/voyager-sdk/pull/20",
+    state: "open",
+    what: {
+      en: "Fixes three ONNX function-lowering bugs: remaps internal reads of formal outputs, drops unbound optional ref_attr_name attributes, and preserves non-default domains when inlining nested functions.",
+      de: "Behebt drei ONNX-Function-Lowering-Fehler: ordnet interne Lesezugriffe auf formale Ausgaben neu zu, entfernt ungebundene optionale ref_attr_name-Attribute und erhält Nicht-Standard-Domains beim Inlining verschachtelter Funktionen.",
+      tr: "Üç ONNX fonksiyon indirme hatasını giderir: biçimsel çıktıların iç okumalarını yeniden eşler, bağlanmamış isteğe bağlı ref_attr_name özniteliklerini kaldırır ve iç içe fonksiyonları açarken varsayılan olmayan alan adlarını korur.",
+    },
+  },
+  {
+    repo: "posthog-python",
+    number: 1452,
+    url: "https://github.com/PostHog/posthog-python/pull/1452",
+    state: "open",
+    what: {
+      en: "Aligns _parse_retry_after and _response_retry_after by clamping negative Retry-After durations to zero, rejecting non-finite floats, handling naive RFC 5322 -0000 HTTP dates as UTC, and catching OverflowError.",
+      de: "Gleicht _parse_retry_after und _response_retry_after an, indem negative Retry-After-Werte auf Null geklemmt, nicht-endliche Floats abgewiesen, naive RFC-5322--0000-HTTP-Daten als UTC behandelt und OverflowError abgefangen werden.",
+      tr: "_parse_retry_after ve _response_retry_after yardımcılarını hizalar: negatif Retry-After sürelerini sıfıra sınırlar, sonlu olmayan kayan nokta değerlerini reddeder, naif RFC 5322 -0000 HTTP tarihlerini UTC olarak işler ve OverflowError yakalar.",
+    },
+  },
+  {
+    repo: "clickhouse-connect",
+    number: 1542,
+    url: "https://github.com/ClickHouse/clickhouse-connect/pull/1542",
+    state: "open",
+    what: {
+      en: "Removes the stray '0' from the whitespace-lookahead set in parse_callable so unquoted spaces before zero in ClickHouse type expressions like Tuple(col 0, other 1) are preserved.",
+      de: "Entfernt die verirrte '0' aus dem Whitespace-Lookahead in parse_callable, sodass Leerzeichen vor Null in unquotierten ClickHouse-Typausdrücken wie Tuple(col 0, other 1) erhalten bleiben.",
+      tr: "parse_callable içindeki boşluk ileri bakış kümesinden hatalı '0' karakterini kaldırır; böylece Tuple(col 0, other 1) gibi tırnaksız ClickHouse tip ifadelerinde sıfırdan önceki boşluklar korunur.",
     },
   },
 ];
