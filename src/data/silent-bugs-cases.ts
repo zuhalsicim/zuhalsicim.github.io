@@ -80,6 +80,28 @@ const CASES_EN: readonly BugCase[] = [
     lesson:
       "Format compatibility is not numerical fidelity. Preserving the source encoding subtype across serialization boundaries keeps subtle acoustic signals intact.",
   },
+  {
+    id: "volumetric-bf16-overcure",
+    heading: "7. A 3D light-sheet optimizer clogging micro-channels at 99.0% voxel IoU",
+    where: "zuhalsicim/volumetric-dose-audit",
+    href: "https://github.com/zuhalsicim/volumetric-dose-audit",
+    status: "Measured study",
+    mechanism:
+      "Running a 128x128x128 exact-adjoint volumetric photopolymerization optimizer in bfloat16 on an NVIDIA RTX PRO 6000 Blackwell GPU keeps a 99.0% overall voxel IoU while introducing a 6.16 projector error that pushes maximum void dose from 0.901 to 1.105, silently overcuring internal channels. IEEE float32 solves the same 2.1M-voxel volume in 73 ms with 0.00% overcure.",
+    lesson:
+      "High aggregate voxel overlap hides safety-margin breaches inside narrow voids. Checking worst-case void dose against the curing threshold catches low-precision defects before printing.",
+  },
+  {
+    id: "ulp-causal-reversal",
+    heading: "8. Absolute Kelvin bfloat16 storage fabricating a reverse causal arrow",
+    where: "zuhalsicim/causal-tipping-audit",
+    href: "https://github.com/zuhalsicim/causal-tipping-audit",
+    status: "Measured study",
+    mechanism:
+      "In a strictly unidirectional physical pair X -> Y with zero feedback, storing the driver X in absolute Kelvin (288.15 K) in bfloat16 rounds X to 2 K ULP steps while the zero-centered response Y retains sub-ULP information about X. OLS Granger causality and lag-1 partial correlation then use Y to predict X, reporting F(Y -> X) = 353.3 (p < 1e-210). Centering dX = X - T0 before casting brings F(Y -> X) back to 1.41.",
+    lesson:
+      "Asymmetric floating-point precision between physical variables violates conditional independence. Centering large baseline offsets before quantization prevents spurious reverse causal edges.",
+  },
 ];
 
 const CASES_TR: readonly BugCase[] = [
@@ -150,6 +172,28 @@ const CASES_TR: readonly BugCase[] = [
     lesson:
       "Biçim uyumluluğu nümerik sadakat değildir. Serileştirme sınırları boyunca kaynak kodlama alt tipini korumak ince akustik sinyalleri bozulmadan saklar.",
   },
+  {
+    id: "volumetric-bf16-overcure",
+    heading: "7. %99,0 voksel IoU altında mikro-kanalları tıkayan 3B ışık tabakası optimizatörü",
+    where: "zuhalsicim/volumetric-dose-audit",
+    href: "https://github.com/zuhalsicim/volumetric-dose-audit",
+    status: "Ölçümlü çalışma",
+    mechanism:
+      "NVIDIA RTX PRO 6000 Blackwell GPU üzerinde 128x128x128 kesin eşlenik hacimsel kürleme optimizatörünü bfloat16 ile çalıştırmak %99,0 genel voksel IoU'sunu korurken 6,16 projektör hatası üretir ve en yüksek boşluk dozunu 0,901'den 1,105'e çıkararak iç kanalları sessizce aşırı kürler. IEEE float32 aynı 2,1M voksellik hacmi 73 ms'de %0,00 aşırı kürlemeyle çözer.",
+    lesson:
+      "Yüksek genel örtüşme dar boşluklardaki güvenlik payı ihlallerini gizler. En kötü durum boşluk dozunu kürleme eşiğine karşı denetlemek düşük hassasiyetli kusurları baskı öncesinde yakalar.",
+  },
+  {
+    id: "ulp-causal-reversal",
+    heading: "8. Mutlak Kelvin bfloat16 depolamasının ters nedensellik oku uydurması",
+    where: "zuhalsicim/causal-tipping-audit",
+    href: "https://github.com/zuhalsicim/causal-tipping-audit",
+    status: "Ölçümlü çalışma",
+    mechanism:
+      "Geri beslemesi sıfır olan kesin tek yönlü X -> Y fiziksel çiftinde, sürücü X'i bfloat16 içinde mutlak Kelvin (288,15 K) olarak saklamak X'i 2 K ULP adımlarına yuvarlarken sıfır merkezli yanıt Y, X hakkında ULP-altı bilgiyi korur. Ardından OLS Granger nedenselliği ve gecikme-1 kısmi korelasyon Y'yi X'i tahmin etmekte kullanıp F(Y -> X) = 353,3 (p < 1e-210) raporlar. Tip dönüşümünden önce dX = X - T0 merkezlemesi F(Y -> X) değerini 1,41'e indirir.",
+    lesson:
+      "Fiziksel değişkenler arasındaki asimetrik kayan nokta hassasiyeti koşullu bağımsızlığı bozar. Quantization öncesi büyük taban çizgisi ofsetlerini merkezlemek sahte ters nedensellik kenarlarını önler.",
+  },
 ];
 
 const CASES_DE: readonly BugCase[] = [
@@ -219,6 +263,28 @@ const CASES_DE: readonly BugCase[] = [
       "Wird ein Mono-24-Bit-PCM-WAV-Datenstrom über soundfile.write neu kodiert, ohne den ursprünglichen Kodierungs-Subtyp weiterzugeben, fällt die Bibliothek stillschweigend auf PCM_16 zurück. Die Ausgabedatei bleibt gültig und lässt sich normal abspielen, doch Samples mit kleiner Amplitude in der Größenordnung von 2^-20 werden auf Null gesetzt oder auf das 32-Fache ihres echten Werts quantisiert.",
     lesson:
       "Formatkompatibilität ist keine numerische Treue. Den Quell-Subtyp über Serialisierungsgrenzen hinweg zu erhalten bewahrt feine akustische Signale unverfälscht.",
+  },
+  {
+    id: "volumetric-bf16-overcure",
+    heading: "7. Ein 3D-Lichtblatt-Optimierer, der Mikrokanäle bei 99,0 % Voxel-IoU verstopft",
+    where: "zuhalsicim/volumetric-dose-audit",
+    href: "https://github.com/zuhalsicim/volumetric-dose-audit",
+    status: "Gemessene Studie",
+    mechanism:
+      "Läuft ein exakter 128x128x128-Adjungierten-Optimierer für volumetrische Photopolymerisation in bfloat16 auf einer NVIDIA RTX PRO 6000 Blackwell GPU, bleibt die Gesamt-Voxel-IoU bei 99,0 %, während ein Projektorfehler von 6,16 die maximale Hohlräumedosis von 0,901 auf 1,105 treibt und interne Mikrokanäle stillschweigend überhärtet. IEEE float32 löst dasselbe 2,1M-Voxel-Volumen in 73 ms mit 0,00 % Überhärtung.",
+    lesson:
+      "Hohe Gesamtüberdeckung verbirgt Sicherheitsverletzungen in engen Hohlräumen. Die maximale Hohlraumdosis gegen die Aushärtungsschwelle zu prüfen erkennt Präzisionsfehler vor dem Druck.",
+  },
+  {
+    id: "ulp-causal-reversal",
+    heading: "8. Absolute Kelvin-bfloat16-Speicherung erfindet eine umgekehrte Kausalkante",
+    where: "zuhalsicim/causal-tipping-audit",
+    href: "https://github.com/zuhalsicim/causal-tipping-audit",
+    status: "Gemessene Studie",
+    mechanism:
+      "In einem strikt unidirektionalen physikalischen Paar X -> Y ohne Rückkopplung rundet bfloat16 bei absoluter Kelvin-Speicherung (288,15 K) den Treiber X auf 2-K-ULP-Stufen, während die zentrierte Antwort Y Sub-ULP-Informationen über X behält. OLS-Granger-Kausalität und Lag-1-Partialkorrelation nutzen dann Y zur Vorhersage von X und melden F(Y -> X) = 353,3 (p < 1e-210). Zentriert man dX = X - T0 vor dem Cast, sinkt F(Y -> X) zurück auf 1,41.",
+    lesson:
+      "Asymmetrische Gleitkommapräzision zwischen physikalischen Größen verletzt bedingte Unabhängigkeit. Große Basis-Offsets vor der Quantisierung abzuziehen verhindert falsche Rückwärtskanten.",
   },
 ];
 

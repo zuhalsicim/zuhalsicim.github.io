@@ -542,6 +542,33 @@ export const MORE_REPOS: readonly MoreRepo[] = [
     },
   },
   {
+    name: "volumetric-dose-audit",
+    href: "https://github.com/zuhalsicim/volumetric-dose-audit",
+    what: {
+      en: "Exact forward and analytical adjoint dose-shaping simulator for dual-color volumetric light-sheet curing on 2D CPU and 3D 128x128x128 NVIDIA Warp CUDA and Blackwell sm_120 (73 ms IEEE fp32 with 0.00% channel overcure vs bf16 silent micro-channel overcure at 99.0% aggregate voxel IoU).",
+      de: "Exakter Vorwärts- und analytischer Adjungierten-Simulator für zweifarbige volumetrische Lichtblatt-Aushärtung auf 2D-CPU sowie 3D-128x128x128-NVIDIA-Warp-CUDA und Blackwell sm_120 (73 ms IEEE-fp32 mit 0,00 % Kanal-Überhärtung gegenüber stiller bf16-Mikrokanal-Überhärtung bei 99,0 % Gesamt-IoU).",
+      tr: "Çift renkli hacimsel ışık tabakası kürleme için 2B CPU ve 3B 128x128x128 NVIDIA Warp CUDA / Blackwell sm_120 üzerinde kesin ileri ve analitik eşlenik doz optimizatörü (Blackwell üzerinde %0,00 kanal aşırı kürlemeyle 73 ms IEEE fp32'ye karşılık %99,0 toplam IoU altında sessiz bf16 mikro-kanal tıkanması).",
+    },
+  },
+  {
+    name: "causal-tipping-audit",
+    href: "https://github.com/zuhalsicim/causal-tipping-audit",
+    what: {
+      en: "Integrator and IEEE-754 precision audit for rate-induced power-grid tipping (10,100-trajectory Blackwell sm_120 ensemble), Kelvin Critical Slowing Down AUROC, and ULP-asymmetry causal reversal where raw bfloat16 Kelvin storage fabricates a false reverse Granger edge (F = 353.3 vs 1.41 when centered).",
+      de: "Integrator- und IEEE-754-Präzisionsaudit für rateninduziertes Stromnetz-Kippen (10.100-Trajektorien-Blackwell-sm_120-Ensemble), Kelvin-CSD-AUROC und ULP-Asymmetrie-Kausalitätsumkehr, bei der rohe bfloat16-Kelvin-Werte eine falsche Rückwärts-Granger-Kante erzeugen (F = 353,3 vs. 1,41 zentriert).",
+      tr: "Hıza bağlı şebeke devrilmesi (10.100 yörüngeli Blackwell sm_120 topluluğu), Kelvin Kritik Yavaşlama AUROC'u ve ham bfloat16 Kelvin depolamasının tek yönlü sistemde sahte ters Granger kenarı ürettiği (merkezlenmişte 1,41'e karşı F = 353,3) ULP asimetrisi nedensellik tersinmesi denetimi.",
+    },
+  },
+  {
+    name: "ecmwf-s2s-quest",
+    href: "https://github.com/zuhalsicim/ecmwf-s2s-quest",
+    what: {
+      en: "Strictly causal 21-winter leave-one-year-out probabilistic subseasonal forecasting model submitted to the ECMWF AI Weather Quest (6/6 positive LOYO RPSS across tas, mslp, and pr for Weeks 3-4 and 5-6) with deterministic quintile-calibration checks.",
+      de: "Strikt kausales probabilistisches Subseasonal-Vorhersagemodell mit 21-Winter-Leave-One-Year-Out-Validierung für die ECMWF AI Weather Quest (6/6 positive LOYO-RPSS für tas, mslp und pr in Woche 3-4 und 5-6) samt deterministischen Quintil-Kalibrierungsprüfungen.",
+      tr: "ECMWF AI Weather Quest'e gönderilen, 21 kışlık kesin nedensel leave-one-year-out olasılıksal alt-mevsimsel hava tahmin modeli (3-4 ve 5-6. haftalarda tas, mslp ve pr için 6/6 pozitif LOYO RPSS) ve deterministik beşlik kalibrasyon kontrolleri.",
+    },
+  },
+  {
     name: "when-tests-pass",
     liveUrl: "https://zuhalsicimkaradavut.com/when-tests-pass/",
     what: {
