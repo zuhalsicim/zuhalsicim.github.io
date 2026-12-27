@@ -4,7 +4,7 @@
 export type QecDistance = 3 | 5 | 7;
 export type QecPrecision = "fp64" | "int8";
 
-export interface QecEdge {
+interface QecEdge {
   readonly index: number;
   readonly u: number;
   readonly v: number;
@@ -13,7 +13,7 @@ export interface QecEdge {
   readonly col: number;
 }
 
-export interface QecLattice {
+interface QecLattice {
   readonly d: QecDistance;
   readonly cols: number;
   readonly nChecks: number;
@@ -22,7 +22,7 @@ export interface QecLattice {
   readonly edges: readonly QecEdge[];
 }
 
-export interface QecDecodeResult {
+interface QecDecodeResult {
   readonly d: QecDistance;
   readonly precision: QecPrecision;
   readonly errorEdges: readonly number[];
