@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-AuS7UAOxXUf5Qh8bsFUUMm0212S54cQKVQnEA2kCfNQ=&#x27; https://static.cloudflareinsights.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27;; font-src &#x27;self&#x27;; connect-src https://zuhalsicim-results-api.hf.space https://cloudflareinsights.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Blackwell sm_120 Scientific Precision Atlas | Zuhal Karadavut</title>
+    <!-- prettier-ignore -->
+    <meta name="description" content="Interactive explorer for seven live NVIDIA RTX PRO 6000 Blackwell (sm_120) scientific computing precision and invariant audits across CFD, 3D optics, tipping, MD, QEC, federated clinical AI, and differentiable adjoints." />
+    <meta name="author" content="Zuhal Karadavut" />
+    <link rel="canonical" href="https://zuhalsicimkaradavut.com/blackwell-atlas/" />
+    <meta property="og:image" content="https://zuhalsicimkaradavut.com/og.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/explorables/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Blackwell sm_120 Scientific Computing Precision Atlas",
+        "url": "https://zuhalsicimkaradavut.com/blackwell-atlas/",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://zuhalsicimkaradavut.com/#website" },
+        "author": {
+          "@type": "Person",
+          "@id": "https://zuhalsicimkaradavut.com/#person",
+          "name": "Zuhal Karadavut",
+          "url": "https://zuhalsicimkaradavut.com/"
+        }
+      }
+    </script>
+    <script>
+      // SPDX-License-Identifier: Apache-2.0
+      // Copyright (c) 2026 Zuhal Karadavut
+
+      // Runs before the first paint: marks that JavaScript is on, applies a stored theme choice and notes
+      // whether the automaton band has already grown in this tab, so neither the controls that need
+      // JavaScript, a dark theme nor the grown band appear late. The build inlines this file into every
+      // page and allows it in the Content-Security-Policy by its SHA-256 hash, so it costs no extra
+      // request and no other inline script can run.
+      document.documentElement.classList.add("js");
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+        // The same key as src/automaton/client.ts.
+        if (sessionStorage.getItem("automaton") === "grown") {
+          document.documentElement.dataset.automaton = "grown";
+        }
+      } catch {
+        // Storage throws in some private windows; the system theme applies then, and the band grows.
+      }
+    </script>
+  </head>
+  <body>
+    <main class="wrap">
+      <nav class="top-nav" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/for-teams/">For teams</a>
+        <span>/</span>
+        <a href="/float32/">Float32 microscope</a>
+        <span>/</span>
+        <span>Blackwell sm_120 Atlas</span>
+      </nav>
+
+      <div class="eyebrow">Interactive Atlas · Live NVIDIA RTX PRO 6000 Blackwell (sm_120)</div>
+      <h1>Scientific Computing Precision &amp; Invariant Atlas</h1>
+      <p class="lede">
+        Every number below was measured live on an NVIDIA RTX PRO 6000 Blackwell (sm_120) GPU across
+        seven scientific domains where finite loss curves and aggregate accuracy metrics pass while
+        physical conservation laws, positivity, causal direction, privacy bounds, or reverse-mode
+        adjoints silently break.
+      </p>
+
+      <div class="link-strip">
+        <a
+          class="link-pill primary"
+          href="https://huggingface.co/datasets/ZuhalSicim/blackwell-sciml-precision-bench"
+          target="_blank"
+          rel="noopener"
+          >Raw JSON Dataset on Hugging Face</a
+        >
+        <a
+          class="link-pill"
+          href="https://github.com/zuhalsicim/invaria/blob/main/benchmarks/BLACKWELL_GPU_VERIFICATION_STUDY.md"
+          target="_blank"
+          rel="noopener"
+          >Full Technical Study (invaria)</a
+        >
+        <a
+          class="link-pill"
+          href="https://github.com/zuhalsicim/volumetric-dose-audit"
+          target="_blank"
+          rel="noopener"
+          >volumetric-dose-audit</a
+        >
+        <a
+          class="link-pill"
+          href="https://github.com/zuhalsicim/causal-tipping-audit"
+          target="_blank"
+          rel="noopener"
+          >causal-tipping-audit</a
+        >
+        <a
+          class="link-pill"
+          href="https://github.com/zuhalsicim/qec-lindblad-audit"
+          target="_blank"
+          rel="noopener"
+          >qec-lindblad-audit</a
+        >
+        <a
+          class="link-pill"
+          href="https://github.com/zuhalsicim/federated-clinical-audit"
+          target="_blank"
+          rel="noopener"
+          >federated-clinical-audit</a
+        >
+      </div>
+
+      <div class="presets" id="atlasTabs" role="tablist" aria-label="Verification domains"></div>
+      <div id="atlasPanel" class="panel" role="tabpanel">
+        <p class="mono-muted">
+          Enable JavaScript to inspect the interactive Blackwell sm_120 tables.
+        </p>
+      </div>
+
+      <footer>
+        Built by <a href="/">Zuhal Karadavut</a> ·
+        <a href="/for-teams/">For teams &amp; hiring</a> ·
+        <a href="/bugs-log/">Bugs &amp; counterexamples log</a> · Raw artifacts archived in
+        <a
+          href="https://huggingface.co/datasets/ZuhalSicim/blackwell-sciml-precision-bench"
+          target="_blank"
+          rel="noopener"
+          >ZuhalSicim/blackwell-sciml-precision-bench</a
+        >.
+      </footer>
+    </main>
+    <script src="/blackwell-atlas/app.js" defer></script>
+  </body>
+</html>

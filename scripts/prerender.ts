@@ -98,6 +98,7 @@ function sourcePathsForRoute(routePath: string): string[] {
     routePath === "/for-games/" ||
     routePath === "/bugs-log/" ||
     routePath === "/float32/" ||
+    routePath === "/blackwell-atlas/" ||
     routePath === "/sql-null/" ||
     routePath === "/five-judge-bugs/"
   ) {

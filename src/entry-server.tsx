@@ -93,6 +93,7 @@ export function sitemap(lastmodFor?: (path: string) => string): string {
     "/tunnel-taught/",
     "/dynamics-release-gate/",
     "/float32/",
+    "/blackwell-atlas/",
     "/sql-null/",
     "/five-judge-bugs/",
     "/blog/aerotransformer-precision-audit/",
