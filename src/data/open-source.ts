@@ -1047,4 +1047,59 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       tr: "parse_callable içindeki boşluk ileri bakış kümesinden hatalı '0' karakterini kaldırır; böylece Tuple(col 0, other 1) gibi tırnaksız ClickHouse tip ifadelerinde sıfırdan önceki boşluklar korunur.",
     },
   },
+  {
+    repo: "buffrs",
+    number: 333,
+    url: "https://github.com/helsing-ai/buffrs/pull/333",
+    state: "open",
+    what: {
+      en: "Adds workspace manifest traversal and repeatable --package filtering to buffrs lint and buffrs package while skipping dependency-only workspace members.",
+      de: "Ergänzt Workspace-Manifest-Durchlauf und wiederholbares --package-Filtern für buffrs lint und buffrs package und überspringt reine Abhängigkeitsmitglieder.",
+      tr: "buffrs lint ve buffrs package komutlarına çalışma alanı bildirimi taraması ile yinelenebilir --package filtrelemesi ekler ve yalnızca bağımlılık içeren üyeleri atlar.",
+    },
+  },
+  {
+    repo: "mcpd",
+    number: 383,
+    url: "https://github.com/mozilla-ai/mcpd/pull/383",
+    state: "open",
+    what: {
+      en: "Synchronizes Daemon.runtimeServers reads and replacements with RWMutex snapshot accessors and a reload mutex to close the startup-versus-SIGHUP data race.",
+      de: "Synchronisiert Lese- und Schreibzugriffe auf Daemon.runtimeServers per RWMutex-Snapshot und Reload-Mutex und schließt das Data Race zwischen Start und SIGHUP.",
+      tr: "Başlangıç ile SIGHUP arasındaki veri yarışını kapatmak için Daemon.runtimeServers okuma ve değiştirme işlemlerini RWMutex anlık görüntü erişicileri ve yeniden yükleme kilidiyle senkronize eder.",
+    },
+  },
+  {
+    repo: "aptly-rest-tools",
+    number: 81,
+    url: "https://github.com/collabora/aptly-rest-tools/pull/81",
+    state: "open",
+    what: {
+      en: "Marks Authorization bearer headers as sensitive and adds a custom Debug implementation for AptlyRest that redacts embedded URL passwords in tracing spantraces.",
+      de: "Markiert Authorization-Bearer-Header als sensitiv und ergänzt eine eigene Debug-Implementierung für AptlyRest, die eingebettete URL-Passwörter in Tracing-Spantraces maskiert.",
+      tr: "Authorization bearer başlıklarını hassas olarak işaretler ve tracing spantrace çıktılarında gömülü URL parolalarını gizleyen özel bir AptlyRest Debug uygulaması ekler.",
+    },
+  },
+  {
+    repo: "nc_py_api",
+    number: 481,
+    url: "https://github.com/cloud-py-api/nc_py_api/pull/481",
+    state: "open",
+    what: {
+      en: "Replaces the remaining print calls in nc_py_api.ex_app.integration_fastapi with standard Python logging warnings compatible with structured Nextcloud ExApp log pipelines.",
+      de: "Ersetzt die verbliebenen print-Aufrufe in nc_py_api.ex_app.integration_fastapi durch standardmäßiges Python-Logging für strukturierte Nextcloud-ExApp-Protokolle.",
+      tr: "nc_py_api.ex_app.integration_fastapi içindeki kalan print çağrılarını yapılandırılmış Nextcloud ExApp günlük akışlarıyla uyumlu standart Python logging uyarılarıyla değiştirir.",
+    },
+  },
+  {
+    repo: "quam",
+    number: 237,
+    url: "https://github.com/qua-platform/quam/pull/237",
+    state: "open",
+    what: {
+      en: "Updates the port-container examples in docs/components/channels.md from BasicQuam(ports=FEMPortsContainer()) to BasicFEMQuam() so they run without raising TypeError.",
+      de: "Aktualisiert die Port-Container-Beispiele in docs/components/channels.md von BasicQuam(ports=FEMPortsContainer()) auf BasicFEMQuam(), damit sie ohne TypeError laufen.",
+      tr: "docs/components/channels.md içindeki port kapsayıcı örneklerini TypeError vermeden çalışması için BasicQuam(ports=FEMPortsContainer()) yerine BasicFEMQuam() ile günceller.",
+    },
+  },
 ];
