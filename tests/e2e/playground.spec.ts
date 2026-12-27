@@ -33,23 +33,23 @@ test("playground sits right after the wave PDE and before experience, and unlock
   // Switch to Float32 Freeze and confirm Precision Detective unlocks.
   await playground.getByRole("tab", { name: "Float32 Freeze" }).click();
   await expect(playground.getByRole("button", { name: "288 K (Earth, Freezes)" })).toBeVisible();
-  await expect(playground.locator(".badge-tray-count")).toContainText("1 / 6");
+  await expect(playground.locator(".badge-tray-count")).toContainText("1 / 7");
 
   // Switch to Spot the Bug and catch PhiFlow #219.
   await playground.getByRole("tab", { name: "Spot the Bug" }).click();
   await playground
     .getByRole("button", { name: /v4 = make_incompressible\(v \+ dt \* rhs2\)/ })
     .click();
-  await expect(playground.locator(".badge-tray-count")).toContainText("2 / 6");
+  await expect(playground.locator(".badge-tray-count")).toContainText("2 / 7");
 
   // Switch to Optical Aliasing and cross 40.4 mm.
   await playground.getByRole("tab", { name: "Optical Aliasing" }).click();
   await playground.getByRole("button", { name: "70 mm (Aliased)" }).click();
-  await expect(playground.locator(".badge-tray-count")).toContainText("3 / 6");
+  await expect(playground.locator(".badge-tray-count")).toContainText("3 / 7");
 
   // Badges survive reload.
   await page.reload();
-  await expect(page.locator("#playground .badge-tray-count")).toContainText("3 / 6");
+  await expect(page.locator("#playground .badge-tray-count")).toContainText("3 / 7");
 });
 
 test("playground localizes cleanly in German and Turkish", async ({ page }) => {
