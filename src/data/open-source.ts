@@ -408,17 +408,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
-    repo: "MONAI",
-    number: 9369,
-    url: "https://github.com/Project-MONAI/MONAI/pull/9369",
-    state: "open",
-    what: {
-      en: "Guards low-variance windows in LocalNormalizedCrossCorrelationLoss against float32 catastrophic cancellation on offset CT backgrounds and validates smooth_dr.",
-      de: "Schützt Fenster geringer Varianz in LocalNormalizedCrossCorrelationLoss gegen float32-Auslöschung auf versetzten CT-Hintergründen und prüft smooth_dr.",
-      tr: "LocalNormalizedCrossCorrelationLoss içinde düşük varyanslı pencereleri offset'li CT arka planlarındaki float32 sadeleşme kaybına karşı korur ve smooth_dr değerini doğrular.",
-    },
-  },
-  {
     repo: "raytrax",
     number: 118,
     url: "https://github.com/proximafusion/raytrax/pull/118",
@@ -979,6 +968,39 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Searches the job log for credentials regardless of how a run exits.",
       de: "Durchsucht das Job-Log unabhängig vom Beendigungsstatus eines Laufs auf Zugangsdaten.",
       tr: "Çalıştırma nasıl sonlanırsa sonlansın görev günlüğünde kimlik bilgisi sızıntısı arar.",
+    },
+  },
+  {
+    repo: "z3",
+    number: 12293,
+    url: "https://github.com/Z3Prover/z3/pull/12293",
+    state: "open",
+    what: {
+      en: "Quotes all non-simple SMT-LIB 2 symbols when printing benchmarks so round-tripped SMT-LIB files parse cleanly.",
+      de: "Setzt alle nicht-einfachen SMT-LIB-2-Symbole beim Drucken von Benchmarks in Anführungszeichen, damit exportierte Dateien sauber geparst werden.",
+      tr: "Benchmark çıktısı yazarken basit olmayan tüm SMT-LIB 2 sembollerini tırnak içine alır; böylece üretilen SMT-LIB dosyaları hatasız ayrıştırılır.",
+    },
+  },
+  {
+    repo: "z3",
+    number: 12329,
+    url: "https://github.com/Z3Prover/z3/pull/12329",
+    state: "open",
+    what: {
+      en: "Prevents user-declared functions sharing Z3's internal partial-equality symbol from being treated as internal partial-equality operators.",
+      de: "Verhindert, dass benutzerdefinierte Funktionen mit Z3s internem Partial-Equality-Symbol als interne Operatoren behandelt werden.",
+      tr: "Z3'ün dahili kısmi eşitlik sembolünü paylaşan kullanıcı tanımlı fonksiyonların dahili operatör olarak yorumlanmasını önler.",
+    },
+  },
+  {
+    repo: "cvc5",
+    number: 13496,
+    url: "https://github.com/cvc5/cvc5/pull/13496",
+    state: "open",
+    what: {
+      en: "Lets user-declared sorts take precedence over builtin parametric sorts during SMT-LIB parsing.",
+      de: "Gibt benutzerdefinierten Sorts beim SMT-LIB-Parsing Vorrang vor eingebauten parametrischen Sorts.",
+      tr: "SMT-LIB ayrıştırmasında kullanıcı tanımlı türlere yerleşik parametrik türler karşısında öncelik verir.",
     },
   },
 ];
