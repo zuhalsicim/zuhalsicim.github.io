@@ -1112,14 +1112,13 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "optics",
     prov: ["open", "repo", "work"],
     summary: {
-      en: "Guarded low-variance CT/MRI windows in MONAI LNCC loss, ISMRMRD header checks, bit-exact DICOM/NIfTI round-trip, SimpleITK 3D registration, OpenCV calibration, PnP-RANSAC, and sparse LM bundle adjustment.",
-      de: "Schutz varianzarmer CT/MRT-Fenster im MONAI-LNCC-Loss, ISMRMRD-Header-Checks, bitgenauer DICOM-/NIfTI-Roundtrip, SimpleITK-3D-Registrierung, OpenCV-Kalibrierung, PnP-RANSAC und Sparse-LM-Bundle-Adjustment.",
-      tr: "MONAI LNCC kaybında düşük varyanslı BT/MR pencere koruması, ISMRMRD kontrolleri, bit-kesin DICOM/NIfTI aktarımı, SimpleITK 3D hizalama, OpenCV kalibrasyonu ve seyrek LM bundle adjustment.",
+      en: "ISMRMRD raw-data header and streaming checks, bit-exact DICOM/NIfTI round-trip, SimpleITK 3D registration, OpenCV calibration, PnP-RANSAC, and sparse LM bundle adjustment.",
+      de: "ISMRMRD-Header- und Streaming-Checks, bitgenauer DICOM-/NIfTI-Roundtrip, SimpleITK-3D-Registrierung, OpenCV-Kalibrierung, PnP-RANSAC und Sparse-LM-Bundle-Adjustment.",
+      tr: "ISMRMRD ham veri başlık ve akış kontrolleri, bit-kesin DICOM/NIfTI aktarımı, SimpleITK 3D hizalama, OpenCV kalibrasyonu ve seyrek LM bundle adjustment.",
     },
     keywords:
-      "dicom nifti nibabel pydicom simpleitk monai ismrmrd mri 3d medical imaging segmentation registration opencv computer vision stereo calibration pnp ransac bundle adjustment icp point cloud kabsch",
+      "dicom nifti nibabel pydicom simpleitk ismrmrd mri 3d medical imaging segmentation registration opencv computer vision stereo calibration pnp ransac bundle adjustment icp point cloud kabsch",
     proofs: [
-      { label: "MONAI #9369", url: "https://github.com/Project-MONAI/MONAI/pull/9369" },
       { label: "ismrmrd-python #102", url: "https://github.com/ismrmrd/ismrmrd-python/pull/102" },
       {
         label: "Invaria 3D Bio & Imaging",
