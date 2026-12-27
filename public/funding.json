@@ -25,16 +25,8 @@
         "url": "https://github.com/zuhalsicim/vericore",
         "wellKnown": "https://raw.githubusercontent.com/zuhalsicim/vericore/main/.well-known/funding-manifest-urls"
       },
-      "licenses": [
-        "spdx:Apache-2.0"
-      ],
-      "tags": [
-        "rust",
-        "lean4",
-        "formal-verification",
-        "systems",
-        "compilers"
-      ]
+      "licenses": ["spdx:Apache-2.0"],
+      "tags": ["rust", "lean4", "formal-verification", "systems", "compilers"]
     },
     {
       "guid": "sql-rewrite-scorecard",
@@ -48,16 +40,8 @@
         "url": "https://github.com/zuhalsicim/sql-rewrite-scorecard",
         "wellKnown": "https://raw.githubusercontent.com/zuhalsicim/sql-rewrite-scorecard/main/.well-known/funding-manifest-urls"
       },
-      "licenses": [
-        "spdx:Apache-2.0"
-      ],
-      "tags": [
-        "python",
-        "sql",
-        "databases",
-        "benchmarking",
-        "evaluation"
-      ]
+      "licenses": ["spdx:Apache-2.0"],
+      "tags": ["python", "sql", "databases", "benchmarking", "evaluation"]
     },
     {
       "guid": "sciml-precision-audit",
@@ -71,16 +55,8 @@
         "url": "https://github.com/zuhalsicim/sciml-precision-audit",
         "wellKnown": "https://raw.githubusercontent.com/zuhalsicim/sciml-precision-audit/main/.well-known/funding-manifest-urls"
       },
-      "licenses": [
-        "spdx:Apache-2.0"
-      ],
-      "tags": [
-        "python",
-        "scientific-computing",
-        "floating-point",
-        "numerical-analysis",
-        "sciml"
-      ]
+      "licenses": ["spdx:Apache-2.0"],
+      "tags": ["python", "scientific-computing", "floating-point", "numerical-analysis", "sciml"]
     }
   ],
   "funding": {
@@ -107,10 +83,7 @@
         "amount": 25000,
         "currency": "USD",
         "frequency": "one-time",
-        "channels": [
-          "sepa-grant-transfer",
-          "github-sponsors"
-        ]
+        "channels": ["sepa-grant-transfer", "github-sponsors"]
       },
       {
         "guid": "community-sponsorship",
@@ -120,9 +93,7 @@
         "amount": 0,
         "currency": "EUR",
         "frequency": "monthly",
-        "channels": [
-          "github-sponsors"
-        ]
+        "channels": ["github-sponsors"]
       }
     ]
   }
