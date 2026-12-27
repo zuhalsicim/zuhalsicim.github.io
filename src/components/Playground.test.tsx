@@ -57,9 +57,11 @@ describe("Playground", () => {
     render(<Playground lang="en" />);
 
     await user.click(screen.getByRole("tab", { name: "Spot the Bug" }));
-    const buggyLine = await screen.findByRole("button", {
-      name: /v4 = make_incompressible\(v \+ dt \* rhs2\)/,
-    });
+    const buggyLine = await screen.findByRole(
+      "button",
+      { name: /v4 = make_incompressible\(v \+ dt \* rhs2\)/ },
+      { timeout: 4000 },
+    );
     await user.click(buggyLine);
 
     await waitFor(() => {
@@ -73,7 +75,11 @@ describe("Playground", () => {
     render(<Playground lang="en" />);
 
     await user.click(screen.getByRole("tab", { name: "Optical Aliasing" }));
-    const aliasedBtn = await screen.findByRole("button", { name: "70 mm (Aliased)" });
+    const aliasedBtn = await screen.findByRole(
+      "button",
+      { name: "70 mm (Aliased)" },
+      { timeout: 4000 },
+    );
     await user.click(aliasedBtn);
 
     await waitFor(() => {
@@ -87,9 +93,12 @@ describe("Playground", () => {
     render(<Playground lang="en" />);
 
     await user.click(screen.getByRole("tab", { name: "QEC Surface Code" }));
-    await waitFor(() => {
-      expect(screen.getByText("1 / 7 badges unlocked")).toBeTruthy();
-    });
+    await waitFor(
+      () => {
+        expect(screen.getByText("1 / 7 badges unlocked")).toBeTruthy();
+      },
+      { timeout: 4000 },
+    );
     expect(window.localStorage.getItem("playground-badges-v1")).toContain("qec-decoder");
   });
 

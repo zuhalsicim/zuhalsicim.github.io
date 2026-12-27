@@ -360,6 +360,52 @@ function metaFor(route: Route): PageMeta {
           },
         };
       }
+      if (route.slug === "navi21-infinity-cache-roofline") {
+        const meta = {
+          en: {
+            headline:
+              "Mapping the 128 MB Infinity Cache cliff, FMA roofline, and LDS bank conflicts on AMD Radeon RX 6950 XT",
+            title: "RX 6950 XT Infinity Cache cliff & FMA roofline | Zuhal Karadavut",
+            description:
+              "Incompressible float4 STREAM sweeps on Navi 21 (gfx1030): 3,022 to 421 GB/s (7.18x) Infinity Cache cliff, 24.16 TFLOP/s FP32 vs 1.59 TFLOP/s FP64 roofline, and 10.79x LDS conflict penalty.",
+          },
+          de: {
+            headline:
+              "Vermessung der 128-MB-Infinity-Cache-Kante, FMA-Roofline und LDS-Bankkonflikte auf AMD Radeon RX 6950 XT",
+            title: "RX 6950 XT Infinity-Cache-Kante & FMA-Roofline | Zuhal Karadavut",
+            description:
+              "Messungen auf Navi 21 (gfx1030): 3.022 auf 421 GB/s (7,18x) Infinity-Cache-Abfall, 24,16 TFLOP/s FP32 zu 1,59 TFLOP/s FP64 Roofline und 10,79x LDS-Bankkonflikt-Strafe.",
+          },
+          tr: {
+            headline:
+              "AMD Radeon RX 6950 XT üzerinde 128 MB Infinity Cache sınırı, FMA roofline ve LDS banka çakışmalarının haritalanması",
+            title: "RX 6950 XT Infinity Cache sınırı ve FMA roofline | Zuhal Karadavut",
+            description:
+              "Navi 21 (gfx1030) donanım ölçümleri: 3.022'den 421 GB/s'ye (7,18x) Infinity Cache düşüşü, 24,16 TFLOP/s FP32 / 1,59 TFLOP/s FP64 roofline ve 10,79x LDS banka çakışması.",
+          },
+        }[route.lang];
+        return {
+          title: meta.title,
+          description: meta.description,
+          lang: route.lang,
+          index: true,
+          jsonLd: {
+            "@context": "https://schema.org",
+            "@type": "TechArticle",
+            inLanguage: route.lang,
+            headline: meta.headline,
+            datePublished: "2026-12-27",
+            url: `${SITE_URL}${pathOf(route)}`,
+            isPartOf: { "@id": WEBSITE_ID },
+            author: {
+              "@type": "Person",
+              "@id": PERSON_ID,
+              name: PERSON.name,
+              url: `${SITE_URL}/`,
+            },
+          },
+        };
+      }
       if (route.slug === "bf16-rank-collapse") {
         const meta = {
           en: {

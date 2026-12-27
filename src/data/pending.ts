@@ -244,6 +244,17 @@ export const ARTICLES: readonly Article[] = [
     published: "2026-12-10",
   },
   {
+    url: "https://zuhalsicimkaradavut.com/notes/navi21-infinity-cache-roofline/",
+    urlDe: "/de/notes/navi21-infinity-cache-roofline/",
+    urlTr: "/tr/notes/navi21-infinity-cache-roofline/",
+    title: {
+      en: "Mapping the 128 MB Infinity Cache cliff, FMA roofline, and LDS bank conflicts on AMD Radeon RX 6950 XT",
+      de: "Vermessung der 128-MB-Infinity-Cache-Kante, FMA-Roofline und LDS-Bankkonflikte auf AMD Radeon RX 6950 XT",
+      tr: "AMD Radeon RX 6950 XT üzerinde 128 MB Infinity Cache sınırı, FMA roofline ve LDS banka çakışmalarının haritalanması",
+    },
+    published: "2026-12-27",
+  },
+  {
     url: "https://zuhalsicimkaradavut.com/notes/bf16-rank-collapse/",
     urlDe: "/de/notes/bf16-rank-collapse/",
     urlTr: "/tr/notes/bf16-rank-collapse/",
