@@ -560,6 +560,24 @@ export const MORE_REPOS: readonly MoreRepo[] = [
     },
   },
   {
+    name: "qec-lindblad-audit",
+    href: "https://github.com/zuhalsicim/qec-lindblad-audit",
+    what: {
+      en: "Open-system Rydberg-chain Lindblad positivity audit on Blackwell sm_120 (Euler preserves Tr(rho)=1 to 4.4e-16 while min eigenvalue explodes to -2,620.6; Kraus CPTP fp32 runs 4.7x faster with zero negative probability vs bf16 Hermiticity breakdown) plus 200,000-shot neutral-atom erasure QEC (105x suppression at d=9) and Z-biased cat-qubit crossover.",
+      de: "Positivitäts-Audit für offene Rydberg-Lindblad-Gleichungen auf Blackwell sm_120 (Euler hält Tr(rho)=1 auf 4,4e-16, während der kleinste Eigenwert auf -2.620,6 explodiert; Kraus CPTP fp32 läuft 4,7x schneller ohne negative Wahrscheinlichkeiten) samt 200.000-Shot-Erasure-QEC (105x bei d=9) und Z-Bias-Cat-Qubit-Crossover.",
+      tr: "Blackwell sm_120 üzerinde açık sistem Rydberg Lindblad pozitiflik denetimi (Euler Tr(rho)=1'i 4,4e-16'da korurken en küçük özdeğer -2.620,6'ya patlar; Kraus CPTP fp32 negatif olasılık olmadan 4,7x hızlı çalışır), 200.000 atışlık nötr atom silinme QEC (d=9'da 105x baskılama) ve Z-yanlı kedi kübit geçişi.",
+    },
+  },
+  {
+    name: "federated-clinical-audit",
+    href: "https://github.com/zuhalsicim/federated-clinical-audit",
+    what: {
+      en: "Blackwell sm_120 audit of multi-hospital non-IID federated clinical risk models (sample-weighted FedAvg drops specialty_2 to 0.436 AUROC while equal-site FedProx lifts worst-site AUROC +25.2 pts and cuts ECE 30%) and DP-SGD L2-sensitivity clipping where native bf16 violates ||g_clip||_2 <= C on 30.04% of gradients.",
+      de: "Blackwell-sm_120-Audit für föderierte klinische Risikomodelle über ungleiche Kliniken (stichprobengewichtetes FedAvg drückt specialty_2 auf 0,436 AUROC, während gleichgewichtetes FedProx +25,2 Punkte hebt und ECE um 30 % senkt) sowie DP-SGD-Clipping, bei dem natives bf16 bei 30,04 % der Gradienten ||g_clip||_2 <= C verletzt.",
+      tr: "Blackwell sm_120 üzerinde çok hastanelli non-IID federe klinik risk modelleri (örnek ağırlıklı FedAvg specialty_2'yi 0,436 AUROC'a düşürürken eşit ağırlıklı FedProx en kötü hastaneyi +25,2 puan artırır) ve yerel bf16'nın gradyanların %30,04'ünde ||g_clip||_2 <= C sınırını ihlal ettiği DP-SGD kırpma denetimi.",
+    },
+  },
+  {
     name: "ecmwf-s2s-quest",
     href: "https://github.com/zuhalsicim/ecmwf-s2s-quest",
     what: {
