@@ -1,0 +1,129 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "individual",
+    "role": "maintainer",
+    "name": "Zuhal Karadavut",
+    "email": "sicimzuhal@gmail.com",
+    "description": "Independent open-source maintainer and researcher in Germany (ORCID 0009-0008-0228-3282) developing formally verified Rust and Lean 4 systems (vericore, accepted Rust Munich 2027/1 talk), Apache-2.0 scientific computing and SQL/LLM evaluation packages (~2,668 combined monthly PyPI downloads across 6 packages), and 26+ merged upstream PRs across llama.cpp, SciPy, Qiskit, cvc5, and PhiFlow.",
+    "webpageUrl": {
+      "url": "https://zuhalsicimkaradavut.com",
+      "wellKnown": "https://zuhalsicimkaradavut.com/.well-known/funding-manifest-urls"
+    }
+  },
+  "projects": [
+    {
+      "guid": "vericore",
+      "name": "vericore",
+      "description": "Formally verified Rust and Lean 4.36.0 systems toolkit containing 861 machine-checked Lean 4 theorems and 13 safe Rust crates targeting deterministic verification and systems reliability (accepted talk at Rust Munich 2027/1).",
+      "webpageUrl": {
+        "url": "https://zuhalsicimkaradavut.com",
+        "wellKnown": "https://zuhalsicimkaradavut.com/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/zuhalsicim/vericore",
+        "wellKnown": "https://raw.githubusercontent.com/zuhalsicim/vericore/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": [
+        "spdx:Apache-2.0"
+      ],
+      "tags": [
+        "rust",
+        "lean4",
+        "formal-verification",
+        "systems",
+        "compilers"
+      ]
+    },
+    {
+      "guid": "sql-rewrite-scorecard",
+      "name": "sql-rewrite-scorecard",
+      "description": "Apache-2.0 Python toolkit and reproducible benchmark suite for deterministic SQL query rewrite evaluation (Zenodo DOI 10.5281/zenodo.24952532, 17 forks, 13 contributors including 11 external Winter of Code Social contributors).",
+      "webpageUrl": {
+        "url": "https://zuhalsicimkaradavut.com",
+        "wellKnown": "https://zuhalsicimkaradavut.com/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/zuhalsicim/sql-rewrite-scorecard",
+        "wellKnown": "https://raw.githubusercontent.com/zuhalsicim/sql-rewrite-scorecard/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": [
+        "spdx:Apache-2.0"
+      ],
+      "tags": [
+        "python",
+        "sql",
+        "databases",
+        "benchmarking",
+        "evaluation"
+      ]
+    },
+    {
+      "guid": "sciml-precision-audit",
+      "name": "sciml-precision-audit",
+      "description": "Apache-2.0 PyPI package (~481 monthly downloads) for auditing floating-point stability, mixed-precision drift, and numerical reproducibility across scientific machine learning pipelines, accompanied by sim-tools-mcp, table-aware-chunking, resumable-eval, and how-many-questions (~2,668 combined monthly PyPI downloads).",
+      "webpageUrl": {
+        "url": "https://zuhalsicimkaradavut.com",
+        "wellKnown": "https://zuhalsicimkaradavut.com/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/zuhalsicim/sciml-precision-audit",
+        "wellKnown": "https://raw.githubusercontent.com/zuhalsicim/sciml-precision-audit/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": [
+        "spdx:Apache-2.0"
+      ],
+      "tags": [
+        "python",
+        "scientific-computing",
+        "floating-point",
+        "numerical-analysis",
+        "sciml"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "sepa-grant-transfer",
+        "type": "bank",
+        "address": "SEPA/IBAN provided directly to approved grantmakers via sicimzuhal@gmail.com",
+        "description": "EU/Germany SEPA transfer for institutional open-source grants (FLOSS/fund, NLnet, Sovereign Tech Fund, and research foundations)."
+      },
+      {
+        "guid": "github-sponsors",
+        "type": "payment-provider",
+        "address": "https://github.com/sponsors/zuhalsicim",
+        "description": "GitHub Sponsors profile and maintainer contact channel for recurring or one-time open-source sponsorships."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "oss-grant-general",
+        "status": "active",
+        "name": "Open-Source Verification & Evaluation Grant",
+        "description": "One-time foundation grant funding formal verification work in vericore (Lean 4 + Rust), deterministic SQL rewrite benchmarking in sql-rewrite-scorecard, and cross-architecture numerical precision auditing in sciml-precision-audit.",
+        "amount": 25000,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": [
+          "sepa-grant-transfer",
+          "github-sponsors"
+        ]
+      },
+      {
+        "guid": "community-sponsorship",
+        "status": "active",
+        "name": "Flexible Community Sponsorship",
+        "description": "Any-amount recurring sponsorship supporting CI runners, documentation hosting, and Apache-2.0 PyPI package maintenance.",
+        "amount": 0,
+        "currency": "EUR",
+        "frequency": "monthly",
+        "channels": [
+          "github-sponsors"
+        ]
+      }
+    ]
+  }
+}
