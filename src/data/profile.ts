@@ -729,6 +729,34 @@ export const MORE_REPOS: readonly MoreRepo[] = [
     },
   },
   {
+    name: "qec-compiler-verifier",
+    href: "https://github.com/zuhalsicim/qec-compiler-verifier",
+    liveUrl: "https://proof-api.sicimzuhal.workers.dev",
+    what: {
+      en: "Zero-crate Rust planar surface-code QEC decoder (640,000 shots, 74 ns/shot at d=3, >=99.945% INT8 FPGA LLR agreement, wasm32 target) paired with PyZX (-55.17% T-count), Z3 exhaustive 2^17 adder proofs (67 ms), and OR-Tools CP-SAT (-42.86% optimal ancillas), plus a live Cloudflare Edge QEC API.",
+      de: "Abhängigkeitsfreier Rust-Surface-Code-QEC-Decoder (640.000 Shots, 74 ns/Shot bei d=3, >=99,945 % INT8-FPGA-LLR-Treue, wasm32-kompatibel) mit PyZX (-55,17 % T-Count), erschöpfenden Z3-2^17-Beweisen (67 ms), OR-Tools CP-SAT (-42,86 % Ancillas) und Live-Cloudflare-Edge-API.",
+      tr: "Bağımlılıksız Rust düzlemsel yüzey kodu QEC çözücüsü (640.000 atış, d=3'te 74 ns/atış, >=%99,945 INT8 FPGA LLR uyumu, wasm32 uyumlu), PyZX (-%55,17 T-sayısı), Z3 kapsamlı 2^17 ispatları (67 ms), OR-Tools CP-SAT (-%42,86 ancilla) ve canlı Cloudflare Edge API.",
+    },
+  },
+  {
+    name: "rt-lockfree-telemetry-bench",
+    href: "https://github.com/zuhalsicim/rt-lockfree-telemetry-bench",
+    what: {
+      en: "Pure-Rust cache-padded wait-free SPSC ring (59.78M frames/s, 3.09x vs Mutex, 8.0x lower p99 at 8.8 us), 1M-entity 3D kinematics (3.84 ms/frame), CRC32 WAL crash recovery (0 silent corruptions), and a Go 64-shard striped RWMutex tombstone store (34.23 Mops/s).",
+      de: "Reiner Rust-Wait-Free-SPSC-Ringbuffer (59,78M Frames/s, 3,09x vs. Mutex, 8,0x geringere p99 bei 8,8 us), 1M-Entity-3D-Kinematik (3,84 ms/Frame), CRC32-WAL-Crash-Recovery (0 stille Korruptionen) und ein 64-Shard-Go-Tombstone-Store (34,23 Mops/s).",
+      tr: "Saf Rust beklemesiz SPSC halkası (59,78M kare/sn, Mutex'e karşı 3,09x hız ve 8,8 us ile 8,0x düşük p99), 1M varlıklı 3D kinematik (3,84 ms/kare), CRC32 WAL kurtarma (0 sessiz bozulma) ve 64 parçalı Go RWMutex deposu (34,23 Mops/sn).",
+    },
+  },
+  {
+    name: "rx6950xt-gpu-kernel-suite",
+    href: "https://github.com/zuhalsicim/rx6950xt-gpu-kernel-suite",
+    what: {
+      en: "Custom OpenCL C GPU kernels benchmarked on AMD Radeon RX 6950 XT (gfx1030, 17.16 GB, cl_khr_fp64): 3,074.2 GFLOP/s FP32 and 1,230.0 GFLOP/s FP64 16x16 LDS-tiled GEMM, 12.42B pair-evals/s Velocity-Verlet 3D Lennard-Jones NVE MD, and 26.20x faster (0.517 ms, 259.61 GB/s) fused local online-softmax.",
+      de: "Eigene OpenCL-C-GPU-Kernel vermessen auf AMD Radeon RX 6950 XT (gfx1030, 17,16 GB, cl_khr_fp64): 3.074,2 GFLOP/s FP32 und 1.230,0 GFLOP/s FP64 16x16-LDS-GEMM, 12,42 Mrd. Paar-Evals/s Velocity-Verlet-3D-LJ-MD sowie 26,20x schnellerer (0,517 ms, 259,61 GB/s) Online-Softmax.",
+      tr: "AMD Radeon RX 6950 XT (gfx1030, 17,16 GB, cl_khr_fp64) üzerinde ölçülen özel OpenCL C GPU çekirdekleri: 3.074,2 GFLOP/s FP32 ve 1.230,0 GFLOP/s FP64 16x16 LDS-GEMM, 12,42 milyar çift/sn Velocity-Verlet 3D LJ MD ve 26,20x hızlı (0,517 ms, 259,61 GB/s) birleşik online-softmax.",
+    },
+  },
+  {
     name: "boltz-invariants-gate",
     href: "https://github.com/zuhalsicim/invaria",
     what: {

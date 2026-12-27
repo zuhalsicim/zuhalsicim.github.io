@@ -244,6 +244,28 @@ export const ARTICLES: readonly Article[] = [
     published: "2026-12-10",
   },
   {
+    url: "https://zuhalsicimkaradavut.com/notes/bf16-rank-collapse/",
+    urlDe: "/de/notes/bf16-rank-collapse/",
+    urlTr: "/tr/notes/bf16-rank-collapse/",
+    title: {
+      en: "When MSE < 1e-5 hides rank collapse and neighbor flips: RX 6950 XT and BF16 precision audit",
+      de: "Wenn MSE < 1e-5 Rang-Kollaps und Nachbar-Flips verbirgt: RX-6950-XT- und BF16-Präzisionsprüfung",
+      tr: "MSE < 1e-5 sıralama çöküşünü ve komşu kaymalarını gizlediğinde: RX 6950 XT ve BF16 precision denetimi",
+    },
+    published: "2026-12-27",
+  },
+  {
+    url: "https://zuhalsicimkaradavut.com/notes/sql-engine-divergences/",
+    urlDe: "/de/notes/sql-engine-divergences/",
+    urlTr: "/tr/notes/sql-engine-divergences/",
+    title: {
+      en: "One ORDER BY DESC query, three different answers across SQLite, DuckDB, Polars, and DataFusion",
+      de: "Eine ORDER-BY-DESC-Abfrage, drei verschiedene Antworten in SQLite, DuckDB, Polars und DataFusion",
+      tr: "Tek bir ORDER BY DESC sorgusu, SQLite, DuckDB, Polars ve DataFusion genelinde üç farklı sonuç",
+    },
+    published: "2026-12-27",
+  },
+  {
     url: "https://zuhalsicimkaradavut.com/notes/production-postmortems/",
     urlDe: "/de/notes/production-postmortems/",
     urlTr: "/tr/notes/production-postmortems/",

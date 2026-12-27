@@ -7,6 +7,8 @@ export const ALIAS_SLUGS = ["zuhalsicim", "zuhalkaradavut", "zuhalsicimkaradavut
 export type AliasSlug = (typeof ALIAS_SLUGS)[number];
 
 export const NOTE_SLUGS = [
+  "bf16-rank-collapse",
+  "sql-engine-divergences",
   "silent-numerical-bugs",
   "reward-hacking-negative-result",
   "ghg-precision-audit",

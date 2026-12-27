@@ -23,9 +23,9 @@ import {
 import { useReducedMotion } from "../lib/motion.ts";
 import { BugPuzzle } from "./BugPuzzle.tsx";
 
-type TabId = "wind" | "float32" | "bugs" | "optics";
+type TabId = "wind" | "float32" | "bugs" | "optics" | "qec";
 
-const TAB_IDS: readonly TabId[] = ["wind", "float32", "bugs", "optics"];
+const TAB_IDS: readonly TabId[] = ["wind", "float32", "bugs", "optics", "qec"];
 
 interface LabProps {
   readonly lang: Lang;
@@ -53,16 +53,17 @@ interface ShellCopy {
 const SHELL_COPY: Readonly<Record<Lang, ShellCopy>> = {
   en: {
     title: "Interactive playground",
-    lede: "Four small live experiments behind my projects: sculpt a low-drag fairing in a fluid solver, freeze float32 diffusion, catch a silent bug, and trigger optical FFT aliasing.",
+    lede: "Five live experiments behind my projects: sculpt a low-drag fairing in a fluid solver, freeze float32 diffusion, catch a silent bug, trigger optical FFT aliasing, and decode planar surface-code QEC errors.",
     tablistLabel: "Interactive labs",
     tabs: {
       wind: "Wind Tunnel",
       float32: "Float32 Freeze",
       bugs: "Spot the Bug",
       optics: "Optical Aliasing",
+      qec: "QEC Surface Code",
     },
     badgesHeading: "Lab badges",
-    badgesCount: "{count} / 6 badges unlocked",
+    badgesCount: "{count} / 7 badges unlocked",
     badgeUnlockedPrefix: "Badge unlocked:",
     badges: {
       streamliner: {
@@ -89,6 +90,10 @@ const SHELL_COPY: Readonly<Record<Lang, ShellCopy>> = {
         name: "Cliff Finder",
         hint: "Cross the 40.4 mm optical aliasing boundary and observe FFT wrap-around.",
       },
+      "qec-decoder": {
+        name: "QEC Decoder",
+        hint: "Decode a multi-qubit surface-code error chain cleanly with zero logical error.",
+      },
     },
     previewHeading: "2D Lattice-Boltzmann Wind Tunnel",
     previewBody:
@@ -101,16 +106,17 @@ const SHELL_COPY: Readonly<Record<Lang, ShellCopy>> = {
   },
   de: {
     title: "Interaktives Labor",
-    lede: "Vier kleine Live-Experimente aus meinen Projekten: eine strömungsgünstige Verkleidung im Windkanal formen, float32 einfrieren, einen stillen Fehler finden und optisches FFT-Aliasing auslösen.",
+    lede: "Fünf Live-Experimente aus meinen Projekten: eine strömungsgünstige Verkleidung im Windkanal formen, float32 einfrieren, einen stillen Fehler finden, optisches FFT-Aliasing auslösen und Surface-Code-QEC-Fehler korrigieren.",
     tablistLabel: "Interaktive Labore",
     tabs: {
       wind: "Windkanal",
       float32: "Float32-Stillstand",
       bugs: "Fehler finden",
       optics: "Optik-Aliasing",
+      qec: "QEC Surface Code",
     },
     badgesHeading: "Labor-Abzeichen",
-    badgesCount: "{count} / 6 Abzeichen freigeschaltet",
+    badgesCount: "{count} / 7 Abzeichen freigeschaltet",
     badgeUnlockedPrefix: "Abzeichen freigeschaltet:",
     badges: {
       streamliner: {
@@ -137,6 +143,10 @@ const SHELL_COPY: Readonly<Record<Lang, ShellCopy>> = {
         name: "Grenzgänger",
         hint: "Die Aliasing-Grenze von 40,4 mm überschreiten und FFT-Wrap-around beobachten.",
       },
+      "qec-decoder": {
+        name: "QEC-Decoder",
+        hint: "Eine Mehr-Qubit-Fehlerkette im Surface Code ohne logischen Fehler korrigieren.",
+      },
     },
     previewHeading: "2D-Lattice-Boltzmann-Windkanal",
     previewBody:
@@ -150,16 +160,17 @@ const SHELL_COPY: Readonly<Record<Lang, ShellCopy>> = {
   },
   tr: {
     title: "Etkileşimli laboratuvar",
-    lede: "Projelerimin arkasındaki dört canlı deney: akışkan çözücüde düşük sürüklenmeli kaporta tasarlayın, float32 difüzyonunu dondurun, sessiz bir hatayı yakalayın ve optik FFT örtüşmesini görün.",
+    lede: "Projelerimin arkasındaki beş canlı deney: akışkan çözücüde düşük sürüklenmeli kaporta tasarlayın, float32 difüzyonunu dondurun, sessiz bir hatayı yakalayın, optik FFT örtüşmesini görün ve yüzey kodu QEC hatalarını çözün.",
     tablistLabel: "Etkileşimli laboratuvarlar",
     tabs: {
       wind: "Rüzgar Tüneli",
       float32: "Float32 Donması",
       bugs: "Hatayı Bul",
       optics: "Optik Örtüşme",
+      qec: "QEC Yüzey Kodu",
     },
     badgesHeading: "Laboratuvar rozetleri",
-    badgesCount: "{count} / 6 rozet açıldı",
+    badgesCount: "{count} / 7 rozet açıldı",
     badgeUnlockedPrefix: "Rozet açıldı:",
     badges: {
       streamliner: {
@@ -185,6 +196,10 @@ const SHELL_COPY: Readonly<Record<Lang, ShellCopy>> = {
       "cliff-finder": {
         name: "Sınır Kaşifi",
         hint: "40,4 mm optik örtüşme sınırını geçip FFT sarmalanmasını gözlemleyin.",
+      },
+      "qec-decoder": {
+        name: "QEC Çözücü",
+        hint: "Yüzey kodunda çok kübitli bir hata zincirini mantıksal hata olmadan çözün.",
       },
     },
     previewHeading: "2D Lattice-Boltzmann Rüzgar Tüneli",
@@ -226,6 +241,7 @@ export function Playground({ lang }: { readonly lang: Lang }) {
   const [WindComp, setWindComp] = useState<ComponentType<LabProps> | null>(null);
   const [Float32Comp, setFloat32Comp] = useState<ComponentType<LabProps> | null>(null);
   const [OpticsComp, setOpticsComp] = useState<ComponentType<LabProps> | null>(null);
+  const [QecComp, setQecComp] = useState<ComponentType<LabProps> | null>(null);
 
   const unlockBadge = useCallback(
     (id: BadgeId) => {
@@ -275,11 +291,15 @@ export function Playground({ lang }: { readonly lang: Lang }) {
       void import("./OpticsLab.tsx").then((mod) => {
         if (active) setOpticsComp(() => mod.OpticsLab);
       });
+    } else if (activeTab === "qec" && !QecComp) {
+      void import("./QecLab.tsx").then((mod) => {
+        if (active) setQecComp(() => mod.QecLab);
+      });
     }
     return () => {
       active = false;
     };
-  }, [activeTab, windRequested, WindComp, Float32Comp, OpticsComp]);
+  }, [activeTab, windRequested, WindComp, Float32Comp, OpticsComp, QecComp]);
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex: number;
@@ -434,6 +454,15 @@ export function Playground({ lang }: { readonly lang: Lang }) {
         {activeTab === "optics" &&
           (OpticsComp ? (
             <OpticsComp lang={lang} onUnlockBadge={unlockBadge} />
+          ) : (
+            <div className="lab-placeholder" role="status">
+              {copy.loading}
+            </div>
+          ))}
+
+        {activeTab === "qec" &&
+          (QecComp ? (
+            <QecComp lang={lang} onUnlockBadge={unlockBadge} />
           ) : (
             <div className="lab-placeholder" role="status">
               {copy.loading}

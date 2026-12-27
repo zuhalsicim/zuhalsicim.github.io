@@ -28,7 +28,7 @@ afterEach(() => {
 });
 
 describe("Playground", () => {
-  it("renders all four localized tabs and supports keyboard arrow navigation", async () => {
+  it("renders all five localized tabs and supports keyboard arrow navigation", async () => {
     const user = userEvent.setup();
     render(<Playground lang="en" />);
 
@@ -36,14 +36,17 @@ describe("Playground", () => {
     const floatTab = screen.getByRole("tab", { name: "Float32 Freeze" });
     const bugTab = screen.getByRole("tab", { name: "Spot the Bug" });
     const opticsTab = screen.getByRole("tab", { name: "Optical Aliasing" });
+    const qecTab = screen.getByRole("tab", { name: "QEC Surface Code" });
 
     expect(windTab.getAttribute("aria-selected")).toBe("true");
-    expect(screen.getByText("0 / 6 badges unlocked")).toBeTruthy();
+    expect(screen.getByText("0 / 7 badges unlocked")).toBeTruthy();
 
     windTab.focus();
     await user.keyboard("{ArrowRight}");
     expect(floatTab.getAttribute("aria-selected")).toBe("true");
     await user.keyboard("{End}");
+    expect(qecTab.getAttribute("aria-selected")).toBe("true");
+    await user.keyboard("{ArrowLeft}");
     expect(opticsTab.getAttribute("aria-selected")).toBe("true");
     await user.keyboard("{ArrowLeft}");
     expect(bugTab.getAttribute("aria-selected")).toBe("true");
@@ -60,7 +63,7 @@ describe("Playground", () => {
     await user.click(buggyLine);
 
     await waitFor(() => {
-      expect(screen.getByText("1 / 6 badges unlocked")).toBeTruthy();
+      expect(screen.getByText("1 / 7 badges unlocked")).toBeTruthy();
     });
     expect(window.localStorage.getItem("playground-badges-v1")).toContain("bug-hunter");
   });
@@ -74,18 +77,29 @@ describe("Playground", () => {
     await user.click(aliasedBtn);
 
     await waitFor(() => {
-      expect(screen.getByText("1 / 6 badges unlocked")).toBeTruthy();
+      expect(screen.getByText("1 / 7 badges unlocked")).toBeTruthy();
     });
     expect(window.localStorage.getItem("playground-badges-v1")).toContain("cliff-finder");
+  });
+
+  it("unlocks QEC Decoder in QEC Surface Code tab", async () => {
+    const user = userEvent.setup();
+    render(<Playground lang="en" />);
+
+    await user.click(screen.getByRole("tab", { name: "QEC Surface Code" }));
+    await waitFor(() => {
+      expect(screen.getByText("1 / 7 badges unlocked")).toBeTruthy();
+    });
+    expect(window.localStorage.getItem("playground-badges-v1")).toContain("qec-decoder");
   });
 
   it("renders German and Turkish headers and badge counters", () => {
     const { rerender } = render(<Playground lang="de" />);
     expect(screen.getByRole("heading", { name: "Interaktives Labor" })).toBeTruthy();
-    expect(screen.getByText("0 / 6 Abzeichen freigeschaltet")).toBeTruthy();
+    expect(screen.getByText("0 / 7 Abzeichen freigeschaltet")).toBeTruthy();
 
     rerender(<Playground lang="tr" />);
     expect(screen.getByRole("heading", { name: "Etkileşimli laboratuvar" })).toBeTruthy();
-    expect(screen.getByText("0 / 6 rozet açıldı")).toBeTruthy();
+    expect(screen.getByText("0 / 7 rozet açıldı")).toBeTruthy();
   });
 });

@@ -360,6 +360,98 @@ function metaFor(route: Route): PageMeta {
           },
         };
       }
+      if (route.slug === "bf16-rank-collapse") {
+        const meta = {
+          en: {
+            headline:
+              "When MSE < 1e-5 hides rank collapse and neighbor flips: RX 6950 XT and BF16 precision audit",
+            title: "BF16 rank collapse and RX 6950 XT OpenCL precision audit | Zuhal Karadavut",
+            description:
+              "Hardware-verified measurements on AMD Radeon RX 6950 XT showing BF16 Top-16 Kendall-tau dropping to 0.3536 at 1.13e-5 MSE, 52.32% crystal neighbor flips, and 26.20x faster fused online-softmax.",
+          },
+          de: {
+            headline:
+              "Wenn MSE < 1e-5 Rang-Kollaps und Nachbar-Flips verbirgt: RX-6950-XT- und BF16-Präzisionsprüfung",
+            title: "BF16-Rang-Kollaps und RX-6950-XT-Präzisionsprüfung | Zuhal Karadavut",
+            description:
+              "Hardware-geprüfte Messungen auf AMD Radeon RX 6950 XT: BF16-Kendall-Tau 0,3536 trotz 1,13e-5 MSE, 52,32 % Kristall-Nachbar-Flips und 26,20x schnellerer Online-Softmax.",
+          },
+          tr: {
+            headline:
+              "MSE < 1e-5 sıralama çöküşünü ve komşu kaymalarını gizlediğinde: RX 6950 XT ve BF16 precision denetimi",
+            title: "BF16 sıralama çöküşü ve RX 6950 XT OpenCL denetimi | Zuhal Karadavut",
+            description:
+              "AMD Radeon RX 6950 XT üzerinde donanım ölçümleri: 1,13e-5 MSE'de BF16 Kendall-tau 0,3536 düşüşü, %52,32 kristal komşu sapması ve 26,20x hızlı birleşik online-softmax.",
+          },
+        }[route.lang];
+        return {
+          title: meta.title,
+          description: meta.description,
+          lang: route.lang,
+          index: true,
+          jsonLd: {
+            "@context": "https://schema.org",
+            "@type": "TechArticle",
+            inLanguage: route.lang,
+            headline: meta.headline,
+            datePublished: "2026-12-27",
+            url: `${SITE_URL}${pathOf(route)}`,
+            isPartOf: { "@id": WEBSITE_ID },
+            author: {
+              "@type": "Person",
+              "@id": PERSON_ID,
+              name: PERSON.name,
+              url: `${SITE_URL}/`,
+            },
+          },
+        };
+      }
+      if (route.slug === "sql-engine-divergences") {
+        const meta = {
+          en: {
+            headline:
+              "One ORDER BY DESC query, three different answers across SQLite, DuckDB, Polars, and DataFusion",
+            title: "Five-engine SQL 3VL and IEEE-754 divergence audit | Zuhal Karadavut",
+            description:
+              "Live MAX(x), ORDER BY DESC LIMIT 4, and COUNT(DISTINCT x) divergences across sqlite3, duckdb, polars, and datafusion paired with 10 Lean-4 3VL rewrite soundness rules.",
+          },
+          de: {
+            headline:
+              "Eine ORDER-BY-DESC-Abfrage, drei verschiedene Antworten in SQLite, DuckDB, Polars und DataFusion",
+            title: "Fünf-Engine-SQL-3VL- und IEEE-754-Divergenzprüfung | Zuhal Karadavut",
+            description:
+              "Reale MAX(x)-, ORDER-BY-DESC- und COUNT(DISTINCT x)-Abweichungen in sqlite3, duckdb, polars und datafusion kombiniert mit 10 Lean-4-geprüften 3VL-Rewrite-Regeln.",
+          },
+          tr: {
+            headline:
+              "Tek bir ORDER BY DESC sorgusu, SQLite, DuckDB, Polars ve DataFusion genelinde üç farklı sonuç",
+            title: "Beş motorlu SQL 3VL ve IEEE-754 sapma denetimi | Zuhal Karadavut",
+            description:
+              "sqlite3, duckdb, polars ve datafusion genelinde canlı MAX(x), ORDER BY DESC ve COUNT(DISTINCT x) sapmaları ile 10 Lean-4 doğrulamalı 3VL kuralı.",
+          },
+        }[route.lang];
+        return {
+          title: meta.title,
+          description: meta.description,
+          lang: route.lang,
+          index: true,
+          jsonLd: {
+            "@context": "https://schema.org",
+            "@type": "TechArticle",
+            inLanguage: route.lang,
+            headline: meta.headline,
+            datePublished: "2026-12-27",
+            url: `${SITE_URL}${pathOf(route)}`,
+            isPartOf: { "@id": WEBSITE_ID },
+            author: {
+              "@type": "Person",
+              "@id": PERSON_ID,
+              name: PERSON.name,
+              url: `${SITE_URL}/`,
+            },
+          },
+        };
+      }
       if (route.slug === "ghg-precision-audit") {
         const meta = {
           en: {

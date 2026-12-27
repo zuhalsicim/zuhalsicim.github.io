@@ -8,6 +8,7 @@ export const BADGE_IDS = [
   "precision",
   "bug-hunter",
   "cliff-finder",
+  "qec-decoder",
 ] as const;
 
 export type BadgeId = (typeof BADGE_IDS)[number];
