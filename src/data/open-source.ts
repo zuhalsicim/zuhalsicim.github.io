@@ -16,7 +16,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-27";
+export const PR_STATES_CHECKED = "2026-12-28";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -317,6 +317,18 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Ends SMT-LIB comments at a carriage return in the lexer so CR-only files do not swallow the following command.",
       de: "Beendet SMT-LIB-Kommentare im Lexer auch bei einem Wagenrücklauf, sodass CR-Dateien den nächsten Befehl nicht verschlucken.",
       tr: "Lexer içinde SMT-LIB yorumlarını satır başı karakterinde de sonlandırır; böylece yalnızca CR kullanan dosyalar sonraki komutu yutmaz.",
+    },
+  },
+  {
+    repo: "ai-formalization-news",
+    number: 52,
+    url: "https://github.com/Beneficial-AI-Foundation/ai-formalization-news/pull/52",
+    state: "merged",
+    merged: "2026-12-28",
+    what: {
+      en: "Searches the job log for credentials regardless of how a run exits.",
+      de: "Durchsucht das Job-Log unabhängig vom Beendigungsstatus eines Laufs auf Zugangsdaten.",
+      tr: "Çalıştırma nasıl sonlanırsa sonlansın görev günlüğünde kimlik bilgisi sızıntısı arar.",
     },
   },
   {
@@ -957,17 +969,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Fixes padding invariance and window softmax underflow in rolling_attention.",
       de: "Behebt Padding-Invarianz und Fenster-Softmax-Underflow in rolling_attention.",
       tr: "rolling_attention içinde dolgu değişmezliğini ve pencere softmax alt taşmasını düzeltir.",
-    },
-  },
-  {
-    repo: "ai-formalization-news",
-    number: 52,
-    url: "https://github.com/Beneficial-AI-Foundation/ai-formalization-news/pull/52",
-    state: "open",
-    what: {
-      en: "Searches the job log for credentials regardless of how a run exits.",
-      de: "Durchsucht das Job-Log unabhängig vom Beendigungsstatus eines Laufs auf Zugangsdaten.",
-      tr: "Çalıştırma nasıl sonlanırsa sonlansın görev günlüğünde kimlik bilgisi sızıntısı arar.",
     },
   },
   {
