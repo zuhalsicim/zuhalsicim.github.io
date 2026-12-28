@@ -39,6 +39,16 @@ export const test = base.extend({
         },
       }),
     );
+    await page.route("https://scripts.simpleanalyticscdn.com/latest.js*", (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "application/javascript",
+        body: "",
+      }),
+    );
+    await page.route("https://queue.simpleanalyticscdn.com/*", (route) =>
+      route.fulfill({ status: 204 }),
+    );
     await use(page);
   },
 });
