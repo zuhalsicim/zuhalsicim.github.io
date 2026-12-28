@@ -33,3 +33,9 @@ export const CLOUDFLARE_WEB_ANALYTICS = {
   scriptOrigin: "https://static.cloudflareinsights.com",
   connectOrigin: "https://cloudflareinsights.com",
 } as const;
+
+/** Cookieless, EU-hosted Simple Analytics script and event queue (zero cookies). */
+export const SIMPLE_ANALYTICS = {
+  scriptOrigin: "https://scripts.simpleanalyticscdn.com",
+  queueOrigin: "https://queue.simpleanalyticscdn.com",
+} as const;
