@@ -5,7 +5,7 @@
 @media print {
   @page {
     size: A4;
-    margin: 8.5mm 10.5mm;
+    margin: 7.5mm 10mm;
   }
 
   :root {
@@ -21,8 +21,8 @@
   }
 
   body {
-    font-size: 6.05pt;
-    line-height: 1.17;
+    font-size: 5.85pt;
+    line-height: 1.15;
   }
 
   .skip,
@@ -40,6 +40,7 @@
   .more-repos-details,
   .stack-box,
   .background-cv,
+  #highlights,
   #summary,
   .footer-handles,
   .chart,
