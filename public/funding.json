@@ -116,7 +116,13 @@
         "wellKnown": "https://github.com/zuhalsicim/federated-clinical-audit/raw/main/.well-known/funding-manifest-urls"
       },
       "licenses": ["spdx:Apache-2.0"],
-      "tags": ["python", "differential-privacy", "federated-learning", "clinical-ai", "floating-point"]
+      "tags": [
+        "python",
+        "differential-privacy",
+        "federated-learning",
+        "clinical-ai",
+        "floating-point"
+      ]
     }
   ],
   "funding": {
