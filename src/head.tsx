@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Zuhal Karadavut
 
 import { UPDATED } from "./components/Layout.tsx";
-import { GOOGLE_SITE_VERIFICATION, SITE_URL } from "./config.ts";
+import { ALGOLIA_SITE_VERIFICATION, GOOGLE_SITE_VERIFICATION, SITE_URL } from "./config.ts";
 import { ABOUT, ABOUT_DE, ABOUT_TR, ALTERNATE_NAMES, PERSON, PROFILES } from "./data/profile.ts";
 import { PROJECTS, doiUrl } from "./data/projects.ts";
 import type { Lang } from "./data/types.ts";
@@ -716,6 +716,7 @@ export function Head({ route }: { route: Route }) {
         title="LLM-readable summary"
       />
       {isHome && <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />}
+      {isHome && <meta name="algolia-site-verification" content={ALGOLIA_SITE_VERIFICATION} />}
       {/* The hero poster is the largest element on the home page; CSS alone would find it late.
           Masks load in CORS mode, so the preload must be CORS too or the file downloads twice. */}
       {isHome && (

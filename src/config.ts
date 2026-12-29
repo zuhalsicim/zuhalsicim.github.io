@@ -6,6 +6,9 @@ export const SITE_URL = "https://zuhalsicimkaradavut.com";
 /** Proves the site to Google Search Console; removing it ends the verification. */
 export const GOOGLE_SITE_VERIFICATION = "GSzl7kOXkrBUzqJcpH-JeodJ7YrAIsmxn5AVuvnE_yg";
 
+/** Proves domain ownership to the Algolia DocSearch crawler (6FWJ9FV3GK). */
+export const ALGOLIA_SITE_VERIFICATION = "17BD197218A77ED8";
+
 interface ResultsApi {
   /** The only origin besides the site's own that the page may contact; the CSP allows it alone. */
   readonly origin: string;
