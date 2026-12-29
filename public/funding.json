@@ -6,7 +6,7 @@
     "role": "maintainer",
     "name": "Zuhal Karadavut",
     "email": "sicimzuhal@gmail.com",
-    "description": "Independent open-source maintainer and researcher in Germany (ORCID 0009-0008-0228-3282) developing formally verified Rust and Lean 4 systems (vericore, accepted Rust Munich 2027/1 talk), Apache-2.0 scientific computing and SQL/LLM evaluation packages (~2,668 combined monthly PyPI downloads across 6 packages), and 26+ merged upstream PRs across llama.cpp, SciPy, Qiskit, cvc5, and PhiFlow.",
+    "description": "Independent open-source maintainer and researcher in Germany (ORCID 0009-0008-0228-3282) developing formally verified Rust and Lean 4 systems (vericore, accepted Rust Munich 2027/1 talk), Apache-2.0 SQL 3VL, scientific, quantum, and clinical verification tools (~2,668 combined monthly PyPI downloads across 6 packages), and 28+ merged upstream PRs across llama.cpp, SciPy, Qiskit, cvc5, hax, and PhiFlow.",
     "webpageUrl": {
       "url": "https://zuhalsicimkaradavut.com",
       "wellKnown": "https://zuhalsicimkaradavut.com/.well-known/funding-manifest-urls"
@@ -16,7 +16,7 @@
     {
       "guid": "vericore",
       "name": "vericore",
-      "description": "Formally verified Rust and Lean 4.36.0 systems toolkit containing 861 machine-checked Lean 4 theorems and 13 safe Rust crates targeting deterministic verification and systems reliability (accepted talk at Rust Munich 2027/1).",
+      "description": "Formally verified Rust and Lean 4.36.0 systems toolkit containing 861 machine-checked Lean 4 theorems (0 sorry, 0 Classical.choice), 13 zero-dependency safe Rust crates, a C11/C++20/WASM ABI, and a SARIF 2.1.0 proof-bypass certifier (accepted talk at Rust Munich 2027/1).",
       "webpageUrl": {
         "url": "https://zuhalsicimkaradavut.com",
         "wellKnown": "https://zuhalsicimkaradavut.com/.well-known/funding-manifest-urls"
@@ -31,7 +31,7 @@
     {
       "guid": "sql-rewrite-scorecard",
       "name": "sql-rewrite-scorecard",
-      "description": "Apache-2.0 Python toolkit and reproducible benchmark suite for deterministic SQL query rewrite evaluation (Zenodo DOI 10.5281/zenodo.24952532, 17 forks, 13 contributors including 11 external Winter of Code Social contributors).",
+      "description": "Apache-2.0 v1.9.0 Lean 4-formalized SQL three-valued logic verification toolkit (16 rules, 12 schema-gated CI checks, SARIF 2.1.0 GitHub Action, SQLite/PostgreSQL/MySQL dialects, Zenodo DOI 10.5281/zenodo.24952531) with 5-engine differential fuzzing that uncovered production bugs in sqlglot, Polars, and Apache DataFusion.",
       "webpageUrl": {
         "url": "https://zuhalsicimkaradavut.com",
         "wellKnown": "https://zuhalsicimkaradavut.com/.well-known/funding-manifest-urls"
@@ -41,7 +41,7 @@
         "wellKnown": "https://github.com/zuhalsicim/sql-rewrite-scorecard/raw/main/.well-known/funding-manifest-urls"
       },
       "licenses": ["spdx:Apache-2.0"],
-      "tags": ["python", "sql", "databases", "benchmarking", "evaluation"]
+      "tags": ["python", "sql", "databases", "formal-verification", "lean4"]
     },
     {
       "guid": "sciml-precision-audit",
@@ -57,6 +57,66 @@
       },
       "licenses": ["spdx:Apache-2.0"],
       "tags": ["python", "scientific-computing", "floating-point", "numerical-analysis", "sciml"]
+    },
+    {
+      "guid": "invaria",
+      "name": "invaria",
+      "description": "Apache-2.0 Python verification control plane that catches silent numerical, physical, and quantization failures (including cross-architecture FP8/BF16/INT4 and NVIDIA Blackwell sm_120 differential precision drift) before merge, featuring an RLS audit ledger and SARIF 2.1.0 CI gate.",
+      "webpageUrl": {
+        "url": "https://zuhalsicimkaradavut.com",
+        "wellKnown": "https://zuhalsicimkaradavut.com/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/zuhalsicim/invaria",
+        "wellKnown": "https://github.com/zuhalsicim/invaria/raw/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:Apache-2.0"],
+      "tags": ["python", "verification", "floating-point", "quantization", "sarif"]
+    },
+    {
+      "guid": "qec-compiler-verifier",
+      "name": "qec-compiler-verifier",
+      "description": "Apache-2.0 pure-Rust planar surface-code quantum error correction decoder (MWPM, Union-Find, and INT8 quantized decoders) paired with a PyZX, Z3, and OR-Tools CP-SAT formal quantum compiler equivalence verifier.",
+      "webpageUrl": {
+        "url": "https://zuhalsicimkaradavut.com",
+        "wellKnown": "https://zuhalsicimkaradavut.com/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/zuhalsicim/qec-compiler-verifier",
+        "wellKnown": "https://github.com/zuhalsicim/qec-compiler-verifier/raw/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:Apache-2.0"],
+      "tags": ["rust", "quantum-computing", "qec", "formal-verification", "compilers"]
+    },
+    {
+      "guid": "qec-lindblad-audit",
+      "name": "qec-lindblad-audit",
+      "description": "Apache-2.0 numerical positivity, Hermiticity, and CPTP trace-preservation audit suite for Rydberg Lindblad master-equation solvers paired with neutral-atom erasure and Z-biased quantum error correction benchmarks.",
+      "webpageUrl": {
+        "url": "https://zuhalsicimkaradavut.com",
+        "wellKnown": "https://zuhalsicimkaradavut.com/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/zuhalsicim/qec-lindblad-audit",
+        "wellKnown": "https://github.com/zuhalsicim/qec-lindblad-audit/raw/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:Apache-2.0"],
+      "tags": ["python", "quantum-computing", "qec", "numerical-analysis", "physics"]
+    },
+    {
+      "guid": "federated-clinical-audit",
+      "name": "federated-clinical-audit",
+      "description": "Apache-2.0 reproducible verification suite auditing non-IID minority-hospital collapse in federated clinical AI models and detecting DP-SGD L2-sensitivity bound violations caused by fp16 and bf16 gradient clipping drift.",
+      "webpageUrl": {
+        "url": "https://zuhalsicimkaradavut.com",
+        "wellKnown": "https://zuhalsicimkaradavut.com/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/zuhalsicim/federated-clinical-audit",
+        "wellKnown": "https://github.com/zuhalsicim/federated-clinical-audit/raw/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:Apache-2.0"],
+      "tags": ["python", "differential-privacy", "federated-learning", "clinical-ai", "floating-point"]
     }
   ],
   "funding": {
@@ -79,7 +139,7 @@
         "guid": "oss-grant-general",
         "status": "active",
         "name": "Open-Source Verification & Evaluation Grant",
-        "description": "One-time foundation grant funding formal verification work in vericore (Lean 4 + Rust), deterministic SQL rewrite benchmarking in sql-rewrite-scorecard, and cross-architecture numerical precision auditing in sciml-precision-audit.",
+        "description": "One-time foundation grant funding formal verification and deterministic scientific auditing across vericore (Lean 4 + Rust), sql-rewrite-scorecard (v1.9.0 16-rule SQL 3VL gate), invaria (numerical/quantization CI gate), sciml-precision-audit, qec-compiler-verifier, qec-lindblad-audit, and federated-clinical-audit.",
         "amount": 25000,
         "currency": "USD",
         "frequency": "one-time",
