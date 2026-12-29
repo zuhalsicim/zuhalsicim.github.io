@@ -669,17 +669,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
-    repo: "docc",
-    number: 1314,
-    url: "https://github.com/daisytuner/docc/pull/1314",
-    state: "open",
-    what: {
-      en: "Passes DOCC compiler plugin options with --pass-plugin-arg on LLVM 24+.",
-      de: "Übergibt DOCC-Compiler-Plugin-Optionen ab LLVM 24 mit --pass-plugin-arg.",
-      tr: "LLVM 24 ve sonrasında DOCC derleyici eklentisi seçeneklerini --pass-plugin-arg ile iletir.",
-    },
-  },
-  {
     repo: "NVIDIA/warp",
     number: 2485,
     url: "https://github.com/NVIDIA/warp/pull/2485",
