@@ -7,7 +7,7 @@ import { Island } from "../components/Island.tsx";
 import { Portrait } from "../components/Portrait.tsx";
 import { ProfileItems, PublishedItems } from "../components/ProfileLinks.tsx";
 import { ProjectVisual } from "../components/ProjectVisual.tsx";
-import { ProofStrip } from "../components/ProofAndBrief.tsx";
+import { ProofStrip, ReviewerPath } from "../components/ProofAndBrief.tsx";
 import { RuleSection } from "../components/RuleSection.tsx";
 import { TechLogoWall } from "../components/TechLogoWall.tsx";
 import { PR_STATES_CHECKED, PULL_REQUESTS, type PullRequest } from "../data/open-source.ts";
@@ -229,6 +229,8 @@ export function Home({ lang }: { lang: Lang }) {
           <ProfileItems group="primary" />
         </ul>
       </section>
+
+      <ReviewerPath lang={lang} />
 
       <Island name="hero" lang={lang} />
 

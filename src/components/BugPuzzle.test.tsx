@@ -28,7 +28,7 @@ describe("BugPuzzle", () => {
     expect(screen.getByText(/Failing input:/i)).toBeTruthy();
   });
 
-  it("loads the four extra upstream bugs and tracks first-try solves", async () => {
+  it("loads the six extra upstream bugs and tracks first-try solves", async () => {
     render(<BugPuzzle />);
 
     const qiskitLine = await screen.findByRole("button", {
@@ -37,7 +37,14 @@ describe("BugPuzzle", () => {
     fireEvent.click(qiskitLine);
     expect(screen.getByText(/Qiskit\/qiskit#17753/)).toBeTruthy();
     expect(screen.getByText("First try")).toBeTruthy();
-    expect(screen.getByText("Solved 1 / 6 · First try: 1")).toBeTruthy();
+    expect(screen.getByText("Solved 1 / 8 · First try: 1")).toBeTruthy();
+
+    const z3Line = await screen.findByRole("button", {
+      name: /strchr\(str, ' '\) == nullptr/,
+    });
+    fireEvent.click(z3Line);
+    expect(screen.getByText(/Z3Prover\/z3#12293/)).toBeTruthy();
+    expect(screen.getByText("Solved 2 / 8 · First try: 2")).toBeTruthy();
   });
 
   it("renders German prompts and feedback when lang is de", () => {

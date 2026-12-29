@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Zuhal Karadavut
 
-import { EXECUTIVE_BRIEF, PROOF_STRIP, cvFor } from "../data/profile.ts";
+import { EXECUTIVE_BRIEF, PROOF_STRIP, REVIEWER_PATH, cvFor } from "../data/profile.ts";
 import type { Lang } from "../data/types.ts";
 import { STRINGS } from "../i18n.ts";
 
@@ -44,6 +44,26 @@ export function ProofStrip({
         )}
       </ul>
     </nav>
+  );
+}
+
+export function ReviewerPath({ lang, baseHref = "" }: { lang: Lang; baseHref?: string }) {
+  const t = STRINGS[lang];
+  return (
+    <section id="highlights" aria-labelledby="highlights-title">
+      <h2 id="highlights-title">{t.reviewerPath}</h2>
+      <ul className="brief-grid">
+        {REVIEWER_PATH.map((card) => (
+          <li key={card.id} className="brief-card">
+            <h3>{card.heading[lang]}</h3>
+            <p>{card.body[lang]}</p>
+            <p className="card-links">
+              <a href={`${baseHref}${card.href}`}>{card.linkLabel[lang]} →</a>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

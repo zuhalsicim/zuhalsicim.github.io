@@ -268,4 +268,130 @@ export const EXTRA_PUZZLES: readonly BugPuzzleItem[] = [
     },
     sourceUrl: "https://zuhalsicimkaradavut.com/sql-null/",
   },
+  {
+    id: "z3-smtlib-quote",
+    title: {
+      en: "Puzzle 7: SMT-LIB 2 symbol printer (Microsoft Z3 #12293, merged)",
+      de: "Rätsel 7: SMT-LIB-2-Symbolausgabe (Microsoft Z3 #12293, gemerged)",
+      tr: "Bulmaca 7: SMT-LIB 2 sembol yazıcı (Microsoft Z3 #12293, merge edildi)",
+    },
+    prompt: {
+      en: "Simple identifiers round-trip cleanly. Click the line that prints non-simple SMT-LIB 2 symbols unquoted and breaks benchmark reparsing.",
+      de: "Einfache Bezeichner werden sauber geparst. Klicken Sie auf die Zeile, die nicht-einfache SMT-LIB-2-Symbole ohne Pipe-Quotes druckt und das Einlesen bricht.",
+      tr: "Basit tanımlayıcılar sorunsuz okunuyor. Basit olmayan SMT-LIB 2 sembollerini tırnaksız basıp benchmark ayrıştırmasını bozan satıra tıklayın.",
+    },
+    lines: [
+      {
+        text: "static void display_symbol(std::ostream& out, symbol const& s) {",
+        hint: {
+          en: "The helper writes a Z3 symbol into an SMT-LIB 2 benchmark stream.",
+          de: "Die Funktion schreibt ein Z3-Symbol in einen SMT-LIB-2-Ausgabestrom.",
+          tr: "Yardımcı fonksiyon bir Z3 sembolünü SMT-LIB 2 akışına yazıyor.",
+        },
+      },
+      {
+        text: "    if (s.is_numerical()) { out << s; return; }",
+        hint: {
+          en: "Numerical internal symbols are handled on their own path.",
+          de: "Numerische interne Symbole haben ihren eigenen Pfad.",
+          tr: "Sayısal dahili semboller kendi yolunda işleniyor.",
+        },
+      },
+      {
+        text: "    char const* str = s.bare_str();",
+        hint: {
+          en: "Reading the raw C string is fine before checking its characters.",
+          de: "Das Lesen des rohen C-Strings vor der Zeichenprüfung ist in Ordnung.",
+          tr: "Karakter kontrolünden önce ham C dizisini okumak doğru.",
+        },
+      },
+      {
+        text: "    if (strchr(str, ' ') == nullptr) { out << str; return; }",
+        bug: true,
+        hint: {
+          en: "Found it.",
+          de: "Gefunden.",
+          tr: "Buldunuz.",
+        },
+      },
+      {
+        text: "    out << '|' << str << '|';",
+        hint: {
+          en: "Pipe quoting works when reached, so check the guard condition one line above.",
+          de: "Pipe-Quoting funktioniert, sobald es erreicht wird; prüfen Sie die Bedingung eine Zeile darüber.",
+          tr: "Pipe ile tırnaklama çalışıyor; bir satır üstteki koşulu kontrol edin.",
+        },
+      },
+    ],
+    explanation: {
+      en: "Checking only for spaces misses symbols starting with a digit or containing SMT-LIB 2 delimiters such as parentheses, colons, semicolons, quotes, or brackets. Checking every character against the SMT-LIB 2 simple-symbol grammar quotes all non-simple names so exported benchmarks reparse cleanly (merged in Z3Prover/z3#12293).",
+      de: "Die Prüfung nur auf Leerzeichen übersieht Symbole mit führender Ziffer oder SMT-LIB-2-Trennzeichen wie Klammern, Doppelpunkten, Semikolons oder Anführungszeichen. Eine vollständige Simple-Symbol-Prüfung setzt alle nicht-einfachen Namen in Pipe-Quotes (gemerged in Z3Prover/z3#12293).",
+      tr: "Yalnızca boşluk kontrolü yapmak, rakamla başlayan veya parantez, iki nokta, noktalı virgül, tırnak gibi SMT-LIB 2 ayırıcıları içeren sembolleri kaçırır. SMT-LIB 2 basit sembol dilbilgisine göre tüm karakterleri kontrol etmek dışa aktarılan dosyaların hatasız okunmasını sağlar (Z3Prover/z3#12293).",
+    },
+    counterexample: {
+      en: "Symbol '0x' or 'a;b' printed unquoted as a syntax error / comment instead of |0x| and |a;b|.",
+      de: "Symbol '0x' oder 'a;b' wurde ungequotet als Syntaxfehler bzw. Kommentar statt |0x| und |a;b| gedruckt.",
+      tr: "'0x' veya 'a;b' sembolü |0x| ve |a;b| yerine tırnaksız basılıp sözdizimi hatasına / yoruma dönüştü.",
+    },
+    sourceUrl: "https://github.com/Z3Prover/z3/pull/12293",
+  },
+  {
+    id: "sqlglot-outer-nonnull",
+    title: {
+      en: "Puzzle 8: Outer-join NOT NULL propagation (sqlglot #9542, fixed upstream)",
+      de: "Rätsel 8: Outer-Join-NOT-NULL-Weitergabe (sqlglot #9542, upstream behoben)",
+      tr: "Bulmaca 8: Outer-join NOT NULL aktarımı (sqlglot #9542, upstream düzeltildi)",
+    },
+    prompt: {
+      en: "Inner joins behave identically. Click the line that keeps a right-side column marked NOT NULL after a LEFT JOIN and flips query results.",
+      de: "Inner Joins verhalten sich identisch. Klicken Sie auf die Zeile, die eine rechte Spalte nach einem LEFT JOIN weiter als NOT NULL markiert und Ergebnisse verfälscht.",
+      tr: "Inner join sorguları doğru çalışıyor. LEFT JOIN sonrasında sağ tablo sütununu hala NOT NULL sayarak sonuçları değiştiren satıra tıklayın.",
+    },
+    lines: [
+      {
+        text: "def annotate_join_columns(scope, schema):",
+        hint: {
+          en: "Type annotation walks table columns from the schema.",
+          de: "Die Typ-Annotation liest Tabellenspalten aus dem Schema.",
+          tr: "Tip etiketleme şemadan tablo sütunlarını okuyor.",
+        },
+      },
+      {
+        text: "    for col in scope.columns:",
+        hint: {
+          en: "Iterating over columns in the SELECT / WHERE scope is fine.",
+          de: "Die Iteration über Spalten im Scope ist korrekt.",
+          tr: "Kapsamdaki sütunları dolaşmak doğru.",
+        },
+      },
+      {
+        text: '        col.meta["nonnull"] = schema.is_nonnull(col.table, col.name)',
+        bug: true,
+        hint: {
+          en: "Found it.",
+          de: "Gefunden.",
+          tr: "Buldunuz.",
+        },
+      },
+      {
+        text: "    return scope",
+        hint: {
+          en: "Returning the scope happens after the wrong metadata was attached.",
+          de: "Der Scope wird erst zurückgegeben, nachdem die falschen Metadaten gesetzt wurden.",
+          tr: "Scope, yanlış üst veri eklendikten sonra döndürülüyor.",
+        },
+      },
+    ],
+    explanation: {
+      en: "A base-table NOT NULL constraint does not survive the nullable side of a LEFT, RIGHT, or FULL OUTER JOIN. Clearing meta['nonnull'] on null-extended join sources stopped downstream rewrites from folding r.y IS NULL to FALSE on 8 of 8 outer-join tests (reported in tobymao/sqlglot#9542 and fixed upstream).",
+      de: "Eine NOT-NULL-Zusicherung der Basistabelle gilt auf der nullable-Seite eines LEFT-, RIGHT- oder FULL-OUTER-JOIN nicht mehr. Das Zurücksetzen von meta['nonnull'] auf null-erweiterten Join-Quellen verhinderte falsches Falten von r.y IS NULL zu FALSE in 8 von 8 Tests (gemeldet in tobymao/sqlglot#9542, upstream behoben).",
+      tr: "Taban tablodaki NOT NULL kısıtı LEFT, RIGHT veya FULL OUTER JOIN'in boş bırakılabilen tarafında geçerli değildir. Null ile genişleyebilen join kaynaklarında meta['nonnull'] işaretini temizlemek 8/8 outer-join testinde r.y IS NULL ifadesinin yanlışlıkla FALSE'a indirgenmesini önledi (tobymao/sqlglot#9542, upstream düzeltildi).",
+    },
+    counterexample: {
+      en: "SELECT l.id FROM l LEFT JOIN r ON l.id = r.id WHERE r.y IS NULL: optimizer folded WHERE to FALSE and dropped unmatched rows.",
+      de: "SELECT l.id FROM l LEFT JOIN r ON l.id = r.id WHERE r.y IS NULL: Optimizer faltete WHERE zu FALSE und verwarf alle ungepaarten Zeilen.",
+      tr: "SELECT l.id FROM l LEFT JOIN r ON l.id = r.id WHERE r.y IS NULL: eniyileyici WHERE koşulunu FALSE yapıp eşleşmeyen satırları sildi.",
+    },
+    sourceUrl: "https://github.com/tobymao/sqlglot/issues/9542",
+  },
 ];

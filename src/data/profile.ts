@@ -130,7 +130,7 @@ const PROFILE_LIST = [
     id: "pypi",
     label: "PyPI",
     href: "https://pypi.org/user/zuhalsicim/",
-    published: "5 packages",
+    published: "6 packages",
     sameAs: true,
     printed: false,
   },
@@ -167,10 +167,10 @@ export interface PublishedTool {
 export const PUBLISHED_TOOLS: readonly PublishedTool[] = [
   {
     icon: "pypi",
-    label: "PyPI (5 packages)",
+    label: "PyPI (6 packages)",
     href: "https://pypi.org/user/zuhalsicim/",
     summary:
-      "sciml-precision-audit, sim-tools-mcp, how-many-questions, table-aware-chunking, resumable-eval",
+      "sql-rewrite-scorecard (v1.9.0, 32+ external contributors), sciml-precision-audit, sim-tools-mcp, how-many-questions, table-aware-chunking, resumable-eval",
   },
   {
     icon: "marketplace",
@@ -248,13 +248,13 @@ export const ALTERNATE_NAMES = [
 
 /** One sentence about me for machines: the Person record and llms.txt both use it. */
 export const ABOUT =
-  "Computer scientist and software engineer in Marburg, Germany (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), working on AI for Science, numerical reliability, formal verification, and security-by-design systems, with fixes merged into SciPy, Qiskit, Slint, tesseract-jax (Pasteur Labs), parselmouth (prefix.dev), PhiFlow (TUM), raytrax and vmecpp (Proxima Fusion), earthkit-data (ECMWF), e3j (InstaDeep), kraftkit (Unikraft), pyopencl, solver-benchmark, and ClickHouse mcp-clickhouse.";
+  "Computer scientist and software engineer in Marburg, Germany (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), working on AI for Science, numerical reliability, formal verification, and security-by-design systems, first author of arXiv:2612.35076, maintainer of sql-rewrite-scorecard (PyPI v1.9.0, 32+ external contributors), with 35 fixes merged across 27 projects including Django, Microsoft Z3, cvc5, Hugging Face Transformers, SciPy, Qiskit, Slint, PostHog, Riverlane QStone, hax, NumPyro, tesseract-jax (Pasteur Labs), parselmouth (prefix.dev), PhiFlow (TUM), raytrax and vmecpp (Proxima Fusion), earthkit-data (ECMWF), e3j (InstaDeep), kraftkit (Unikraft), pyopencl, and ClickHouse mcp-clickhouse.";
 
 export const ABOUT_DE =
-  "Informatikerin und Softwareentwicklerin in Marburg (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), Schwerpunkt AI for Science, numerische Zuverlässigkeit, formale Verifikation und Security-by-Design-Systeme, mit in SciPy, Qiskit, Slint, parselmouth (prefix.dev), PhiFlow (TUM), raytrax und vmecpp (Proxima Fusion), earthkit-data (ECMWF), e3j (InstaDeep), kraftkit (Unikraft), pyopencl, solver-benchmark und ClickHouse mcp-clickhouse gemergten Fixes.";
+  "Informatikerin und Softwareentwicklerin in Marburg (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), Schwerpunkt AI for Science, numerische Zuverlässigkeit, formale Verifikation und Security-by-Design-Systeme, Erstautorin von arXiv:2612.35076, Maintainerin von sql-rewrite-scorecard (PyPI v1.9.0, 32+ externe Beitragende), mit 35 gemergten Fixes in 27 Projekten, darunter Django, Microsoft Z3, cvc5, Hugging Face Transformers, SciPy, Qiskit, Slint, PostHog, Riverlane QStone, hax, NumPyro, tesseract-jax (Pasteur Labs), parselmouth (prefix.dev), PhiFlow (TUM), raytrax und vmecpp (Proxima Fusion), earthkit-data (ECMWF), e3j (InstaDeep), kraftkit (Unikraft), pyopencl und ClickHouse mcp-clickhouse.";
 
 export const ABOUT_TR =
-  "Marburg, Almanya'da yaşayan bilgisayar bilimci ve yazılım mühendisi (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU); AI for Science, nümerik güvenilirlik, formel doğrulama ve security-by-design sistemler üzerine çalışıyor; SciPy, Qiskit, Slint, parselmouth (prefix.dev), PhiFlow (TUM), raytrax ve vmecpp (Proxima Fusion), earthkit-data (ECMWF), e3j (InstaDeep), kraftkit (Unikraft), pyopencl, solver-benchmark ve ClickHouse mcp-clickhouse repolarına merge edilen düzeltmeleri bulunuyor.";
+  "Marburg, Almanya'da yaşayan bilgisayar bilimci ve yazılım mühendisi (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU); AI for Science, nümerik güvenilirlik, formel doğrulama ve security-by-design sistemler üzerine çalışıyor; arXiv:2612.35076 birinci yazarı, sql-rewrite-scorecard (PyPI v1.9.0, 32+ dış katılımcı) sorumlusu ve Django, Microsoft Z3, cvc5, Hugging Face Transformers, SciPy, Qiskit, Slint, PostHog, Riverlane QStone, hax, NumPyro, tesseract-jax (Pasteur Labs), parselmouth (prefix.dev), PhiFlow (TUM), raytrax ve vmecpp (Proxima Fusion), earthkit-data (ECMWF), e3j (InstaDeep), kraftkit (Unikraft), pyopencl ile ClickHouse mcp-clickhouse dahil 27 projede 35 merge edilmiş düzeltmesi bulunuyor.";
 
 export const ROLE: Localized<string> = {
   en: "Software Engineer & Computer Scientist: Python Backend Systems, AI for Science & Formal Verification",
@@ -277,17 +277,50 @@ export interface ProofBadge {
 export const PROOF_STRIP: readonly ProofBadge[] = [
   {
     label: {
-      en: "VeriCore · 861 Lean 4 Proofs & WASM",
-      de: "VeriCore · 861 Lean-4-Sätze & WASM",
-      tr: "VeriCore · 861 Lean 4 Teoremi & WASM",
+      en: "35 Merged PRs · Django, Z3, cvc5, Transformers, SciPy, Qiskit",
+      de: "35 gemergte PRs · Django, Z3, cvc5, Transformers, SciPy, Qiskit",
+      tr: "35 Merge PR · Django, Z3, cvc5, Transformers, SciPy, Qiskit",
+    },
+    href: "#open-source",
+    merged: true,
+  },
+  {
+    label: {
+      en: "arXiv:2612.35076 · First-Author Fluid & GPU Paper",
+      de: "arXiv:2612.35076 · Erstautorin-Paper (Strömung & GPU)",
+      tr: "arXiv:2612.35076 · İlk Yazar Akışkan & GPU Makalesi",
+    },
+    href: "https://arxiv.org/abs/2612.35076",
+  },
+  {
+    label: {
+      en: "sql-rewrite-scorecard · PyPI v1.9.0 · 32+ Contributors",
+      de: "sql-rewrite-scorecard · PyPI v1.9.0 · 32+ Beitragende",
+      tr: "sql-rewrite-scorecard · PyPI v1.9.0 · 32+ Katılımcı",
+    },
+    href: "https://zuhalsicimkaradavut.com/sql-null/",
+  },
+  {
+    label: {
+      en: "Blackwell sm_120 Precision Atlas · Live Lab",
+      de: "Blackwell sm_120 Präzisions-Atlas · Live-Labor",
+      tr: "Blackwell sm_120 Precision Atlası · Canlı Lab",
+    },
+    href: "https://zuhalsicimkaradavut.com/blackwell-atlas/",
+  },
+  {
+    label: {
+      en: "VeriCore · 861 Lean 4 Proofs & Safe Rust",
+      de: "VeriCore · 861 Lean-4-Sätze & Safe Rust",
+      tr: "VeriCore · 861 Lean 4 Teoremi & Safe Rust",
     },
     href: "https://zuhalsicimkaradavut.com/vericore/",
   },
   {
     label: {
-      en: "PhysDeck · 7 Browser Sims",
-      de: "PhysDeck · 7 Browser-Simulationen",
-      tr: "PhysDeck · 7 Tarayıcı Simülasyonu",
+      en: "PhysDeck · 7 WebGPU Sims",
+      de: "PhysDeck · 7 WebGPU-Simulationen",
+      tr: "PhysDeck · 7 WebGPU Simülasyonu",
     },
     href: "https://zuhalsicimkaradavut.com/physdeck/",
   },
@@ -301,43 +334,38 @@ export const PROOF_STRIP: readonly ProofBadge[] = [
   },
   {
     label: {
-      en: "Tunnel-Taught · WebGPU Fluid",
-      de: "Tunnel-Taught · WebGPU-Strömung",
-      tr: "Tunnel-Taught · WebGPU Akışkan",
+      en: "Merged: Django #22562",
+      de: "Gemerged: Django #22562",
+      tr: "Merge edildi: Django #22562",
     },
-    href: "https://zuhalsicimkaradavut.com/tunnel-taught/",
+    href: "https://github.com/django/django/pull/22562",
+    merged: true,
   },
   {
     label: {
-      en: "Dynamics Release Gate · Grid Game & RK4",
-      de: "Dynamics Release Gate · Netzspiel & RK4",
-      tr: "Dynamics Release Gate · Şebeke Oyunu & RK4",
+      en: "Merged: Z3 #12293",
+      de: "Gemerged: Z3 #12293",
+      tr: "Merge edildi: Z3 #12293",
     },
-    href: "https://zuhalsicimkaradavut.com/dynamics-release-gate/",
+    href: "https://github.com/Z3Prover/z3/pull/12293",
+    merged: true,
   },
   {
     label: {
-      en: "Scientia Finita · Lean 4 & WebGPU",
-      de: "Scientia Finita · Lean 4 & WebGPU",
-      tr: "Scientia Finita · Lean 4 & WebGPU",
+      en: "Merged: Transformers #51462",
+      de: "Gemerged: Transformers #51462",
+      tr: "Merge edildi: Transformers #51462",
     },
-    href: "https://scientia-finita.github.io/",
+    href: "https://github.com/huggingface/transformers/pull/51462",
+    merged: true,
   },
   {
     label: {
-      en: "sciml-precision-audit · PyPI & DOI",
-      de: "sciml-precision-audit · PyPI & DOI",
-      tr: "sciml-precision-audit · PyPI & DOI",
+      en: "Merged: cvc5 #13471",
+      de: "Gemerged: cvc5 #13471",
+      tr: "Merge edildi: cvc5 #13471",
     },
-    href: "https://doi.org/10.5281/zenodo.24952426",
-  },
-  {
-    label: {
-      en: "Merged: Slint #15457",
-      de: "Gemerged: Slint #15457",
-      tr: "Merge edildi: Slint #15457",
-    },
-    href: "https://github.com/slint-ui/slint/pull/15457",
+    href: "https://github.com/cvc5/cvc5/pull/13471",
     merged: true,
   },
   {
@@ -347,24 +375,6 @@ export const PROOF_STRIP: readonly ProofBadge[] = [
       tr: "Merge edildi: SciPy #26906",
     },
     href: "https://github.com/scipy/scipy/pull/26906",
-    merged: true,
-  },
-  {
-    label: {
-      en: "Merged: PhiFlow #219",
-      de: "Gemerged: PhiFlow #219",
-      tr: "Merge edildi: PhiFlow #219",
-    },
-    href: "https://github.com/tum-pbs/PhiFlow/pull/219",
-    merged: true,
-  },
-  {
-    label: {
-      en: "Merged: raytrax #110",
-      de: "Gemerged: raytrax #110",
-      tr: "Merge edildi: raytrax #110",
-    },
-    href: "https://github.com/proximafusion/raytrax/pull/110",
     merged: true,
   },
 ];
@@ -381,6 +391,67 @@ export interface BriefCard {
   readonly href: string;
   readonly linkLabel: Localized<string>;
 }
+
+/** Compact 3-card path above the wave canvas so hiring engineers can verify the strongest work in 60 seconds. */
+export const REVIEWER_PATH: readonly BriefCard[] = [
+  {
+    id: "merged-code",
+    heading: {
+      en: "Code merged into tools you know",
+      de: "Code gemerged in bekannten Codebases",
+      tr: "Tanıdığınız araçlara merge edilen kodlar",
+    },
+    body: {
+      en: `${String(MERGED_PR_COUNT)} merged upstream PRs across 27 projects in Python, C++, Rust, Lean 4, and Go: Django, Microsoft Z3 (x2), cvc5, Hugging Face Transformers, SciPy, IBM Qiskit, PostHog, ClickHouse, Slint, Proxima Fusion, ECMWF, Riverlane, Pasteur Labs, and TUM PhiFlow.`,
+      de: `${String(MERGED_PR_COUNT)} gemergte Upstream-PRs in 27 Projekten (Python, C++, Rust, Lean 4, Go): Django, Microsoft Z3 (2x), cvc5, Hugging Face Transformers, SciPy, IBM Qiskit, PostHog, ClickHouse, Slint, Proxima Fusion, ECMWF, Riverlane, Pasteur Labs und TUM PhiFlow.`,
+      tr: `Python, C++, Rust, Lean 4 ve Go dillerinde 27 projede ${String(MERGED_PR_COUNT)} merge edilmiş upstream PR: Django, Microsoft Z3 (2x), cvc5, Hugging Face Transformers, SciPy, IBM Qiskit, PostHog, ClickHouse, Slint, Proxima Fusion, ECMWF, Riverlane, Pasteur Labs ve TUM PhiFlow.`,
+    },
+    href: "#open-source",
+    linkLabel: {
+      en: `Inspect all ${String(MERGED_PR_COUNT)} merged PRs`,
+      de: `Alle ${String(MERGED_PR_COUNT)} gemergten PRs ansehen`,
+      tr: `Tüm ${String(MERGED_PR_COUNT)} merge edilmiş PR'ı incele`,
+    },
+  },
+  {
+    id: "engine-bugs",
+    heading: {
+      en: "Real bugs caught in production engines",
+      de: "Echte Fehler in produktiven Engines gefunden",
+      tr: "Gerçek motorlarda yakalanan sessiz hatalar",
+    },
+    body: {
+      en: "Cross-engine SQL differential testing caught silent wrong-row bugs in Polars, Apache DataFusion, and sqlglot (fixed upstream in #9542). Try spotting 8 real upstream bugs interactively right below.",
+      de: "Engine-übergreifende SQL-Differentialtests fanden stille Fehlzeilen in Polars, Apache DataFusion und sqlglot (upstream in #9542 behoben). Direkt darunter lassen sich 8 echte Upstream-Bugs interaktiv finden.",
+      tr: "Çoklu SQL motoru diferansiyel testleri Polars, Apache DataFusion ve sqlglot (upstream #9542 ile düzeltildi) içinde sessiz yanlış satır hataları yakaladı. Hemen aşağıda 8 gerçek upstream hatasını etkileşimli olarak bulabilirsiniz.",
+    },
+    href: "#playground",
+    linkLabel: {
+      en: "Try the 8 interactive bug puzzles",
+      de: "Die 8 interaktiven Bug-Rätsel testen",
+      tr: "8 etkileşimli hata bulmacasını dene",
+    },
+  },
+  {
+    id: "maintainer-paper",
+    heading: {
+      en: "Maintainer & first-author research",
+      de: "Maintainerin & Erstautorin-Forschung",
+      tr: "Açık kaynak sorumlusu & ilk yazar araştırması",
+    },
+    body: {
+      en: "Maintainer of sql-rewrite-scorecard (PyPI v1.9.0, 32+ external contributors, 42 forks, OpenSSF Passing) and VeriCore (861 Lean 4 proofs, 0 sorry, 13 zero-unsafe Rust crates). First author of arXiv:2612.35076 and the Blackwell sm_120 Precision Atlas.",
+      de: "Maintainerin von sql-rewrite-scorecard (PyPI v1.9.0, 32+ externe Beitragende, 42 Forks, OpenSSF Passing) und VeriCore (861 Lean-4-Sätze, 0 sorry, 13 unsafe-freie Rust-Crates). Erstautorin von arXiv:2612.35076 und des Blackwell sm_120 Präzisions-Atlas.",
+      tr: "sql-rewrite-scorecard (PyPI v1.9.0, 32+ dış katılımcı, 42 fork, OpenSSF Passing) ve VeriCore (861 Lean 4 teoremi, 0 sorry, 13 unsafe-free Rust paketi) sorumlusu. arXiv:2612.35076 ve Blackwell sm_120 Precision Atlası birinci yazarı.",
+    },
+    href: "#projects",
+    linkLabel: {
+      en: "Explore projects, paper & live labs",
+      de: "Projekte, Paper & Live-Labore ansehen",
+      tr: "Projeleri, makaleyi ve canlı laboratuvarları incele",
+    },
+  },
+];
 
 export const STACK_SUMMARY: Localized<string> = {
   en: "Python, async FastAPI, PostgreSQL (row-level security), Kubernetes (OpenShift), PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, TypeScript, WebGPU, and CUDA.",
@@ -412,9 +483,9 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       tr: "Upstream açık kaynak",
     },
     body: {
-      en: `${String(MERGED_PR_COUNT)} merged upstream code PRs (including cvc5 #13471, Pruna #807, NumPyro #2511, tesseract-jax #334, parselmouth #105, SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, #222 and #223, hax #2425, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947, solver-benchmark #691, and ClickHouse #275) and ${String(OPEN_PR_COUNT)} open PRs (${String(APPROVED_PR_COUNT)} approved: SonarSource #83 and PrunaAI #805) across Z3, cvc5, steno, libcrux, boltz, sparsify, emulators, rerun, usbvfiod, DataFusion, SciPy, CPython, JAX, Diffrax, NVIDIA/warp, and Lean 4 Mathlib.`,
-      de: `${String(MERGED_PR_COUNT)} gemergte Upstream-PRs (darunter cvc5 #13471, Pruna #807, NumPyro #2511, tesseract-jax #334, parselmouth #105, SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, #222 und #223, hax #2425, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947, solver-benchmark #691 und ClickHouse #275) sowie ${String(OPEN_PR_COUNT)} offene PRs (${String(APPROVED_PR_COUNT)} approved: SonarSource #83 und PrunaAI #805) in Z3, cvc5, steno, libcrux, boltz, sparsify, emulators, rerun, usbvfiod, DataFusion, SciPy, CPython, JAX, Diffrax, NVIDIA/warp und Lean 4 Mathlib.`,
-      tr: `${String(MERGED_PR_COUNT)} merge edilmiş upstream PR (cvc5 #13471, Pruna #807, NumPyro #2511, tesseract-jax #334, parselmouth #105, SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, #222 ve #223, hax #2425, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947, solver-benchmark #691 ve ClickHouse #275 dahil) ile Z3, cvc5, steno, libcrux, boltz, sparsify, emulators, rerun, usbvfiod, DataFusion, SciPy, CPython, JAX, Diffrax, NVIDIA/warp ve Lean 4 Mathlib repolarında ${String(OPEN_PR_COUNT)} açık PR (${String(APPROVED_PR_COUNT)} onaylı: SonarSource #83 ve PrunaAI #805).`,
+      en: `${String(MERGED_PR_COUNT)} merged upstream code and docs PRs across 27 projects (including Django #22562, Z3 #12293 and #12329, cvc5 #13471, Hugging Face Transformers #51462, PostHog #1452, Riverlane QStone #122, Pruna #807, NumPyro #2511, tesseract-jax #334, parselmouth #105, SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, #222 and #223, hax #2425, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947, and ClickHouse #275) and ${String(OPEN_PR_COUNT)} open PRs (${String(APPROVED_PR_COUNT)} approved: SonarSource #83 and PrunaAI #805).`,
+      de: `${String(MERGED_PR_COUNT)} gemergte Upstream-PRs in 27 Projekten (darunter Django #22562, Z3 #12293 und #12329, cvc5 #13471, Hugging Face Transformers #51462, PostHog #1452, Riverlane QStone #122, Pruna #807, NumPyro #2511, tesseract-jax #334, parselmouth #105, SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, #222 und #223, hax #2425, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947 und ClickHouse #275) sowie ${String(OPEN_PR_COUNT)} offene PRs (${String(APPROVED_PR_COUNT)} approved: SonarSource #83 und PrunaAI #805).`,
+      tr: `27 projede ${String(MERGED_PR_COUNT)} merge edilmiş upstream PR (Django #22562, Z3 #12293 ve #12329, cvc5 #13471, Hugging Face Transformers #51462, PostHog #1452, Riverlane QStone #122, Pruna #807, NumPyro #2511, tesseract-jax #334, parselmouth #105, SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, #222 ve #223, hax #2425, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947 ve ClickHouse #275 dahil) ile ${String(OPEN_PR_COUNT)} açık PR (${String(APPROVED_PR_COUNT)} onaylı: SonarSource #83 ve PrunaAI #805).`,
     },
     href: "#open-source",
     linkLabel: {
@@ -615,11 +686,11 @@ export const MORE_REPOS: readonly MoreRepo[] = [
   },
   {
     name: "sql-rewrite-scorecard",
-    liveUrl: "https://zuhalsicimkaradavut.com/sql-rewrite-scorecard/",
+    liveUrl: "https://zuhalsicimkaradavut.com/sql-null/",
     what: {
-      en: "Constructive Lean 4.36.0 verification of 10 SQL three-valued logic rewrites paired with SQLite3, DuckDB, and sqlglot empirical audits (DOI 10.5281/zenodo.24952532; upstream issue tobymao/sqlglot#9542).",
-      de: "Konstruktive Lean-4.36.0-Verifikation von 10 SQL-Rewrites in dreiwertiger Logik kombiniert mit empirischen Audits gegen SQLite3, DuckDB und sqlglot (DOI 10.5281/zenodo.24952532; Upstream-Issue tobymao/sqlglot#9542).",
-      tr: "10 SQL üç değerli mantık rewrite kuralının yapıcı Lean 4.36.0 doğrulaması ve SQLite3, DuckDB ile sqlglot üzerinde ampirik denetimler (DOI 10.5281/zenodo.24952532; upstream issue tobymao/sqlglot#9542).",
+      en: "Maintainer of a constructive Lean 4.36.0 and zero-dependency Python SQL three-valued logic verifier (PyPI v1.9.0, SARIF 2.1.0, 32+ external contributors, 42 forks, OpenSSF Passing, DOI 10.5281/zenodo.24952532); five-engine oracle caught wrong-row bugs in Polars, Apache DataFusion, and sqlglot (tobymao/sqlglot#9542, fixed upstream).",
+      de: "Maintainerin eines konstruktiven Lean-4.36.0- und Python-SQL-Verifikators für dreiwertige Logik (PyPI v1.9.0, SARIF 2.1.0, 32+ externe Beitragende, 42 Forks, OpenSSF Passing, DOI 10.5281/zenodo.24952532); das 5-Engine-Orakel fand Fehlzeilen in Polars, Apache DataFusion und sqlglot (tobymao/sqlglot#9542, upstream behoben).",
+      tr: "Yapıcı Lean 4.36.0 ve bağımlılıksız Python tabanlı üç değerli SQL mantığı doğrulayıcısının sorumlusu (PyPI v1.9.0, SARIF 2.1.0, 32+ dış katılımcı, 42 fork, OpenSSF Passing, DOI 10.5281/zenodo.24952532); beş motorlu kahin Polars, Apache DataFusion ve sqlglot (tobymao/sqlglot#9542, upstream düzeltildi) içinde yanlış satır hataları yakaladı.",
     },
   },
   {

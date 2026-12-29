@@ -33,7 +33,7 @@ const UI_COPY: Localized<{
     shareFirstTry: "first try",
     counterexampleLabel: "Failing input:",
     sourceLabel: "Verified source",
-    loadMore: "Loading 4 more real bugs...",
+    loadMore: "Loading 6 more real bugs...",
   },
   de: {
     progress: "Gelöst {solved} / {total} · Erster Versuch: {first}",
@@ -45,7 +45,7 @@ const UI_COPY: Localized<{
     shareFirstTry: "erster Versuch",
     counterexampleLabel: "Gegenbeispiel:",
     sourceLabel: "Geprüfte Quelle",
-    loadMore: "Lade 4 weitere echte Bugs...",
+    loadMore: "Lade 6 weitere echte Bugs...",
   },
   tr: {
     progress: "Çözülen {solved} / {total} · İlk deneme: {first}",
@@ -57,7 +57,7 @@ const UI_COPY: Localized<{
     shareFirstTry: "ilk deneme",
     counterexampleLabel: "Hatalı girdi:",
     sourceLabel: "Doğrulanmış kaynak",
-    loadMore: "4 gerçek hata daha yükleniyor...",
+    loadMore: "6 gerçek hata daha yükleniyor...",
   },
 };
 
