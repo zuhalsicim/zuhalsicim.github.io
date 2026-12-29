@@ -39,3 +39,11 @@ export const SIMPLE_ANALYTICS = {
   scriptOrigin: "https://scripts.simpleanalyticscdn.com",
   queueOrigin: "https://queue.simpleanalyticscdn.com",
 } as const;
+
+/** Algolia DocSearch public search-only configuration (index verified on zuhalsicimkaradavut.com). */
+export const ALGOLIA_DOCSEARCH = {
+  appId: "6FWJ9FV3GK",
+  searchApiKey: "767576361307a8a09ad92099afd888d5",
+  indexName: "zuhalsicimkaradavut-docs",
+  connectOrigin: "https://6fwj9fv3gk-dsn.algolia.net",
+} as const;

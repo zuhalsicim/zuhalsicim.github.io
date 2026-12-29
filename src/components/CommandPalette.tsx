@@ -2,8 +2,39 @@
 // Copyright (c) 2026 Zuhal Karadavut
 
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { ALGOLIA_DOCSEARCH, SITE_URL } from "../config.ts";
 import { PROJECT_SLUGS, type Lang } from "../data/types.ts";
 import { STRINGS } from "../i18n.ts";
+
+interface AlgoliaHit {
+  readonly objectID: string;
+  readonly url?: string;
+  readonly hierarchy?: Readonly<Record<string, string | null | undefined>>;
+}
+
+interface AlgoliaResponse {
+  readonly hits?: readonly AlgoliaHit[];
+}
+
+function hitLabel(hit: AlgoliaHit): string {
+  const h = hit.hierarchy;
+  if (!h) return hit.url ?? hit.objectID;
+  const parts = [h.lvl0, h.lvl1, h.lvl2, h.lvl3].filter(
+    (part): part is string => typeof part === "string" && part.trim().length > 0,
+  );
+  return parts.length > 0 ? parts.slice(0, 2).join(" / ") : (hit.url ?? hit.objectID);
+}
+
+function safeSitePath(rawUrl: string | undefined): string | null {
+  if (!rawUrl?.startsWith(SITE_URL)) return null;
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.origin !== SITE_URL) return null;
+    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+  } catch {
+    return null;
+  }
+}
 
 interface Item {
   readonly id: string;
@@ -87,13 +118,63 @@ export function CommandPalette({ lang, onClose }: Props) {
   const listId = useId();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
+  const [docHits, setDocHits] = useState<readonly Item[]>([]);
   const items = useMemo(() => itemsFor(lang), [lang]);
-  const shown = items.filter((item) => matches(item, query.trim()));
+  const trimmed = query.trim();
+  const localShown = items.filter((item) => matches(item, trimmed));
+  const shown =
+    trimmed.length >= 2 && docHits.length > 0 ? [...localShown, ...docHits] : localShown;
   const current = shown[Math.min(active, shown.length - 1)];
 
   useEffect(() => {
     dialog.current?.showModal();
   }, []);
+
+  useEffect(() => {
+    if (trimmed.length < 2 || typeof fetch !== "function") {
+      return;
+    }
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      const endpoint = `${ALGOLIA_DOCSEARCH.connectOrigin}/1/indexes/${encodeURIComponent(ALGOLIA_DOCSEARCH.indexName)}/query`;
+      fetch(endpoint, {
+        method: "POST",
+        signal: controller.signal,
+        headers: {
+          "Content-Type": "application/json",
+          "X-Algolia-Application-Id": ALGOLIA_DOCSEARCH.appId,
+          "X-Algolia-API-Key": ALGOLIA_DOCSEARCH.searchApiKey,
+        },
+        body: JSON.stringify({ query: trimmed, hitsPerPage: 5 }),
+      })
+        .then((res) => (res.ok ? (res.json() as Promise<AlgoliaResponse>) : null))
+        .then((data) => {
+          if (!data?.hits) return;
+          const seen = new Set<string>();
+          const mapped: Item[] = [];
+          for (const hit of data.hits) {
+            const path = safeSitePath(hit.url);
+            if (!path || seen.has(path)) continue;
+            seen.add(path);
+            mapped.push({
+              id: `doc-${hit.objectID}`,
+              group: "Docs",
+              label: hitLabel(hit),
+              keywords: trimmed,
+              run: go(path),
+            });
+          }
+          setDocHits(mapped);
+        })
+        .catch(() => {
+          setDocHits([]);
+        });
+    }, 220);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [trimmed]);
 
   const choose = (item: Item) => {
     dialog.current?.close();
@@ -127,7 +208,9 @@ export function CommandPalette({ lang, onClose }: Props) {
         spellCheck={false}
         value={query}
         onChange={(event) => {
-          setQuery(event.target.value);
+          const next = event.target.value;
+          setQuery(next);
+          if (next.trim().length < 2) setDocHits([]);
           setActive(0);
         }}
         onKeyDown={onKeyDown}
