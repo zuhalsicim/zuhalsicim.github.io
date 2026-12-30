@@ -16,7 +16,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-29";
+export const PR_STATES_CHECKED = "2026-12-30";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -440,30 +440,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
-    repo: "sonar-scanner-cargo",
-    number: 83,
-    url: "https://github.com/SonarSource/sonar-scanner-cargo/pull/83",
-    state: "open",
-    approved: true,
-    what: {
-      en: "Hardens archive extraction against leaf-symlink overwrites and entry-order symlink escape chains (approved).",
-      de: "Härtet die Archiv-Entpackung gegen Überschreiben über Blatt-Symlinks und reihenfolgeunabhängige Symlink-Ausbruchsketten (approved).",
-      tr: "Arşiv açma işlemini yaprak symlink üzerine yazmalarına ve girdi sırasına bağlı symlink kaçış zincirlerine karşı güçlendirir (onaylandı).",
-    },
-  },
-  {
-    repo: "pruna",
-    number: 805,
-    url: "https://github.com/PrunaAI/pruna/pull/805",
-    state: "open",
-    approved: true,
-    what: {
-      en: "Stops set_to_eval from calling Llama.eval() on llama.cpp models, which made every latency, energy and memory metric run log a warning. I reported the bug in #800 (approved).",
-      de: "Verhindert, dass set_to_eval bei llama.cpp-Modellen Llama.eval() aufruft; dadurch schrieb jeder Lauf der Latenz-, Energie- und Speichermetriken eine Warnung ins Log. Den Bug habe ich in #800 gemeldet (approved).",
-      tr: "set_to_eval fonksiyonunun llama.cpp modellerinde Llama.eval() çağırmasını durdurur; bu durum her gecikme, enerji ve bellek metriği koşusunda uyarı logu yazılmasına yol açıyordu. Hatayı #800 içinde bildirdim (onaylandı).",
-    },
-  },
-  {
     repo: "ai-formalization-news",
     number: 52,
     url: "https://github.com/Beneficial-AI-Foundation/ai-formalization-news/pull/52",
@@ -545,6 +521,54 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Aligns _parse_retry_after and _response_retry_after by clamping negative Retry-After durations to zero, rejecting non-finite floats, handling naive RFC 5322 -0000 HTTP dates as UTC, and catching OverflowError.",
       de: "Gleicht _parse_retry_after und _response_retry_after an, indem negative Retry-After-Werte auf Null geklemmt, nicht-endliche Floats abgewiesen, naive RFC-5322--0000-HTTP-Daten als UTC behandelt und OverflowError abgefangen werden.",
       tr: "_parse_retry_after ve _response_retry_after yardımcılarını hizalar: negatif Retry-After sürelerini sıfıra sınırlar, sonlu olmayan kayan nokta değerlerini reddeder, naif RFC 5322 -0000 HTTP tarihlerini UTC olarak işler ve OverflowError yakalar.",
+    },
+  },
+  {
+    repo: "phyz",
+    number: 142,
+    url: "https://github.com/muni-works/phyz/pull/142",
+    state: "merged",
+    merged: "2026-12-30",
+    what: {
+      en: "Partitions the full grid range cleanly in phyz-lbm SpatialAverageProjector.",
+      de: "Partitioniert den gesamten Gitterbereich sauber in phyz-lbm SpatialAverageProjector.",
+      tr: "phyz-lbm SpatialAverageProjector içinde tüm ızgara aralığını eksiksiz böler.",
+    },
+  },
+  {
+    repo: "z3",
+    number: 12434,
+    url: "https://github.com/Z3Prover/z3/pull/12434",
+    state: "merged",
+    merged: "2026-12-29",
+    what: {
+      en: "Tokenizes leading +/- signs separately from LP variable names in opt_parse.",
+      de: "Tokenisiert führende +/- Vorzeichen in opt_parse getrennt von LP-Variablennamen.",
+      tr: "opt_parse içinde baştaki +/- işaretlerini LP değişken adlarından ayrı token olarak ayrıştırır.",
+    },
+  },
+  {
+    repo: "sonar-scanner-cargo",
+    number: 83,
+    url: "https://github.com/SonarSource/sonar-scanner-cargo/pull/83",
+    state: "open",
+    approved: true,
+    what: {
+      en: "Hardens archive extraction against leaf-symlink overwrites and entry-order symlink escape chains (approved).",
+      de: "Härtet die Archiv-Entpackung gegen Überschreiben über Blatt-Symlinks und reihenfolgeunabhängige Symlink-Ausbruchsketten (approved).",
+      tr: "Arşiv açma işlemini yaprak symlink üzerine yazmalarına ve girdi sırasına bağlı symlink kaçış zincirlerine karşı güçlendirir (onaylandı).",
+    },
+  },
+  {
+    repo: "pruna",
+    number: 805,
+    url: "https://github.com/PrunaAI/pruna/pull/805",
+    state: "open",
+    approved: true,
+    what: {
+      en: "Stops set_to_eval from calling Llama.eval() on llama.cpp models, which made every latency, energy and memory metric run log a warning. I reported the bug in #800 (approved).",
+      de: "Verhindert, dass set_to_eval bei llama.cpp-Modellen Llama.eval() aufruft; dadurch schrieb jeder Lauf der Latenz-, Energie- und Speichermetriken eine Warnung ins Log. Den Bug habe ich in #800 gemeldet (approved).",
+      tr: "set_to_eval fonksiyonunun llama.cpp modellerinde Llama.eval() çağırmasını durdurur; bu durum her gecikme, enerji ve bellek metriği koşusunda uyarı logu yazılmasına yol açıyordu. Hatayı #800 içinde bildirdim (onaylandı).",
     },
   },
   {
@@ -955,17 +979,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
-    repo: "phyz",
-    number: 142,
-    url: "https://github.com/muni-works/phyz/pull/142",
-    state: "open",
-    what: {
-      en: "Partitions the full grid range cleanly in phyz-lbm SpatialAverageProjector.",
-      de: "Partitioniert den gesamten Gitterbereich sauber in phyz-lbm SpatialAverageProjector.",
-      tr: "phyz-lbm SpatialAverageProjector içinde tüm ızgara aralığını eksiksiz böler.",
-    },
-  },
-  {
     repo: "flox",
     number: 5036,
     url: "https://github.com/flox/flox/pull/5036",
@@ -1260,17 +1273,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
       en: "Handles single-string URLs cleanly instead of iterating character-by-character when mapping package metadata.",
       de: "Verarbeitet einzelne URL-Strings sauber, statt beim Zuordnen von Paket-Metadaten zeichenweise zu iterieren.",
       tr: "Paket üst verilerini eşlerken tekil URL metinlerini karakter karakter dolaşmak yerine doğrudan işler.",
-    },
-  },
-  {
-    repo: "z3",
-    number: 12434,
-    url: "https://github.com/Z3Prover/z3/pull/12434",
-    state: "open",
-    what: {
-      en: "Tokenizes leading +/- signs separately from LP variable names in opt_parse.",
-      de: "Tokenisiert führende +/- Vorzeichen in opt_parse getrennt von LP-Variablennamen.",
-      tr: "opt_parse içinde baştaki +/- işaretlerini LP değişken adlarından ayrı token olarak ayrıştırır.",
     },
   },
   {
