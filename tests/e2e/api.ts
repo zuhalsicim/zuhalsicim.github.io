@@ -3,7 +3,7 @@
 
 import { readFileSync } from "node:fs";
 import { test as base } from "@playwright/test";
-import { PEERPUSH_ATLAS } from "../../src/config.ts";
+import { LAUNCHZONE_ATLAS, PEERPUSH_ATLAS } from "../../src/config.ts";
 
 export { expect } from "@playwright/test";
 
@@ -56,6 +56,13 @@ export const test = base.extend({
         status: 200,
         contentType: "image/svg+xml",
         body: '<svg xmlns="http://www.w3.org/2000/svg" width="460" height="130"></svg>',
+      }),
+    );
+    await page.route(LAUNCHZONE_ATLAS.badgeUrl, (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "image/svg+xml",
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="150" height="48"></svg>',
       }),
     );
     await use(page);

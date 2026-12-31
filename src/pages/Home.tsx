@@ -10,7 +10,7 @@ import { ProjectVisual } from "../components/ProjectVisual.tsx";
 import { ProofStrip, ReviewerPath } from "../components/ProofAndBrief.tsx";
 import { RuleSection } from "../components/RuleSection.tsx";
 import { TechLogoWall } from "../components/TechLogoWall.tsx";
-import { PEERPUSH_ATLAS } from "../config.ts";
+import { LAUNCHZONE_ATLAS, PEERPUSH_ATLAS } from "../config.ts";
 import { PR_STATES_CHECKED, PULL_REQUESTS, type PullRequest } from "../data/open-source.ts";
 import { ARTICLES, DEMOS } from "../data/pending.ts";
 import {
@@ -234,6 +234,16 @@ export function Home({ lang }: { lang: Lang }) {
                 alt="Blackwell sm_120 Precision Atlas on PeerPush"
                 width={230}
                 height={65}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+              />
+            </a>
+            <a href={LAUNCHZONE_ATLAS.href} target="_blank" rel="noopener noreferrer">
+              <img
+                src={LAUNCHZONE_ATLAS.badgeUrl}
+                alt="Featured on LaunchZone"
+                width={150}
+                height={48}
                 loading="lazy"
                 referrerPolicy="no-referrer"
               />

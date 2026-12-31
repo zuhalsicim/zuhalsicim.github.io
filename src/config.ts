@@ -9,6 +9,12 @@ export const PEERPUSH_ATLAS = {
   badgeUrl: "https://peerpush.com/p/blackwell-sm120-precision-atlas-btsp/badge.png",
 } as const;
 
+/** Public LaunchZone listing and exact static badge image. */
+export const LAUNCHZONE_ATLAS = {
+  href: "https://launchzone.co/tools/blackwell-sciml-atlas",
+  badgeUrl: "https://launchzone.co/badges/classic-dark.svg",
+} as const;
+
 /** Proves the site to Google Search Console; removing it ends the verification. */
 export const GOOGLE_SITE_VERIFICATION = "GSzl7kOXkrBUzqJcpH-JeodJ7YrAIsmxn5AVuvnE_yg";
 

@@ -506,10 +506,18 @@ figcaption code,
   color: var(--teal);
   font-weight: 600;
 }
-/* The Blackwell Atlas launch badge stays within narrow viewport widths. */
+/* The Blackwell Atlas launch badges wrap within narrow viewport widths. */
+.peerpush-atlas-badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.peerpush-atlas-badge a {
+  max-width: 100%;
+}
 .peerpush-atlas-badge img {
   display: block;
-  width: 230px;
   max-width: 100%;
   height: auto;
 }
