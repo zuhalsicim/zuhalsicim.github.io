@@ -96,6 +96,22 @@
   margin-top: 1rem;
 }
 
+.launch-listing {
+  margin-top: 1rem;
+}
+
+.launch-listing a {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.launch-listing img {
+  display: block;
+  width: 230px;
+  max-width: 100%;
+  height: auto;
+}
+
 .proof-strip {
   display: flex;
   flex-wrap: wrap;

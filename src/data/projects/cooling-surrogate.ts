@@ -97,4 +97,14 @@ export const coolingSurrogate: Project = {
   },
   stack: ["Python", "PyTorch", "MLflow", "FastAPI", "NumPy", "SciPy", "Docker"],
   doi: "10.5281/zenodo.24948715",
+  relatedLinks: [
+    {
+      label: {
+        en: "Related tool: Sim Tools MCP on Serverdex",
+        de: "Verwandtes Werkzeug: Sim Tools MCP auf Serverdex",
+        tr: "İlgili araç: Serverdex'te Sim Tools MCP",
+      },
+      href: "https://serverdex.io/server/io-github-zuhalsicim-sim-tools-mcp",
+    },
+  ],
 };

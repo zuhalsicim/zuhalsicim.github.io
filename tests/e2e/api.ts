@@ -3,6 +3,7 @@
 
 import { readFileSync } from "node:fs";
 import { test as base } from "@playwright/test";
+import { PEERPUSH_ATLAS } from "../../src/config.ts";
 
 export { expect } from "@playwright/test";
 
@@ -48,6 +49,14 @@ export const test = base.extend({
     );
     await page.route("https://queue.simpleanalyticscdn.com/*", (route) =>
       route.fulfill({ status: 204 }),
+    );
+    // Keep browser tests independent of the public launch badge's uptime.
+    await page.route(PEERPUSH_ATLAS.badgeUrl, (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "image/svg+xml",
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="460" height="130"></svg>',
+      }),
     );
     await use(page);
   },

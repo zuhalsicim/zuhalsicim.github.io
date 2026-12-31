@@ -55,7 +55,7 @@ const preloadsTr = preloads + fontPreloads(PRELOADED_FONTS_TR);
 
 for (const page of server.renderPages()) {
   let html = fill(template, '<html lang="en">', `<html lang="${page.lang}">`);
-  html = fill(html, "<!--security-->", server.securityTags(themeBootHash));
+  html = fill(html, "<!--security-->", server.securityTags(themeBootHash, page.path === "/"));
   html = fill(html, "<!--theme-boot-->", `<script>${themeBoot}</script>`);
   html = fill(html, "<!--head-->", page.head + (page.lang === "tr" ? preloadsTr : preloads));
   html = fill(html, "<!--app-->", page.body);

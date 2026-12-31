@@ -228,6 +228,11 @@ export function ProjectPage({ slug, lang = "en" }: { slug: ProjectSlug; lang?: L
             ))}
             <a href={repoUrl(slug)}>{ui.repo}</a>
           </p>
+          {project.relatedLinks?.map((item) => (
+            <p className="note" key={item.href}>
+              <a href={item.href}>{item.label[lang]}</a>
+            </p>
+          ))}
         </section>
 
         <section aria-labelledby="limits" className="reveal">

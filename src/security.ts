@@ -4,6 +4,7 @@
 import {
   ALGOLIA_DOCSEARCH,
   CLOUDFLARE_WEB_ANALYTICS,
+  PEERPUSH_ATLAS,
   RESULTS_API,
   SIMPLE_ANALYTICS,
 } from "./config.ts";
@@ -16,7 +17,7 @@ import {
  * because scanners look for it. The only inline script is src/theme-boot.js, allowed by its hash.
  * A meta policy cannot carry frame-ancestors, report-to or sandbox; see the README.
  */
-export function contentSecurityPolicy(inlineScriptHash: string): string {
+export function contentSecurityPolicy(inlineScriptHash: string, peerPushBadge = false): string {
   const connectSources = [
     ...(RESULTS_API.enabled ? [RESULTS_API.origin] : []),
     ALGOLIA_DOCSEARCH.connectOrigin,
@@ -27,7 +28,7 @@ export function contentSecurityPolicy(inlineScriptHash: string): string {
     "default-src 'none'",
     `script-src 'self' '${inlineScriptHash}' ${CLOUDFLARE_WEB_ANALYTICS.scriptOrigin} ${SIMPLE_ANALYTICS.scriptOrigin}`,
     "style-src 'self'",
-    `img-src 'self' ${SIMPLE_ANALYTICS.queueOrigin}`,
+    `img-src 'self' ${SIMPLE_ANALYTICS.queueOrigin}${peerPushBadge ? ` ${PEERPUSH_ATLAS.badgeUrl}` : ""}`,
     "font-src 'self'",
     `connect-src ${connectSources.join(" ")}`,
     "object-src 'none'",

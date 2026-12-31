@@ -3,6 +3,12 @@
 
 export const SITE_URL = "https://zuhalsicimkaradavut.com";
 
+/** Public launch-listing badge on the English homepage; no third-party scripts. */
+export const PEERPUSH_ATLAS = {
+  href: "https://peerpush.com/p/blackwell-sm120-precision-atlas-btsp",
+  badgeUrl: "https://peerpush.com/p/blackwell-sm120-precision-atlas-btsp/badge.png",
+} as const;
+
 /** Proves the site to Google Search Console; removing it ends the verification. */
 export const GOOGLE_SITE_VERIFICATION = "GSzl7kOXkrBUzqJcpH-JeodJ7YrAIsmxn5AVuvnE_yg";
 

@@ -10,6 +10,7 @@ import { ProjectVisual } from "../components/ProjectVisual.tsx";
 import { ProofStrip, ReviewerPath } from "../components/ProofAndBrief.tsx";
 import { RuleSection } from "../components/RuleSection.tsx";
 import { TechLogoWall } from "../components/TechLogoWall.tsx";
+import { PEERPUSH_ATLAS } from "../config.ts";
 import { PR_STATES_CHECKED, PULL_REQUESTS, type PullRequest } from "../data/open-source.ts";
 import { ARTICLES, DEMOS } from "../data/pending.ts";
 import {
@@ -224,6 +225,21 @@ export function Home({ lang }: { lang: Lang }) {
         </div>
 
         <ProofStrip lang={lang} showCv={false} />
+
+        {lang === "en" && (
+          <p className="launch-listing">
+            <a href={PEERPUSH_ATLAS.href} target="_blank" rel="noopener">
+              <img
+                src={PEERPUSH_ATLAS.badgeUrl}
+                alt="Blackwell sm_120 Precision Atlas on PeerPush"
+                width={230}
+                height={65}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+              />
+            </a>
+          </p>
+        )}
 
         <ul className="contact">
           <ProfileItems group="primary" />
