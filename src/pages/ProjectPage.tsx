@@ -145,7 +145,7 @@ export function ProjectPage({ slug, lang = "en" }: { slug: ProjectSlug; lang?: L
           <h1>{project.hook[lang]}</h1>
           <p className="question">{question}</p>
           <div className="project-visual">
-            <ProjectVisual slug={slug} badge={project.badge[lang]} eager />
+            <ProjectVisual lang={lang} slug={slug} badge={project.badge[lang]} eager />
           </div>
         </header>
 

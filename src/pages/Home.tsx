@@ -75,7 +75,7 @@ function ProjectCard({
       data-flagship={flagship ? "true" : undefined}
     >
       <a className="card-visual" href={projectHref} aria-hidden="true" tabIndex={-1}>
-        <ProjectVisual slug={project.slug} badge={project.badge[lang]} />
+        <ProjectVisual lang={lang} slug={project.slug} badge={project.badge[lang]} />
       </a>
       <div className="card-body">
         <p className="card-slug">{project.slug}</p>
