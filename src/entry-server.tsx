@@ -34,12 +34,12 @@ export function renderPages(): Page[] {
 }
 
 /** `inlineScriptHash` is the CSP source for src/theme-boot.js, for example "sha256-…". */
-export function securityTags(inlineScriptHash: string, peerPushBadge = false): string {
+export function securityTags(inlineScriptHash: string, launchBadges = false): string {
   return renderToStaticMarkup(
     <>
       <meta
         httpEquiv="Content-Security-Policy"
-        content={contentSecurityPolicy(inlineScriptHash, peerPushBadge)}
+        content={contentSecurityPolicy(inlineScriptHash, launchBadges)}
       />
       <meta name="referrer" content={REFERRER_POLICY} />
     </>,
