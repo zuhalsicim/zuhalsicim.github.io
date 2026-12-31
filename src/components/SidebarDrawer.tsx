@@ -21,6 +21,8 @@ function itemsFor(lang: Lang): readonly NavItem[] {
   const hasLiveDemos = DEMOS.some((demo) => demo.live);
   const items: NavItem[] = [
     { id: "home", label: t.home, href: home },
+    { id: "resume", label: t.readCv, href: home + "cv/" },
+    { id: "teams", label: t.forTeams, href: home + "for-teams/" },
     { id: "skills", label: t.skillsNav, href: skillsHref },
     {
       id: "playground",
@@ -57,6 +59,8 @@ function itemsFor(lang: Lang): readonly NavItem[] {
 function detectActiveId(items: readonly NavItem[]): string {
   if (typeof window === "undefined") return "home";
   const path = window.location.pathname;
+  if (path.endsWith("/cv/")) return "resume";
+  if (path.endsWith("/for-teams/")) return "teams";
   if (
     path.startsWith("/skills") ||
     path.startsWith("/de/skills") ||

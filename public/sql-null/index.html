@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-AuS7UAOxXUf5Qh8bsFUUMm0212S54cQKVQnEA2kCfNQ=&#x27; https://static.cloudflareinsights.com https://scripts.simpleanalyticscdn.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; https://queue.simpleanalyticscdn.com; font-src &#x27;self&#x27;; connect-src https://zuhalsicim-results-api.hf.space https://cloudflareinsights.com https://queue.simpleanalyticscdn.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
+      content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-AuS7UAOxXUf5Qh8bsFUUMm0212S54cQKVQnEA2kCfNQ=&#x27; https://static.cloudflareinsights.com https://scripts.simpleanalyticscdn.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; https://queue.simpleanalyticscdn.com; font-src &#x27;self&#x27;; connect-src 'self' https://zuhalsicim-results-api.hf.space https://cloudflareinsights.com https://queue.simpleanalyticscdn.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>SQL Three-Valued Logic &amp; Lean 4 Rewrite Guard | Zuhal Karadavut</title>
@@ -55,6 +55,7 @@
         // Storage throws in some private windows; the system theme applies then, and the band grows.
       }
     </script>
+    <link rel="describedby" type="text/plain" href="/llms.txt" title="Portfolio summary" />
   </head>
   <body>
     <main class="wrap">
@@ -132,8 +133,8 @@ WHERE NOT EXISTS (
           </div>
         </div>
 
-        <h2>2. Row-by-Row Kleene Three-Valued Logic Trace</h2>
-        <table class="trace-table">
+        <h2 id="trace-heading">2. Row-by-Row Kleene Three-Valued Logic Trace</h2>
+        <table class="trace-table" tabindex="0" aria-labelledby="trace-heading">
           <thead>
             <tr>
               <th>Candidate x</th>
@@ -166,17 +167,15 @@ theorem not_in_rewrite_sound_when_not_null
     wherePasses (sqlNotIn (some x) t) = sqlNotExists (some x) t</pre>
 
       <footer>
-        Built by <a href="/">Zuhal Karadavut</a> ·
+        Built by <a href="/">Zuhal Karadavut</a> · <a href="/cv/">CV</a> ·
         <a href="/for-teams/">For teams &amp; hiring</a> ·
         <a href="/for-games/">For game studios</a>
         · Lean 4 source, RLS non-interference proofs, and SQLite verifier at
         <a href="https://github.com/zuhalsicim/vericore/tree/main/crates/vericore-sql"
-          >github.com/zuhalsicim/vericore/tree/main/crates/vericore-sql</a
+          >VeriCore SQL</a
         >
-        · 10-rule scorecard and empirical optimizer audit at
-        <a href="https://github.com/zuhalsicim/sql-rewrite-scorecard"
-          >github.com/zuhalsicim/sql-rewrite-scorecard</a
-        >
+        · Test cases and optimizer results at
+        <a href="https://github.com/zuhalsicim/sql-rewrite-scorecard">SQL Rewrite Scorecard</a>
         (<a href="https://doi.org/10.5281/zenodo.24952532">DOI 10.5281/zenodo.24952532</a>, upstream
         report <a href="https://github.com/tobymao/sqlglot/issues/9542">tobymao/sqlglot#9542</a>).
       </footer>

@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Zuhal Karadavut
 
 import { AliasPage } from "./pages/AliasPage.tsx";
+import { CareerPage } from "./pages/CareerPage.tsx";
 import { Home } from "./pages/Home.tsx";
 import { NotePage } from "./pages/NotePage.tsx";
 import { NotFound } from "./pages/NotFound.tsx";
@@ -13,6 +14,9 @@ export function App({ route }: { route: Route }) {
   switch (route.page) {
     case "home":
       return <Home lang={route.lang} />;
+    case "cv":
+    case "teams":
+      return <CareerPage lang={route.lang} page={route.page} />;
     case "skills":
       return <SkillsPage lang={route.lang} />;
     case "project":

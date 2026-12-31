@@ -4,7 +4,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import atlasHtml from "../../public/blackwell-atlas/index.html?raw";
-import { LAUNCHZONE_ATLAS, PEERPUSH_ATLAS } from "../config.ts";
+import { PEERPUSH_ATLAS } from "../config.ts";
 import { contentSecurityPolicy } from "../security.ts";
 import { Home } from "./Home.tsx";
 import { ProjectPage } from "./ProjectPage.tsx";
@@ -54,50 +54,30 @@ describe("approved project directory links", () => {
       .querySelector('meta[http-equiv="Content-Security-Policy"]')
       ?.getAttribute("content");
     expect(csp?.split(";").find((directive) => directive.trim().startsWith("img-src"))).toBe(
-      ` img-src 'self' https://queue.simpleanalyticscdn.com ${PEERPUSH_ATLAS.badgeUrl} ${LAUNCHZONE_ATLAS.badgeUrl}`,
+      ` img-src 'self' https://queue.simpleanalyticscdn.com ${PEERPUSH_ATLAS.badgeUrl}`,
     );
     expect(csp?.split(";").filter((directive) => directive.includes("peerpush.com"))).toHaveLength(
       1,
     );
-    expect(csp?.split(";").filter((directive) => directive.includes("launchzone.co"))).toHaveLength(
-      1,
-    );
+    expect(csp).not.toContain("launchzone.co");
   });
 
-  it("renders LaunchZone exactly on the canonical homepage and Atlas landing", () => {
-    const home = new DOMParser().parseFromString(
-      renderToStaticMarkup(<Home lang="en" />),
-      "text/html",
-    );
-    const atlas = new DOMParser().parseFromString(atlasHtml, "text/html");
-    for (const page of [home, atlas]) {
-      const links = page.querySelectorAll(`a[href="${LAUNCHZONE_ATLAS.href}"]`);
-      expect(links).toHaveLength(1);
-      const link = links[0];
-      expect(link?.getAttribute("rel")).toBe("noopener noreferrer");
-      expect(link?.getAttribute("target")).toBe("_blank");
-      const badge = link?.querySelector(`img[src="${LAUNCHZONE_ATLAS.badgeUrl}"]`);
-      expect(badge?.getAttribute("alt")).toBe("Featured on LaunchZone");
-      expect(badge?.getAttribute("width")).toBe("150");
-      expect(badge?.getAttribute("height")).toBe("48");
-      expect(badge?.getAttribute("loading")).toBe("lazy");
-      expect(badge?.getAttribute("referrerpolicy")).toBe("no-referrer");
+  it("offers the actual study instead of the removed directory listing", () => {
+    const study =
+      "https://github.com/zuhalsicim/invaria/blob/main/benchmarks/BLACKWELL_GPU_VERIFICATION_STUDY.md";
+    for (const html of [renderToStaticMarkup(<Home lang="en" />), atlasHtml]) {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      expect(doc.querySelector('a[href*="launchzone.co"],img[src*="launchzone.co"]')).toBeNull();
+      expect(doc.querySelector('a[href="' + study + '"]')).not.toBeNull();
     }
-    expect(renderToStaticMarkup(<Home lang="de" />)).not.toContain(LAUNCHZONE_ATLAS.badgeUrl);
-    expect(renderToStaticMarkup(<Home lang="tr" />)).not.toContain(LAUNCHZONE_ATLAS.badgeUrl);
-    expect(renderToStaticMarkup(<ProjectPage slug="cooling-surrogate" />)).not.toContain(
-      LAUNCHZONE_ATLAS.badgeUrl,
-    );
   });
 
-  it("allows only the two specific image paths without changing other CSP directives", () => {
+  it("allows only the specific badge image path without changing other CSP directives", () => {
     const base = contentSecurityPolicy("sha256-test");
     const homepage = contentSecurityPolicy("sha256-test", true);
     expect(base).not.toContain("peerpush.com");
     expect(base).not.toContain("launchzone.co");
-    expect(homepage).toContain(` ${PEERPUSH_ATLAS.badgeUrl} ${LAUNCHZONE_ATLAS.badgeUrl};`);
-    expect(
-      homepage.replace(` ${PEERPUSH_ATLAS.badgeUrl} ${LAUNCHZONE_ATLAS.badgeUrl}`, ""),
-    ).toEqual(base);
+    expect(homepage).toContain(` ${PEERPUSH_ATLAS.badgeUrl};`);
+    expect(homepage.replace(` ${PEERPUSH_ATLAS.badgeUrl}`, "")).toEqual(base);
   });
 });

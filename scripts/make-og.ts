@@ -16,6 +16,8 @@ const sans600 = await dataUri("src/fonts/inter-latin-600-normal.woff2", "font/wo
 const mono400 = await dataUri("src/fonts/ibm-plex-mono-latin-400-normal.woff2", "font/woff2");
 const portrait = await dataUri("public/portrait.jpg", "image/jpeg");
 
+const band = await dataUri("public/automaton-poster.png", "image/png");
+
 const html = `<!doctype html>
 <html lang="en">
   <head>
@@ -42,141 +44,70 @@ const html = `<!doctype html>
         padding: 0;
       }
       body {
-        width: 1200px;
-        height: 630px;
-        background: #f7f6f2;
-        color: #16181b;
-        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
+        width:1200px;
+        height:630px;
+        font-family:"Inter",sans-serif;
+        background:#f7f6f2;
+        color:#16181b;
       }
       .band {
-        height: 14px;
-        width: 100%;
-        background: linear-gradient(90deg, #0c1b58 0%, #2340c4 100%);
+        height:94px;
+        background:url("${band}") no-repeat 160px center,linear-gradient(90deg,#0c1b58,#2340c4);
       }
-      .frame {
-        flex: 1;
-        padding: 50px 72px 46px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
+      main {
+        margin:60px 66px 0;
+        display:grid;
+        grid-template-columns: 1fr 270px;
+        column-gap:48px;
+        align-items:center;
       }
-      .header-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 28px;
-      }
-      .title-row {
-        display: flex;
-        align-items: baseline;
-        gap: 20px;
+      img {
+        width:270px;
+        height:270px;
+        border-radius:10px;
       }
       h1 {
-        font-size: 62px;
-        font-weight: 600;
-        letter-spacing: -0.025em;
-        line-height: 1.02;
+        font-size:84px;
+        letter-spacing:-4px;
+        line-height:1.04;
+        font-weight:600;
       }
-      .nee {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 20px;
-        color: #4b5058;
+      h2 {
+        font-size:42px;
+        letter-spacing:-1.6px;
+        font-weight:600;
+        color:#2340c4;
+        margin:28px 0 0;
+        line-height:1.16;
       }
-      .role {
-        margin-top: 12px;
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 14.8px;
-        color: #16181b;
+      p {
+        font-size:30px;
+        line-height:1.4;
+        letter-spacing:-0.8px;
+        margin-top:24px;
       }
-      .portrait {
-        width: 118px;
-        height: 118px;
-        border-radius: 14px;
-        object-fit: cover;
-        border: 1.5px solid #dcd9d0;
-        flex-shrink: 0;
+      footer {
+        margin:52px 66px 0;
+        padding-top:26px;
+        border-top:2px solid #d5d4ce;
+        display:flex;
+        justify-content:space-between;
+        font:26px "IBM Plex Mono",monospace;
       }
-      .divider {
-        height: 2px;
-        background: #16181b;
-        margin: 24px 0 26px;
-      }
-      .rows {
-        display: grid;
-        grid-template-columns: 248px 1fr;
-        row-gap: 22px;
-        column-gap: 20px;
-        align-items: baseline;
-      }
-      .metric {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 20px;
-        font-weight: 400;
-        color: #2340c4;
-      }
-      .metric-ok {
-        color: #1d6b3c;
-      }
-      .desc {
-        font-size: 21.5px;
-        line-height: 1.32;
-        color: #16181b;
-      }
-      .mono-inline {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 17.5px;
-      }
-      .foot {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        padding-top: 20px;
-        border-top: 1px solid #dcd9d0;
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 20px;
-      }
-      .domain {
-        color: #16181b;
-      }
-      .avail {
-        color: #4b5058;
-      }
+      .place {color:#454b54;}
     </style>
   </head>
   <body>
     <div class="band"></div>
-    <div class="frame">
+    <main>
       <div>
-        <div class="header-row">
-          <div>
-            <div class="title-row">
-              <h1>Zuhal Karadavut</h1>
-              <span class="nee">née Sicim · @zuhalsicim</span>
-            </div>
-            <p class="role">Computer Scientist &amp; Software Engineer: AI for Science, numerical solvers, formal verification</p>
-          </div>
-          <img class="portrait" src="${portrait}" alt="Portrait of Zuhal Karadavut" />
-        </div>
-        <div class="divider"></div>
-        <div class="rows">
-          <div class="metric metric-ok">● Upstream OSS</div>
-          <div class="desc"><span class="mono-inline">SciPy · PhiFlow (TUM) · raytrax · pyopencl · mcp-clickhouse · NVIDIA/warp</span></div>
-          <div class="metric">Physics &amp; Solvers</div>
-          <div class="desc">2D lattice-Boltzmann fluid solver on Warp and WebGPU, float32 diffusion stencil analysis, and a physics-gated neural thermal surrogate.</div>
-          <div class="metric">Formal &amp; Security</div>
-          <div class="desc">Constructive Lean 4 proofs paired with a bit-parallel Rust engine, plus PostgreSQL row-level security and schema-grounded tool pipelines.</div>
-          <div class="metric">Production &amp; Bio</div>
-          <div class="desc">Production Python backend engineering (FastAPI, PostgreSQL, Kubernetes) and a clinical Text-to-SQL thesis on the MIMIC-IV dataset.</div>
-        </div>
+        <h1>Zuhal Karadavut</h1>
+        <h2>Scientific software<br>and formal verification</h2>
+        <p>Python in production<br>Open-source work in SciPy, PhiFlow and Z3</p>
       </div>
-      <div class="foot">
-        <span class="domain">zuhalsicimkaradavut.com</span>
-        <span class="avail">Marburg, Germany · Scientific Software &amp; Research Engineering</span>
-      </div>
-    </div>
+      <img src="${portrait}" alt="Zuhal Karadavut">
+    </main>
+    <footer><span>zuhalsicimkaradavut.com</span><span class="place">Marburg, Germany</span></footer>
   </body>
 </html>`;
 
@@ -195,6 +126,13 @@ const browser = await launchBrowser();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 await page.setContent(html, { waitUntil: "load" });
 await page.evaluate(() => document.fonts.ready);
+const fits = await page.evaluate(
+  () =>
+    document.documentElement.scrollWidth === 1200 &&
+    document.documentElement.scrollHeight === 630 &&
+    (document.querySelector("footer")?.getBoundingClientRect().bottom ?? Infinity) < 610,
+);
+if (!fits) throw new Error("Social card overflows the 1200 by 630 canvas");
 const png = await page.screenshot({ type: "png" });
 await browser.close();
 await writeFile("public/og.png", png);

@@ -20,6 +20,7 @@ export type NoteSlug = (typeof NOTE_SLUGS)[number];
 
 export type Route =
   | { readonly page: "home"; readonly lang: Lang }
+  | { readonly page: "cv" | "teams"; readonly lang: Lang }
   | { readonly page: "skills"; readonly lang: Lang }
   | { readonly page: "project"; readonly slug: ProjectSlug; readonly lang: Lang }
   | { readonly page: "note"; readonly slug: NoteSlug; readonly lang: Lang }
@@ -33,6 +34,10 @@ export const ROUTES: readonly Route[] = [
   { page: "skills", lang: "en" },
   { page: "skills", lang: "de" },
   { page: "skills", lang: "tr" },
+  ...(["en", "de", "tr"] as const).flatMap((lang) => [
+    { page: "cv" as const, lang },
+    { page: "teams" as const, lang },
+  ]),
   ...PROJECT_SLUGS.map((slug) => ({ page: "project" as const, slug, lang: "en" as const })),
   ...PROJECT_SLUGS.map((slug) => ({ page: "project" as const, slug, lang: "de" as const })),
   ...PROJECT_SLUGS.map((slug) => ({ page: "project" as const, slug, lang: "tr" as const })),
@@ -47,6 +52,9 @@ export function pathOf(route: Route): string {
   switch (route.page) {
     case "home":
       return route.lang === "en" ? "/" : `/${route.lang}/`;
+    case "cv":
+    case "teams":
+      return localPath(route.lang, route.page === "cv" ? "/cv/" : "/for-teams/");
     case "skills":
       return route.lang === "en" ? "/skills/" : `/${route.lang}/skills/`;
     case "project":
@@ -63,15 +71,20 @@ export function pathOf(route: Route): string {
 }
 
 export function langOf(route: Route): Lang {
-  if (
-    route.page === "home" ||
-    route.page === "skills" ||
-    route.page === "project" ||
-    route.page === "note"
-  ) {
-    return route.lang;
-  }
-  return "en";
+  return "lang" in route ? route.lang : "en";
+}
+
+export function localPath(lang: Lang, path: string): string {
+  return lang === "en" ? path : `/${lang}${path}`;
+}
+
+/** One source of truth for alternate URLs in the document head and XML sitemap. */
+export function alternatesFor(route: Route) {
+  if (!("lang" in route)) return [];
+  return (["en", "de", "tr", "x-default"] as const).map((code) => ({
+    code,
+    path: pathOf({ ...route, lang: code === "x-default" ? "en" : code }),
+  }));
 }
 
 /** GitHub Pages serves 404.html for every unknown path, so anything unmatched is the 404 page. */

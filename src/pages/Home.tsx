@@ -5,16 +5,19 @@ import { ClaimText } from "../components/ClaimText.tsx";
 import { Layout } from "../components/Layout.tsx";
 import { Island } from "../components/Island.tsx";
 import { Portrait } from "../components/Portrait.tsx";
-import { ProfileItems, PublishedItems } from "../components/ProfileLinks.tsx";
+import { ProfileItems } from "../components/ProfileLinks.tsx";
 import { ProjectVisual } from "../components/ProjectVisual.tsx";
-import { ProofStrip, ReviewerPath } from "../components/ProofAndBrief.tsx";
+import { ReviewerPath } from "../components/ProofAndBrief.tsx";
 import { RuleSection } from "../components/RuleSection.tsx";
 import { TechLogoWall } from "../components/TechLogoWall.tsx";
-import { LAUNCHZONE_ATLAS, PEERPUSH_ATLAS } from "../config.ts";
-import { PR_STATES_CHECKED, PULL_REQUESTS, type PullRequest } from "../data/open-source.ts";
+import { PEERPUSH_ATLAS } from "../config.ts";
+import { OpenSource } from "../components/OpenSource.tsx";
 import { ARTICLES, DEMOS } from "../data/pending.ts";
 import {
+  ABOUT_ME,
   CONTACT_PRIVACY_NOTE,
+  LEAD,
+  INTERESTS,
   EDUCATION,
   INTRO,
   MORE_REPOS,
@@ -27,8 +30,9 @@ import {
   WORK_NOTE,
   cvFor,
 } from "../data/profile.ts";
+import { localPath } from "../routes.ts";
 import { PROJECT_TOPICS, projectList } from "../data/projects.ts";
-import { SKILL_DOMAINS, SKILLS } from "../data/skills.ts";
+import { SKILL_DOMAINS, SKILLS, skillProofUrls } from "../data/skills.ts";
 import type { Lang, Project, ProjectSlug, ProjectTopic } from "../data/types.ts";
 import { STRINGS, formatDate } from "../i18n.ts";
 
@@ -100,64 +104,16 @@ function ProjectCard({
   );
 }
 
-function PrTable({
-  rows,
-  lang,
-  reveal = false,
-}: {
-  rows: readonly PullRequest[];
-  lang: Lang;
-  reveal?: boolean;
-}) {
-  const t = STRINGS[lang];
-  return (
-    <table className="oss">
-      <thead>
-        <tr>
-          <th scope="col">{t.pullRequest}</th>
-          <th scope="col">{t.whatItDoes}</th>
-          <th scope="col">{t.state}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((pr) => (
-          <tr key={pr.url} className={reveal ? "reveal" : undefined}>
-            <td>
-              <a href={pr.url}>
-                {pr.repo} #{pr.number}
-              </a>
-            </td>
-            <td>{pr.what[lang]}</td>
-            <td>
-              <span className={`state state-${pr.state}`}>
-                {pr.state === "merged"
-                  ? t.merged
-                  : pr.approved
-                    ? `${t.open} · ${t.approved}`
-                    : t.open}
-              </span>
-              {pr.merged && <span className="state-date">{formatDate(pr.merged, lang)}</span>}
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
 export function Home({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
   const liveDemos = DEMOS.filter((demo) => demo.live);
   const projectPrefix = lang === "en" ? "/projects" : `/${lang}/projects`;
   const skillsHref = lang === "en" ? "/skills/" : `/${lang}/skills/`;
-  const totalSkillProofs = SKILLS.reduce((sum, skill) => sum + skill.proofs.length, 0);
+  const totalSkillProofs = skillProofUrls().size;
   const skillsCtaLabel = t.skillsHomeCta
     .replace("{areas}", String(SKILLS.length))
     .replace("{proofs}", String(totalSkillProofs));
   const neeLabel = lang === "de" ? "geb." : lang === "tr" ? "doğ." : "née";
-  const mergedPrs = PULL_REQUESTS.filter((pr) => pr.state === "merged");
-  const openPrs = PULL_REQUESTS.filter((pr) => pr.state === "open");
-  const approvedPrs = openPrs.filter((pr) => pr.approved);
   const featuredRepos = MORE_REPOS.slice(0, FEATURED_REPO_COUNT);
   const secondaryRepos = MORE_REPOS.slice(FEATURED_REPO_COUNT);
 
@@ -188,7 +144,7 @@ export function Home({ lang }: { lang: Lang }) {
     <Layout lang={lang} languages={{ en: "/", de: "/de/", tr: "/tr/" }}>
       <Island name="automaton" lang={lang} />
 
-      <section className="intro" aria-labelledby="name">
+      <section className="intro profile-intro" aria-labelledby="name">
         <div className="intro-head">
           <div className="intro-name">
             <h1 id="name">{PERSON.name}</h1>
@@ -200,18 +156,25 @@ export function Home({ lang }: { lang: Lang }) {
             <p className="role">{ROLE[lang]}</p>
             <p className="place">{PLACE[lang]}</p>
           </div>
+          <p className="lede">{LEAD[lang]}</p>
           <Portrait lang={lang} />
         </div>
 
-        <p className="lede">{INTRO[lang]}</p>
-
         <div className="intro-actions">
-          <a className="btn-primary" href={cvFor(lang)}>
-            {t.downloadCv}
+          <a className="btn-primary" href={localPath(lang, "/cv/")}>
+            {t.readCv}
+          </a>
+          <a className="btn-secondary" href={cvFor(lang)}>
+            {t.cvPdf}
+          </a>
+          <a className="intro-email" href={`mailto:${PERSON.email}`}>
+            {PERSON.email}
           </a>
           <button
             type="button"
-            className="btn-secondary copy-email needs-js"
+            className="copy-email needs-js"
+            data-fallback={t.copyFallback}
+            aria-live="polite"
             data-copy-email={PERSON.email}
             data-label={t.copyEmailShort}
             data-copied={t.copiedShort}
@@ -219,48 +182,20 @@ export function Home({ lang }: { lang: Lang }) {
           >
             {t.copyEmailShort}
           </button>
-          <a className="intro-email" href={`mailto:${PERSON.email}`}>
-            {PERSON.email}
-          </a>
         </div>
-
-        <ProofStrip lang={lang} showCv={false} />
-
-        {lang === "en" && (
-          <p className="launch-listing">
-            <a href={PEERPUSH_ATLAS.href} target="_blank" rel="noopener">
-              <img
-                src={PEERPUSH_ATLAS.badgeUrl}
-                alt="Blackwell sm_120 Precision Atlas on PeerPush"
-                width={230}
-                height={65}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-              />
-            </a>
-            <a href={LAUNCHZONE_ATLAS.href} target="_blank" rel="noopener noreferrer">
-              <img
-                src={LAUNCHZONE_ATLAS.badgeUrl}
-                alt="Featured on LaunchZone"
-                width={150}
-                height={48}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-              />
-            </a>
-          </p>
-        )}
 
         <ul className="contact">
           <ProfileItems group="primary" />
         </ul>
+        <div className="role-fit">
+          <p>{INTERESTS[lang]}</p>
+          <a href={localPath(lang, "/for-teams/")}>
+            {t.forTeams} <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </section>
 
       <ReviewerPath lang={lang} />
-
-      <Island name="hero" lang={lang} />
-
-      <Island name="playground" lang={lang} />
 
       <section id="background" className="section-surface" aria-labelledby="background-title">
         <h2 id="background-title">{t.backgroundSection}</h2>
@@ -299,6 +234,10 @@ export function Home({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
+
+      <Island name="hero" lang={lang} />
+
+      <Island name="playground" lang={lang} />
 
       <section
         id="skills"
@@ -412,6 +351,29 @@ export function Home({ lang }: { lang: Lang }) {
               </div>
             </details>
           )}
+          {lang === "en" && (
+            <p className="atlas-more">
+              <a href="/blackwell-atlas/">Blackwell GPU precision atlas</a>
+              {" · "}
+              <a href="https://github.com/zuhalsicim/invaria/blob/main/benchmarks/BLACKWELL_GPU_VERIFICATION_STUDY.md">
+                Read the verification study
+              </a>
+            </p>
+          )}
+          {lang === "en" && (
+            <p className="launch-listing">
+              <a href={PEERPUSH_ATLAS.href} target="_blank" rel="noopener">
+                <img
+                  src={PEERPUSH_ATLAS.badgeUrl}
+                  alt="Blackwell sm_120 Precision Atlas on PeerPush"
+                  width={230}
+                  height={65}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                />
+              </a>
+            </p>
+          )}
         </section>
       )}
 
@@ -459,32 +421,7 @@ export function Home({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section id="open-source" aria-labelledby="oss-title">
-        <h2 id="oss-title">{t.openSource}</h2>
-        <p className="section-lede">
-          {t.prSummary
-            .replace("{merged}", String(mergedPrs.length))
-            .replace("{approved}", String(approvedPrs.length))
-            .replace("{open}", String(openPrs.length))}{" "}
-          · {t.checkedOn} {formatDate(PR_STATES_CHECKED, lang)}.
-        </p>
-        <ul className="contact oss-published">
-          <PublishedItems />
-        </ul>
-        <PrTable rows={mergedPrs} lang={lang} reveal />
-        {openPrs.length > 0 && (
-          <details className="oss-more">
-            <summary>
-              {t.showOpenPrs
-                .replace("{count}", String(openPrs.length))
-                .replace("{approved}", String(approvedPrs.length))}
-            </summary>
-            <div className="oss-more-body">
-              <PrTable rows={openPrs} lang={lang} />
-            </div>
-          </details>
-        )}
-      </section>
+      <OpenSource lang={lang} />
 
       {ARTICLES.length > 0 && (
         <section id="article" aria-labelledby="article-title">
@@ -555,6 +492,14 @@ export function Home({ lang }: { lang: Lang }) {
         )}
       </section>
 
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">{ABOUT_ME[lang]}</h2>
+        <p>{INTRO[lang]}</p>
+        <p className="career-links">
+          <a href={localPath(lang, "/for-teams/")}>{t.forTeams}</a>
+          <a href={`mailto:${PERSON.email}`}>{PERSON.email}</a>
+        </p>
+      </section>
       <RuleSection lang={lang} />
     </Layout>
   );

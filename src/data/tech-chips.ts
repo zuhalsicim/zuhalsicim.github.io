@@ -43,7 +43,7 @@ export const TECH_CHIPS: readonly TechChip[] = [
   { id: "python", label: "Python", query: "python", group: "languages", badge: "merged" },
   { id: "sql", label: "SQL", query: "sql", group: "languages", badge: "work" },
   { id: "typescript", label: "TypeScript", query: "typescript", group: "languages" },
-  { id: "c", label: "C", query: "embedded", group: "languages" },
+  { id: "c", label: "C", query: "c11", group: "languages" },
   { id: "cpp", label: "C++20 / CMake", query: "cmake", group: "languages", badge: "merged" },
   { id: "rust", label: "Rust / Kani", query: "rust", group: "languages", badge: "merged" },
   { id: "lean4", label: "Lean 4 / Z3", query: "z3", group: "languages" },
@@ -51,7 +51,6 @@ export const TECH_CHIPS: readonly TechChip[] = [
   { id: "java", label: "Java", query: "java", group: "languages" },
   { id: "go", label: "Go", query: "golang", group: "languages", badge: "merged" },
   { id: "linux", label: "Linux / Bash", query: "linux", group: "languages", badge: "work" },
-  { id: "matlab", label: "MATLAB", query: "matlab", group: "languages" },
 
   // SciML, Physics & Bio (26)
   { id: "numpy", label: "NumPy", query: "numpy", group: "sciml" },
@@ -71,9 +70,9 @@ export const TECH_CHIPS: readonly TechChip[] = [
   { id: "rdkit", label: "RDKit / EGNN", query: "rdkit", group: "sciml" },
   { id: "snakemake", label: "Snakemake / AnnData", query: "snakemake", group: "sciml" },
   { id: "dicom", label: "DICOM / NIfTI / ITK", query: "dicom", group: "sciml" },
-  { id: "opencv", label: "OpenCV / 3D Vision", query: "opencv", group: "sciml", badge: "work" },
+  { id: "opencv", label: "OpenCV / 3D Vision", query: "opencv", group: "sciml" },
   { id: "dask", label: "Dask / DDP", query: "dask", group: "sciml" },
-  { id: "pandas", label: "Pandas", query: "pandas", group: "sciml", badge: "work" },
+  { id: "pandas", label: "Pandas", query: "pandas", group: "sciml" },
   { id: "linalg", label: "Linear Algebra / FFT", query: "fft", group: "sciml" },
   { id: "rl", label: "RL / GRPO", query: "grpo", group: "sciml" },
   { id: "qiskit", label: "Qiskit", query: "qiskit", group: "sciml", badge: "merged" },
@@ -93,11 +92,9 @@ export const TECH_CHIPS: readonly TechChip[] = [
     group: "data",
     badge: "merged",
   },
-  { id: "mongodb", label: "MongoDB", query: "mongodb", group: "data", badge: "work" },
   { id: "redis", label: "Redis", query: "redis", group: "data", badge: "work" },
   { id: "sqlalchemy", label: "SQLAlchemy", query: "sqlalchemy", group: "data", badge: "work" },
-  { id: "alembic", label: "Alembic", query: "alembic", group: "data", badge: "work" },
-  { id: "etl", label: "Data Pipelines / ETL", query: "etl", group: "data", badge: "work" },
+  { id: "etl", label: "Data Pipelines / ETL", query: "etl", group: "data" },
   { id: "mcp", label: "MCP", query: "mcp", group: "data", badge: "merged" },
 
   // Backend, Cloud & CI (15)
@@ -110,12 +107,11 @@ export const TECH_CHIPS: readonly TechChip[] = [
   { id: "helm", label: "Helm", query: "helm", group: "cloud", badge: "work" },
   { id: "aws", label: "AWS", query: "aws", group: "cloud", badge: "work" },
   { id: "temporal", label: "Temporal", query: "temporal", group: "cloud" },
-  { id: "airflow", label: "Airflow", query: "airflow", group: "cloud", badge: "work" },
   { id: "mlflow", label: "MLflow", query: "mlflow", group: "cloud", badge: "work" },
-  { id: "terraform", label: "Terraform", query: "terraform", group: "cloud", badge: "work" },
-  { id: "otel", label: "OpenTelemetry / Prom", query: "prometheus", group: "cloud", badge: "work" },
-  { id: "github", label: "CI/CD · GitHub Actions", query: "git", group: "cloud", badge: "work" },
-  { id: "pytest", label: "pytest / GTest", query: "pytest", group: "cloud", badge: "work" },
+  { id: "terraform", label: "Terraform", query: "terraform", group: "cloud" },
+  { id: "otel", label: "OpenTelemetry / Prom", query: "prometheus", group: "cloud" },
+  { id: "github", label: "CI/CD · GitHub Actions", query: "git", group: "cloud" },
+  { id: "pytest", label: "pytest / GTest", query: "pytest", group: "cloud" },
 
   // Security & Web (7)
   { id: "keycloak", label: "Keycloak", query: "keycloak", group: "security", badge: "merged" },

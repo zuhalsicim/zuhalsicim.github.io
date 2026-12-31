@@ -9,7 +9,7 @@ import { Island } from "./Island.tsx";
 import { ProfileItems } from "./ProfileLinks.tsx";
 
 /** The date the content was last checked against its sources. */
-export const UPDATED = "2026-12-30";
+export const UPDATED = "2026-12-31";
 
 export const SITE_REPO = "https://github.com/zuhalsicim/zuhalsicim.github.io";
 
@@ -55,11 +55,19 @@ export function Layout({ lang, languages, children }: Props) {
               )}
               {code === lang ? (
                 <span className="lang-current" aria-current="page" lang={code}>
-                  {LANG_NAME[code]}
+                  <span className="long-lang">{LANG_NAME[code]}</span>
+                  <span className="short-lang">
+                    {code.toUpperCase()}
+                    <span className="visually-hidden"> ({LANG_NAME[code]})</span>
+                  </span>
                 </span>
               ) : (
                 <a href={languages[code]} hrefLang={code} lang={code}>
-                  {LANG_NAME[code]}
+                  <span className="long-lang">{LANG_NAME[code]}</span>
+                  <span className="short-lang">
+                    {code.toUpperCase()}
+                    <span className="visually-hidden"> ({LANG_NAME[code]})</span>
+                  </span>
                 </a>
               )}
             </Fragment>
@@ -74,7 +82,8 @@ export function Layout({ lang, languages, children }: Props) {
       <footer className="footer">
         <p>
           {PERSON.name}, Marburg. <a href={`mailto:${PERSON.email}`}>{PERSON.email}</a> ·{" "}
-          <a href="/for-teams/">{t.forTeams}</a> · <a href="/for-games/">{t.forGames}</a> ·{" "}
+          <a href={home + "cv/"}>{t.readCv}</a> · <a href={home + "for-teams/"}>{t.forTeams}</a> ·{" "}
+          <a href="/for-games/">{t.forGames}</a> ·{" "}
           <button
             type="button"
             className="hud-trigger needs-js"

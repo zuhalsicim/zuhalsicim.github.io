@@ -319,6 +319,21 @@
   margin-top: 1.4rem;
 }
 
+.project figure {
+  margin: 1.5rem 0;
+}
+
+.project figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 0.6rem;
+}
+
+.project a {
+  overflow-wrap: anywhere;
+}
+
 .project section {
   margin-top: 3rem;
 }

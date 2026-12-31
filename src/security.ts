@@ -4,7 +4,6 @@
 import {
   ALGOLIA_DOCSEARCH,
   CLOUDFLARE_WEB_ANALYTICS,
-  LAUNCHZONE_ATLAS,
   PEERPUSH_ATLAS,
   RESULTS_API,
   SIMPLE_ANALYTICS,
@@ -20,6 +19,8 @@ import {
  */
 export function contentSecurityPolicy(inlineScriptHash: string, launchBadges = false): string {
   const connectSources = [
+    // Readers on a profile page can follow the same-origin links to llms.txt and the text CV.
+    "'self'",
     ...(RESULTS_API.enabled ? [RESULTS_API.origin] : []),
     ALGOLIA_DOCSEARCH.connectOrigin,
     CLOUDFLARE_WEB_ANALYTICS.connectOrigin,
@@ -29,7 +30,7 @@ export function contentSecurityPolicy(inlineScriptHash: string, launchBadges = f
     "default-src 'none'",
     `script-src 'self' '${inlineScriptHash}' ${CLOUDFLARE_WEB_ANALYTICS.scriptOrigin} ${SIMPLE_ANALYTICS.scriptOrigin}`,
     "style-src 'self'",
-    `img-src 'self' ${SIMPLE_ANALYTICS.queueOrigin}${launchBadges ? ` ${PEERPUSH_ATLAS.badgeUrl} ${LAUNCHZONE_ATLAS.badgeUrl}` : ""}`,
+    `img-src 'self' ${SIMPLE_ANALYTICS.queueOrigin}${launchBadges ? ` ${PEERPUSH_ATLAS.badgeUrl}` : ""}`,
     "font-src 'self'",
     `connect-src ${connectSources.join(" ")}`,
     "object-src 'none'",

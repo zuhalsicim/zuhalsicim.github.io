@@ -12,7 +12,8 @@ export function NotFound() {
         <h1 id="not-found-title">This page does not exist.</h1>
         <p>
           The address may be mistyped, or the page has moved. <a href="/">Go to the home page</a> or{" "}
-          <a href="/#projects">see the projects</a>.
+          <a href="/#projects">see the projects</a>. You can also <a href="/cv/">read my CV</a> or{" "}
+          <a href="/for-teams/">find my contact details</a>.
         </p>
         <p lang="de">
           Diese Seite gibt es nicht. <a href="/de/">Zur deutschen Startseite</a>.

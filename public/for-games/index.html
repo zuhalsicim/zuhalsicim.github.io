@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-AuS7UAOxXUf5Qh8bsFUUMm0212S54cQKVQnEA2kCfNQ=&#x27; https://static.cloudflareinsights.com https://scripts.simpleanalyticscdn.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; https://queue.simpleanalyticscdn.com; font-src &#x27;self&#x27;; connect-src https://cloudflareinsights.com https://queue.simpleanalyticscdn.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
+      content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-AuS7UAOxXUf5Qh8bsFUUMm0212S54cQKVQnEA2kCfNQ=&#x27; https://static.cloudflareinsights.com https://scripts.simpleanalyticscdn.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; https://queue.simpleanalyticscdn.com; font-src &#x27;self&#x27;; connect-src 'self' https://cloudflareinsights.com https://queue.simpleanalyticscdn.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>For Game Studios and Graphics Teams | Zuhal Karadavut</title>
     <!-- prettier-ignore -->
-    <meta name="description" content="Interactive 2000 Hz wheel-suspension solver, 16 MB GPU VRAM sub-allocator sandbox, WebGPU fluid tunnel, Rust and Lean 4 graphics verification, Vulkan fixes, and Godot 4 work by Zuhal Karadavut." />
+    <meta name="description" content="Try a wheel suspension solver and GPU memory simulator, then inspect my work on graphics, numerical physics, Rust and Lean 4." />
     <meta name="author" content="Zuhal Karadavut" />
     <link rel="canonical" href="https://zuhalsicimkaradavut.com/for-games/" />
     <meta property="og:type" content="profile" />
@@ -235,8 +235,8 @@
         <div class="block-list" id="vram-blocks" role="group" aria-label="Active allocations"></div>
       </section>
 
-      <h2>Selected game, graphics, and physics work</h2>
-      <div class="table-wrap">
+      <h2 id="results-1">Selected game, graphics, and physics work</h2>
+      <div class="table-wrap" role="region" aria-labelledby="results-1" tabindex="0">
         <table class="data-table games-table">
           <thead>
             <tr>
@@ -344,8 +344,8 @@
         </table>
       </div>
 
-      <h2>What These Are For</h2>
-      <div class="table-wrap">
+      <h2 id="results-2">What These Are For</h2>
+      <div class="table-wrap" role="region" aria-labelledby="results-2" tabindex="0">
         <table class="data-table games-table">
           <thead>
             <tr>
@@ -403,14 +403,15 @@
       </p>
 
       <p>
-        I am based in Hesse, Germany (German C2, English C1, Turkish native), hold a German work
-        permit tied to direct German payroll, and am targeting a start in early 2027 (negotiable).
-        If this fits what you are building, I would be glad to talk. Write to
+        I live in Marburg, Germany, and prefer remote work. I work in German and English. If your
+        team is debugging a simulation or a rendering problem, I’d like to hear about it. You can
+        reach me at
         <a href="mailto:sicimzuhal@gmail.com">sicimzuhal@gmail.com</a>.
       </p>
 
       <footer>
-        <a href="/">Zuhal Karadavut</a> · <a href="/for-teams/">For teams &amp; hiring</a> ·
+        <a href="/">Zuhal Karadavut</a> · <a href="/cv/">CV</a> ·
+        <a href="/for-teams/">For teams &amp; hiring</a> ·
         <a href="/skills/">Skills &amp; proof atlas</a> ·
         <a href="/#playground">Main playground</a> · <a href="/llms.txt">llms.txt</a>
       </footer>

@@ -3,6 +3,8 @@
 
 .bug-puzzle {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   gap: 1.15rem;
   margin-top: 0.75rem;
 }

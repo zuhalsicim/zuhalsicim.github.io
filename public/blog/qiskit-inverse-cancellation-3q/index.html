@@ -5,14 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-AuS7UAOxXUf5Qh8bsFUUMm0212S54cQKVQnEA2kCfNQ=&#x27; https://static.cloudflareinsights.com https://scripts.simpleanalyticscdn.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; https://queue.simpleanalyticscdn.com; font-src &#x27;self&#x27;; connect-src https://zuhalsicim-results-api.hf.space https://cloudflareinsights.com https://queue.simpleanalyticscdn.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
+      content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-AuS7UAOxXUf5Qh8bsFUUMm0212S54cQKVQnEA2kCfNQ=&#x27; https://static.cloudflareinsights.com https://scripts.simpleanalyticscdn.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; https://queue.simpleanalyticscdn.com; font-src &#x27;self&#x27;; connect-src 'self' https://zuhalsicim-results-api.hf.space https://cloudflareinsights.com https://queue.simpleanalyticscdn.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>
-      Cancelling 3-Qubit Self-Inverse Gates in Qiskit's Rust Transpiler | Zuhal Karadavut
-    </title>
+    <title>Cancelling gates before synthesis in Qiskit | Zuhal Karadavut</title>
     <!-- prettier-ignore -->
-    <meta name="description" content="How merged PR Qiskit/qiskit#17753 runs InverseCancellation before 3-qubit unrolling in both Python DefaultInitPassManager and Rust init_stage so adjacent CCX, CCZ, RCCX, CSwap, and C3X pairs cancel directly." />
+    <meta name="description" content="How I changed Qiskit’s Rust and Python transpilers to cancel pairs of self-inverse gates before breaking them into smaller operations." />
     <meta name="author" content="Zuhal Karadavut" />
     <!-- prettier-ignore -->
     <link rel="canonical" href="https://zuhalsicimkaradavut.com/blog/qiskit-inverse-cancellation-3q/" />
@@ -82,6 +80,7 @@
         // Storage throws in some private windows; the system theme applies then, and the band grows.
       }
     </script>
+    <link rel="describedby" type="text/plain" href="/llms.txt" title="Portfolio summary" />
   </head>
   <body>
     <main class="wrap">
@@ -206,7 +205,7 @@
       </div>
 
       <footer>
-        Written by <a href="/">Zuhal Karadavut</a> ·
+        Written by <a href="/">Zuhal Karadavut</a> · <a href="/cv/">CV</a> ·
         <a href="/for-teams/">For teams &amp; hiring</a> ·
         <a href="/for-games/">For game studios</a> ·
         <a href="/blog/arrow-signed-zero-topk/">Arrow TopK signed-zero note</a> · PR

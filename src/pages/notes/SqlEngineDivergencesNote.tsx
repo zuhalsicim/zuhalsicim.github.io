@@ -5,51 +5,99 @@ import { Layout } from "../../components/Layout.tsx";
 import type { Lang } from "../../data/types.ts";
 import { NoteCrumbs, noteLanguages } from "./NoteShell.tsx";
 
+const RECORD =
+  "https://github.com/zuhalsicim/sql-rewrite-scorecard/blob/d5218259917711496b5529195031128353993090/";
+const DATA = RECORD + "benchmarks/results/cross_engine_3vl_ieee754.json";
+const REPORT = RECORD + "docs/CROSS_ENGINE_3VL_IEEE754_BENCHMARK.md";
+
+// DISTINCT counts the NULL row once. COUNT(DISTINCT x) excludes it.
+// The floating-point query ran on four engines. SQLGlot checked rewrites separately.
+const comparisons = [
+  { name: "SQLite", rows: 5, count: 4, max: "+Inf", top: "+Inf, 1.5, +0.0, +0.0", ms: 37.502 },
+  { name: "DuckDB", rows: 6, count: 5, max: "NaN", top: "NaN, NaN, +Inf, 1.5", ms: 3.351 },
+  { name: "Polars", rows: 6, count: 5, max: "+Inf", top: "NULL, NaN, NaN, +Inf", ms: 3.17 },
+  { name: "DataFusion", rows: 6, count: 5, max: "NaN", top: "NULL, NaN, NaN, +Inf", ms: 5.012 },
+] as const;
+
 export function SqlEngineDivergencesNote({ lang }: { lang: Lang }) {
   const copy = {
     en: {
       kicker: "Engineering note · 27 December 2026",
       title:
         "One ORDER BY DESC query, three different answers across SQLite, DuckDB, Polars, and DataFusion",
-      lede: "Executing the exact same floating-point and 3VL NULL queries across five analytical engines exposes live divergences in MAX(x), ORDER BY DESC LIMIT 4, and COUNT(DISTINCT x) even when all four engines agree bit-for-bit on clean 100k-row aggregations.",
-      s1Title: "1. Five engines, one deterministic dataset",
-      s1Body:
-        "In sql-rewrite-scorecard, sqlite3 3.49.1, duckdb 2.0.1, polars 2.2.0, datafusion 56.0.0, and sqlglot 30.41.0 were evaluated on 10 Lean-4 verified three-valued logic (3VL) rewrite rules, IEEE-754 edge values (NaN, +Inf, -Inf, -0.0, +0.0, NULL), and a 100,000-row grouped Top-20 aggregation.",
-      s2Title: "2. Live IEEE-754 and 3VL divergences measured",
-      s3Title: "3. Implications for query optimizers and cross-engine migrations",
-      s3Body:
-        "Migrating analytics from SQLite or PostgreSQL to DuckDB, Polars, or DataFusion silently changes Top-K and MAX outputs whenever NaN or NULL values enter floating-point columns. Pinning explicit NULLS LAST/FIRST clauses, filtering non-finite inputs before aggregation, and guarding rewrites with 3VL nullability checks prevents silent production regressions.",
-      linksLabel: "Reproducible benchmark and live JSON endpoint:",
+      lede: "All four engines returned the same top groups in my benchmark. When I tried just eight values, the first row depended on which engine ran the query.",
+      method: "The eight values",
+      setup:
+        "I ran the same comparison with SQLite 3.49.1, DuckDB 2.0.1, Polars 2.2.0 and DataFusion 56.0.0. The input included both signs of zero, two NaNs, both infinities, a finite value and a missing value.",
+      comparison: "What each engine returned",
+      explanation:
+        "In this test SQLite stored NaN as NULL. DuckDB put NaN ahead of positive infinity. Polars and DataFusion put NULL first, then NaN. Polars and DataFusion still disagreed on MAX(x).",
+      counts:
+        "The two counts answer different questions. SELECT DISTINCT x returns one row for NULL. COUNT(DISTINCT x) counts only distinct non-NULL values. This makes the second count one lower for every engine here.",
+      follow: "What I check before switching engines",
+      checks:
+        "I decide what a missing or non-finite value should mean in the application, specify where NULLs belong and test the actual returned rows. Setting NULLS LAST alone leaves the treatment of NaN unresolved.",
+      context:
+        "In the separate grouped benchmark on 100,000 rows, the top 20 groups matched across all four engines. I also compared three-valued logic rewrites against Lean 4 proofs. SQLGlot was the optimizer in that test.",
+      timing: "Median time on the grouped benchmark",
+      data: "Recorded results",
+      report: "Method and reproduction steps",
+      more: "Try the SQL NULL examples",
+      current: "Other findings from the project",
     },
     de: {
       kicker: "Technischer Bericht · 27. Dezember 2026",
       title:
         "Eine ORDER-BY-DESC-Abfrage, drei verschiedene Antworten in SQLite, DuckDB, Polars und DataFusion",
-      lede: "Dieselben Gleitkomma- und 3VL-NULL-Abfragen über fünf Analyse-Engines zeigen reale Abweichungen bei MAX(x), ORDER BY DESC LIMIT 4 und COUNT(DISTINCT x), obwohl alle vier Engines bei sauberen 100k-Zeilen-Aggregationen bit-identisch übereinstimmen.",
-      s1Title: "1. Fünf Engines, ein deterministischer Datensatz",
-      s1Body:
-        "In sql-rewrite-scorecard wurden sqlite3 3.49.1, duckdb 2.0.1, polars 2.2.0, datafusion 56.0.0 und sqlglot 30.41.0 anhand von 10 Lean-4-geprüften 3VL-Rewrite-Regeln, IEEE-754-Grenzwerten (NaN, +Inf, -Inf, -0,0, +0,0, NULL) sowie einer 100.000-Zeilen-Top-20-Aggregation vermessen.",
-      s2Title: "2. Gemessene IEEE-754- und 3VL-Abweichungen",
-      s3Title: "3. Folgen für Query-Optimizer und Engine-Migrationen",
-      s3Body:
-        "Beim Wechsel von SQLite oder PostgreSQL auf DuckDB, Polars oder DataFusion ändern sich Top-K- und MAX-Ergebnisse stillschweigend, sobald NaN- oder NULL-Werte auftreten. Explizites NULLS LAST/FIRST, Filtern nicht-endlicher Werte und 3VL-geprüfte Rewrite-Regeln verhindern stille Produktionsfehler.",
-      linksLabel: "Reproduzierbarer Benchmark und Live-JSON-Endpunkt:",
+      lede: "Beim Gruppieren lieferten alle vier Systeme dieselben Spitzenergebnisse. Als ich nur acht Werte sortierte, hing schon die erste Zeile davon ab, welches System die Abfrage ausführte.",
+      method: "Die acht Werte",
+      setup:
+        "Ich habe SQLite 3.49.1, DuckDB 2.0.1, Polars 2.2.0 und DataFusion 56.0.0 verglichen. Die Eingabe enthielt beide Vorzeichen der Null, zweimal NaN, beide Unendlichkeiten, eine endliche Zahl und einen fehlenden Wert.",
+      comparison: "Ergebnisse der vier Systeme",
+      explanation:
+        "In diesem Test speicherte SQLite den Wert NaN als NULL. DuckDB sortierte NaN vor der positiven Unendlichkeit ein. Bei Polars und DataFusion stand NULL vor NaN. Trotzdem lieferten beide unterschiedliche Werte für MAX(x).",
+      counts:
+        "SELECT DISTINCT x liefert für NULL eine eigene Zeile. COUNT(DISTINCT x) zählt nur verschiedene Werte, die nicht NULL sind. Deshalb fällt der zweite Wert hier in jedem System um eins kleiner aus.",
+      follow: "Was ich vor einem Wechsel prüfe",
+      checks:
+        "Zuerst kläre ich, wie die Anwendung fehlende und nicht endliche Werte behandeln soll. Dann lege ich die Sortierung von NULL fest und prüfe die zurückgegebenen Zeilen. NULLS LAST allein regelt den Umgang mit NaN noch nicht.",
+      context:
+        "Im separaten Test mit 100.000 Zeilen stimmten die ersten 20 Gruppen in allen vier Systemen überein. Außerdem habe ich Umformungen für dreiwertige Logik mit Lean-4-Beweisen abgeglichen. In diesem Test kam SQLGlot als Optimierer zum Einsatz.",
+      timing: "Mediane Laufzeit bei der Gruppierung",
+      data: "Messdaten",
+      report: "Methode und Anleitung zum Nachrechnen",
+      more: "SQL-Beispiele mit NULL ausprobieren",
+      current: "Weitere Ergebnisse des Projekts",
     },
     tr: {
       kicker: "Mühendislik notu · 27 Aralık 2026",
       title:
         "Tek bir ORDER BY DESC sorgusu, SQLite, DuckDB, Polars ve DataFusion genelinde üç farklı sonuç",
-      lede: "Aynı kayan nokta ve 3VL NULL sorgularını beş analitik motorda çalıştırmak, temiz 100 bin satırlık toplamada dört motor bit düzeyinde anlaşsa bile MAX(x), ORDER BY DESC LIMIT 4 ve COUNT(DISTINCT x) çıktılarında gerçek sapmaları ortaya çıkarıyor.",
-      s1Title: "1. Beş motor, tek deterministik veri kümesi",
-      s1Body:
-        "sql-rewrite-scorecard içinde sqlite3 3.49.1, duckdb 2.0.1, polars 2.2.0, datafusion 56.0.0 ve sqlglot 30.41.0, 10 Lean-4 doğrulamalı üç değerli mantık (3VL) kuralı, IEEE-754 uç değerleri (NaN, +Inf, -Inf, -0,0, +0,0, NULL) ve 100.000 satırlık Top-20 toplaması üzerinde ölçüldü.",
-      s2Title: "2. Ölçülen IEEE-754 ve 3VL sapmaları",
-      s3Title: "3. Sorgu eniyileyicileri ve motor geçişleri için çıkarımlar",
-      s3Body:
-        "SQLite veya PostgreSQL'den DuckDB, Polars ya da DataFusion'a geçerken NaN veya NULL değerleri içeren sütunlarda Top-K ve MAX sonuçları sessizce değişir. Açık NULLS LAST/FIRST kuralları, sonlu olmayan girdilerin filtrelenmesi ve 3VL null denetimli yeniden yazımlar sessiz üretim hatalarını engeller.",
-      linksLabel: "Tekrarlanabilir benchmark ve canlı JSON uç noktası:",
+      lede: "Gruplama testinde dört motor da aynı grupları verdi. Sadece sekiz değeri sıraladığımda ise daha ilk satır sorguyu çalıştıran motora göre değişti.",
+      method: "Sekiz değer",
+      setup:
+        "SQLite 3.49.1, DuckDB 2.0.1, Polars 2.2.0 ve DataFusion 56.0.0 ile aynı karşılaştırmayı yaptım. Girdide sıfırın iki işaretli biçimi, iki NaN, artı ve eksi sonsuzluk, sonlu bir sayı ve bir eksik değer vardı.",
+      comparison: "Her motorun döndürdüğü sonuçlar",
+      explanation:
+        "Bu testte SQLite, NaN değerini NULL olarak sakladı. DuckDB, NaN değerini artı sonsuzluğun önüne koydu. Polars ve DataFusion önce NULL, ardından NaN döndürdü. Ancak MAX(x) için bu ikisinin sonuçları farklıydı.",
+      counts:
+        "SELECT DISTINCT x sorgusu NULL için bir satır döndürür. COUNT(DISTINCT x) ise sadece NULL olmayan farklı değerleri sayar. Burada ikinci sonuç bu yüzden her motorda bir eksik.",
+      follow: "Veri tabanı değiştirirken neyi kontrol ediyorum?",
+      checks:
+        "Önce uygulamanın eksik ve sonlu olmayan değerleri nasıl işlemesi gerektiğini belirliyorum. NULL değerlerinin sırasını açıkça yazıp dönen satırları denetliyorum. Tek başına NULLS LAST, NaN değerinin nasıl sıralanacağını belirlemiyor.",
+      context:
+        "100.000 satırlık ayrı gruplama testinde ilk 20 grup dört motorda da aynıydı. Üç değerli mantığa ait sorgu dönüşümlerini Lean 4 kanıtlarıyla da karşılaştırdım. O testte SQLGlot sorgu iyileştirici olarak yer aldı.",
+      timing: "Gruplama testinde ortanca süre",
+      data: "Ölçüm sonuçları",
+      report: "Yöntem ve deneyi tekrarlama adımları",
+      more: "NULL içeren SQL örneklerini dene",
+      current: "Projenin diğer bulguları",
     },
   }[lang];
+  const formatMs = new Intl.NumberFormat(lang, {
+    minimumFractionDigits: 3,
+    maximumFractionDigits: 3,
+  });
 
   return (
     <Layout lang={lang} languages={noteLanguages("sql-engine-divergences")}>
@@ -60,48 +108,64 @@ export function SqlEngineDivergencesNote({ lang }: { lang: Lang }) {
           <h1>{copy.title}</h1>
           <p className="question">{copy.lede}</p>
         </header>
-
         <section aria-labelledby="sql-setup">
-          <h2 id="sql-setup">{copy.s1Title}</h2>
-          <p>{copy.s1Body}</p>
-        </section>
-
-        <section aria-labelledby="sql-results">
-          <h2 id="sql-results">{copy.s2Title}</h2>
-          <ul>
-            <li>
-              <strong>MAX(x) on IEEE-754 floats:</strong> sqlite3 and polars return +Inf, while
-              duckdb and datafusion return NaN.
-            </li>
-            <li>
-              <strong>ORDER BY x DESC LIMIT 4:</strong> three distinct orderings appear across four
-              engines: sqlite3 converts NaN to NULL and sorts NULL last; duckdb sorts NaN above +Inf
-              with NULL last; polars and datafusion place NULL first followed by NaN.
-            </li>
-            <li>
-              <strong>COUNT(DISTINCT x):</strong> sqlite3 reports 5 distinct values (collapsing NaN
-              into NULL), while duckdb, polars, and datafusion report 6.
-            </li>
-            <li>
-              <strong>
-                100,000-row grouped Top-20 throughput (identical SHA-256 1a7ab94cc544d07b):
-              </strong>{" "}
-              polars 3.170 ms p50 (31.54M rows/s), duckdb 3.351 ms p50 (29.85M rows/s), datafusion
-              5.012 ms p50 (19.95M rows/s), and sqlite3 37.502 ms p50 (2.67M rows/s). All 10 Lean-4
-              3VL rewrite rules (3 sound Kleene identities, 7 unsound NULL traps) verified 10/10.
-            </li>
-          </ul>
-        </section>
-
-        <section aria-labelledby="sql-takeaway">
-          <h2 id="sql-takeaway">{copy.s3Title}</h2>
-          <p>{copy.s3Body}</p>
+          <h2 id="sql-setup">{copy.method}</h2>
+          <p>{copy.setup}</p>
           <p>
-            {copy.linksLabel}{" "}
-            <a href="https://github.com/zuhalsicim/sql-rewrite-scorecard">sql-rewrite-scorecard</a>
-            {" · "}
+            <code>-0.0, +0.0, NaN, NaN, +Inf, -Inf, 1.5, NULL</code>
+          </p>
+        </section>
+        <section aria-labelledby="sql-results">
+          <h2 id="sql-results">{copy.comparison}</h2>
+          <p>{copy.explanation}</p>
+          <div className="measurement-grid">
+            {comparisons.map(({ name, rows, count, max, top }) => (
+              <div key={name}>
+                <h3>{name}</h3>
+                <code>ORDER BY x DESC LIMIT 4</code>
+                <p>
+                  <a href={DATA}>{top}</a>
+                </p>
+                <dl>
+                  <dt>MAX(x)</dt>
+                  <dd>
+                    <a href={DATA}>{max}</a>
+                  </dd>
+                  <dt>SELECT DISTINCT x</dt>
+                  <dd>
+                    <a href={DATA}>{rows}</a>
+                  </dd>
+                  <dt>COUNT(DISTINCT x)</dt>
+                  <dd>
+                    <a href={DATA}>{count}</a>
+                  </dd>
+                </dl>
+              </div>
+            ))}
+          </div>
+          <p>{copy.counts}</p>
+        </section>
+        <section aria-labelledby="sql-takeaway">
+          <h2 id="sql-takeaway">{copy.follow}</h2>
+          <p>{copy.checks}</p>
+          <p>{copy.context}</p>
+          <details className="oss-more">
+            <summary>{copy.timing}</summary>
+            <ul className="plain">
+              {comparisons.map((row) => (
+                <li key={row.name}>
+                  {row.name} · <a href={DATA}>{formatMs.format(row.ms)} ms</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+          <p className="study-links">
+            <a href={REPORT}>{copy.report}</a>
+            <a href={DATA}>{copy.data}</a>
+            <a href="/sql-null/">{copy.more}</a>
+            <a href="https://github.com/zuhalsicim/sql-rewrite-scorecard">SQL Rewrite Scorecard</a>
             <a href="https://proof-api.sicimzuhal.workers.dev/api/sql/divergences">
-              proof-api.sicimzuhal.workers.dev/api/sql/divergences
+              {copy.current}
             </a>
           </p>
         </section>

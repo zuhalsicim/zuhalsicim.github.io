@@ -53,22 +53,18 @@ function fontPreloads(patterns: readonly RegExp[]): string {
 const preloads = fontPreloads(PRELOADED_FONTS);
 const preloadsTr = preloads + fontPreloads(PRELOADED_FONTS_TR);
 
-for (const page of server.renderPages()) {
-  let html = fill(template, '<html lang="en">', `<html lang="${page.lang}">`);
-  html = fill(html, "<!--security-->", server.securityTags(themeBootHash, page.path === "/"));
-  html = fill(html, "<!--theme-boot-->", `<script>${themeBoot}</script>`);
-  html = fill(html, "<!--head-->", page.head + (page.lang === "tr" ? preloadsTr : preloads));
-  html = fill(html, "<!--app-->", page.body);
-  const file = page.path.endsWith(".html")
-    ? join(DIST, page.path)
-    : join(DIST, page.path, "index.html");
-  await mkdir(dirname(file), { recursive: true });
-  await writeFile(file, html);
-}
-
 function sourcePathsForRoute(routePath: string): string[] {
   if (routePath === "/" || routePath === "/de/" || routePath === "/tr/") {
-    return ["src/pages/Home.tsx", "src/data/profile.ts", "src/data/open-source.ts"];
+    return [
+      "src/pages/Home.tsx",
+      "src/data/profile.ts",
+      "src/data/open-source.ts",
+      "src/components/OpenSource.tsx",
+      "src/components/ProofAndBrief.tsx",
+    ];
+  }
+  if (routePath.endsWith("/cv/") || routePath.endsWith("/for-teams/")) {
+    return ["src/pages/CareerPage.tsx", "src/data/cv.ts", "src/data/profile.ts"];
   }
   if (routePath.endsWith("/skills/") || routePath === "/skills/") {
     return [
@@ -84,6 +80,8 @@ function sourcePathsForRoute(routePath: string): string[] {
     return [
       "src/pages/ProjectPage.tsx",
       "src/data/projects.ts",
+      `src/data/projects/${projectMatch[1]}.ts`,
+      "src/data/project-search.ts",
       "src/data/projects-de.ts",
       "src/data/projects-tr.ts",
     ];
@@ -94,7 +92,6 @@ function sourcePathsForRoute(routePath: string): string[] {
   }
   if (
     routePath.startsWith("/blog/") ||
-    routePath === "/for-teams/" ||
     routePath === "/for-games/" ||
     routePath === "/bugs-log/" ||
     routePath === "/float32/" ||
@@ -104,20 +101,24 @@ function sourcePathsForRoute(routePath: string): string[] {
   ) {
     return [`public${routePath}index.html`];
   }
-  return ["src/data/profile.ts"];
+  // The other labs are published by separate repositories, with independent dates.
+  return [];
 }
 
 const lastModCache = new Map<string, string | undefined>();
 
 function gitLastMod(routePath: string): string | undefined {
   const files = sourcePathsForRoute(routePath);
+  if (!files.length) return undefined;
   const key = files.join("|");
   if (lastModCache.has(key)) return lastModCache.get(key);
   try {
-    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...files], {
+    const out = execFileSync("git", ["log", "-1", "--format=%cI", "--", ...files], {
       encoding: "utf8",
     }).trim();
-    const parsed = /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : undefined;
+    // Search Console expects ProfilePage.dateModified to include the time and UTC offset.
+    // Preserve the actual commit time. A rebuild alone is not a content change.
+    const parsed = Number.isFinite(Date.parse(out)) ? out : undefined;
     lastModCache.set(key, parsed);
     return parsed;
   } catch {
@@ -126,9 +127,25 @@ function gitLastMod(routePath: string): string | undefined {
   }
 }
 
+for (const page of server.renderPages(gitLastMod("/"))) {
+  let html = fill(template, '<html lang="en">', `<html lang="${page.lang}">`);
+  html = fill(html, "<!--security-->", server.securityTags(themeBootHash, page.path === "/"));
+  html = fill(html, "<!--theme-boot-->", `<script>${themeBoot}</script>`);
+  html = fill(html, "<!--head-->", page.head + (page.lang === "tr" ? preloadsTr : preloads));
+  html = fill(html, "<!--app-->", page.body);
+  const file = page.path.endsWith(".html")
+    ? join(DIST, page.path)
+    : join(DIST, page.path, "index.html");
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, html);
+}
+
 await writeFile(
   join(DIST, "sitemap.xml"),
-  server.sitemap((p) => gitLastMod(p) ?? "2026-12-10"),
+  server.sitemap((path) => gitLastMod(path)?.slice(0, 10)),
 );
+for (const lang of ["en", "de", "tr"] as const) {
+  await writeFile(join(DIST, lang === "en" ? "" : lang, "cv", "resume.txt"), server.cvText(lang));
+}
 await writeFile(join(DIST, "llms.txt"), server.llmsTxt());
 await rm(SERVER, { recursive: true });

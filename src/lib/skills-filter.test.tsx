@@ -16,6 +16,32 @@ describe("enhanceSkillsAtlas", () => {
     window.history.replaceState({}, "", "/");
   });
 
+  it("counts each linked source once in the static page and after filtering or reset", () => {
+    const { container } = render(<SkillsPage lang="en" />);
+    const expectLinks = () => {
+      const links = [
+        ...container.querySelectorAll<HTMLAnchorElement>(
+          "[data-skill-card]:not([hidden]) .skill-proof-link",
+        ),
+      ];
+      const unique = new Set(links.map((link) => link.href));
+      expect(container.querySelector("[data-skills-count]")?.textContent).toContain(
+        "(" + String(unique.size) + " direct proof links)",
+      );
+      return unique;
+    };
+    const initial = expectLinks();
+    const records = [...initial].filter((url) => url.startsWith("https://doi.org/10.5281/zenodo."));
+    expect(container.querySelector(".skills-kpi:nth-child(4) dd")?.textContent).toBe(
+      String(records.length),
+    );
+    enhanceSkillsAtlas();
+    container.querySelector<HTMLButtonElement>('[data-domain-filter="bio"]')?.click();
+    expect(expectLinks().size).toBeLessThan(initial.size);
+    container.querySelector<HTMLButtonElement>("[data-skills-reset]")?.click();
+    expect(expectLinks()).toEqual(initial);
+  });
+
   it("filters by domain tab, coverage bar toggle, provenance tag, and search query", () => {
     const { container } = render(<SkillsPage lang="en" />);
     enhanceSkillsAtlas();

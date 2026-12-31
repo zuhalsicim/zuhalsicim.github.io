@@ -3,12 +3,12 @@
 
 import { expect, test } from "./api.ts";
 
-test("playground sits right after the wave PDE and before experience, and unlocks badges across tabs", async ({
+test("experience precedes the wave PDE and playground, which unlocks badges across tabs", async ({
   page,
 }) => {
   await page.goto("/");
 
-  // Verify ordering: .hero < #playground < #background
+  // Hiring readers reach experience first. The live wave and playground stay together.
   const positions = await page.evaluate(() => {
     const hero = document.querySelector(".hero")?.getBoundingClientRect().top ?? 0;
     const playground = document.getElementById("playground")?.getBoundingClientRect().top ?? 0;
@@ -16,7 +16,8 @@ test("playground sits right after the wave PDE and before experience, and unlock
     return { hero, playground, background };
   });
   expect(positions.playground).toBeGreaterThan(positions.hero);
-  expect(positions.background).toBeGreaterThan(positions.playground);
+  expect(positions.background).toBeGreaterThan(0);
+  expect(positions.hero).toBeGreaterThan(positions.background);
 
   // Scroll into view so Wind Tunnel lazy-loads and starts.
   const playground = page.locator("#playground");

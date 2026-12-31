@@ -5,52 +5,97 @@ import { Layout } from "../../components/Layout.tsx";
 import type { Lang } from "../../data/types.ts";
 import { NoteCrumbs, noteLanguages } from "./NoteShell.tsx";
 
+const SOURCE =
+  "https://github.com/zuhalsicim/rx6950xt-gpu-kernel-suite/blob/ca870b75d1683dee1ffe2f9e70a901c96a437441/results/rx6950xt_cache_roofline.json";
+
+// Every point in the recorded float4 STREAM sweep, in MB and effective GB/s.
+const sweep = [
+  [2, 1844.92],
+  [4, 1880.79],
+  [8, 3022.07],
+  [16, 1620.25],
+  [32, 1824.23],
+  [64, 1799.92],
+  [96, 1783.21],
+  [128, 1747.95],
+  [160, 1654.56],
+  [192, 1723.72],
+  [256, 1706.72],
+  [384, 1545.78],
+  [512, 420.87],
+] as const;
+const peak = Math.max(...sweep.map(([, rate]) => rate));
+
 export function Navi21CacheRooflineNote({ lang }: { lang: Lang }) {
   const copy = {
     en: {
       kicker: "Engineering note · 27 December 2026",
-      title:
-        "Mapping the 128 MB Infinity Cache cliff, FMA roofline, and LDS bank conflicts on AMD Radeon RX 6950 XT",
-      lede: "Incompressible float4 STREAM sweeps on physical Navi 21 hardware (gfx1030, 80 CUs) reveal a 7.18x bandwidth drop from 3,022.07 GB/s on-chip to 420.87 GB/s in GDDR6, a 24.164 TFLOP/s FP32 vs 1.594 TFLOP/s FP64 roofline (15.16x), and a 10.79x LDS 32-way bank-conflict slowdown.",
-      s1Title: "1. Why cache-compression traps invalidate naive GPU bandwidth benchmarks",
-      s1Body:
-        "Standard constant-filled buffers let RDNA 2 delta color compression collapse memory traffic and inflate measured GB/s. All sweeps in rx6950xt-gpu-kernel-suite v0.2.0 use incompressible pseudo-random float32 arrays, explicit cl.Kernel caching, and sustained 8-accumulator FMA loops across 262,144 work-items on an AMD Radeon RX 6950 XT (17.16 GB VRAM, native cl_khr_fp64).",
-      s2Title: "2. Hardware-measured memory hierarchy, roofline, and LDS penalties",
-      s3Title: "3. Concrete kernel design rules for RDNA 2 and GPU compilers",
-      s3Body:
-        "Keeping hot working sets below the 128 MB Infinity Cache boundary cuts the FP32 roofline ridge point from 57.41 FLOPs/byte (GDDR6) down to 8.00 FLOPs/byte (on-chip). Pairing cache-resident tiling with padded shared-memory layouts (+1 float stride to avoid 32-way bank conflicts) directly explains why our 16x16 LDS-tiled GEMM gains 3.14x and fused online-softmax reaches 26.20x speedup.",
-      linksLabel: "Reproducible SLSA-attested release, live API, and hiring-manager brief:",
+      title: "How the working set changes GPU bandwidth on a Radeon RX 6950 XT",
+      lede: "How much bandwidth does a GPU have? On the same card, my fastest small copy ran more than seven times as fast as my largest one. A single number would have been misleading.",
+      method: "What I measured",
+      setup:
+        "I ran an OpenCL float4 STREAM copy on an AMD Radeon RX 6950 XT (Navi 21). I filled the buffers with pseudorandom numbers to limit compression. The bars show the best effective bandwidth recorded at each size.",
+      chart: "Copy bandwidth by working set",
+      data: "All measurements and run settings",
+      reading:
+        "The peak at 8 MB measures a cache-friendly copy. Even at 256 MB I still saw high throughput. By 512 MB it had dropped sharply. The card has 128 MB of Infinity Cache, but the effective copy rate alone cannot tell me exactly which bytes came from which cache.",
+      tests: "Two more tests on the same GPU",
+      fma: "Sustained multiply-add throughput",
+      lds: "Local memory access time",
+      implications: "What this changes in my benchmarks",
+      lesson:
+        "I now report the working set and precision alongside the timing. I also check the access pattern. The stride-32 kernel took over ten times as long as stride 1. For this kernel, changing the layout can matter more than changing the arithmetic.",
+      roofline:
+        "Dividing the measured single-precision compute rate by the copy rate gives two very different roofline estimates. The larger working set needs about 57.41 floating-point operations per byte to reach the compute limit. The peak copy rate gives 8.00. These are estimates for these runs.",
+      brief: "GPU engineering summary",
     },
     de: {
       kicker: "Technischer Bericht · 27. Dezember 2026",
-      title:
-        "Vermessung der 128-MB-Infinity-Cache-Kante, FMA-Roofline und LDS-Bankkonflikte auf AMD Radeon RX 6950 XT",
-      lede: "Nicht komprimierbare float4-STREAM-Läufe auf echter Navi-21-Hardware (gfx1030, 80 CUs) zeigen einen 7,18x-Bandbreitenabfall von 3.022,07 GB/s On-Chip auf 420,87 GB/s im GDDR6, eine FMA-Roofline von 24,164 TFLOP/s FP32 zu 1,594 TFLOP/s FP64 (15,16x) sowie eine 10,79x-Verlangsamung durch 32-fache LDS-Bankkonflikte.",
-      s1Title: "1. Warum Cache-Kompression naive GPU-Bandbreitenmessungen verfälscht",
-      s1Body:
-        "Konstant gefüllte Puffer lassen RDNA-2-Delta-Kompression den Speicherverkehr stark reduzieren und verfälschen GB/s-Werte. Alle Messreihen in rx6950xt-gpu-kernel-suite v0.2.0 nutzen nicht komprimierbare Pseudozufalls-float32-Felder, gecachte cl.Kernel-Objekte und 8-Akkumulator-FMA-Schleifen über 262.144 Work-Items auf einer AMD Radeon RX 6950 XT (17,16 GB VRAM, natives cl_khr_fp64).",
-      s2Title: "2. Gemessene Speicherhierarchie, Roofline und LDS-Strafen",
-      s3Title: "3. Konkrete Kernel-Regeln für RDNA 2 und GPU-Compiler",
-      s3Body:
-        "Bleibt das Arbeitsfeld innerhalb des 128-MB-Infinity-Cache, sinkt der FP32-Roofline-Knickpunkt von 57,41 FLOPs/Byte (GDDR6) auf 8,00 FLOPs/Byte (On-Chip). Cache-residentes Tiling kombiniert mit Bank-konfliktfreiem Shared-Memory-Padding erklärt unmittelbar den 3,14x-Gewinn beim 16x16-LDS-GEMM und den 26,20x-Gewinn beim fusionierten Online-Softmax.",
-      linksLabel: "Reproduzierbares SLSA-Release, Live-API und Kurzprofil:",
+      title: "Wie die Datenmenge die Bandbreite einer Radeon RX 6950 XT verändert",
+      lede: "Wie viel Bandbreite hat eine GPU? Auf derselben Karte war mein schnellster kleiner Kopiervorgang mehr als siebenmal so schnell wie der größte. Ein einzelner Messwert hätte ein falsches Bild ergeben.",
+      method: "Messaufbau",
+      setup:
+        "Auf einer AMD Radeon RX 6950 XT (Navi 21) habe ich mit OpenCL einen float4-STREAM-Kopiertest ausgeführt. Damit sich die Daten kaum komprimieren lassen, habe ich die Puffer mit Pseudozufallszahlen gefüllt. Die Balken zeigen die beste gemessene effektive Bandbreite für jede Datenmenge.",
+      chart: "Kopierbandbreite nach Datenmenge",
+      data: "Alle Messwerte und Einstellungen",
+      reading:
+        "Die Spitze bei 8 MB zeigt, wie schnell die GPU mit gut nutzbarem Cache kopiert. Auch bei 256 MB blieb der Durchsatz hoch. Bei 512 MB brach er ein. Die Karte hat 128 MB Infinity Cache. Allein aus der Kopierrate kann ich aber nicht ablesen, aus welchem Cache die einzelnen Bytes stammen.",
+      tests: "Zwei weitere Tests auf derselben GPU",
+      fma: "Rechenleistung bei kombinierter Multiplikation und Addition",
+      lds: "Zugriffszeit im lokalen Speicher",
+      implications: "Was ich bei der Auswertung beachte",
+      lesson:
+        "Ich gebe zur Laufzeit auch die Datenmenge und die Rechengenauigkeit an. Außerdem prüfe ich das Zugriffsmuster. Der Kernel mit Schrittweite 32 brauchte mehr als zehnmal so lange wie der mit Schrittweite 1. Hier kann das Speicherlayout wichtiger sein als die Wahl der Rechenoperationen.",
+      roofline:
+        "Teile ich die gemessene FP32-Rechenleistung durch die Kopierrate, erhalte ich zwei sehr unterschiedliche Schätzungen für den Übergang ins Rechenlimit. Bei der größten Datenmenge sind es etwa 57,41 Gleitkommaoperationen pro Byte, bei der höchsten Kopierrate 8,00. Beide Werte gelten für diese Messreihen.",
+      brief: "Kurzbericht für GPU-Entwickler",
     },
     tr: {
       kicker: "Mühendislik notu · 27 Aralık 2026",
-      title:
-        "AMD Radeon RX 6950 XT üzerinde 128 MB Infinity Cache sınırı, FMA roofline ve LDS banka çakışmalarının haritalanması",
-      lede: "Gerçek Navi 21 donanımında (gfx1030, 80 CU) sıkıştırılamaz float4 STREAM taramaları, yonga içi 3.022,07 GB/s düzeyinden GDDR6'da 420,87 GB/s'ye 7,18x bant genişliği düşüşü, 24,164 TFLOP/s FP32 ve 1,594 TFLOP/s FP64 (15,16x) roofline ile 10,79x LDS 32-yollu banka çakışması yavaşlaması gösteriyor.",
-      s1Title: "1. Önbellek sıkıştırması basit GPU bant genişliği testlerini neden bozar",
-      s1Body:
-        "Sabit değerli tamponlar RDNA 2 delta sıkıştırmasının bellek trafiğini düşürmesine ve ölçülen GB/s değerlerini şişirmesine yol açar. rx6950xt-gpu-kernel-suite v0.2.0 içindeki tüm ölçümler, sıkıştırılamaz sözde rastgele float32 dizileri, önbelleklenmiş cl.Kernel nesneleri ve 262.144 iş öğesi üzerinde 8 toplayıcılı FMA döngüleri ile bir AMD Radeon RX 6950 XT (17,16 GB VRAM, yerel cl_khr_fp64) kartında alınmıştır.",
-      s2Title: "2. Donanımda ölçülen bellek hiyerarşisi, roofline ve LDS cezaları",
-      s3Title: "3. RDNA 2 ve GPU derleyicileri için somut çekirdek tasarım kuralları",
-      s3Body:
-        "Sıcak çalışma kümesini 128 MB Infinity Cache sınırının altında tutmak, FP32 roofline eşik noktasını 57,41 FLOP/bayt (GDDR6) düzeyinden 8,00 FLOP/bayt (yonga içi) düzeyine indirir. Önbellek içi döşemeyi 32-yollu banka çakışmalarını önleyen paylaşımlı bellek dolgusu ile birleştirmek, 16x16 LDS-GEMM çekirdeğindeki 3,14x ve birleşik online-softmax çekirdeğindeki 26,20x hızlanmayı doğrudan açıklar.",
-      linksLabel: "Tekrarlanabilir SLSA onaylı sürüm, canlı API ve teknik özet:",
+      title: "Veri boyutu Radeon RX 6950 XT’nin bant genişliğini nasıl değiştiriyor?",
+      lede: "Bir GPU’nun bant genişliği ne kadar? Aynı kartta küçük bir veri kümesiyle elde ettiğim en yüksek kopyalama hızı, en büyük veri kümesindeki hızın yedi katından fazlaydı. Tek bir sayı yanıltıcı olurdu.",
+      method: "Ölçüm düzeni",
+      setup:
+        "AMD Radeon RX 6950 XT (Navi 21) üzerinde OpenCL ile float4 STREAM kopyalama testi yaptım. Sıkıştırmanın etkisini azaltmak için tamponları sözde rastgele sayılarla doldurdum. Çubuklar her veri boyutunda ölçtüğüm en yüksek etkin bant genişliğini gösteriyor.",
+      chart: "Veri boyutuna göre kopyalama bant genişliği",
+      data: "Tüm ölçümler ve deney ayarları",
+      reading:
+        "8 MB’taki tepe, önbellekten iyi yararlanan bir kopyalamayı gösteriyor. 256 MB’ta bile hız yüksekti. 512 MB’ta belirgin biçimde düştü. Kartta 128 MB Infinity Cache var. Yalnızca kopyalama hızı, hangi baytın hangi önbellekten geldiğini söylemek için yeterli değil.",
+      tests: "Aynı GPU üzerinde iki ek test",
+      fma: "Birleşik çarpma ve toplama işlem hızı",
+      lds: "Yerel belleğe erişim süresi",
+      implications: "Test raporlarımda neye dikkat ediyorum?",
+      lesson:
+        "Ölçülen sürenin yanında veri boyutunu ve sayı hassasiyetini de belirtiyorum. Belleğe erişim düzenini de kontrol ediyorum. 32 adımlı erişim, birer adımlı erişimden on katı aşkın süre aldı. Bu çekirdekte bellek düzeni, aritmetik işlemlerin seçiminden daha önemli olabilir.",
+      roofline:
+        "Ölçtüğüm FP32 işlem hızını kopyalama hızına böldüğümde hesaplama sınırı için iki farklı tahmin elde ediyorum. En büyük veri kümesinde bu sınır bayt başına yaklaşık 57,41 işlem, en yüksek kopyalama hızında ise 8,00 işlem. İki tahmin de bu deneylere özgü.",
+      brief: "GPU mühendisliği özeti",
     },
   }[lang];
-
+  const format = (digits: number) =>
+    new Intl.NumberFormat(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  const bandwidth = format(2);
+  const decimal = format(3);
   return (
     <Layout lang={lang} languages={noteLanguages("navi21-infinity-cache-roofline")}>
       <NoteCrumbs lang={lang} slug="navi21-infinity-cache-roofline" />
@@ -60,56 +105,67 @@ export function Navi21CacheRooflineNote({ lang }: { lang: Lang }) {
           <h1>{copy.title}</h1>
           <p className="question">{copy.lede}</p>
         </header>
-
         <section aria-labelledby="navi21-method">
-          <h2 id="navi21-method">{copy.s1Title}</h2>
-          <p>{copy.s1Body}</p>
+          <h2 id="navi21-method">{copy.method}</h2>
+          <p>{copy.setup}</p>
+          <figure className="sweep">
+            <figcaption>{copy.chart}</figcaption>
+            <ol>
+              {sweep.map(([size, rate]) => (
+                <li key={size}>
+                  <span>{size} MB</span>
+                  <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+                    <rect width={(100 * rate) / peak} height="8" fill="currentColor" />
+                  </svg>
+                  <span>{bandwidth.format(rate)} GB/s</span>
+                </li>
+              ))}
+            </ol>
+            <a href={SOURCE}>{copy.data}</a>
+          </figure>
+          <p>{copy.reading}</p>
         </section>
-
         <section aria-labelledby="navi21-results">
-          <h2 id="navi21-results">{copy.s2Title}</h2>
-          <ul>
-            <li>
-              <strong>Vectorized float4 STREAM copy (2 MB to 512 MB working set):</strong> peaks at
-              3,022.07 GB/s at 8 MB (L2/on-chip), sustains 1,747.95 to 1,824.23 GB/s across 32 to
-              128 MB inside the 128 MB Infinity Cache, holds 1,706.72 GB/s at 256 MB while the 128
-              MB read buffer stays cache-resident with write-bypass, and drops to 420.87 GB/s at 512
-              MB GDDR6 spill (7.18x bandwidth cliff).
-            </li>
-            <li>
-              <strong>Sustained FMA compute roofline (262,144 work-items, 8 accumulators):</strong>{" "}
-              24.164 TFLOP/s FP32 (5.688 ms) vs 1.594 TFLOP/s native FP64 (10.778 ms), giving an
-              empirical 15.16x FP32-to-FP64 ratio matching RDNA 2's 1/16 double-precision rate.
-            </li>
-            <li>
-              <strong>Empirical FP32 roofline ridge points:</strong> 57.41 FLOPs/byte when bound by
-              GDDR6 (420.87 GB/s) vs 8.00 FLOPs/byte when tiled inside on-chip cache (3,022.07
-              GB/s).
-            </li>
-            <li>
-              <strong>Local Data Share (LDS) bank-conflict audit:</strong> stride-1 conflict-free
-              shared-memory access completes in 1.911 ms vs 20.627 ms under stride-32 32-way bank
-              conflicts, a 10.79x hardware serialization penalty.
-            </li>
-          </ul>
+          <h2 id="navi21-results">{copy.tests}</h2>
+          <div className="measurement-grid">
+            <div>
+              <h3>{copy.fma}</h3>
+              <dl>
+                <dt>FP32</dt>
+                <dd>
+                  <a href={SOURCE}>{decimal.format(24.164)} TFLOP/s</a>
+                </dd>
+                <dt>FP64</dt>
+                <dd>
+                  <a href={SOURCE}>{decimal.format(1.594)} TFLOP/s</a>
+                </dd>
+              </dl>
+            </div>
+            <div>
+              <h3>{copy.lds}</h3>
+              <dl>
+                <dt>Stride 1</dt>
+                <dd>
+                  <a href={SOURCE}>{decimal.format(1.911)} ms</a>
+                </dd>
+                <dt>Stride 32</dt>
+                <dd>
+                  <a href={SOURCE}>{decimal.format(20.627)} ms</a>
+                </dd>
+              </dl>
+            </div>
+          </div>
         </section>
-
         <section aria-labelledby="navi21-takeaway">
-          <h2 id="navi21-takeaway">{copy.s3Title}</h2>
-          <p>{copy.s3Body}</p>
-          <p>
-            {copy.linksLabel}{" "}
+          <h2 id="navi21-takeaway">{copy.implications}</h2>
+          <p>{copy.roofline}</p>
+          <p>{copy.lesson}</p>
+          <p className="study-links">
             <a href="https://github.com/zuhalsicim/rx6950xt-gpu-kernel-suite/releases/tag/v0.2.0">
               rx6950xt-gpu-kernel-suite v0.2.0
             </a>
-            {" · "}
-            <a href="https://proof-api.sicimzuhal.workers.dev/api/gpu/cache-cliff">
-              /api/gpu/cache-cliff
-            </a>
-            {" · "}
-            <a href="https://proof-api.sicimzuhal.workers.dev/for/gpu-compilers">
-              /for/gpu-compilers
-            </a>
+            <a href="https://proof-api.sicimzuhal.workers.dev/api/gpu/cache-cliff">JSON</a>
+            <a href="https://proof-api.sicimzuhal.workers.dev/for/gpu-compilers">{copy.brief}</a>
           </p>
         </section>
       </article>

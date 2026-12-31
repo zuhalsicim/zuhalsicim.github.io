@@ -8,6 +8,7 @@ import { enhanceCopyEmail } from "./copy-email.ts";
 describe("enhanceCopyEmail", () => {
   afterEach(() => {
     document.body.innerHTML = "";
+    Reflect.deleteProperty(navigator, "clipboard");
     vi.useRealTimers();
   });
 
@@ -36,4 +37,34 @@ describe("enhanceCopyEmail", () => {
     expect(button?.textContent).toBe("Copy email");
     expect(button?.classList.contains("is-copied")).toBe(false);
   });
+
+  it.each(["denied", "unavailable", "throws"])(
+    "selects the visible address with clipboard mode %s",
+    async (mode) => {
+      vi.useFakeTimers();
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value:
+          mode === "unavailable"
+            ? undefined
+            : {
+                writeText: () => {
+                  if (mode === "throws") throw new Error("disabled");
+                  return Promise.reject(new Error("denied"));
+                },
+              },
+      });
+      document.body.innerHTML =
+        '<a href="mailto:test@example.org">test@example.org</a><button type="button" data-label="Copy" data-copy-email="test@example.org" data-fallback="Selected">Copy</button>';
+      enhanceCopyEmail();
+      const button = document.querySelector("button");
+      button?.click();
+      await Promise.resolve();
+      expect(window.getSelection()?.toString()).toBe("test@example.org");
+      expect(button?.textContent).toBe("Selected");
+      expect(button?.classList.contains("is-copied")).toBe(false);
+      vi.advanceTimersByTime(2000);
+      expect(button?.textContent).toBe("Copy");
+    },
+  );
 });

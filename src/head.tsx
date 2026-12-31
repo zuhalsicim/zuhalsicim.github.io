@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Zuhal Karadavut
 
-import { UPDATED } from "./components/Layout.tsx";
 import { ALGOLIA_SITE_VERIFICATION, GOOGLE_SITE_VERIFICATION, SITE_URL } from "./config.ts";
 import { ABOUT, ABOUT_DE, ABOUT_TR, ALTERNATE_NAMES, PERSON, PROFILES } from "./data/profile.ts";
+import { PROJECT_DESCRIPTIONS, PROJECT_TITLES } from "./data/project-search.ts";
 import { PROJECTS, doiUrl } from "./data/projects.ts";
 import type { Lang } from "./data/types.ts";
 import { clipDescription } from "./lib/description.ts";
-import { pathOf, type Route } from "./routes.ts";
+import { alternatesFor, pathOf, type Route } from "./routes.ts";
 
 interface PageMeta {
   readonly title: string;
@@ -26,7 +26,6 @@ const EXTRA_SAME_AS = [
   "https://bsky.app/profile/zuhalsicimkaradavut.com",
   "https://mastodon.social/@Zuhal_Karadavut",
   "https://openalex.org/A5165848826",
-  "https://scientia-finita.github.io/",
 ] as const;
 
 const REL_ME_HREFS: readonly string[] = [
@@ -42,15 +41,15 @@ const OG_LOCALE: Readonly<Record<Lang, string>> = {
 };
 
 const OG_IMAGE_ALT: Readonly<Record<Lang, string>> = {
-  en: `${PERSON.name} (Zuhal Sicim), computer scientist and software engineer, with checkable results`,
-  de: `${PERSON.name} (Zuhal Sicim), Informatikerin und Softwareentwicklerin, mit nachprüfbaren Ergebnissen`,
-  tr: `${PERSON.name} (Zuhal Sicim), bilgisayar bilimci ve yazılım mühendisi, doğrulanabilir sonuçlarla`,
+  en: `${PERSON.name} in Marburg, Germany. Scientific software and formal verification. Python, SciPy, PhiFlow and Z3.`,
+  de: `${PERSON.name} in Marburg. Wissenschaftliche Software und formale Verifikation. Python, SciPy, PhiFlow und Z3.`,
+  tr: `${PERSON.name}, Marburg, Almanya. Bilimsel yazılım ve biçimsel doğrulama. Python, SciPy, PhiFlow ve Z3.`,
 };
 
 const JOB_TITLE: Readonly<Record<Lang, string>> = {
-  en: "Computer Scientist & Software Engineer",
-  de: "Informatikerin & Softwareentwicklerin",
-  tr: "Bilgisayar Bilimci & Yazılım Mühendisi",
+  en: "Software Developer",
+  de: "Softwareentwicklerin",
+  tr: "Yazılım Mühendisi",
 };
 
 const PERSON_ABOUT: Readonly<Record<Lang, string>> = {
@@ -69,7 +68,7 @@ function personLd(lang: Lang) {
     // Birth name, full combined name and all handles, so any exact-match query finds the same person.
     alternateName: ALTERNATE_NAMES,
     jobTitle: JOB_TITLE[lang],
-    // The same facts the page shows above the fold, so search engines and AI crawlers read one story.
+    // The job title describes the current role. Interests are separate from employment.
     description: PERSON_ABOUT[lang],
     image: {
       "@type": "ImageObject",
@@ -89,6 +88,11 @@ function personLd(lang: Lang) {
       { "@type": "CollegeOrUniversity", name: "Philipps-Universität Marburg" },
       { "@type": "CollegeOrUniversity", name: "Türkisch-Deutsche Universität" },
     ],
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      name: "Bachelor of Science in Computer Science",
+      recognizedBy: { "@type": "CollegeOrUniversity", name: "Philipps-Universität Marburg" },
+    },
     knowsLanguage: ["de", "en", "tr"],
     knowsAbout: [
       "AI for Science",
@@ -139,13 +143,13 @@ function websiteLd(lang: Lang) {
       "Zuhal Karadavut Sicim",
       "zuhalsicim",
     ],
-    inLanguage: lang,
+    inLanguage: [lang, ...(["en", "de", "tr"] as const).filter((code) => code !== lang)],
     publisher: { "@id": PERSON_ID },
   };
 }
 
 /** The home page declares both the WebSite brand entity and Google's ProfilePage for one person. */
-function homeGraphLd(lang: Lang, pageTitle: string) {
+function homeGraphLd(lang: Lang, pageTitle: string, profileModified?: string) {
   const pageUrl = lang === "en" ? `${SITE_URL}/` : `${SITE_URL}/${lang}/`;
   return {
     "@context": "https://schema.org",
@@ -157,7 +161,7 @@ function homeGraphLd(lang: Lang, pageTitle: string) {
         name: pageTitle,
         inLanguage: lang,
         url: pageUrl,
-        dateModified: UPDATED,
+        dateModified: profileModified,
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: personLd(lang),
       },
@@ -165,51 +169,84 @@ function homeGraphLd(lang: Lang, pageTitle: string) {
   };
 }
 
-function profilePageLd(lang: Lang) {
+function profilePageLd(lang: Lang, profileModified?: string) {
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     inLanguage: lang,
     url: lang === "en" ? `${SITE_URL}/` : `${SITE_URL}/${lang}/`,
-    dateModified: UPDATED,
+    dateModified: profileModified,
     isPartOf: { "@id": WEBSITE_ID },
     mainEntity: personLd(lang),
   };
 }
 
-function metaFor(route: Route): PageMeta {
+function metaFor(route: Route, profileModified?: string): PageMeta {
   switch (route.page) {
-    case "home": {
-      if (route.lang === "tr") {
-        const title = "Zuhal Karadavut (Zuhal Sicim) | Bilimsel Hesaplama ve Formel Doğrulama";
+    case "home":
+    case "teams":
+    case "cv": {
+      const { lang, page } = route;
+      const title = {
+        home: {
+          en: "Zuhal Karadavut | Scientific software and verification",
+          de: "Zuhal Karadavut | Wissenschaftliche Software und Verifikation",
+          tr: "Zuhal Karadavut | Bilimsel yazılım ve doğrulama",
+        },
+        teams: {
+          en: "Research engineering and simulation | Zuhal Karadavut",
+          de: "Research Engineering und Simulation | Zuhal Karadavut",
+          tr: "Araştırma mühendisliği ve simülasyon | Zuhal Karadavut",
+        },
+        cv: {
+          en: "Zuhal Karadavut | Software engineer CV | Python and SciPy",
+          de: "Zuhal Karadavut | Lebenslauf | Softwareentwicklerin",
+          tr: "Zuhal Karadavut | Özgeçmiş | Yazılım mühendisi",
+        },
+      }[page][lang];
+      const description = {
+        home: {
+          en: "Zuhal Karadavut (Zuhal Sicim) is a software engineer in Germany. Explore her Python work, numerical fixes in SciPy and PhiFlow, and formal verification in Lean.",
+          de: "Zuhal Karadavut (Zuhal Sicim) ist Softwareentwicklerin in Marburg. Python im Produktivbetrieb, Numerik in SciPy und PhiFlow und formale Verifikation mit Lean.",
+          tr: "Almanya'da yazılım mühendisi Zuhal Karadavut (Zuhal Sicim). Python servisleri, SciPy ve PhiFlow katkıları, sayısal simülasyon ve Lean ile biçimsel doğrulama.",
+        },
+        teams: {
+          en: "Hiring for scientific computing or verification? See how Zuhal Karadavut tests fluid solvers, scientific ML models and SQL queries. Based in Germany.",
+          de: "Zuhal Karadavut zeigt, wie sie Strömungssimulationen, ML-Modelle und SQL-Abfragen prüft. Arbeitsproben, Kontakt und Verfügbarkeit für Teams in der Forschung.",
+          tr: "Zuhal Karadavut'un akış simülasyonları, bilimsel makine öğrenmesi ve SQL doğrulama çalışmalarını inceleyin. Almanya'dan uzaktan çalışma ve iletişim bilgileri.",
+        },
+        cv: {
+          en: "CV of Zuhal Karadavut, software engineer in Marburg, Germany. Python, FastAPI, PostgreSQL, scientific computing, open source and a B.Sc. in Computer Science.",
+          de: "Lebenslauf von Zuhal Karadavut aus Marburg. Berufserfahrung mit Python, FastAPI und PostgreSQL, Open Source, wissenschaftliches Rechnen und B.Sc. Informatik.",
+          tr: "Zuhal Karadavut'un özgeçmişi. Marburg'da Python, FastAPI ve PostgreSQL deneyimi, bilimsel hesaplama, açık kaynak katkıları ve bilgisayar bilimleri eğitimi.",
+        },
+      }[page][lang];
+      if (page === "home")
         return {
           title,
-          description:
-            "Zuhal Karadavut (Zuhal Sicim), Almanya'da bilgisayar bilimci ve yazılım mühendisi: AI for Science, nümerik solverlar, formel doğrulama, SciPy ve PhiFlow.",
-          lang: "tr",
+          description,
+          lang,
           index: true,
-          jsonLd: homeGraphLd("tr", title),
+          jsonLd: homeGraphLd(lang, title, profileModified),
         };
-      }
-      if (route.lang === "en") {
-        const title = "Zuhal Karadavut (Zuhal Sicim) | Scientific Computing & Formal Verification";
-        return {
-          title,
-          description:
-            "Zuhal Karadavut (Zuhal Sicim), computer scientist and software engineer in Germany: AI for Science, numerical solvers, formal verification, SciPy & PhiFlow.",
-          lang: "en",
-          index: true,
-          jsonLd: homeGraphLd("en", title),
-        };
-      }
-      const title = "Zuhal Karadavut (Zuhal Sicim) | Wissenschaftliches Rechnen & Verifikation";
+      const url = `${SITE_URL}${pathOf(route)}`;
       return {
         title,
-        description:
-          "Zuhal Karadavut (Zuhal Sicim), Informatikerin und Softwareentwicklerin in Deutschland: AI for Science, numerische Solver, formale Verifikation, SciPy & Lean 4.",
-        lang: "de",
+        description,
+        lang,
         index: true,
-        jsonLd: homeGraphLd("de", title),
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "@id": `${url}#webpage`,
+          url,
+          name: title,
+          description,
+          inLanguage: lang,
+          isPartOf: { "@id": WEBSITE_ID },
+          about: { "@type": "Person", "@id": PERSON_ID, name: PERSON.name, url: `${SITE_URL}/` },
+          author: { "@id": PERSON_ID },
+        },
       };
     }
     case "skills": {
@@ -250,18 +287,19 @@ function metaFor(route: Route): PageMeta {
     case "project": {
       const project = PROJECTS[route.slug];
       const finding = project.hook[route.lang];
-      const badge = project.badge[route.lang];
+      const name = PROJECT_TITLES[route.slug][route.lang];
+      const description = PROJECT_DESCRIPTIONS[route.slug]?.[route.lang] ?? finding;
       return {
-        title: `${clipDescription(finding, 50)} | Zuhal Karadavut`,
-        description: clipDescription(`${badge}: ${finding}`),
+        title: `${name} | Zuhal Karadavut`,
+        description,
         lang: route.lang,
         index: true,
         jsonLd: {
           "@context": "https://schema.org",
           "@type": "SoftwareSourceCode",
           inLanguage: route.lang,
-          name: finding,
-          description: finding,
+          name,
+          description,
           codeRepository: `https://github.com/zuhalsicim/${route.slug}`,
           url: `${SITE_URL}${pathOf(route)}`,
           isPartOf: { "@id": WEBSITE_ID },
@@ -278,21 +316,21 @@ function metaFor(route: Route): PageMeta {
               "Two production postmortems: an OpenShift memory leak and an OCR verification boundary",
             title: "Production postmortems: OpenShift OOM & OCR boundary | Zuhal Karadavut",
             description:
-              "Two production trade-offs from backend Python work: finding a real pod memory leak on Red Hat OpenShift and adding a deterministic check to scanned-document OCR.",
+              "How I traced a memory leak in an OpenShift pod and checked data extracted from scanned tables against the original documents.",
           },
           de: {
             headline:
               "Zwei Produktions-Postmortems: ein OpenShift-Speicherleck und eine OCR-Prüfgrenze",
             title: "Produktions-Postmortems: OpenShift OOM & OCR-Grenze | Zuhal Karadavut",
             description:
-              "Zwei reale Entscheidungen aus der Python-Produktion: Ursachenanalyse eines Pod-Speicherlecks auf Red Hat OpenShift und deterministische Prüfung für gescannte OCR-Tabellen.",
+              "Wie ich ein Speicherleck in einem OpenShift-Pod gefunden und die OCR-Ergebnisse gescannter Tabellen mit den Originalen abgeglichen habe.",
           },
           tr: {
             headline:
               "İki production incelemesi: bir OpenShift bellek sızıntısı ve bir OCR doğrulama sınırı",
             title: "Production incelemeleri: OpenShift OOM ve OCR sınırı | Zuhal Karadavut",
             description:
-              "Canlı Python servislerinden iki gerçek mühendislik kararı: Red Hat OpenShift üzerinde pod bellek sızıntısı kök neden analizi ve taranmış belge OCR doğrulama sınırı.",
+              "Bir OpenShift podundaki bellek sızıntısının nedenini nasıl buldum ve OCR ile okunan tabloları kaynak belgelerle nasıl karşılaştırdım?",
           },
         }[route.lang];
         return {
@@ -363,25 +401,22 @@ function metaFor(route: Route): PageMeta {
       if (route.slug === "navi21-infinity-cache-roofline") {
         const meta = {
           en: {
-            headline:
-              "Mapping the 128 MB Infinity Cache cliff, FMA roofline, and LDS bank conflicts on AMD Radeon RX 6950 XT",
+            headline: "How the working set changes GPU bandwidth on a Radeon RX 6950 XT",
             title: "RX 6950 XT Infinity Cache cliff & FMA roofline | Zuhal Karadavut",
             description:
-              "Incompressible float4 STREAM sweeps on Navi 21 (gfx1030): 3,022 to 421 GB/s (7.18x) Infinity Cache cliff, 24.16 TFLOP/s FP32 vs 1.59 TFLOP/s FP64 roofline, and 10.79x LDS conflict penalty.",
+              "I measured how working set size affects memory bandwidth on an AMD RX 6950 XT and compared FP32 and FP64 performance with a roofline model.",
           },
           de: {
-            headline:
-              "Vermessung der 128-MB-Infinity-Cache-Kante, FMA-Roofline und LDS-Bankkonflikte auf AMD Radeon RX 6950 XT",
+            headline: "Wie die Datenmenge die Bandbreite einer Radeon RX 6950 XT verändert",
             title: "RX 6950 XT Infinity-Cache-Kante & FMA-Roofline | Zuhal Karadavut",
             description:
-              "Messungen auf Navi 21 (gfx1030): 3.022 auf 421 GB/s (7,18x) Infinity-Cache-Abfall, 24,16 TFLOP/s FP32 zu 1,59 TFLOP/s FP64 Roofline und 10,79x LDS-Bankkonflikt-Strafe.",
+              "Wie beeinflusst die Datenmenge die Bandbreite der RX 6950 XT? Messungen zum Infinity Cache und ein Roofline-Vergleich von FP32 und FP64.",
           },
           tr: {
-            headline:
-              "AMD Radeon RX 6950 XT üzerinde 128 MB Infinity Cache sınırı, FMA roofline ve LDS banka çakışmalarının haritalanması",
+            headline: "Veri boyutu Radeon RX 6950 XT’nin bant genişliğini nasıl değiştiriyor?",
             title: "RX 6950 XT Infinity Cache sınırı ve FMA roofline | Zuhal Karadavut",
             description:
-              "Navi 21 (gfx1030) donanım ölçümleri: 3.022'den 421 GB/s'ye (7,18x) Infinity Cache düşüşü, 24,16 TFLOP/s FP32 / 1,59 TFLOP/s FP64 roofline ve 10,79x LDS banka çakışması.",
+              "Veri boyutunun RX 6950 XT bellek bant genişliğini nasıl etkilediğini ölçtüm. FP32 ve FP64 performansını roofline modeliyle karşılaştırdım.",
           },
         }[route.lang];
         return {
@@ -410,24 +445,24 @@ function metaFor(route: Route): PageMeta {
         const meta = {
           en: {
             headline:
-              "When MSE < 1e-5 hides rank collapse and neighbor flips: RX 6950 XT and BF16 precision audit",
+              "How BF16 changed rankings and crystal neighbors despite a small average error",
             title: "BF16 rank collapse and RX 6950 XT OpenCL precision audit | Zuhal Karadavut",
             description:
-              "Hardware-verified measurements on AMD Radeon RX 6950 XT showing BF16 Top-16 Kendall-tau dropping to 0.3536 at 1.13e-5 MSE, 52.32% crystal neighbor flips, and 26.20x faster fused online-softmax.",
+              "Small mean squared errors can hide changes in rankings and nearest neighbors. I tested BF16 precision on an AMD Radeon RX 6950 XT using OpenCL.",
           },
           de: {
             headline:
-              "Wenn MSE < 1e-5 Rang-Kollaps und Nachbar-Flips verbirgt: RX-6950-XT- und BF16-Präzisionsprüfung",
+              "Wie BF16 trotz kleiner mittlerer Fehler Rangfolgen und Kristallnachbarn verändert",
             title: "BF16-Rang-Kollaps und RX-6950-XT-Präzisionsprüfung | Zuhal Karadavut",
             description:
-              "Hardware-geprüfte Messungen auf AMD Radeon RX 6950 XT: BF16-Kendall-Tau 0,3536 trotz 1,13e-5 MSE, 52,32 % Kristall-Nachbar-Flips und 26,20x schnellerer Online-Softmax.",
+              "Kleine mittlere Fehler können die Rangfolge und nächste Nachbarn verändern. Ich habe BF16 auf einer AMD Radeon RX 6950 XT mit OpenCL geprüft.",
           },
           tr: {
             headline:
-              "MSE < 1e-5 sıralama çöküşünü ve komşu kaymalarını gizlediğinde: RX 6950 XT ve BF16 precision denetimi",
+              "Küçük ortalama hataya rağmen BF16 sıralamayı ve kristal komşuluklarını nasıl değiştirdi?",
             title: "BF16 sıralama çöküşü ve RX 6950 XT OpenCL denetimi | Zuhal Karadavut",
             description:
-              "AMD Radeon RX 6950 XT üzerinde donanım ölçümleri: 1,13e-5 MSE'de BF16 Kendall-tau 0,3536 düşüşü, %52,32 kristal komşu sapması ve 26,20x hızlı birleşik online-softmax.",
+              "Ortalama hata küçükken sıralama ve en yakın komşular değişebilir. AMD Radeon RX 6950 XT üzerinde OpenCL ile BF16 hassasiyetini sınadım.",
           },
         }[route.lang];
         return {
@@ -457,23 +492,23 @@ function metaFor(route: Route): PageMeta {
           en: {
             headline:
               "One ORDER BY DESC query, three different answers across SQLite, DuckDB, Polars, and DataFusion",
-            title: "Five-engine SQL 3VL and IEEE-754 divergence audit | Zuhal Karadavut",
+            title: "How four SQL engines sort NaN and NULL | Zuhal Karadavut",
             description:
-              "Live MAX(x), ORDER BY DESC LIMIT 4, and COUNT(DISTINCT x) divergences across sqlite3, duckdb, polars, and datafusion paired with 10 Lean-4 3VL rewrite soundness rules.",
+              "I compared how SQL engines handle floating-point edge cases in sorting and aggregation, then checked rewrite rules for three-valued logic in Lean 4.",
           },
           de: {
             headline:
               "Eine ORDER-BY-DESC-Abfrage, drei verschiedene Antworten in SQLite, DuckDB, Polars und DataFusion",
-            title: "Fünf-Engine-SQL-3VL- und IEEE-754-Divergenzprüfung | Zuhal Karadavut",
+            title: "Wie vier SQL-Engines NaN und NULL sortieren | Zuhal Karadavut",
             description:
-              "Reale MAX(x)-, ORDER-BY-DESC- und COUNT(DISTINCT x)-Abweichungen in sqlite3, duckdb, polars und datafusion kombiniert mit 10 Lean-4-geprüften 3VL-Rewrite-Regeln.",
+              "Wie behandeln SQL-Engines Grenzfälle bei Sortierung und Aggregation? Dazu prüfe ich Regeln für dreiwertige Logik mit Lean 4.",
           },
           tr: {
             headline:
               "Tek bir ORDER BY DESC sorgusu, SQLite, DuckDB, Polars ve DataFusion genelinde üç farklı sonuç",
-            title: "Beş motorlu SQL 3VL ve IEEE-754 sapma denetimi | Zuhal Karadavut",
+            title: "Dört SQL motorunda NaN ve NULL sıralaması | Zuhal Karadavut",
             description:
-              "sqlite3, duckdb, polars ve datafusion genelinde canlı MAX(x), ORDER BY DESC ve COUNT(DISTINCT x) sapmaları ile 10 Lean-4 doğrulamalı 3VL kuralı.",
+              "SQL motorlarında sıralama ve toplama işlemlerinin uç durumlarını karşılaştırdım. Üç değerli mantığın dönüşüm kurallarını Lean 4 ile doğruladım.",
           },
         }[route.lang];
         return {
@@ -563,7 +598,7 @@ function metaFor(route: Route): PageMeta {
           },
         }[route.lang];
         return {
-          title: `${clipDescription(meta.headline, 50)} | Zuhal Karadavut`,
+          title: `${{ en: "Six subtle numerical bugs", de: "Sechs unauffällige numerische Fehler", tr: "Altı sessiz sayısal hata" }[route.lang]} | Zuhal Karadavut`,
           description: meta.description,
           lang: route.lang,
           index: true,
@@ -602,7 +637,7 @@ function metaFor(route: Route): PageMeta {
         },
       }[route.lang];
       return {
-        title: `${clipDescription(meta.headline, 50)} | Zuhal Karadavut`,
+        title: `${{ en: "Testing a fluid solver for reward hacking", de: "Reward Hacking im Strömungslöser testen", tr: "Akış çözücüsünde ödül istismarı testi" }[route.lang]} | Zuhal Karadavut`,
         description: meta.description,
         lang: route.lang,
         index: true,
@@ -633,7 +668,7 @@ function metaFor(route: Route): PageMeta {
         index: true,
         robots: "noindex, follow",
         canonicalUrl: `${SITE_URL}/`,
-        jsonLd: profilePageLd("en"),
+        jsonLd: profilePageLd("en", profileModified),
       };
     case "notFound":
       return {
@@ -652,20 +687,22 @@ function scriptSafeJson(value: object): string {
   return JSON.stringify(value).replaceAll("<", "\\u003c");
 }
 
-export function Head({ route }: { route: Route }) {
-  const meta = metaFor(route);
+export function Head({
+  route,
+  profileModified,
+}: {
+  route: Route;
+  profileModified?: string | undefined;
+}) {
+  const meta = metaFor(route, profileModified);
   const url = `${SITE_URL}${pathOf(route)}`;
   const canonical = meta.canonicalUrl ?? url;
   const isHome = route.page === "home";
-  const isSkills = route.page === "skills";
   const isProject = route.page === "project";
-  const isNote = route.page === "note";
-  const alternateLocales: readonly string[] =
-    isHome || isSkills || isProject || isNote
-      ? (["en", "de", "tr"] as const)
-          .filter((code) => code !== meta.lang)
-          .map((code) => OG_LOCALE[code])
-      : [];
+  const alternates = alternatesFor(route);
+  const alternateLocales = alternates.flatMap(({ code }) =>
+    code === "x-default" || code === meta.lang ? [] : [OG_LOCALE[code]],
+  );
   return (
     <>
       <title>{meta.title}</title>
@@ -681,36 +718,14 @@ export function Head({ route }: { route: Route }) {
       )}
       {meta.index && <link rel="canonical" href={canonical} />}
       {isHome && REL_ME_HREFS.map((href) => <link key={href} rel="me" href={href} />)}
-      {isHome && <link rel="alternate" hrefLang="en" href={`${SITE_URL}/`} />}
-      {isHome && <link rel="alternate" hrefLang="de" href={`${SITE_URL}/de/`} />}
-      {isHome && <link rel="alternate" hrefLang="tr" href={`${SITE_URL}/tr/`} />}
-      {isHome && <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/`} />}
-      {isSkills && (
-        <>
-          <link rel="alternate" hrefLang="en" href={`${SITE_URL}/skills/`} />
-          <link rel="alternate" hrefLang="de" href={`${SITE_URL}/de/skills/`} />
-          <link rel="alternate" hrefLang="tr" href={`${SITE_URL}/tr/skills/`} />
-          <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/skills/`} />
-        </>
-      )}
-      {isProject && (
-        <>
-          <link rel="alternate" hrefLang="en" href={`${SITE_URL}/projects/${route.slug}/`} />
-          <link rel="alternate" hrefLang="de" href={`${SITE_URL}/de/projects/${route.slug}/`} />
-          <link rel="alternate" hrefLang="tr" href={`${SITE_URL}/tr/projects/${route.slug}/`} />
-          <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/projects/${route.slug}/`} />
-        </>
-      )}
-      {isNote && (
-        <>
-          <link rel="alternate" hrefLang="en" href={`${SITE_URL}/notes/${route.slug}/`} />
-          <link rel="alternate" hrefLang="de" href={`${SITE_URL}/de/notes/${route.slug}/`} />
-          <link rel="alternate" hrefLang="tr" href={`${SITE_URL}/tr/notes/${route.slug}/`} />
-          <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/notes/${route.slug}/`} />
-        </>
+      {alternates.map(({ code, path }) => (
+        <link key={code} rel="alternate" hrefLang={code} href={`${SITE_URL}${path}`} />
+      ))}
+      {route.page === "cv" && (
+        <link rel="alternate" type="text/plain" href={`${url}resume.txt`} title={meta.title} />
       )}
       <link
-        rel="alternate"
+        rel="describedby"
         type="text/plain"
         href={`${SITE_URL}/llms.txt`}
         title="LLM-readable summary"

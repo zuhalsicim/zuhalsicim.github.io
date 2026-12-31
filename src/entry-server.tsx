@@ -7,9 +7,10 @@ import { App } from "./App.tsx";
 import { UPDATED } from "./components/Layout.tsx";
 import { SITE_URL } from "./config.ts";
 import { Head } from "./head.tsx";
-import { ROUTES, langOf, pathOf } from "./routes.ts";
+import { ROUTES, alternatesFor, langOf, pathOf } from "./routes.ts";
 import { REFERRER_POLICY, contentSecurityPolicy } from "./security.ts";
 
+export { cvText } from "./data/cv.ts";
 export { llmsTxt } from "./llms.ts";
 
 export interface Page {
@@ -20,11 +21,11 @@ export interface Page {
 }
 
 /** Every route as HTML: the body is hydrated in the browser, the head stays static. */
-export function renderPages(): Page[] {
+export function renderPages(profileModified?: string): Page[] {
   return ROUTES.map((route) => ({
     path: pathOf(route),
     lang: langOf(route),
-    head: renderToStaticMarkup(<Head route={route} />),
+    head: renderToStaticMarkup(<Head route={route} profileModified={profileModified} />),
     body: renderToString(
       <StrictMode>
         <App route={route} />
@@ -46,46 +47,24 @@ export function securityTags(inlineScriptHash: string, launchBadges = false): st
   );
 }
 
-export function sitemap(lastmodFor?: (path: string) => string): string {
-  const dateOf = (path: string) => lastmodFor?.(path) ?? UPDATED;
+export function sitemap(lastmodFor?: (path: string) => string | undefined): string {
+  function entry(path: string, links = "") {
+    const modified = lastmodFor ? lastmodFor(path) : UPDATED;
+    const date = modified ? `<lastmod>${modified}</lastmod>` : "";
+    return `<url><loc>${SITE_URL}${path}</loc>${date}${links}</url>`;
+  }
   const urls = ROUTES.filter((route) => route.page !== "notFound" && route.page !== "alias").map(
     (route) => {
-      let alternates: string;
-      if (route.page === "home") {
-        alternates = [
-          `<xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/"/>`,
-          `<xhtml:link rel="alternate" hreflang="de" href="${SITE_URL}/de/"/>`,
-          `<xhtml:link rel="alternate" hreflang="tr" href="${SITE_URL}/tr/"/>`,
-          `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/"/>`,
-        ].join("");
-      } else if (route.page === "skills") {
-        alternates = [
-          `<xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/skills/"/>`,
-          `<xhtml:link rel="alternate" hreflang="de" href="${SITE_URL}/de/skills/"/>`,
-          `<xhtml:link rel="alternate" hreflang="tr" href="${SITE_URL}/tr/skills/"/>`,
-          `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/skills/"/>`,
-        ].join("");
-      } else if (route.page === "project") {
-        alternates = [
-          `<xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/projects/${route.slug}/"/>`,
-          `<xhtml:link rel="alternate" hreflang="de" href="${SITE_URL}/de/projects/${route.slug}/"/>`,
-          `<xhtml:link rel="alternate" hreflang="tr" href="${SITE_URL}/tr/projects/${route.slug}/"/>`,
-          `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/projects/${route.slug}/"/>`,
-        ].join("");
-      } else {
-        alternates = [
-          `<xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/notes/${route.slug}/"/>`,
-          `<xhtml:link rel="alternate" hreflang="de" href="${SITE_URL}/de/notes/${route.slug}/"/>`,
-          `<xhtml:link rel="alternate" hreflang="tr" href="${SITE_URL}/tr/notes/${route.slug}/"/>`,
-          `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/notes/${route.slug}/"/>`,
-        ].join("");
-      }
-      const routePath = pathOf(route);
-      return `<url><loc>${SITE_URL}${routePath}</loc><lastmod>${dateOf(routePath)}</lastmod>${alternates}</url>`;
+      const links = alternatesFor(route)
+        .map(
+          ({ code, path }) =>
+            `<xhtml:link rel="alternate" hreflang="${code}" href="${SITE_URL}${path}"/>`,
+        )
+        .join("");
+      return entry(pathOf(route), links);
     },
   );
   const staticExplorables = [
-    "/for-teams/",
     "/for-games/",
     "/bugs-log/",
     "/vericore/",
@@ -103,7 +82,7 @@ export function sitemap(lastmodFor?: (path: string) => string): string {
     "/blog/esm2-precision-audit/",
     "/blog/arrow-signed-zero-topk/",
     "/blog/qiskit-inverse-cancellation-3q/",
-  ].map((path) => `<url><loc>${SITE_URL}${path}</loc><lastmod>${dateOf(path)}</lastmod></url>`);
+  ].map((path) => entry(path));
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',

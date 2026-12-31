@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-AuS7UAOxXUf5Qh8bsFUUMm0212S54cQKVQnEA2kCfNQ=&#x27; https://static.cloudflareinsights.com https://scripts.simpleanalyticscdn.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; https://queue.simpleanalyticscdn.com; font-src &#x27;self&#x27;; connect-src https://zuhalsicim-results-api.hf.space https://cloudflareinsights.com https://queue.simpleanalyticscdn.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
+      content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-AuS7UAOxXUf5Qh8bsFUUMm0212S54cQKVQnEA2kCfNQ=&#x27; https://static.cloudflareinsights.com https://scripts.simpleanalyticscdn.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; https://queue.simpleanalyticscdn.com; font-src &#x27;self&#x27;; connect-src 'self' https://zuhalsicim-results-api.hf.space https://cloudflareinsights.com https://queue.simpleanalyticscdn.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>ESM-2 Precision Audit: Contact Collapse Under W8A8 | Zuhal Karadavut</title>
+    <title>ESM-2 and ESMFold precision audit | Zuhal Karadavut</title>
     <!-- prettier-ignore -->
-    <meta name="description" content="Auditing ESM-2 from 8M to 15B and all-atom 3D ESMFold across fp32, fp16, bf16, fp8, and int8 shows 2% perplexity drift and inflated pLDDT can hide contact collapse and 1.94 A backbone distortion." />
+    <meta name="description" content="I compared ESM-2 and ESMFold at different precisions to see whether small changes in average scores can hide larger structural errors." />
     <meta name="author" content="Zuhal Karadavut" />
     <link rel="canonical" href="https://zuhalsicimkaradavut.com/blog/esm2-precision-audit/" />
     <meta property="og:type" content="article" />
@@ -82,6 +82,7 @@
         // Storage throws in some private windows; the system theme applies then, and the band grows.
       }
     </script>
+    <link rel="describedby" type="text/plain" href="/llms.txt" title="Portfolio summary" />
   </head>
   <body>
     <main class="wrap">
@@ -200,8 +201,8 @@
         sharply.
       </p>
 
-      <h3>ESM-2 8M (<code>facebook/esm2_t6_8M_UR50D</code>)</h3>
-      <div class="table-wrap">
+      <h3 id="results-1">ESM-2 8M (<code>facebook/esm2_t6_8M_UR50D</code>)</h3>
+      <div class="table-wrap" role="region" aria-labelledby="results-1" tabindex="0">
         <table class="data-table">
           <thead>
             <tr>
@@ -282,8 +283,8 @@
         </table>
       </div>
 
-      <h3>ESM-2 35M (<code>facebook/esm2_t12_35M_UR50D</code>)</h3>
-      <div class="table-wrap">
+      <h3 id="results-2">ESM-2 35M (<code>facebook/esm2_t12_35M_UR50D</code>)</h3>
+      <div class="table-wrap" role="region" aria-labelledby="results-2" tabindex="0">
         <table class="data-table">
           <thead>
             <tr>
@@ -384,8 +385,8 @@
         perplexity or token logits cannot see this failure at all.
       </p>
 
-      <h3>ESM-2 35M W8A8 Attribution and Surgical <code>fp32</code> Guards</h3>
-      <div class="table-wrap">
+      <h3 id="results-3">ESM-2 35M W8A8 Attribution and Surgical <code>fp32</code> Guards</h3>
+      <div class="table-wrap" role="region" aria-labelledby="results-3" tabindex="0">
         <table class="data-table">
           <thead>
             <tr>
@@ -494,8 +495,8 @@
         </table>
       </div>
 
-      <h3>ESM-2 8M W8A8 Replication</h3>
-      <div class="table-wrap">
+      <h3 id="results-4">ESM-2 8M W8A8 Replication</h3>
+      <div class="table-wrap" role="region" aria-labelledby="results-4" tabindex="0">
         <table class="data-table">
           <thead>
             <tr>
@@ -603,8 +604,8 @@
         >.
       </p>
 
-      <h3>ESM-2 650M, 3B, and 15B Trunk Scaling (56 UniProt Missense Mutations)</h3>
-      <div class="table-wrap">
+      <h3 id="results-5">ESM-2 650M, 3B, and 15B Trunk Scaling (56 UniProt Missense Mutations)</h3>
+      <div class="table-wrap" role="region" aria-labelledby="results-5" tabindex="0">
         <table class="data-table">
           <thead>
             <tr>
@@ -754,8 +755,10 @@
         <code>w8a16_int8</code> (<code>0.9521</code>, 0.45% inversions).
       </p>
 
-      <h3>All-Atom 3D ESMFold (<code>facebook/esmfold_v1</code>) Coordinate and pLDDT Drift</h3>
-      <div class="table-wrap">
+      <h3 id="results-6">
+        All-Atom 3D ESMFold (<code>facebook/esmfold_v1</code>) Coordinate and pLDDT Drift
+      </h3>
+      <div class="table-wrap" role="region" aria-labelledby="results-6" tabindex="0">
         <table class="data-table">
           <thead>
             <tr>
@@ -894,7 +897,7 @@
       </div>
 
       <footer>
-        Written by <a href="/">Zuhal Karadavut</a> ·
+        Written by <a href="/">Zuhal Karadavut</a> · <a href="/cv/">CV</a> ·
         <a href="/for-teams/">For teams &amp; hiring</a> ·
         <a href="/for-games/">For game studios</a>
         · Interactive explorer at

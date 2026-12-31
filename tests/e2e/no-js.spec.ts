@@ -37,3 +37,26 @@ test("without JavaScript a project page is complete", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Reproduce it" })).toBeVisible();
   await expect(page.locator("pre.commands")).toContainText("python -m scripts.run_design");
 });
+
+test("a visitor can read the complete PR record and reach my email and CV without JS", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const section = page.locator("#open-source");
+  const extra = section.locator("details").first();
+  const link = extra.locator("tbody a").first();
+  await expect(link).toBeHidden();
+  await extra.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(link).toBeVisible();
+  await expect(page.locator(".intro-actions button")).toBeHidden();
+  await page.locator('.intro-actions a[href="/cv/"]').click();
+  await expect(page.locator("article h1")).toHaveText("Zuhal Karadavut");
+  await expect(page.locator("article a[href^='mailto:']")).toBeVisible();
+  await expect(page.locator("article a[download][href$='.txt']")).toHaveAttribute(
+    "href",
+    "/cv/resume.txt",
+  );
+  await page.locator('article a[href="/for-teams/"]').click();
+  await expect(page.locator("article a[href^='mailto:']").first()).toBeVisible();
+});

@@ -167,6 +167,7 @@ export const SKILLS: readonly SkillItem[] = [
     keywords:
       "scipy numpy pytorch odeint optimize trust-constr phiflow rk4 diffrax pde ode convergence integrator solver numerical",
     proofs: [
+      { label: "PhiFlow · Diffrax", url: "/notes/silent-numerical-bugs/" },
       { label: "SciPy #26906", url: "https://github.com/scipy/scipy/pull/26906", merged: true },
       { label: "PhiFlow #219", url: "https://github.com/tum-pbs/PhiFlow/pull/219", merged: true },
       { label: "SciPy #27114", url: "https://github.com/scipy/scipy/pull/27114" },
@@ -206,6 +207,8 @@ export const SKILLS: readonly SkillItem[] = [
     },
     keywords: "ieee 754 float32 float64 ulp mixed precision stencil rounding warp ghg co2 climate",
     proofs: [
+      { label: "BF16 · Top-16", url: "/notes/bf16-rank-collapse/" },
+      { label: "Float32 · 288 K", url: "/projects/mixed-precision-stencils/" },
       {
         label: "mixed-precision-stencils",
         url: "https://github.com/zuhalsicim/mixed-precision-stencils",
@@ -247,6 +250,7 @@ export const SKILLS: readonly SkillItem[] = [
     keywords:
       "jax autodiff differentiable optics wave physics fft signal processing linear algebra raytrax proxima fusion bessel vmecpp simsopt stellarator mhd",
     proofs: [
+      { label: "JAX · Optics", url: "/projects/differentiable-optics/" },
       {
         label: "raytrax #110",
         url: "https://github.com/proximafusion/raytrax/pull/110",
@@ -352,6 +356,7 @@ export const SKILLS: readonly SkillItem[] = [
     keywords:
       "pytorch deep learning neural network surrogate cooling conservation gate int8 quantization mcp sim-tools",
     proofs: [
+      { label: "INT8 · Cooling", url: "/projects/cooling-surrogate/" },
       { label: "cooling-surrogate (DOI)", url: "https://doi.org/10.5281/zenodo.24948715" },
       { label: "Invaria v1.2.0", url: "https://zuhalsicimkaradavut.com/invaria/" },
       { label: "cooling-surrogate", url: "https://github.com/zuhalsicim/cooling-surrogate" },
@@ -543,6 +548,7 @@ export const SKILLS: readonly SkillItem[] = [
     keywords:
       "lean 4 mathlib hax libcrux virtio formal proof theorem verification static analysis ast sql 3vl kleene null sqlite duckdb sqlglot vericore",
     proofs: [
+      { label: "SQL · NaN / NULL", url: "/notes/sql-engine-divergences/" },
       { label: "VeriCore v1.2.0 (WASM)", url: "https://zuhalsicimkaradavut.com/vericore/" },
       { label: "vericore (GitHub)", url: "https://github.com/zuhalsicim/vericore" },
       { label: "Scientia Finita (DOI)", url: "https://doi.org/10.5281/zenodo.24733979" },
@@ -608,11 +614,11 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "postgres",
     prov: ["work", "own", "repo", "academic"],
     summary: {
-      en: "Daily production PostgreSQL (alongside MongoDB and Redis); enforced database-layer RLS and a v1.1.0 Postgres RLS migration guard blocking 252 of 252 cross-tenant attacks (72 reads, 180 writes) vs 108 ORM-only leaks.",
-      de: "Täglicher Produktiveinsatz von PostgreSQL (neben MongoDB und Redis); Datenbank-RLS samt v1.1.0-Postgres-RLS-Migrations-Guard blockiert 252 von 252 Cross-Tenant-Angriffen (72 Reads, 180 Writes) vs. 108 ORM-Lecks.",
-      tr: "Günlük production PostgreSQL (MongoDB ve Redis ile); veritabanı katmanında RLS ve v1.1.0 Postgres RLS migrasyon korumasıyla 252/252 kiracılar arası saldırıyı engeller (yalnızca ORM filtresiyle 108 sızıntıya karşı).",
+      en: "I work with PostgreSQL and Redis at Inosoft. In my own project tenant-guard, I tested how row-level security keeps each customer’s data separate, even when an application filter is missing.",
+      de: "Bei Inosoft arbeite ich mit PostgreSQL und Redis. In meinem Projekt tenant-guard habe ich geprüft, wie Row-Level Security die Daten verschiedener Kunden trennt, selbst wenn in der Anwendung ein Filter fehlt.",
+      tr: "Inosoft’ta PostgreSQL ve Redis kullanıyorum. Kendi projem tenant-guard’da uygulamada bir filtre eksik olsa bile satır düzeyinde güvenliğin müşteri verilerini nasıl ayrı tuttuğunu sınadım.",
     },
-    keywords: "postgresql postgres sql rls row level security mongodb redis multi tenant",
+    keywords: "postgresql postgres sql rls row level security redis multi tenant",
     proofs: [
       { label: "tenant-guard", url: "https://github.com/zuhalsicim/tenant-guard" },
       {
@@ -661,7 +667,7 @@ export const SKILLS: readonly SkillItem[] = [
     },
     domain: "formal",
     icon: "stats",
-    prov: ["repo", "work", "academic"],
+    prov: ["repo", "academic"],
     summary: {
       en: "Three-state calibrated decisions (ship / hold / cannot tell) using exact paired sign tests, power curves (200 questions = 26.9% power vs 668 = 80%), and stratified bootstrap intervals.",
       de: "Dreiwertige kalibrierte Entscheidungen (ship / hold / cannot tell) mit exaktem gepaartem Vorzeichentest, Power-Kurven (200 Fragen = 26,9 % vs. 668 = 80 %) und Bootstrap-Intervallen.",
@@ -669,6 +675,7 @@ export const SKILLS: readonly SkillItem[] = [
     },
     keywords: "statistics sign test mcnemar bootstrap power analysis release gate calibration ci",
     proofs: [
+      { label: "Statistical power", url: "/projects/how-many-questions/" },
       {
         label: "Invaria Paired Release Gate",
         url: "https://github.com/zuhalsicim/invaria/tree/main/src/invaria/packs/stats_eval",
@@ -730,20 +737,20 @@ export const SKILLS: readonly SkillItem[] = [
   {
     id: "python-production",
     name: {
-      en: "Python Production Backend (Async, FastAPI, SQLAlchemy, Alembic)",
-      de: "Python-Produktiv-Backend (Async, FastAPI, SQLAlchemy, Alembic)",
-      tr: "Python Production Backend (Async, FastAPI, SQLAlchemy, Alembic)",
+      en: "Python backend services",
+      de: "Backend-Dienste mit Python",
+      tr: "Python arka uç servisleri",
     },
     domain: "engineering",
     icon: "python",
     prov: ["work", "own", "merged", "repo"],
     summary: {
-      en: "Main language: daily production async FastAPI services, Pydantic, SQLAlchemy, Alembic migrations, Docling, Pandas, pytest suites, code reviews, and 10 merged Python upstream PRs.",
-      de: "Hauptsprache: tägliche produktive Async-FastAPI-Dienste, Pydantic, SQLAlchemy, Alembic-Migrationen, Docling, Pandas, pytest-Suiten, Code-Reviews und 10 gemergte Python-Upstream-PRs.",
-      tr: "Ana dil: günlük production async FastAPI servisleri, Pydantic, SQLAlchemy, Alembic geçişleri, Docling, Pandas, pytest test mimarisi, kod incelemeleri ve 10 merge edilen Python PR'ı.",
+      en: "I build and operate Python services with FastAPI, Pydantic and SQLAlchemy at Inosoft. My open-source work includes fixes to SciPy and PhiFlow.",
+      de: "Bei Inosoft entwickle und betreibe ich Python-Dienste mit FastAPI, Pydantic und SQLAlchemy. In meiner Freizeit habe ich Fehler in SciPy und PhiFlow behoben.",
+      tr: "Inosoft'ta FastAPI, Pydantic ve SQLAlchemy ile Python servisleri geliştirip işletiyorum. Açık kaynak çalışmalarım arasında SciPy ve PhiFlow’a yaptığım düzeltmeler var.",
     },
     keywords:
-      "python fastapi rest api microservices pydantic sqlalchemy alembic etl data pipelines pytest ci/cd docling pandas async pypi",
+      "python fastapi rest api microservices pydantic sqlalchemy etl data pipelines pytest ci/cd pandas async pypi",
     proofs: [
       {
         label: "Invaria FastAPI Service",
@@ -783,11 +790,11 @@ export const SKILLS: readonly SkillItem[] = [
     icon: "fastapi",
     prov: ["work", "repo", "open"],
     summary: {
-      en: "Production AI and OCR middleware services, structured JSON logging, OpenTelemetry tracing, and upstream Langfuse span-exception fixes.",
-      de: "Produktive KI- und OCR-Middleware-Dienste, strukturiertes JSON-Logging, OpenTelemetry-Tracing und Upstream-Fixes für Langfuse-Span-Ausnahmen.",
-      tr: "Production AI ve OCR ara katman servisleri, yapılandırılmış JSON günlükleme, OpenTelemetry izleme ve upstream Langfuse span-istisna düzeltmeleri.",
+      en: "I built OCR services and checks against source documents at Inosoft. In my own project tenant-guard I use OpenTelemetry to trace requests and Prometheus to track service metrics.",
+      de: "Bei Inosoft habe ich OCR-Dienste entwickelt und die Ergebnisse mit den Originaldokumenten abgeglichen. In meinem Projekt tenant-guard verfolge ich Anfragen mit OpenTelemetry und erfasse Messwerte mit Prometheus.",
+      tr: "Inosoft’ta OCR servisleri geliştirdim ve sonuçları kaynak belgelerle karşılaştıran kontroller yazdım. Kendi projem tenant-guard’da istekleri OpenTelemetry ile izliyor, servis ölçümlerini Prometheus ile topluyorum.",
     },
-    keywords: "fastapi rest api ocr middleware opentelemetry tracing langfuse logging",
+    keywords: "fastapi rest api ocr middleware opentelemetry prometheus tracing langfuse logging",
     proofs: [
       {
         label: "Invaria FastAPI Dashboard",
@@ -832,20 +839,26 @@ export const SKILLS: readonly SkillItem[] = [
   {
     id: "aws-cloud",
     name: {
-      en: "AWS Cloud Services (S3, Lambda, ECS, Batch, Bedrock/SageMaker)",
-      de: "AWS-Cloud-Dienste (S3, Lambda, ECS, Batch, Bedrock/SageMaker)",
-      tr: "AWS Bulut Servisleri (S3, Lambda, ECS, Batch, Bedrock/SageMaker)",
+      en: "AWS storage and containers",
+      de: "AWS-Speicher und Container",
+      tr: "AWS depolama ve konteynerler",
     },
     domain: "engineering",
     icon: "aws",
-    prov: ["work"],
+    prov: ["work", "repo"],
     summary: {
-      en: "Hands-on production AWS infrastructure, storage, serverless functions, and batch compute workflows in a full-time software engineering role.",
-      de: "Praktische Erfahrung mit produktiver AWS-Infrastruktur, Storage, Serverless-Funktionen und Batch-Compute-Workflows in Vollzeit-Softwareentwicklung.",
-      tr: "Tam zamanlı yazılım mühendisliği rolünde uygulamalı production AWS altyapısı, depolama, sunucusuz işlevler ve toplu hesaplama akışları.",
+      en: "I use Amazon S3 and containers at work. In a separate open-source project I validated Terraform configurations for AWS Batch and S3.",
+      de: "Im Beruf nutze ich Amazon S3 und Container. In einem eigenen Open-Source-Projekt habe ich Terraform-Konfigurationen für AWS Batch und S3 geprüft.",
+      tr: "İşimde Amazon S3 ve konteynerler kullanıyorum. Ayrı bir açık kaynak projesinde AWS Batch ve S3 için Terraform yapılandırmalarını doğruladım.",
     },
-    keywords: "aws amazon s3 lambda ecs batch bedrock sagemaker cloud infrastructure",
-    proofs: [{ label: "Production Work", url: "/#work" }],
+    keywords: "aws amazon s3 containers batch terraform",
+    proofs: [
+      { label: "Production work", url: "/#work" },
+      {
+        label: "dist-sciml-lab",
+        url: "https://github.com/zuhalsicim/dist-sciml-lab/blob/main/infra/main.tf",
+      },
+    ],
   },
   {
     id: "temporal-workflows",
@@ -1014,20 +1027,19 @@ export const SKILLS: readonly SkillItem[] = [
   {
     id: "ee-tdu",
     name: {
-      en: "Electrical Engineering Foundations (TDU Istanbul, 2019-2021)",
-      de: "Grundlagen Elektrotechnik (TDU Istanbul, 2019-2021)",
-      tr: "Elektrik-Elektronik Mühendisliği Temelleri (TAÜ İstanbul, 2019-2021)",
+      en: "Electrical engineering coursework (Istanbul)",
+      de: "Studienabschnitt Elektrotechnik (Istanbul)",
+      tr: "Elektrik-elektronik mühendisliği dersleri (İstanbul)",
     },
     domain: "foundations",
     icon: "ee",
     prov: ["academic", "own"],
     summary: {
-      en: "3 years German-taught Electrical Engineering: circuits, power systems, electronics labs, control theory, differential equations, linear algebra, electromagnetics, physics, optics, embedded C & MATLAB.",
-      de: "3 Jahre deutschsprachige Elektrotechnik: Schaltungen, Energiesysteme, Elektroniklabore, Regelungstechnik, Differentialgleichungen, lineare Algebra, Elektromagnetik, Optik, Embedded C & MATLAB.",
-      tr: "3 yıl Almanca Elektrik-Elektronik Mühendisliği: devreler, güç sistemleri, elektronik laboratuvarları, kontrol teorisi, diferansiyel denklemler, doğrusal cebir, elektromanyetik, optik, gömülü C ve MATLAB.",
+      en: "After a German preparatory year, I studied electrical and electronics engineering in German at the Turkish-German University from 2020 to 2021. I then transferred to computer science in Germany.",
+      de: "Nach dem deutschen Sprachvorbereitungsjahr studierte ich 2020 bis 2021 Elektrotechnik und Elektronik auf Deutsch an der Türkisch-Deutschen Universität. Danach wechselte ich zur Informatik in Deutschland.",
+      tr: "Almanca hazırlık yılından sonra 2020 ile 2021 arasında Türk-Alman Üniversitesi'nde Almanca elektrik-elektronik mühendisliği dersleri aldım. Ardından Almanya'da bilgisayar bilimlerine geçtim.",
     },
-    keywords:
-      "electrical engineering tdu circuits power systems control theory electromagnetics optics embedded c matlab simulink",
+    keywords: "electrical electronics engineering tdu istanbul elektrotechnik",
     proofs: [
       { label: "Education Profile", url: "/#education" },
       { label: "Power Grid (tipbox #26)", url: "https://github.com/juannat7/tipbox/pull/26" },
@@ -1110,7 +1122,7 @@ export const SKILLS: readonly SkillItem[] = [
     },
     domain: "bio",
     icon: "optics",
-    prov: ["open", "repo", "work"],
+    prov: ["open", "repo"],
     summary: {
       en: "ISMRMRD raw-data header and streaming checks, bit-exact DICOM/NIfTI round-trip, SimpleITK 3D registration, OpenCV calibration, PnP-RANSAC, and sparse LM bundle adjustment.",
       de: "ISMRMRD-Header- und Streaming-Checks, bitgenauer DICOM-/NIfTI-Roundtrip, SimpleITK-3D-Registrierung, OpenCV-Kalibrierung, PnP-RANSAC und Sparse-LM-Bundle-Adjustment.",
@@ -1238,19 +1250,19 @@ export const SKILLS: readonly SkillItem[] = [
     },
     domain: "engineering",
     icon: "warp",
-    prov: ["repo", "work"],
+    prov: ["repo"],
     summary: {
       en: "PyTorch DDP and JAX SPMD Mesh sharding parity checks, Dask parallel parameter sweeps, MLflow experiment tracking, a race-checked Go worker pool, and validated Terraform AWS Batch/S3 configurations.",
       de: "Paritätsprüfungen für PyTorch DDP und JAX-SPMD-Mesh-Sharding, Dask-Parameter-Sweeps, MLflow-Tracking, Race-geprüfter Go-Worker-Pool und validierte Terraform-AWS-Batch-IaC.",
       tr: "PyTorch DDP ve JAX SPMD Mesh sharding eşlik denetimleri, Dask paralel taramalar, MLflow takibi, yarış-testli Go işçi havuzu ve doğrulanmış Terraform AWS Batch altyapısı.",
     },
     keywords:
-      "distributed training pytorch ddp gloo jax sharding spmd mesh dask ray mlflow experiment tracking airflow golang go concurrency worker pool terraform iac aws batch",
+      "distributed training pytorch ddp gloo jax sharding spmd mesh dask ray mlflow experiment tracking golang go concurrency worker pool terraform iac aws batch",
     proofs: [
-      { label: "Invaria v1.2.0", url: "https://github.com/zuhalsicim/invaria" },
+      { label: "dist-sciml-lab", url: "https://github.com/zuhalsicim/dist-sciml-lab" },
       {
-        label: "sciml-precision-audit",
-        url: "https://github.com/zuhalsicim/sciml-precision-audit",
+        label: "AWS Batch / S3",
+        url: "https://github.com/zuhalsicim/dist-sciml-lab/blob/main/infra/main.tf",
       },
     ],
   },
@@ -1271,8 +1283,9 @@ export const SKILLS: readonly SkillItem[] = [
       de: "C seit 2019; C11/C++20-FFI-Header in VeriCore v1.2.0; C++20-2D-P1-FEM-Löser mit OpenMP, GoogleTest und nanobind; Fortran/C-Integrator-Debugging in SciPy; LLVM-24-Plugin-Fix; ggml-Circular-Pad-Fix; GPU-Stencil-Profiling endlicher Präzision.",
       tr: "2019'dan beri C; VeriCore v1.2.0 içinde C11/C++20 FFI başlığı; OpenMP, GoogleTest ve nanobind ile C++20 2B P1 FEM çözücü; SciPy içinde Fortran/C integratör hata ayıklama; LLVM 24 eklenti ve ggml düzeltmeleri; sonlu duyarlılıklı GPU şablon ölçümü.",
     },
-    keywords: "c c++ c++20 openmp nanobind fem llvm docc vulkan cuda gpu kernel ggml llama.cpp",
+    keywords: "c c11 c++ c++20 openmp nanobind fem llvm docc vulkan cuda gpu kernel ggml llama.cpp",
     proofs: [
+      { label: "AMD RX 6950 XT · OpenCL", url: "/notes/navi21-infinity-cache-roofline/" },
       { label: "VeriCore C11/C++20 FFI", url: "https://github.com/zuhalsicim/vericore" },
       { label: "docc #1314 (LLVM 24)", url: "https://github.com/daisytuner/docc/pull/1314" },
       {
@@ -1296,7 +1309,7 @@ export const SKILLS: readonly SkillItem[] = [
     },
     domain: "secondary",
     icon: "gpu",
-    prov: ["merged", "work", "repo", "open"],
+    prov: ["merged", "repo", "open"],
     summary: {
       en: "Earlier measured systems studies: Spider 1,034-question quantization sign test, FinQA table-aware chunking (+11.7 recall@5), deterministic diffuser RNG evaluation reset, and MXFP4 GGUF loader patch.",
       de: "Frühere Messstudien: Spider-Quantisierungs-Vorzeichentest über 1.034 Fragen, FinQA-Tabellen-Chunking (+11,7 Recall@5), deterministischer Diffuser-RNG-Reset und MXFP4-GGUF-Loader-Patch.",
@@ -1322,3 +1335,8 @@ export const SKILLS: readonly SkillItem[] = [
     ],
   },
 ];
+
+/** A single project can demonstrate several skills. Count each linked source only once. */
+export function skillProofUrls(skills: readonly SkillItem[] = SKILLS): ReadonlySet<string> {
+  return new Set(skills.flatMap((skill) => skill.proofs.map((proof) => proof.url)));
+}

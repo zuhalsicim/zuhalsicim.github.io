@@ -4,12 +4,15 @@
 import { Layout } from "../components/Layout.tsx";
 import { SkillIcon } from "../components/SkillIcon.tsx";
 import { TechLogoWall } from "../components/TechLogoWall.tsx";
-import { PULL_REQUESTS } from "../data/open-source.ts";
+import { PERSON } from "../data/profile.ts";
+import { STRINGS, formatDate } from "../i18n.ts";
+import { PULL_REQUESTS, PR_STATES_CHECKED } from "../data/open-source.ts";
 import {
   PROVENANCE_LABELS,
   PROVENANCE_ORDER,
   SKILL_DOMAINS,
   SKILLS,
+  skillProofUrls,
   type SkillDomainId,
 } from "../data/skills.ts";
 import type { Lang } from "../data/types.ts";
@@ -21,7 +24,6 @@ interface SkillsCopy {
   readonly lead: string;
   readonly kpiMerged: string;
   readonly kpiOpen: string;
-  readonly kpiOpenValue: string;
   readonly kpiLean: string;
   readonly kpiDois: string;
   readonly kpiProofs: string;
@@ -47,16 +49,15 @@ interface SkillsCopy {
 const COPY: Readonly<Record<Lang, SkillsCopy>> = {
   en: {
     backHome: "Back to portfolio",
-    kicker: "Verified inventory · 21 Dec 2026",
+    kicker: "Pull requests checked",
     title: "Skills & proof atlas",
-    lead: "Every technical skill paired directly with its upstream pull requests, self-archived Zenodo code snapshots, live browser simulators, thesis code, or production work.",
+    lead: "Search for a tool or choose a field to see where I use it. Each example shows whether it comes from my work at Inosoft, an open source contribution or an independent project.",
     kpiMerged: "Merged upstream PRs",
     kpiOpen: "Open upstream PRs",
-    kpiOpenValue: "{open} ({approved} approved)",
     kpiLean: "Lean 4 theorems",
-    kpiDois: "Zenodo snapshots",
+    kpiDois: "Zenodo records",
     kpiProofs: "Direct proof links",
-    coverageTitle: "Proof coverage by domain",
+    coverageTitle: "Sources by field",
     coverageHint: "Click any bar to filter",
     techWallTitle: "Technologies & tools with verified proof",
     techWallHint: "Click any logo to filter proofs · green dot = merged upstream PR",
@@ -77,16 +78,15 @@ const COPY: Readonly<Record<Lang, SkillsCopy>> = {
   },
   de: {
     backHome: "Zurück zum Portfolio",
-    kicker: "Geprüfte Übersicht · 21. Dez. 2026",
+    kicker: "Pull Requests geprüft",
     title: "Kompetenzen & Nachweise",
-    lead: "Jede technische Kompetenz direkt verknüpft mit gemergten Upstream-PRs, selbst archivierten Zenodo-Snapshots, interaktiven Browser-Simulatoren, Thesis-Code oder Produktivarbeit.",
+    lead: "Wähle einen Bereich oder suche nach einem Werkzeug. Bei jedem Beispiel siehst du, ob es aus meiner Arbeit bei Inosoft, einem Open-Source-Beitrag oder einem eigenen Projekt stammt.",
     kpiMerged: "Gemergte Upstream-PRs",
     kpiOpen: "Offene Upstream-PRs",
-    kpiOpenValue: "{open} ({approved} approved)",
     kpiLean: "Lean-4-Theoreme",
-    kpiDois: "Zenodo-Snapshots",
+    kpiDois: "Zenodo-Einträge",
     kpiProofs: "Direkte Nachweis-Links",
-    coverageTitle: "Nachweisdichte nach Bereich",
+    coverageTitle: "Quellen nach Bereich",
     coverageHint: "Balken anklicken zum Filtern",
     techWallTitle: "Technologien & Tools mit geprüften Nachweisen",
     techWallHint: "Logo anklicken zum Filtern · grüner Punkt = gemergter Upstream-PR",
@@ -107,16 +107,15 @@ const COPY: Readonly<Record<Lang, SkillsCopy>> = {
   },
   tr: {
     backHome: "Portfolyoya dön",
-    kicker: "Doğrulanmış envanter · 21 Ara 2026",
+    kicker: "Pull request kontrolü",
     title: "Beceriler ve kanıt atlası",
-    lead: "Her teknik beceri, doğrudan ilgili upstream pull request, kendi arşivlediğim Zenodo kod anlık görüntüleri, canlı tarayıcı simülatörü, tez kodu veya production deneyimi ile eşleştirilmiştir.",
+    lead: "Bir araç ara ya da alan seç. Her örnekte bunu Inosoft’taki işimde, bir açık kaynak katkısında ya da kendi projemde nasıl kullandığımı görebilirsin.",
     kpiMerged: "Merge edilen PR",
     kpiOpen: "Açık upstream PR",
-    kpiOpenValue: "{open} ({approved} onaylı)",
     kpiLean: "Lean 4 teoremi",
-    kpiDois: "Zenodo arşivi",
+    kpiDois: "Zenodo kaydı",
     kpiProofs: "Doğrudan kanıt bağlantısı",
-    coverageTitle: "Alana göre kanıt dağılımı",
+    coverageTitle: "Alana göre kaynaklar",
     coverageHint: "Filtrelemek için bir çubuğa tıklayın",
     techWallTitle: "Doğrulanmış kanıtlı teknolojiler ve araçlar",
     techWallHint: "Kanıtları filtrelemek için logoya tıklayın · yeşil nokta = merge edilen PR",
@@ -145,14 +144,17 @@ function localizeHref(url: string, lang: Lang): string {
 export function SkillsPage({ lang }: { readonly lang: Lang }) {
   const c = COPY[lang];
   const home = lang === "en" ? "/" : `/${lang}/`;
-  const totalProofLinks = SKILLS.reduce((sum, skill) => sum + skill.proofs.length, 0);
+  const sources = skillProofUrls();
+  const totalProofLinks = sources.size;
+  const zenodoCount = [...sources].filter((url) =>
+    url.startsWith("https://doi.org/10.5281/zenodo."),
+  ).length;
   const mergedPrCount = PULL_REQUESTS.filter((pr) => pr.state === "merged").length;
   const openPrCount = PULL_REQUESTS.filter((pr) => pr.state === "open").length;
-  const approvedPrCount = PULL_REQUESTS.filter((pr) => pr.state === "open" && pr.approved).length;
 
   const domainStats = SKILL_DOMAINS.map((domain) => {
     const matching = SKILLS.filter((skill) => skill.domain === domain.id);
-    const proofs = matching.reduce((sum, skill) => sum + skill.proofs.length, 0);
+    const proofs = skillProofUrls(matching).size;
     return { domain, count: matching.length, proofs };
   });
   const maxProofs = Math.max(...domainStats.map((entry) => entry.proofs), 1);
@@ -168,8 +170,12 @@ export function SkillsPage({ lang }: { readonly lang: Lang }) {
         <header className="skills-header">
           <p className="skills-breadcrumb">
             <a href={home}>← {c.backHome}</a>
+            <a href={localizeHref("/cv/", lang)}>{STRINGS[lang].readCv}</a>
+            <a href={"mailto:" + PERSON.email}>{PERSON.email}</a>
           </p>
-          <p className="kicker">{c.kicker}</p>
+          <p className="kicker">
+            {c.kicker} · {formatDate(PR_STATES_CHECKED, lang)}
+          </p>
           <h1>{c.title}</h1>
           <p className="skills-lead">{c.lead}</p>
 
@@ -180,19 +186,15 @@ export function SkillsPage({ lang }: { readonly lang: Lang }) {
             </div>
             <div className="skills-kpi">
               <dt>{c.kpiOpen}</dt>
-              <dd>
-                {c.kpiOpenValue
-                  .replace("{open}", String(openPrCount))
-                  .replace("{approved}", String(approvedPrCount))}
-              </dd>
+              <dd>{openPrCount}</dd>
             </div>
             <div className="skills-kpi">
               <dt>{c.kpiLean}</dt>
-              <dd>861 (0 sorry)</dd>
+              <dd>861</dd>
             </div>
             <div className="skills-kpi">
               <dt>{c.kpiDois}</dt>
-              <dd>10</dd>
+              <dd>{zenodoCount}</dd>
             </div>
             <div className="skills-kpi">
               <dt>{c.kpiProofs}</dt>
@@ -351,7 +353,6 @@ export function SkillsPage({ lang }: { readonly lang: Lang }) {
                 data-skill-card
                 data-domain={skill.domain}
                 data-prov={skill.prov.join(" ")}
-                data-proof-count={String(skill.proofs.length)}
                 data-search={searchHaystack}
               >
                 <div className="skill-card-head">

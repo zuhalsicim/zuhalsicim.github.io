@@ -22,6 +22,13 @@ export function enhanceSkillsAtlas(): void {
 
   if (cards.length === 0) return;
 
+  const cardSources = cards.map((card) => ({
+    card,
+    urls: [...card.querySelectorAll<HTMLAnchorElement>(".skill-proof-link")].map(
+      (link) => link.href,
+    ),
+  }));
+
   let activeDomain = "all";
   let activeProv = "all";
   let query = "";
@@ -46,9 +53,9 @@ export function enhanceSkillsAtlas(): void {
       .filter((term) => term !== "");
 
     let shown = 0;
-    let proofLinks = 0;
+    const proofLinks = new Set<string>();
 
-    for (const card of cards) {
+    for (const { card, urls } of cardSources) {
       const domainMatch = activeDomain === "all" || card.dataset.domain === activeDomain;
       const provList = (card.dataset.prov ?? "").split(" ");
       const provMatch = activeProv === "all" || provList.includes(activeProv);
@@ -59,7 +66,7 @@ export function enhanceSkillsAtlas(): void {
       card.hidden = !visible;
       if (visible) {
         shown += 1;
-        proofLinks += Number(card.dataset.proofCount ?? "0");
+        for (const url of urls) proofLinks.add(url);
       }
     }
 
@@ -86,7 +93,7 @@ export function enhanceSkillsAtlas(): void {
       countEl.textContent = template
         .replace("{shown}", String(shown))
         .replace("{total}", String(cards.length))
-        .replace("{links}", String(proofLinks));
+        .replace("{links}", String(proofLinks.size));
     }
 
     if (emptyEl) {

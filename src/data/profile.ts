@@ -170,7 +170,7 @@ export const PUBLISHED_TOOLS: readonly PublishedTool[] = [
     label: "PyPI (6 packages)",
     href: "https://pypi.org/user/zuhalsicim/",
     summary:
-      "sql-rewrite-scorecard (v1.9.0, 32+ external contributors), sciml-precision-audit, sim-tools-mcp, how-many-questions, table-aware-chunking, resumable-eval",
+      "sql-rewrite-scorecard, sciml-precision-audit, sim-tools-mcp, how-many-questions, table-aware-chunking, resumable-eval",
   },
   {
     icon: "marketplace",
@@ -246,27 +246,49 @@ export const ALTERNATE_NAMES = [
   ...HANDLES,
 ] as const;
 
-/** One sentence about me for machines: the Person record and llms.txt both use it. */
 export const ABOUT =
-  "Computer scientist and software engineer in Marburg, Germany (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), working on AI for Science, numerical reliability, formal verification, and security-by-design systems, first author of arXiv:2612.35076, maintainer of sql-rewrite-scorecard (PyPI v1.9.0, 32+ external contributors), with 35 fixes merged across 27 projects including Django, Microsoft Z3, cvc5, Hugging Face Transformers, SciPy, Qiskit, Slint, PostHog, Riverlane QStone, hax, NumPyro, tesseract-jax (Pasteur Labs), parselmouth (prefix.dev), PhiFlow (TUM), raytrax and vmecpp (Proxima Fusion), earthkit-data (ECMWF), e3j (InstaDeep), kraftkit (Unikraft), pyopencl, and ClickHouse mcp-clickhouse.";
-
+  "Software engineer in Marburg, Germany. I build production Python services at Inosoft AG. My open-source work covers scientific computing, numerical simulation and formal verification, including merged contributions to SciPy and PhiFlow. I maintain SQL Rewrite Scorecard and am first author of the Tunnel-Taught preprint.";
 export const ABOUT_DE =
-  "Informatikerin und Softwareentwicklerin in Marburg (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU), Schwerpunkt AI for Science, numerische Zuverlässigkeit, formale Verifikation und Security-by-Design-Systeme, Erstautorin von arXiv:2612.35076, Maintainerin von sql-rewrite-scorecard (PyPI v1.9.0, 32+ externe Beitragende), mit 35 gemergten Fixes in 27 Projekten, darunter Django, Microsoft Z3, cvc5, Hugging Face Transformers, SciPy, Qiskit, Slint, PostHog, Riverlane QStone, hax, NumPyro, tesseract-jax (Pasteur Labs), parselmouth (prefix.dev), PhiFlow (TUM), raytrax und vmecpp (Proxima Fusion), earthkit-data (ECMWF), e3j (InstaDeep), kraftkit (Unikraft), pyopencl und ClickHouse mcp-clickhouse.";
-
+  "Softwareentwicklerin in Marburg. Bei der Inosoft AG entwickle und betreibe ich Python-Dienste. In der freien Software arbeite ich an Numerik, Simulation und formaler Verifikation. SciPy und PhiFlow haben meine Änderungen übernommen. Ich betreue SQL Rewrite Scorecard und bin Erstautorin des Preprints Tunnel-Taught.";
 export const ABOUT_TR =
-  "Marburg, Almanya'da yaşayan bilgisayar bilimci ve yazılım mühendisi (Python, FastAPI, PostgreSQL, PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, WebGPU); AI for Science, nümerik güvenilirlik, formel doğrulama ve security-by-design sistemler üzerine çalışıyor; arXiv:2612.35076 birinci yazarı, sql-rewrite-scorecard (PyPI v1.9.0, 32+ dış katılımcı) sorumlusu ve Django, Microsoft Z3, cvc5, Hugging Face Transformers, SciPy, Qiskit, Slint, PostHog, Riverlane QStone, hax, NumPyro, tesseract-jax (Pasteur Labs), parselmouth (prefix.dev), PhiFlow (TUM), raytrax ve vmecpp (Proxima Fusion), earthkit-data (ECMWF), e3j (InstaDeep), kraftkit (Unikraft), pyopencl ile ClickHouse mcp-clickhouse dahil 27 projede 35 merge edilmiş düzeltmesi bulunuyor.";
+  "Marburg, Almanya'da yazılım mühendisiyim. Inosoft AG'de Python servisleri geliştiriyor ve işletiyorum. Açık kaynak çalışmalarım bilimsel hesaplama, sayısal simülasyon ve biçimsel doğrulama üzerine. SciPy ve PhiFlow'a katkıda bulundum. SQL Rewrite Scorecard'ın bakımını yapıyorum ve Tunnel-Taught ön baskısının ilk yazarıyım.";
 
 export const ROLE: Localized<string> = {
-  en: "Software Engineer & Computer Scientist: Python Backend Systems, AI for Science & Formal Verification",
-  de: "Softwareentwicklerin & Informatikerin: Python-Backend-Systeme, AI for Science & formale Verifikation",
-  tr: "Yazılım Mühendisi & Bilgisayar Bilimci: Python Backend Sistemleri, AI for Science & Formel Doğrulama",
+  en: "Software engineer · Scientific computing and verification",
+  de: "Softwareentwicklerin · Numerik und Verifikation",
+  tr: "Yazılım mühendisi · Bilimsel hesaplama ve doğrulama",
 };
 
 export const PLACE: Localized<string> = {
-  en: "Marburg, Germany · German work permit tied to German payroll (no visa sponsorship needed for DE) · Target start early 2027 (negotiable) · German C2 (DSH-3), English C1",
-  de: "Marburg, Deutschland · Arbeitserlaubnis für deutsche Festanstellung (kein Sponsoring in DE) · Zielstart Anfang 2027 (verhandelbar) · Deutsch C2 (DSH-3), Englisch C1",
-  tr: "Marburg, Almanya · Alman bordrosuyla çalışma izni (Almanya'da sponsorluk gerekmez) · Hedef başlangıç 2027 başı (esnek) · Almanca C2 (DSH-3), İngilizce C1",
+  en: "Marburg, Germany · Remote preferred",
+  de: "Marburg · Bevorzugt remote aus Deutschland",
+  tr: "Marburg, Almanya · Uzaktan çalışmayı tercih ediyorum",
 };
+
+export const LEAD: Localized<string> = {
+  en: "I look for the cases where the code runs, the plot looks right and the result is wrong. I build Python services at Inosoft and contribute fixes to SciPy and PhiFlow.",
+  de: "Mich interessieren Fehler, bei denen der Code läuft und die Kurve plausibel aussieht, aber das Ergebnis falsch ist. Bei Inosoft entwickle ich Python-Dienste. In meiner Freizeit arbeite ich an SciPy und PhiFlow mit.",
+  tr: "Kod çalışıyor, grafik doğru görünüyor ama sonuç yanlış. Böyle hataların izini sürmeyi seviyorum. Inosoft'ta Python servisleri geliştiriyorum. Ayrıca SciPy ve PhiFlow'a katkıda bulunuyorum.",
+};
+
+export const INTERESTS: Localized<string> = {
+  en: "I’m looking for scientific software or research engineering roles in simulation, scientific machine learning and formal verification.",
+  de: "Ich suche eine Stelle in der wissenschaftlichen Softwareentwicklung oder im Research Engineering. Besonders interessieren mich Simulation, maschinelles Lernen für die Wissenschaft und formale Verifikation.",
+  tr: "Simülasyon, bilimsel makine öğrenmesi ve biçimsel doğrulama alanlarında bilimsel yazılım veya araştırma mühendisliği pozisyonları arıyorum.",
+};
+
+export const HOURS: Localized<string> = {
+  en: "I’m open to a permanent full-time role. I also consider fully remote part-time roles of 20 to 32 hours a week or a four-day week.",
+  de: "Ich suche eine unbefristete Vollzeitstelle. Für reine Remote-Stellen kommen auch 20 bis 32 Wochenstunden oder eine Vier-Tage-Woche infrage.",
+  tr: "Süresiz tam zamanlı bir iş arıyorum. Tamamen uzaktan çalışabileceğim, haftada 20 ila 32 saatlik veya dört günlük pozisyonlara da açığım.",
+};
+
+export const ABOUT_ME: Localized<string> = { en: "About me", de: "Über mich", tr: "Hakkımda" };
+
+const MERGED_PR_COUNT = PULL_REQUESTS.filter((pr) => pr.state === "merged").length;
+const APPROVED_PR_COUNT = PULL_REQUESTS.filter((pr) => pr.state === "open" && pr.approved).length;
+const OPEN_PR_COUNT = PULL_REQUESTS.filter((pr) => pr.state === "open").length;
+const TOTAL_PR_COUNT = PULL_REQUESTS.length;
 
 export interface ProofBadge {
   readonly label: Localized<string>;
@@ -277,179 +299,90 @@ export interface ProofBadge {
 export const PROOF_STRIP: readonly ProofBadge[] = [
   {
     label: {
-      en: "35 Merged PRs · Django, Z3, cvc5, Transformers, SciPy, Qiskit",
-      de: "35 gemergte PRs · Django, Z3, cvc5, Transformers, SciPy, Qiskit",
-      tr: "35 Merge PR · Django, Z3, cvc5, Transformers, SciPy, Qiskit",
+      en: `${String(MERGED_PR_COUNT)} merged pull requests`,
+      de: `${String(MERGED_PR_COUNT)} übernommene Pull Requests`,
+      tr: `${String(MERGED_PR_COUNT)} kabul edilen katkı`,
     },
     href: "#open-source",
     merged: true,
   },
+  { label: { en: "Wind tunnel", de: "Windkanal", tr: "Rüzgâr tüneli" }, href: "/tunnel-taught/" },
   {
-    label: {
-      en: "arXiv:2612.35076 · First-Author Fluid & GPU Paper",
-      de: "arXiv:2612.35076 · Erstautorin-Paper (Strömung & GPU)",
-      tr: "arXiv:2612.35076 · İlk Yazar Akışkan & GPU Makalesi",
-    },
-    href: "https://arxiv.org/abs/2612.35076",
+    label: { en: "GPU precision atlas", de: "GPU-Präzisionsatlas", tr: "GPU hassasiyet atlası" },
+    href: "/blackwell-atlas/",
   },
   {
     label: {
-      en: "sql-rewrite-scorecard · PyPI v1.9.0 · 32+ Contributors",
-      de: "sql-rewrite-scorecard · PyPI v1.9.0 · 32+ Beitragende",
-      tr: "sql-rewrite-scorecard · PyPI v1.9.0 · 32+ Katılımcı",
+      en: "Interactive bug puzzles",
+      de: "Fehlersuche zum Ausprobieren",
+      tr: "Hata bulmacaları",
     },
-    href: "https://zuhalsicimkaradavut.com/sql-null/",
-  },
-  {
-    label: {
-      en: "Blackwell sm_120 Precision Atlas · Live Lab",
-      de: "Blackwell sm_120 Präzisions-Atlas · Live-Labor",
-      tr: "Blackwell sm_120 Precision Atlası · Canlı Lab",
-    },
-    href: "https://zuhalsicimkaradavut.com/blackwell-atlas/",
-  },
-  {
-    label: {
-      en: "VeriCore · 861 Lean 4 Proofs & Safe Rust",
-      de: "VeriCore · 861 Lean-4-Sätze & Safe Rust",
-      tr: "VeriCore · 861 Lean 4 Teoremi & Safe Rust",
-    },
-    href: "https://zuhalsicimkaradavut.com/vericore/",
-  },
-  {
-    label: {
-      en: "PhysDeck · 7 WebGPU Sims",
-      de: "PhysDeck · 7 WebGPU-Simulationen",
-      tr: "PhysDeck · 7 WebGPU Simülasyonu",
-    },
-    href: "https://zuhalsicimkaradavut.com/physdeck/",
-  },
-  {
-    label: {
-      en: "Invaria · 22 Python Checks",
-      de: "Invaria · 22 Python-Checks",
-      tr: "Invaria · 22 Python Kontrolü",
-    },
-    href: "https://zuhalsicimkaradavut.com/invaria/",
-  },
-  {
-    label: {
-      en: "Merged: Django #22562",
-      de: "Gemerged: Django #22562",
-      tr: "Merge edildi: Django #22562",
-    },
-    href: "https://github.com/django/django/pull/22562",
-    merged: true,
-  },
-  {
-    label: {
-      en: "Merged: Z3 #12293",
-      de: "Gemerged: Z3 #12293",
-      tr: "Merge edildi: Z3 #12293",
-    },
-    href: "https://github.com/Z3Prover/z3/pull/12293",
-    merged: true,
-  },
-  {
-    label: {
-      en: "Merged: Transformers #51462",
-      de: "Gemerged: Transformers #51462",
-      tr: "Merge edildi: Transformers #51462",
-    },
-    href: "https://github.com/huggingface/transformers/pull/51462",
-    merged: true,
-  },
-  {
-    label: {
-      en: "Merged: cvc5 #13471",
-      de: "Gemerged: cvc5 #13471",
-      tr: "Merge edildi: cvc5 #13471",
-    },
-    href: "https://github.com/cvc5/cvc5/pull/13471",
-    merged: true,
-  },
-  {
-    label: {
-      en: "Merged: SciPy #26906",
-      de: "Gemerged: SciPy #26906",
-      tr: "Merge edildi: SciPy #26906",
-    },
-    href: "https://github.com/scipy/scipy/pull/26906",
-    merged: true,
+    href: "#playground",
   },
 ];
 
-const MERGED_PR_COUNT = PULL_REQUESTS.filter((pr) => pr.state === "merged").length;
-const APPROVED_PR_COUNT = PULL_REQUESTS.filter((pr) => pr.state === "open" && pr.approved).length;
-const OPEN_PR_COUNT = PULL_REQUESTS.filter((pr) => pr.state === "open").length;
-const TOTAL_PR_COUNT = PULL_REQUESTS.length;
-
-export interface BriefCard {
-  readonly id: string;
+export interface BriefCard<Id extends string = string> {
+  readonly id: Id;
   readonly heading: Localized<string>;
   readonly body: Localized<string>;
   readonly href: string;
   readonly linkLabel: Localized<string>;
 }
 
-/** Compact 3-card path above the wave canvas so hiring engineers can verify the strongest work in 60 seconds. */
-export const REVIEWER_PATH: readonly BriefCard[] = [
+/** Examples link directly to the work and stay usable without JavaScript. */
+export const REVIEWER_PATH: readonly BriefCard<"numerics" | "simulation" | "verification">[] = [
   {
-    id: "merged-code",
+    id: "numerics",
     heading: {
-      en: "Code merged into tools you know",
-      de: "Code gemerged in bekannten Codebases",
-      tr: "Tanıdığınız araçlara merge edilen kodlar",
+      en: "Restoring fourth-order accuracy",
+      de: "Wieder vierte Ordnung",
+      tr: "Dördüncü mertebeye dönüş",
     },
     body: {
-      en: `${String(MERGED_PR_COUNT)} merged upstream PRs across 27 projects in Python, C++, Rust, Lean 4, and Go: Django, Microsoft Z3 (x2), cvc5, Hugging Face Transformers, SciPy, IBM Qiskit, PostHog, ClickHouse, Slint, Proxima Fusion, ECMWF, Riverlane, Pasteur Labs, and TUM PhiFlow.`,
-      de: `${String(MERGED_PR_COUNT)} gemergte Upstream-PRs in 27 Projekten (Python, C++, Rust, Lean 4, Go): Django, Microsoft Z3 (2x), cvc5, Hugging Face Transformers, SciPy, IBM Qiskit, PostHog, ClickHouse, Slint, Proxima Fusion, ECMWF, Riverlane, Pasteur Labs und TUM PhiFlow.`,
-      tr: `Python, C++, Rust, Lean 4 ve Go dillerinde 27 projede ${String(MERGED_PR_COUNT)} merge edilmiş upstream PR: Django, Microsoft Z3 (2x), cvc5, Hugging Face Transformers, SciPy, IBM Qiskit, PostHog, ClickHouse, Slint, Proxima Fusion, ECMWF, Riverlane, Pasteur Labs ve TUM PhiFlow.`,
+      en: "PhiFlow’s Runge-Kutta solver reused the wrong intermediate value. I fixed the update and added a test that measures how fast the error shrinks as the time step gets smaller.",
+      de: "Im Runge-Kutta-Verfahren von PhiFlow wurde der falsche Zwischenwert verwendet. Ich habe das korrigiert und einen Test ergänzt, der misst, wie schnell der Fehler bei kleineren Zeitschritten sinkt.",
+      tr: "PhiFlow'un Runge-Kutta çözücüsü yanlış ara değeri kullanıyordu. Hesabı düzelttim ve zaman adımı küçüldükçe hatanın ne hızla azaldığını ölçen bir test ekledim.",
     },
-    href: "#open-source",
+    href: "https://github.com/tum-pbs/PhiFlow/pull/219",
     linkLabel: {
-      en: `Inspect all ${String(MERGED_PR_COUNT)} merged PRs`,
-      de: `Alle ${String(MERGED_PR_COUNT)} gemergten PRs ansehen`,
-      tr: `Tüm ${String(MERGED_PR_COUNT)} merge edilmiş PR'ı incele`,
+      en: "Read the merged fix",
+      de: "Änderung und Test ansehen",
+      tr: "Kabul edilen düzeltme",
     },
   },
   {
-    id: "engine-bugs",
+    id: "simulation",
     heading: {
-      en: "Real bugs caught in production engines",
-      de: "Echte Fehler in produktiven Engines gefunden",
-      tr: "Gerçek motorlarda yakalanan sessiz hatalar",
+      en: "The test shape was in the training data",
+      de: "Die Testform war im Trainingssatz",
+      tr: "Test şekli eğitim verisindeydi",
     },
     body: {
-      en: "Cross-engine SQL differential testing caught silent wrong-row bugs in Polars, Apache DataFusion, and sqlglot (fixed upstream in #9542). Try spotting 8 real upstream bugs interactively right below.",
-      de: "Engine-übergreifende SQL-Differentialtests fanden stille Fehlzeilen in Polars, Apache DataFusion und sqlglot (upstream in #9542 behoben). Direkt darunter lassen sich 8 echte Upstream-Bugs interaktiv finden.",
-      tr: "Çoklu SQL motoru diferansiyel testleri Polars, Apache DataFusion ve sqlglot (upstream #9542 ile düzeltildi) içinde sessiz yanlış satır hataları yakaladı. Hemen aşağıda 8 gerçek upstream hatasını etkileşimli olarak bulabilirsiniz.",
+      en: "My model led the drag benchmark in a GPU wind tunnel I built. I found training data overlap, reran the experiment on unseen shapes and published both results. The model lost its lead.",
+      de: "Im GPU-Windkanal lag mein Modell vorn. Dann fand ich die Testform in den Trainingsdaten und wiederholte den Versuch mit unbekannten Formen. Das Modell verlor den Vorsprung. Ich habe beide Ergebnisse veröffentlicht.",
+      tr: "Geliştirdiğim GPU rüzgâr tünelinde modelim ilk sıradaydı. Test şeklini eğitim verisinde bulunca deneyi yeni şekillerle tekrarladım. Model liderliği kaybetti. İki sonucu da yayımladım.",
     },
-    href: "#playground",
+    href: "https://arxiv.org/abs/2612.35076",
     linkLabel: {
-      en: "Try the 8 interactive bug puzzles",
-      de: "Die 8 interaktiven Bug-Rätsel testen",
-      tr: "8 etkileşimli hata bulmacasını dene",
+      en: "Read Tunnel-Taught",
+      de: "Tunnel-Taught lesen",
+      tr: "Tunnel-Taught makalesi",
     },
   },
   {
-    id: "maintainer-paper",
+    id: "verification",
     heading: {
-      en: "Maintainer & first-author research",
-      de: "Maintainerin & Erstautorin-Forschung",
-      tr: "Açık kaynak sorumlusu & ilk yazar araştırması",
+      en: "When a SQL rewrite drops rows",
+      de: "Wenn bei SQL Zeilen fehlen",
+      tr: "SQL sorgusu satır kaybedince",
     },
     body: {
-      en: "Maintainer of sql-rewrite-scorecard (PyPI v1.9.0, 32+ external contributors, 42 forks, OpenSSF Passing) and VeriCore (861 Lean 4 proofs, 0 sorry, 13 zero-unsafe Rust crates). First author of arXiv:2612.35076 and the Blackwell sm_120 Precision Atlas.",
-      de: "Maintainerin von sql-rewrite-scorecard (PyPI v1.9.0, 32+ externe Beitragende, 42 Forks, OpenSSF Passing) und VeriCore (861 Lean-4-Sätze, 0 sorry, 13 unsafe-freie Rust-Crates). Erstautorin von arXiv:2612.35076 und des Blackwell sm_120 Präzisions-Atlas.",
-      tr: "sql-rewrite-scorecard (PyPI v1.9.0, 32+ dış katılımcı, 42 fork, OpenSSF Passing) ve VeriCore (861 Lean 4 teoremi, 0 sorry, 13 unsafe-free Rust paketi) sorumlusu. arXiv:2612.35076 ve Blackwell sm_120 Precision Atlası birinci yazarı.",
+      en: "A query rewrite can change the answer when a column contains NULL. I maintain SQL Rewrite Scorecard, which pairs Lean proofs with examples you can run against database engines.",
+      de: "Enthält eine Spalte NULL, kann eine umgeschriebene Abfrage andere Zeilen liefern. Ich betreue SQL Rewrite Scorecard. Das Projekt verbindet Beweise in Lean mit ausführbaren Gegenbeispielen.",
+      tr: "Bir sütunda NULL varsa eşdeğer görünen iki sorgu farklı satırlar döndürebilir. Bakımını yaptığım SQL Rewrite Scorecard, Lean ispatlarını çalıştırılabilir karşı örneklerle birleştiriyor.",
     },
-    href: "#projects",
-    linkLabel: {
-      en: "Explore projects, paper & live labs",
-      de: "Projekte, Paper & Live-Labore ansehen",
-      tr: "Projeleri, makaleyi ve canlı laboratuvarları incele",
-    },
+    href: "/sql-null/",
+    linkLabel: { en: "Try the NULL example", de: "NULL-Beispiel testen", tr: "NULL örneğini dene" },
   },
 ];
 
@@ -483,9 +416,9 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       tr: "Upstream açık kaynak",
     },
     body: {
-      en: `${String(MERGED_PR_COUNT)} merged upstream code and docs PRs across 27 projects (including Django #22562, Z3 #12293 and #12329, cvc5 #13471, Hugging Face Transformers #51462, PostHog #1452, Riverlane QStone #122, Pruna #807, NumPyro #2511, tesseract-jax #334, parselmouth #105, SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, #222 and #223, hax #2425, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947, and ClickHouse #275) and ${String(OPEN_PR_COUNT)} open PRs (${String(APPROVED_PR_COUNT)} approved: SonarSource #83 and PrunaAI #805).`,
-      de: `${String(MERGED_PR_COUNT)} gemergte Upstream-PRs in 27 Projekten (darunter Django #22562, Z3 #12293 und #12329, cvc5 #13471, Hugging Face Transformers #51462, PostHog #1452, Riverlane QStone #122, Pruna #807, NumPyro #2511, tesseract-jax #334, parselmouth #105, SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, #222 und #223, hax #2425, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947 und ClickHouse #275) sowie ${String(OPEN_PR_COUNT)} offene PRs (${String(APPROVED_PR_COUNT)} approved: SonarSource #83 und PrunaAI #805).`,
-      tr: `27 projede ${String(MERGED_PR_COUNT)} merge edilmiş upstream PR (Django #22562, Z3 #12293 ve #12329, cvc5 #13471, Hugging Face Transformers #51462, PostHog #1452, Riverlane QStone #122, Pruna #807, NumPyro #2511, tesseract-jax #334, parselmouth #105, SciPy #26906, Qiskit #17753, Slint #15457, PhiFlow #219, #222 ve #223, hax #2425, raytrax #110, vmecpp #1116, earthkit-data #1247, e3j #14, kraftkit #2993, pyopencl #947 ve ClickHouse #275 dahil) ile ${String(OPEN_PR_COUNT)} açık PR (${String(APPROVED_PR_COUNT)} onaylı: SonarSource #83 ve PrunaAI #805).`,
+      en: "My contributions include numerical fixes in SciPy, PhiFlow and raytrax, parser fixes in Z3 and cvc5, and a documentation correction in Django.",
+      de: "Ich habe unter anderem Fehler in SciPy, PhiFlow und raytrax behoben, die Parser von Z3 und cvc5 korrigiert und die Django-Dokumentation verbessert.",
+      tr: "Katkılarım arasında SciPy, PhiFlow ve raytrax'ta sayısal düzeltmeler, Z3 ve cvc5'te ayrıştırıcı düzeltmeleri ve Django belgelerinde bir düzeltme var.",
     },
     href: "#open-source",
     linkLabel: {
@@ -502,9 +435,9 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       tr: "Seçili bağımsız çalışmalar",
     },
     body: {
-      en: "Published VeriCore, Invaria, and PhysDeck (v1.2.0), sciml-precision-audit (PyPI v0.2.2, DOI 10.5281/zenodo.24952426), seven GitHub Marketplace verification actions, an ESM-2 protein language model precision audit (DOI 10.5281/zenodo.24952003), and a Lean 4 SQL rewrite scorecard verified against SQLite3, DuckDB, and sqlglot (DOI 10.5281/zenodo.24952532). Built a 2D lattice-Boltzmann fluid solver on NVIDIA Warp and WebGPU (Tunnel-Taught, preprint arXiv:2612.35076, listed in Liquid AI's official Cookbook) and paired constructive Lean 4 proofs with a bit-parallel Rust engine (Scientia Finita).",
-      de: "Veröffentlichte VeriCore, Invaria und PhysDeck (v1.2.0), sciml-precision-audit (PyPI v0.2.2, DOI 10.5281/zenodo.24952426), sieben GitHub-Marketplace-Prüf-Actions, ein Präzisions-Audit von ESM-2-Proteinsprachmodellen (DOI 10.5281/zenodo.24952003) und eine Lean-4-SQL-Rewrite-Scorecard, geprüft gegen SQLite3, DuckDB und sqlglot (DOI 10.5281/zenodo.24952532). Entwickelte zudem einen 2D-Lattice-Boltzmann-Strömungssolver auf NVIDIA Warp und WebGPU (Tunnel-Taught, Preprint arXiv:2612.35076, aufgenommen in das offizielle Cookbook von Liquid AI) sowie konstruktive Lean-4-Beweise mit bitparalleler Rust-Engine (Scientia Finita).",
-      tr: "VeriCore, Invaria ve PhysDeck (v1.2.0) ile sciml-precision-audit paketini (PyPI v0.2.2, DOI 10.5281/zenodo.24952426), yedi GitHub Marketplace doğrulama action'ını, bir ESM-2 protein dil modeli precision denetimini (DOI 10.5281/zenodo.24952003) ve SQLite3, DuckDB ile sqlglot üzerinde doğrulanan bir Lean 4 SQL rewrite scorecard çalışmasını (DOI 10.5281/zenodo.24952532) yayımladım. Ayrıca NVIDIA Warp ve WebGPU üzerinde 2D lattice-Boltzmann akışkan solverı (Tunnel-Taught, ön baskı arXiv:2612.35076, Liquid AI resmi Cookbook listesinde) ve yapıcı Lean 4 ispatlarını bit-paralel bir Rust motoruyla birleştiren Scientia Finita'yı geliştirdim.",
+      en: "I built the GPU wind tunnel for Tunnel-Taught and maintain SQL Rewrite Scorecard, which checks how NULL affects query rewrites.",
+      de: "Ich habe den GPU-Windkanal für Tunnel-Taught gebaut und betreue SQL Rewrite Scorecard. Damit prüfe ich die Wirkung von NULL bei SQL-Umformungen.",
+      tr: "Tunnel-Taught için GPU rüzgâr tünelini geliştirdim. NULL değerlerinin sorgu dönüşümlerini nasıl etkilediğini denetleyen SQL Rewrite Scorecard'ın bakımını yapıyorum.",
     },
     href: "#projects",
     linkLabel: { en: "All projects", de: "Alle Projekte", tr: "Tüm projeler" },
@@ -517,9 +450,9 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
       tr: "Eğitim & diller",
     },
     body: {
-      en: "B.Sc. Computer Science at Philipps-Universität Marburg (clinical Text-to-SQL thesis on MIMIC-IV, PhysioNet credentialed), prior Electrical Engineering coursework at Turkish-German University in Istanbul. German C2 (DSH-3), English C1, Turkish native. German work permit tied to German payroll (no visa sponsorship needed in DE); target start early 2027 (negotiable).",
-      de: "B.Sc. Informatik an der Philipps-Universität Marburg (klinisches Text-to-SQL auf MIMIC-IV, PhysioNet-zugelassen), vorheriges Elektrotechnikstudium an der Türkisch-Deutschen Universität in Istanbul. Deutsch C2 (DSH-3), Englisch C1, Türkisch Muttersprache. Arbeitserlaubnis für deutsche Festanstellung vorhanden (kein Sponsoring in DE); Zielstart Anfang 2027 (verhandelbar).",
-      tr: "Philipps-Universität Marburg Bilgisayar Bilimleri lisans (MIMIC-IV üzerinde klinik Text-to-SQL tezi, PhysioNet yetkili araştırmacı), öncesinde Türk-Alman Üniversitesi (İstanbul) Elektrik Mühendisliği dersleri. Almanca C2 (DSH-3), İngilizce C1, Türkçe anadil. Alman bordrosuyla çalışma iznine sahip (Almanya'da sponsorluk gerekmez); hedef başlangıç 2027 başı (esnek).",
+      en: "B.Sc. in Computer Science from Philipps-Universität Marburg. I evaluated text-to-SQL on MIMIC-IV for my thesis. I speak German, English and Turkish.",
+      de: "B.Sc. Informatik an der Philipps-Universität Marburg. In meiner Abschlussarbeit habe ich Text-to-SQL mit MIMIC-IV untersucht. Ich spreche Deutsch, Englisch und Türkisch.",
+      tr: "Philipps-Universität Marburg Bilgisayar Bilimleri mezunuyum. Tezimde MIMIC-IV üzerinde metinden SQL üretimini değerlendirdim. Almanca, İngilizce ve Türkçe konuşuyorum.",
     },
     href: "#education",
     linkLabel: { en: "Education & CV", de: "Ausbildung & Lebenslauf", tr: "Eğitim & CV" },
@@ -533,41 +466,31 @@ export const INTRO: Localized<string> = {
 };
 
 export const WORK_INTRO: Localized<string> = {
-  en: "Since November 2025 I work full-time as a software engineer at Inosoft AG in Marburg, shipping production Python backend services (async FastAPI, Pydantic, PostgreSQL, Linux, Docker, Kubernetes/OpenShift) with automated CI checks. Other engineers on the team run my regression-testing gate on every pull request and operate the services alongside me.",
-  de: "Seit November 2025 arbeite ich Vollzeit als Softwareentwicklerin bei der Inosoft AG in Marburg und entwickle produktive Python-Backend-Dienste (async FastAPI, Pydantic, PostgreSQL, Linux, Docker, Kubernetes/OpenShift) mit automatisierten CI-Prüfungen. Andere Entwickler im Team lassen mein Regressions-Gate bei jedem Pull Request laufen und betreiben die Dienste gemeinsam mit mir.",
-  tr: "Kasım 2025'ten bu yana Marburg'da Inosoft AG bünyesinde tam zamanlı yazılım mühendisi olarak otomatik CI kontrolleriyle production Python backend servisleri (async FastAPI, Pydantic, PostgreSQL, Linux, Docker, Kubernetes/OpenShift) geliştiriyorum. Ekipteki diğer mühendisler regresyon testi aracımı her pull request üzerinde çalıştırıyor ve servisleri benimle birlikte işletiyor.",
+  en: "Since November 2025 I’ve worked full time as a software developer at Inosoft AG in Marburg. I build and run Python services with FastAPI, PostgreSQL, Docker and Kubernetes on Red Hat OpenShift. I also work with Amazon S3.",
+  de: "Seit November 2025 arbeite ich in Vollzeit als Softwareentwicklerin bei der Inosoft AG in Marburg. Ich entwickle und betreibe Python-Dienste mit FastAPI, PostgreSQL, Docker und Kubernetes auf Red Hat OpenShift. Ich arbeite auch mit Amazon S3.",
+  tr: "Kasım 2025'ten beri Marburg'da Inosoft AG'de tam zamanlı yazılım mühendisi olarak çalışıyorum. FastAPI, PostgreSQL, Docker ve Red Hat OpenShift üzerinde Kubernetes kullanarak Python servisleri geliştiriyor ve işletiyorum. Amazon S3 de kullanıyorum.",
 };
 
 export const WORK: readonly Localized<string>[] = [
   {
-    en: "I operate parts of our Kubernetes (OpenShift) cluster and run self-hosted open models in-house so sensitive data stays inside our infrastructure without per-request API billing. When memory ran out under production load, I traced the failure in the cluster logs and fixed the root cause instead of raising limits.",
-    de: "Ich betreue Teile unseres Kubernetes-Clusters (OpenShift) und betreibe offene Modelle im eigenen Haus, sodass sensible Daten in unserer Infrastruktur bleiben und keine Kosten pro Anfrage entstehen. Als unter Produktivlast der Speicher ausging, habe ich die Ursache in den Traces gefunden und behoben, statt Limits hochzusetzen.",
-    tr: "Kubernetes (OpenShift) cluster'ımızın bir bölümünü işletiyor ve hassas verilerin kendi altyapımızda kalması ve istek başına API maliyeti oluşmaması için açık modelleri kurum içinde barındırıyorum. Production yükü altında bellek tükendiğinde limit artırmak yerine kök nedeni trace kayıtlarından bulup düzelttim.",
+    en: "I built checks that compare tables extracted by OCR with the source document, so a plausible but incorrect value is flagged before it reaches a user.",
+    de: "Ich habe Prüfungen eingebaut, die per OCR ausgelesene Tabellen mit dem Originaldokument abgleichen. So fallen auch plausible, aber falsche Werte auf, bevor sie bei den Nutzern ankommen.",
+    tr: "OCR ile çıkarılan tabloları kaynak belgeyle karşılaştıran kontroller geliştirdim. Böylece makul görünen hatalı değerler kullanıcıya ulaşmadan fark ediliyor.",
   },
   {
-    en: "For a web app that turns scanned tables into structured data, I chose the architecture, built the Python backend and middleware, and added a deterministic verification boundary so silent extraction failures against the source document are caught before reaching users.",
-    de: "Für eine Web-App, die gescannte Tabellen in strukturierte Daten verwandelt, habe ich die Architektur gewählt, das Python-Backend und die Middleware gebaut und eine deterministische Prüf-Schranke ergänzt, damit stille Extraktionsfehler vor den Nutzern abgefangen werden.",
-    tr: "Taranmış tabloları yapısal veriye dönüştüren bir web uygulamasında mimariyi seçtim, Python backend ve ara katmanı geliştirdim ve kaynak belgeyle uyuşmayan sessiz hataları kullanıcıya ulaşmadan yakalayan deterministik bir doğrulama sınırı ekledim.",
+    en: "I built a regression suite for language model outputs. It combines deterministic checks with a model evaluator calibrated against human judgments and runs in CI on every pull request.",
+    de: "Für die Ausgaben von Sprachmodellen habe ich Regressionstests entwickelt. Sie kombinieren feste Prüfregeln mit einer an menschlichen Urteilen kalibrierten Modellbewertung und laufen bei jedem Pull Request in der CI.",
+    tr: "Dil modeli çıktılarını denetleyen bir regresyon test takımı geliştirdim. Sabit kuralları insan değerlendirmelerine göre kalibre edilmiş bir modelle birleştiren testler her değişiklikte CI içinde çalışıyor.",
   },
   {
-    en: "I built the automated evaluation harness for our model workflows: deterministic tests plus a human-calibrated judge on a curated golden dataset. It runs in CI on every change and replaced manual answer checking.",
-    de: "Ich habe das automatisierte Evaluations-Harness für unsere Modell-Workflows gebaut: feste Tests plus eine gegen menschliche Labels kalibrierte Prüfung auf einem Golden Dataset. Es läuft bei jeder Änderung in der CI und ersetzte das Prüfen von Hand.",
-    tr: "Model iş akışlarımız için otomatik değerlendirme aracını geliştirdim: kendi hazırladığım golden dataset üzerinde sabit testler ve insan etiketleriyle kalibre edilmiş bir kontrol içeriyor. Her değişiklikte CI içinde çalışıyor ve elle kontrolün yerini aldı.",
+    en: "When a service ran out of memory under load, I used OpenShift logs and runtime metrics to find and fix the cause.",
+    de: "Als einem Dienst unter Last der Speicher ausging, konnte ich die Ursache mit OpenShift-Logs und Laufzeitmetriken eingrenzen und beheben.",
+    tr: "Bir servisin yük altında belleği tükendiğinde OpenShift günlüklerini ve çalışma zamanı ölçümlerini inceleyerek sorunun kaynağını buldum ve düzelttim.",
   },
   {
-    en: "I designed a structure-aware chunking algorithm alone so tables and lists stay intact instead of splitting at arbitrary lengths; it runs in production and improved downstream retrieval accuracy.",
-    de: "Einen strukturbezogenen Chunking-Algorithmus habe ich allein entworfen, damit Tabellen und Listen ganz bleiben statt an beliebigen Längen zu brechen; er läuft produktiv und verbesserte die Retrieval-Qualität.",
-    tr: "Tabloların ve listelerin rastgele uzunluklarda bölünmemesi için yapıya duyarlı bir chunking algoritmasını tek başıma tasarladım; production ortamında çalışıyor ve retrieval doğruluğunu iyileştirdi.",
-  },
-  {
-    en: "I built MCP search and query tools and co-developed the backend orchestrator so daily users can inspect the exact source passage behind every returned answer.",
-    de: "Ich habe MCP-Such- und Abfragetools gebaut und den Backend-Orkestrator mitentwickelt, sodass Nutzer im Alltag die genaue Quellenstelle hinter jeder Antwort prüfen können.",
-    tr: "Günlük kullanıcıların her yanıtın arkasındaki tam kaynak pasajını görebilmesi için MCP arama ve sorgu araçlarını geliştirdim ve backend orkestratörünü birlikte tasarladım.",
-  },
-  {
-    en: "I built a multilingual personal-data masking step that runs before text reaches external or internal model endpoints, removing manual redaction.",
-    de: "Ich habe einen mehrsprachigen Schritt zur Maskierung personenbezogener Daten gebaut, der läuft, bevor Text ein Modell erreicht, und manuelles Schwärzen ersetzt.",
-    tr: "Metin bir modele ulaşmadan önce çok dilli kişisel verileri maskeleyen bir adım geliştirdim ve elle karartma ihtiyacını ortadan kaldırdım.",
+    en: "I built a document parser that keeps tables and lists together, a multilingual step for masking personal data and search tools that link answers to their source passages.",
+    de: "Ich habe einen Parser entwickelt, der Tabellen und Listen zusammenhält. Außerdem habe ich die Maskierung personenbezogener Daten in mehreren Sprachen umgesetzt und Suchwerkzeuge gebaut, die auf die Quellen der Antworten verweisen.",
+    tr: "Tabloları ve listeleri bölmeden işleyen bir belge ayrıştırıcı, kişisel verileri farklı dillerde maskeleyen bir adım ve yanıtları kaynak metne bağlayan arama araçları geliştirdim.",
   },
 ];
 
@@ -688,9 +611,9 @@ export const MORE_REPOS: readonly MoreRepo[] = [
     name: "sql-rewrite-scorecard",
     liveUrl: "https://zuhalsicimkaradavut.com/sql-null/",
     what: {
-      en: "Maintainer of a constructive Lean 4.36.0 and zero-dependency Python SQL three-valued logic verifier (PyPI v1.9.0, SARIF 2.1.0, 32+ external contributors, 42 forks, OpenSSF Passing, DOI 10.5281/zenodo.24952532); five-engine oracle caught wrong-row bugs in Polars, Apache DataFusion, and sqlglot (tobymao/sqlglot#9542, fixed upstream).",
-      de: "Maintainerin eines konstruktiven Lean-4.36.0- und Python-SQL-Verifikators für dreiwertige Logik (PyPI v1.9.0, SARIF 2.1.0, 32+ externe Beitragende, 42 Forks, OpenSSF Passing, DOI 10.5281/zenodo.24952532); das 5-Engine-Orakel fand Fehlzeilen in Polars, Apache DataFusion und sqlglot (tobymao/sqlglot#9542, upstream behoben).",
-      tr: "Yapıcı Lean 4.36.0 ve bağımlılıksız Python tabanlı üç değerli SQL mantığı doğrulayıcısının sorumlusu (PyPI v1.9.0, SARIF 2.1.0, 32+ dış katılımcı, 42 fork, OpenSSF Passing, DOI 10.5281/zenodo.24952532); beş motorlu kahin Polars, Apache DataFusion ve sqlglot (tobymao/sqlglot#9542, upstream düzeltildi) içinde yanlış satır hataları yakaladı.",
+      en: "I maintain a Python and Lean 4 tool for checking SQL rewrites under three-valued logic. Comparing results across engines exposed wrong rows in Polars, Apache DataFusion and sqlglot. DOI 10.5281/zenodo.24952532.",
+      de: "Ich betreue ein Werkzeug in Python und Lean 4, das SQL-Umformungen mit dreiwertiger Logik prüft. Beim Vergleich der Ergebnisse fielen falsche Zeilen in Polars, Apache DataFusion und sqlglot auf. DOI 10.5281/zenodo.24952532.",
+      tr: "Üç değerli mantıkla SQL dönüşümlerini denetleyen Python ve Lean 4 aracının bakımını yapıyorum. Sonuçları karşılaştırırken Polars, Apache DataFusion ve sqlglot'ta yanlış satırlar buldum. DOI 10.5281/zenodo.24952532.",
     },
   },
   {
@@ -1030,9 +953,9 @@ export const MORE_REPOS: readonly MoreRepo[] = [
 
 export const EDUCATION: readonly Localized<string>[] = [
   {
-    en: "B.Sc. Computer Science, Philipps-Universität Marburg, 2022 to 2025. Thesis on text-to-SQL for clinical data.",
-    de: "B.Sc. Informatik, Philipps-Universität Marburg, 2022 bis 2025. Abschlussarbeit zu Text-to-SQL für klinische Daten.",
-    tr: "Bilgisayar Bilimleri Lisans (B.Sc.), Philipps-Universität Marburg, 2022 ile 2025. Klinik veriler için Text-to-SQL üzerine bitirme tezi.",
+    en: "B.Sc. Computer Science, Philipps-Universität Marburg, 2022 to 2025. For my thesis, I evaluated text-to-SQL models by running their queries on MIMIC-IV.",
+    de: "B.Sc. Informatik, Philipps-Universität Marburg, 2022 bis 2025. Für meine Abschlussarbeit habe ich die von Sprachmodellen erzeugten SQL-Abfragen auf MIMIC-IV ausgeführt und ausgewertet.",
+    tr: "Bilgisayar Bilimleri Lisans (B.Sc.), Philipps-Universität Marburg, 2022 ile 2025. Tezimde modellerin ürettiği SQL sorgularını MIMIC-IV üzerinde çalıştırarak değerlendirdim.",
   },
   {
     en: "Applied Computer Science coursework, Hochschule Fulda, October 2021 to February 2022 (transferred to Marburg).",
@@ -1058,11 +981,6 @@ export const EDUCATION: readonly Localized<string>[] = [
     en: "German C2 (DSH-3; I studied for my degree in German), English C1, Turkish native.",
     de: "Deutsch C2 (DSH-3; mein Studium war auf Deutsch), Englisch C1, Türkisch Muttersprache.",
     tr: "Almanca C2 (DSH-3; lisans eğitimimi Almanca tamamladım), İngilizce C1, Türkçe anadil.",
-  },
-  {
-    en: "German work permit tied to German payroll (no visa sponsorship needed in DE); target start early 2027 (negotiable).",
-    de: "Arbeitserlaubnis für deutsche Festanstellung vorhanden (kein Sponsoring in DE); Zielstart Anfang 2027 (verhandelbar).",
-    tr: "Alman bordrosuyla çalışma iznine sahip (Almanya'da sponsorluk gerekmez); hedef başlangıç 2027 başı (esnek).",
   },
 ];
 

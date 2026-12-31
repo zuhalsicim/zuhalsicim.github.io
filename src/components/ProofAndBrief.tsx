@@ -20,7 +20,10 @@ export function ProofStrip({
       <ul className="proof-strip">
         {PROOF_STRIP.map((item) => (
           <li key={item.href}>
-            <a className={item.merged ? "pill pill-merged" : "pill"} href={item.href}>
+            <a
+              className={item.merged ? "pill pill-merged" : "pill"}
+              href={item.href.startsWith("#") ? baseHref + item.href : item.href}
+            >
               {item.label[lang]}
             </a>
           </li>
@@ -47,7 +50,7 @@ export function ProofStrip({
   );
 }
 
-export function ReviewerPath({ lang, baseHref = "" }: { lang: Lang; baseHref?: string }) {
+export function ReviewerPath({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
   return (
     <section id="highlights" aria-labelledby="highlights-title">
@@ -55,14 +58,16 @@ export function ReviewerPath({ lang, baseHref = "" }: { lang: Lang; baseHref?: s
       <ul className="brief-grid">
         {REVIEWER_PATH.map((card) => (
           <li key={card.id} className="brief-card">
+            <span className="field-label">{t[card.id]}</span>
             <h3>{card.heading[lang]}</h3>
             <p>{card.body[lang]}</p>
             <p className="card-links">
-              <a href={`${baseHref}${card.href}`}>{card.linkLabel[lang]} →</a>
+              <a href={card.href}>{card.linkLabel[lang]} →</a>
             </p>
           </li>
         ))}
       </ul>
+      <ProofStrip lang={lang} showCv={false} />
     </section>
   );
 }

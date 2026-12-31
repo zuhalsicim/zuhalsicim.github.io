@@ -1,0 +1,537 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright (c) 2026 Zuhal Karadavut */
+
+/* Keep the first view short enough to include the contact details on a phone. */
+@media screen {
+  main > .profile-intro,
+  main > #highlights,
+  main > #background {
+    grid-column: wide;
+    justify-self: center;
+    width: min(100% - 2 * var(--gutter), var(--wide) - 2 * var(--gutter));
+  }
+
+  .profile-intro {
+    margin-top: clamp(1.7rem, 3.5vw, 3rem);
+  }
+
+  .profile-intro .intro-head {
+    grid-template-columns: minmax(0, 1fr) clamp(10rem, 21vw, 15.5rem);
+    column-gap: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .profile-intro .portrait-pic {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    align-self: center;
+  }
+
+  .profile-intro .portrait {
+    border-radius: 0.4rem;
+  }
+
+  .profile-intro .intro-name {
+    display: block;
+  }
+
+  .profile-intro h1 {
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    letter-spacing: -0.05em;
+  }
+
+  .profile-intro .nee {
+    margin-top: 0.45rem;
+    font-size: 0.83rem;
+  }
+
+  .profile-intro .role {
+    margin: 0.85rem 0 0;
+    font: 600 clamp(1.06rem, 1.6vw, 1.25rem)/1.35 var(--sans);
+    color: var(--accent);
+    letter-spacing: -0.018em;
+  }
+
+  .profile-intro .place {
+    margin: 0.35rem 0 0;
+    font-size: 0.96rem;
+    line-height: 1.45;
+  }
+
+  .profile-intro .lede {
+    margin: 1rem 0 0;
+    max-width: 57ch;
+    font-size: clamp(1.03rem, 1.5vw, 1.2rem);
+    line-height: 1.5;
+    letter-spacing: -0.012em;
+  }
+
+  .profile-intro .intro-actions,
+  .career-actions {
+    margin-top: 1.3rem;
+    gap: 0.75rem;
+  }
+
+  .profile-intro .intro-actions a,
+  .career-actions a {
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 0.4rem;
+  }
+
+  .profile-intro .intro-email {
+    color: var(--accent);
+    margin-left: 0.5rem;
+    font-size: 0.94rem;
+  }
+
+  .profile-intro .copy-email {
+    color: var(--ink-2);
+    background: transparent;
+    border: 1px solid var(--hair);
+    border-radius: 0.35rem;
+    padding: 0.4rem 0.6rem;
+    font: 500 0.85rem/1.3 var(--sans);
+  }
+
+  .profile-intro .copy-email:is(:hover, :focus-visible) {
+    color: var(--accent);
+    border-color: currentColor;
+  }
+
+  .profile-intro .contact {
+    margin-top: 0.9rem;
+  }
+
+  .role-fit {
+    margin-top: 1.4rem;
+    display: flex;
+    gap: 1rem 2rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.3rem;
+    border-left: 3px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+    font-size: 0.98rem;
+    line-height: 1.48;
+  }
+
+  .role-fit p {
+    margin: 0;
+    max-width: 70ch;
+  }
+
+  .role-fit a {
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+
+  #highlights {
+    margin-top: 2.3rem;
+  }
+
+  #highlights .brief-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.7rem;
+    margin-top: 1.3rem;
+  }
+
+  #highlights .brief-card {
+    border: 0;
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .field-label,
+  .career-kicker {
+    font: 400 0.8rem/1.45 var(--mono);
+    color: var(--accent);
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+  }
+
+  #highlights h3 {
+    margin: 0.48rem 0 0.7rem;
+    color: var(--ink);
+    font: 600 clamp(1.2rem, 1.7vw, 1.42rem)/1.2 var(--sans);
+    letter-spacing: -0.032em;
+  }
+
+  #highlights .brief-card > p:not(.card-links) {
+    color: var(--ink-2);
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 0.9rem;
+  }
+
+  #highlights .card-links {
+    font: 600 0.93rem/1.45 var(--sans);
+  }
+
+  #highlights .proof-nav {
+    border-top: 1px solid var(--hair);
+    padding-top: 1.1rem;
+    margin-top: 1.65rem;
+  }
+
+  #highlights .pill {
+    padding: 0.44rem 0.66rem;
+  }
+
+  #background {
+    margin-top: 3rem;
+  }
+
+  .atlas-more {
+    margin-top: 2rem;
+  }
+
+  .career {
+    margin-top: clamp(1.6rem, 4vw, 3.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  .career h1 {
+    font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+  }
+
+  .career-title {
+    margin: 0.8rem 0;
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+
+  .career-contact,
+  .career-links,
+  .career-actions {
+    display: flex;
+    gap: 0.6rem 1.25rem;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 0.95rem;
+  }
+
+  .career-contact {
+    color: var(--ink-2);
+  }
+
+  .career-links {
+    font-weight: 500;
+    margin: 0.85rem 0 0;
+  }
+
+  .career.hiring {
+    font-size: 10.5pt;
+    line-height: 1.38;
+  }
+
+  .career.hiring h3 {
+    font-size: 11pt;
+    margin-top: 3mm;
+  }
+
+  .career-links a,
+  .career-contact a,
+  .career section a {
+    text-decoration: underline;
+    text-underline-offset: 0.3mm;
+  }
+
+  .career section {
+    margin-top: 2.4rem;
+  }
+
+  .career section p {
+    max-width: 73ch;
+    margin-top: 0.7rem;
+  }
+
+  .career section h3 {
+    margin-top: 1.9rem;
+  }
+
+  .career section .fig {
+    font-size: 1em;
+  }
+
+  .short-lang {
+    display: none;
+  }
+
+  @media (max-width: 48rem) {
+    .long-lang,
+    .launcher kbd {
+      display: none;
+    }
+
+    .short-lang {
+      display: inline;
+    }
+
+    .tools {
+      gap: 0.32rem;
+    }
+
+    .tools a,
+    .tools .lang-current {
+      padding: 0.28rem 0.1rem;
+    }
+
+    .launcher {
+      padding-inline: 0.6rem;
+    }
+
+    .topbar {
+      position: static;
+      row-gap: 0.45rem;
+      padding-block: 0.6rem;
+    }
+
+    html {
+      scroll-padding-top: 1rem;
+    }
+
+    .profile-intro .intro-head {
+      grid-template-columns: minmax(0, 1fr) clamp(5rem, 19vw, 8rem);
+      gap: 0 1.2rem;
+    }
+
+    .profile-intro .intro-head > .intro-name {
+      grid-column: 1;
+    }
+
+    .profile-intro .intro-head > .lede {
+      grid-column: 1 / -1;
+    }
+
+    .profile-intro .portrait-pic {
+      grid-row: 1 / 3;
+      margin-top: 0;
+    }
+
+    .role-fit {
+      gap: 0.5rem;
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    #highlights .brief-grid {
+      grid-template-columns: 1fr;
+      gap: 1.4rem;
+    }
+
+    #highlights .brief-card + .brief-card {
+      border-top: 1px solid var(--hair);
+      padding-top: 1.25rem;
+    }
+
+    #highlights .brief-card > p:not(.card-links) {
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .topbar {
+      gap: 0.4rem 0.65rem;
+      font-size: 0.8125rem;
+    }
+
+    .topbar .wordmark {
+      font-size: 0.94rem;
+    }
+
+    .topbar-link {
+      order: 2;
+    }
+
+    .topbar .segmented {
+      order: 3;
+      margin-left: auto;
+    }
+
+    .topbar .segmented span {
+      padding-inline: 0.42rem;
+    }
+
+    .topbar .launcher {
+      order: 4;
+    }
+
+    .profile-intro .intro-head {
+      grid-template-columns: minmax(0, 1fr) clamp(4rem, 20vw, 6.5rem);
+    }
+
+    .profile-intro .intro-head {
+      column-gap: 0.85rem;
+    }
+
+    .profile-intro h1 {
+      font-size: clamp(1.8rem, 6.9vw, 2.15rem);
+    }
+
+    .profile-intro .nee {
+      font-size: 0.74rem;
+      line-height: 1.4;
+    }
+
+    .profile-intro .portrait-pic {
+      grid-row: 1;
+    }
+
+    .profile-intro .intro-head > .intro-meta {
+      grid-column: 1 / -1;
+    }
+
+    .profile-intro .intro-email {
+      margin-left: 0;
+      font-size: 0.85rem;
+    }
+
+    .profile-intro .contact {
+      gap: 0.45rem 0.9rem;
+    }
+
+    .profile-intro .intro-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.4rem 0.65rem;
+    }
+
+    .profile-intro .intro-actions .btn-primary,
+    .profile-intro .intro-actions .btn-secondary {
+      padding-inline: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .profile-intro .copy-email {
+      padding-inline: 0.32rem;
+    }
+  }
+
+  @media (max-width: 26rem) {
+    .topbar-link {
+      display: none;
+    }
+
+    .topbar .segmented {
+      margin-left: 0;
+    }
+
+    .topbar .launcher {
+      margin-left: auto;
+    }
+  }
+
+  @media (max-width: 22rem) {
+    .profile-intro .intro-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .profile-intro h1 {
+      font-size: 1.65rem;
+    }
+
+    .topbar .wordmark {
+      font-size: 0.85rem;
+    }
+
+    .profile-intro .intro-actions .btn-primary,
+    .profile-intro .intro-actions .btn-secondary {
+      padding-inline: 0.5rem;
+      font-size: 0.83rem;
+    }
+  }
+}
+
+@media print {
+  .role-fit,
+  #about,
+  .career-actions {
+    display: none;
+  }
+
+  main:has(.career) {
+    columns: auto;
+    font-size: 9.5pt;
+    line-height: 1.32;
+  }
+
+  .career h1 {
+    font-size: 18pt;
+  }
+
+  .career.hiring {
+    font-size: 10.5pt;
+    line-height: 1.38;
+  }
+
+  .career.hiring h3 {
+    font-size: 11pt;
+    margin-top: 3mm;
+  }
+
+  .career-links a,
+  .career-contact a,
+  .career section a {
+    text-decoration: underline;
+    text-underline-offset: 0.3mm;
+  }
+
+  .career section {
+    margin-top: 4mm;
+  }
+
+  .career section h2 {
+    font-size: 10pt;
+  }
+
+  .career p {
+    margin: 1.6mm 0;
+    break-inside: avoid;
+  }
+
+  .career-contact,
+  .career-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 4mm;
+  }
+}
+
+.skills-header .skills-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 43rem) {
+  .skills-header .skills-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .skills-header .skills-kpi {
+    padding: 0.6rem;
+    overflow-wrap: anywhere;
+  }
+
+  .skills-header .skills-kpi dd {
+    font-size: 1rem;
+  }
+
+  .skills-header .skills-kpi:last-child {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+}

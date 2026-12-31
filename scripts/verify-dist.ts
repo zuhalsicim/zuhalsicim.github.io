@@ -50,6 +50,12 @@ for (const file of pages) {
   expect(!html.includes("<style"), "no inline <style> (the CSP blocks it)");
   const inlineScripts = html.match(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/g);
   expect(inlineScripts?.length === 1, "exactly one inline script, the hashed theme boot");
+  if (html.includes('"@type":"ProfilePage"') && html.includes('"dateModified"')) {
+    expect(
+      /"dateModified":"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:Z|[+-]\d\d:\d\d)"/.test(html),
+      "ProfilePage dateModified must include a time and timezone",
+    );
+  }
   if (name !== "404.html") {
     expect(html.includes('<link rel="canonical"'), "has a canonical link");
     expect(html.includes('property="og:image"'), "has an Open Graph image");

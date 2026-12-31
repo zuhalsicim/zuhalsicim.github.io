@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-AuS7UAOxXUf5Qh8bsFUUMm0212S54cQKVQnEA2kCfNQ=&#x27; https://static.cloudflareinsights.com https://scripts.simpleanalyticscdn.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; https://queue.simpleanalyticscdn.com; font-src &#x27;self&#x27;; connect-src https://zuhalsicim-results-api.hf.space https://cloudflareinsights.com https://queue.simpleanalyticscdn.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
+      content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-AuS7UAOxXUf5Qh8bsFUUMm0212S54cQKVQnEA2kCfNQ=&#x27; https://static.cloudflareinsights.com https://scripts.simpleanalyticscdn.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; https://queue.simpleanalyticscdn.com; font-src &#x27;self&#x27;; connect-src 'self' https://zuhalsicim-results-api.hf.space https://cloudflareinsights.com https://queue.simpleanalyticscdn.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>Why 6 Linear Layers Break Quantized Aerodynamic Surrogates | Zuhal Karadavut</title>
+    <title>AeroTransformer precision and drag errors | Zuhal Karadavut</title>
     <!-- prettier-ignore -->
-    <meta name="description" content="Auditing AeroTransformer across fp32, fp16, bf16, and int8 on 79 CRMpert transonic wing flow fields reveals 30.4% drag-slope distortion in bf16 and 63.4 drag counts of W8A8 drift isolated to 6 condition-embedder layers." />
+    <meta name="description" content="How reduced precision changes the predicted drag of transonic wings, and how I traced an INT8 error to AeroTransformer’s conditioning layers." />
     <meta name="author" content="Zuhal Karadavut" />
     <!-- prettier-ignore -->
     <link rel="canonical" href="https://zuhalsicimkaradavut.com/blog/aerotransformer-precision-audit/" />
@@ -85,6 +85,7 @@
         // Storage throws in some private windows; the system theme applies then, and the band grows.
       }
     </script>
+    <link rel="describedby" type="text/plain" href="/llms.txt" title="Portfolio summary" />
   </head>
   <body>
     <main class="wrap">
@@ -167,7 +168,7 @@
         <code>2.19e-5</code> (<code>0.219</code> drag counts).
       </p>
 
-      <h2>1. Surface Pressure vs Integrated Drag Drift</h2>
+      <h2 id="results-1">1. Surface Pressure vs Integrated Drag Drift</h2>
       <p>
         On the primary model <code>ATsurf_L</code> (14,517,280 parameters, 79 samples across 10
         wings), <code>fp16</code> tracks <code>fp32</code> closely across every metric.
@@ -175,7 +176,7 @@
         pressure (<code>C_p</code>):
       </p>
 
-      <div class="table-wrap">
+      <div class="table-wrap" role="region" aria-labelledby="results-1" tabindex="0">
         <table class="data-table">
           <thead>
             <tr>
@@ -253,7 +254,7 @@
         </li>
       </ol>
 
-      <h2>2. Transonic Drag-Rise Slopes and 48 Zero-Slope Plateaus</h2>
+      <h2 id="results-2">2. Transonic Drag-Rise Slopes and 48 Zero-Slope Plateaus</h2>
       <p>
         To test physical monotonicity and finite-difference smoothness, I swept three CRMpert wings
         across 19 Mach points from <code>0.78</code> to <code>0.90</code> at fixed AoA
@@ -262,7 +263,7 @@
         Mach <code>0.85</code> (30 total steps):
       </p>
 
-      <div class="table-wrap">
+      <div class="table-wrap" role="region" aria-labelledby="results-2" tabindex="0">
         <table class="data-table">
           <thead>
             <tr>
@@ -355,14 +356,14 @@
         >), leaving finite-difference or gradient-based optimization blind.
       </p>
 
-      <h2>3. Cruise Design Ranking Fidelity</h2>
+      <h2 id="results-3">3. Cruise Design Ranking Fidelity</h2>
       <p>
         Next, I ranked all 10 perturbed CRMpert wings at cruise (<code>AoA = 7.5 deg</code>,
         <code>M = 0.85</code>, 45 pairwise comparisons) by both drag <code>C_D</code> and
         lift-to-drag ratio <code>L/D</code>:
       </p>
 
-      <div class="table-wrap">
+      <div class="table-wrap" role="region" aria-labelledby="results-3" tabindex="0">
         <table class="data-table">
           <thead>
             <tr>
@@ -434,13 +435,13 @@
         best wing, losing <code>4.80</code> points of true <code>L/D</code>.
       </p>
 
-      <h2>4. Larger Checkpoints Do Not Fix Activation Quantization</h2>
+      <h2 id="results-4">4. Larger Checkpoints Do Not Fix Activation Quantization</h2>
       <p>
         Auditing all three model scales on 2 wings (16 samples) shows opposite scaling trends for
         weight quantization versus activation quantization:
       </p>
 
-      <div class="table-wrap">
+      <div class="table-wrap" role="region" aria-labelledby="results-4" tabindex="0">
         <table class="data-table">
           <thead>
             <tr>
@@ -492,14 +493,14 @@
         <code>64.46</code> counts. Scaling up the backbone cannot repair an input bottleneck.
       </p>
 
-      <h2>5. Layer-Group Attribution: 6 Layers Out of 139</h2>
+      <h2 id="results-5">5. Layer-Group Attribution: 6 Layers Out of 139</h2>
       <p>
         To find the exact failure point in <code>ATsurf_L</code>, I quantized one architectural
         submodule group at a time across 8 samples while keeping the rest of the network in
         <code>fp32</code>:
       </p>
 
-      <div class="table-wrap">
+      <div class="table-wrap" role="region" aria-labelledby="results-5" tabindex="0">
         <table class="data-table">
           <thead>
             <tr>
@@ -627,7 +628,7 @@
       </div>
 
       <footer>
-        Written by <a href="/">Zuhal Karadavut</a> ·
+        Written by <a href="/">Zuhal Karadavut</a> · <a href="/cv/">CV</a> ·
         <a href="/for-teams/">For teams &amp; hiring</a> ·
         <a href="/for-games/">For game studios</a>
         · Interactive explorer at

@@ -16,7 +16,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-30";
+export const PR_STATES_CHECKED = "2026-12-31";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -440,90 +440,6 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
   {
-    repo: "ai-formalization-news",
-    number: 52,
-    url: "https://github.com/Beneficial-AI-Foundation/ai-formalization-news/pull/52",
-    state: "merged",
-    merged: "2026-12-28",
-    what: {
-      en: "Searches the job log for credentials regardless of how a run exits.",
-      de: "Durchsucht das Job-Log unabhängig vom Beendigungsstatus eines Laufs auf Zugangsdaten.",
-      tr: "Çalıştırma nasıl sonlanırsa sonlansın görev günlüğünde kimlik bilgisi sızıntısı arar.",
-    },
-  },
-  {
-    repo: "transformers",
-    number: 51462,
-    url: "https://github.com/huggingface/transformers/pull/51462",
-    state: "merged",
-    merged: "2026-12-28",
-    what: {
-      en: "Reads MXFP4 blocks and dequantizes them bit-for-bit, so MXFP4_MOE GGUF model files load in transformers.",
-      de: "Liest MXFP4-Blöcke und dequantisiert sie bitgenau, sodass MXFP4_MOE-GGUF-Modelldateien in transformers laden.",
-      tr: "MXFP4 bloklarını okuyup bit bazında birebir dequantize eder; böylece MXFP4_MOE GGUF model dosyaları transformers içinde yüklenebilir.",
-    },
-  },
-  {
-    repo: "QStone",
-    number: 122,
-    url: "https://github.com/riverlane/QStone/pull/122",
-    state: "merged",
-    merged: "2026-12-28",
-    what: {
-      en: "Parses multi-digit qubit indices and slices syndrome columns accurately.",
-      de: "Parst mehrstellige Qubit-Indizes und schneidet Syndrom-Spalten korrekt aus.",
-      tr: "Çok basamaklı kübit indekslerini ayrıştırır ve sendrom sütunlarını doğru dilimler.",
-    },
-  },
-  {
-    repo: "ai-formalization-news",
-    number: 130,
-    url: "https://github.com/Beneficial-AI-Foundation/ai-formalization-news/pull/130",
-    state: "merged",
-    merged: "2026-12-29",
-    what: {
-      en: "Adds SHA-256 verification support in Lean.",
-      de: "Ergänzt SHA-256-Prüfunterstützung in Lean.",
-      tr: "Lean içinde SHA-256 doğrulama desteği ekler.",
-    },
-  },
-  {
-    repo: "z3",
-    number: 12293,
-    url: "https://github.com/Z3Prover/z3/pull/12293",
-    state: "merged",
-    merged: "2026-12-29",
-    what: {
-      en: "Quotes all non-simple SMT-LIB 2 symbols when printing benchmarks so round-tripped SMT-LIB files parse cleanly.",
-      de: "Setzt alle nicht-einfachen SMT-LIB-2-Symbole beim Drucken von Benchmarks in Anführungszeichen, damit exportierte Dateien sauber geparst werden.",
-      tr: "Benchmark çıktısı yazarken basit olmayan tüm SMT-LIB 2 sembollerini tırnak içine alır; böylece üretilen SMT-LIB dosyaları hatasız ayrıştırılır.",
-    },
-  },
-  {
-    repo: "z3",
-    number: 12329,
-    url: "https://github.com/Z3Prover/z3/pull/12329",
-    state: "merged",
-    merged: "2026-12-28",
-    what: {
-      en: "Prevents user-declared functions sharing Z3's internal partial-equality symbol from being treated as internal partial-equality operators.",
-      de: "Verhindert, dass benutzerdefinierte Funktionen mit Z3s internem Partial-Equality-Symbol als interne Operatoren behandelt werden.",
-      tr: "Z3'ün dahili kısmi eşitlik sembolünü paylaşan kullanıcı tanımlı fonksiyonların dahili operatör olarak yorumlanmasını önler.",
-    },
-  },
-  {
-    repo: "posthog-python",
-    number: 1452,
-    url: "https://github.com/PostHog/posthog-python/pull/1452",
-    state: "merged",
-    merged: "2026-12-28",
-    what: {
-      en: "Aligns _parse_retry_after and _response_retry_after by clamping negative Retry-After durations to zero, rejecting non-finite floats, handling naive RFC 5322 -0000 HTTP dates as UTC, and catching OverflowError.",
-      de: "Gleicht _parse_retry_after und _response_retry_after an, indem negative Retry-After-Werte auf Null geklemmt, nicht-endliche Floats abgewiesen, naive RFC-5322--0000-HTTP-Daten als UTC behandelt und OverflowError abgefangen werden.",
-      tr: "_parse_retry_after ve _response_retry_after yardımcılarını hizalar: negatif Retry-After sürelerini sıfıra sınırlar, sonlu olmayan kayan nokta değerlerini reddeder, naif RFC 5322 -0000 HTTP tarihlerini UTC olarak işler ve OverflowError yakalar.",
-    },
-  },
-  {
     repo: "phyz",
     number: 142,
     url: "https://github.com/muni-works/phyz/pull/142",
@@ -653,6 +569,7 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     number: 28195,
     url: "https://github.com/apache/datafusion/pull/28195",
     state: "open",
+    approved: true,
     what: {
       en: "Prevents the Rust TopK dynamic filter from dropping signed-zero float rows across batches in ORDER BY ... LIMIT queries.",
       de: "Verhindert, dass der Rust-TopK-Dynamikfilter bei ORDER-BY-LIMIT-Abfragen über mehrere Batches Zeilen mit negativem Null-Float (-0.0) verwirft.",

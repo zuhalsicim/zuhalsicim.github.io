@@ -6,48 +6,72 @@ import type { Lang } from "../../data/types.ts";
 import { NoteCrumbs, noteLanguages } from "./NoteShell.tsx";
 
 export function Bf16RankCollapseNote({ lang }: { lang: Lang }) {
+  const source =
+    "https://github.com/zuhalsicim/sciml-precision-audit/blob/ce47ed0267768fc014720232b3cee1851ddb77eb/benchmarks/results/cross_domain_precision_drift.json";
   const copy = {
     en: {
       kicker: "Engineering note · 27 December 2026",
-      title:
-        "When MSE < 1e-5 hides rank collapse and neighbor flips: RX 6950 XT and BF16 precision audit",
-      lede: "Aggregate mean-squared error passes green while BF16 drops Top-16 Kendall-tau from 1.0000 to 0.3536, flips 52.32 percent of triclinic crystal neighbor lists, and FP32 LBM loses 1.3e8x mass conservation for only 1.02x GPU throughput.",
-      s1Title: "1. Why low MSE gates miss ranking and physics failures",
+      title: "How BF16 changed rankings and crystal neighbors despite a small average error",
+      lede: "The highest-ranked item stayed the same in every row. The ordering below it changed. If I had checked only the winner, I would have missed the error.",
+      s1Title: "A small error with a visible consequence",
       s1Body:
-        "Across sciml-precision-audit and rx6950xt-gpu-kernel-suite, four scientific and ML workloads were audited on an AMD Radeon RX 6950 XT (gfx1030, 17.16 GB VRAM, native cl_khr_fp64). In every domain, an aggregate L2 or MSE threshold below 1e-3 looked safe even when downstream decisions broke.",
-      s2Title: "2. Hardware-verified measurements on AMD Radeon RX 6950 XT",
-      s3Title: "3. Practical guardrails for GPU and quantized pipelines",
+        "I compared the output of layer normalization with a double-precision reference. I used the same inputs to check which items made the shortlist and how they were ordered. The ranking and crystal examples use reduced-precision arithmetic in the benchmark. The fluid solver ran directly on an AMD Radeon RX 6950 XT using OpenCL.",
+      s2Title: "Three different checks",
+      ranks:
+        "On a batch of 256 rows with 4,096 entries each, BF16 gave a mean squared error of 1.131 × 10⁻⁵. The top item matched every time, but recall of the top 16 was 89.84% and the mean Kendall rank correlation was 0.3536.",
+      neighbors:
+        "I checked 4,096 pairs of atoms in a periodic cell. At a cutoff of 5 Å, the BF16 calculation changed 2,143 decisions about which pairs were neighbors. FP32 matched every reference decision.",
+      fluid:
+        "After 200 steps on a 512 × 512 lattice, FP32 reached 2,136.54 million lattice updates per second and FP64 reached 2,087.13. Relative mass drift was about 2.47 × 10⁻⁶ in FP32 and 1.84 × 10⁻¹⁴ in FP64.",
+      s3Title: "What I test now",
       s3Body:
-        "Keep periodic-boundary wrapping and symplectic force accumulation in FP32 or FP64, fuse online-softmax reductions in shared local memory with running maxima so +85.0 outlier logits stay finite, and gate quantized models on task-level order statistics (Kendall-tau, neighbor-list overlap, and conservation drift) rather than raw MSE alone.",
-      linksLabel: "Reproducible code and live API:",
+        "I start with the decision a calculation feeds. For a ranking, I compare the order as well as the winner. For a crystal, I check the neighbor list. For a fluid solver, I track conserved quantities over time. The best trade-off depends on that decision and on the hardware.",
+      data: "Precision measurements",
+      kernels: "GPU kernel timings",
+      cache: "How cache size affects bandwidth",
     },
     de: {
       kicker: "Technischer Bericht · 27. Dezember 2026",
-      title:
-        "Wenn MSE < 1e-5 Rang-Kollaps und Nachbar-Flips verbirgt: RX-6950-XT- und BF16-Präzisionsprüfung",
-      lede: "Aggregierter MSE bleibt grün, während BF16 den Top-16-Kendall-Tau von 1,0000 auf 0,3536 einbrechen lässt, 52,32 Prozent der triklinen Kristall-Nachbarlisten kippt und FP32-LBM 1,3e8x Massenerhaltung für nur 1,02x Durchsatz opfert.",
-      s1Title: "1. Warum niedrige MSE-Schwellen Rang- und Physikfehler übersehen",
+      title: "Wie BF16 trotz kleiner mittlerer Fehler Rangfolgen und Kristallnachbarn verändert",
+      lede: "Das beste Ergebnis blieb in jeder Zeile gleich. Die Reihenfolge dahinter änderte sich. Hätte ich nur Platz eins geprüft, wäre der Fehler unentdeckt geblieben.",
+      s1Title: "Ein kleiner Fehler mit sichtbaren Folgen",
       s1Body:
-        "In sciml-precision-audit und rx6950xt-gpu-kernel-suite wurden vier wissenschaftliche und ML-Workloads auf einer AMD Radeon RX 6950 XT (gfx1030, 17,16 GB VRAM, natives cl_khr_fp64) vermessen. In jeder Domäne wirkte ein aggregierter MSE-Wert unter 1e-3 unauffällig, obwohl nachgelagerte Entscheidungen versagten.",
-      s2Title: "2. Hardware-geprüfte Messwerte auf AMD Radeon RX 6950 XT",
-      s3Title: "3. Praktische Leitplanken für GPU- und Quantisierungs-Pipelines",
+        "Ich habe die Ausgabe der Schichtnormalisierung mit einer Rechnung in doppelter Genauigkeit verglichen. Bei denselben Eingaben habe ich geprüft, welche Einträge in die engere Auswahl kamen und in welcher Reihenfolge. Die Rangfolge und die Kristallstruktur habe ich mit reduzierter Genauigkeit im Benchmark untersucht. Die Strömungssimulation lief mit OpenCL direkt auf einer AMD Radeon RX 6950 XT.",
+      s2Title: "Drei verschiedene Prüfungen",
+      ranks:
+        "Bei 256 Zeilen mit je 4.096 Einträgen betrug der mittlere quadratische Fehler mit BF16 nur 1,131 × 10⁻⁵. Platz eins stimmte immer. Von den ersten 16 Einträgen fanden sich 89,84 % wieder. Die mittlere Rangkorrelation nach Kendall lag bei 0,3536.",
+      neighbors:
+        "Ich habe 4.096 Atompaare in einer periodischen Zelle untersucht. Bei einem Grenzabstand von 5 Å änderte sich mit BF16 für 2.143 Paare die Entscheidung, ob sie Nachbarn sind. Mit FP32 stimmten alle Entscheidungen mit der Referenz überein.",
+      fluid:
+        "Nach 200 Schritten auf einem Gitter mit 512 × 512 Zellen erreichte FP32 2.136,54 Millionen Gitteraktualisierungen pro Sekunde, FP64 kam auf 2.087,13. Die relative Massenabweichung betrug bei FP32 etwa 2,47 × 10⁻⁶ und bei FP64 1,84 × 10⁻¹⁴.",
+      s3Title: "Was ich heute prüfe",
       s3Body:
-        "Periodische Randbedingungen und symplektische Kraftakkumulation sollten in FP32 oder FP64 bleiben, Online-Softmax-Reduktionen im Shared Local Memory mit laufendem Maximum fusioniert werden und Quantisierungs-Gates auf Rang- und Erhaltungsmetriken statt nur auf MSE prüfen.",
-      linksLabel: "Reproduzierbarer Code und Live-API:",
+        "Ich frage zuerst, welche Entscheidung vom Ergebnis abhängt. Bei einer Rangliste vergleiche ich auch die Reihenfolge hinter Platz eins. Beim Kristall prüfe ich die Nachbarliste, bei der Strömung die Erhaltungsgrößen im Zeitverlauf. Welche Genauigkeit sinnvoll ist, hängt von der Aufgabe und der Hardware ab.",
+      data: "Messdaten zur Genauigkeit",
+      kernels: "Laufzeiten der GPU-Kernel",
+      cache: "Wie der Cache die Bandbreite beeinflusst",
     },
     tr: {
       kicker: "Mühendislik notu · 27 Aralık 2026",
       title:
-        "MSE < 1e-5 sıralama çöküşünü ve komşu kaymalarını gizlediğinde: RX 6950 XT ve BF16 precision denetimi",
-      lede: "Toplu MSE yeşil kalırken BF16, Top-16 Kendall-tau değerini 1,0000'dan 0,3536'ya düşürüyor, triklinik kristal komşu listelerinin %52,32'sini bozuyor ve FP32 LBM yalnızca 1,02x GPU hız artışı için 1,3e8x kütle korunumu kaybediyor.",
-      s1Title: "1. Düşük MSE eşikleri sıralama ve fizik hatalarını neden kaçırıyor",
+        "Küçük ortalama hataya rağmen BF16 sıralamayı ve kristal komşuluklarını nasıl değiştirdi?",
+      lede: "Her satırda ilk sıradaki öğe aynı kaldı. Sonraki öğelerin sırası değişti. Sadece birinciye baksaydım hatayı kaçıracaktım.",
+      s1Title: "Küçük hatanın görünür sonucu",
       s1Body:
-        "sciml-precision-audit ve rx6950xt-gpu-kernel-suite kapsamında dört bilimsel ve ML iş yükü bir AMD Radeon RX 6950 XT (gfx1030, 17,16 GB VRAM, yerel cl_khr_fp64) üzerinde ölçüldü. Her alanda 1e-3 altındaki MSE değerleri güvenli görünürken alt aşama kararları bozuldu.",
-      s2Title: "2. AMD Radeon RX 6950 XT üzerinde donanımla doğrulanmış ölçümler",
-      s3Title: "3. GPU ve nicemlenmiş boru hatları için pratik korkuluklar",
+        "Katman normalleştirme sonuçlarını çift hassasiyetli bir hesapla karşılaştırdım. Aynı girdilerde hangi öğelerin kısa listeye girdiğine ve nasıl sıralandığına baktım. Sıralama ve kristal testlerinde azaltılmış hassasiyet kullandım. Akış çözücüsünü OpenCL ile doğrudan AMD Radeon RX 6950 XT üzerinde çalıştırdım.",
+      s2Title: "Üç ayrı kontrol",
+      ranks:
+        "Her biri 4.096 öğeli 256 satırda BF16 ile ortalama kare hata 1,131 × 10⁻⁵ oldu. Birinci öğe her seferinde aynıydı. İlk 16 öğenin %89,84’ü listede kaldı. Ortalama Kendall sıra korelasyonu 0,3536 çıktı.",
+      neighbors:
+        "Periyodik bir hücrede 4.096 atom çiftini inceledim. 5 Å eşik uzaklığında BF16, 2.143 çiftin komşu sayılıp sayılmadığını değiştirdi. FP32 ile bütün kararlar referansla aynıydı.",
+      fluid:
+        "512 × 512 hücreli bir kafeste 200 adım sonunda FP32 saniyede 2.136,54 milyon, FP64 ise 2.087,13 milyon hücre güncellemesine ulaştı. Bağıl kütle sapması FP32 ile yaklaşık 2,47 × 10⁻⁶ ve FP64 ile 1,84 × 10⁻¹⁴ oldu.",
+      s3Title: "Artık neyi kontrol ediyorum?",
       s3Body:
-        "Periyodik sınır sarımı ve simplektik kuvvet toplamı FP32 veya FP64 düzeyinde tutulmalı, online-softmax indirgemeleri +85,0 uç değerlerde taşmayı önlemek için yerel bellekte birleştirilmeli ve nicemleme kapıları yalnızca MSE yerine sıra istatistikleri ve korunum sapması üzerinden geçirilmelidir.",
-      linksLabel: "Tekrarlanabilir kod ve canlı API:",
+        "Önce sonucun hangi kararı etkilediğine bakıyorum. Sıralamada ilk öğenin yanı sıra diğer öğelerin sırasını, kristalde komşu listesini, akışta ise korunan niceliklerin zaman içindeki değişimini kontrol ediyorum. Gerekli hassasiyet hem probleme hem de donanıma bağlı.",
+      data: "Hassasiyet ölçümleri",
+      kernels: "GPU çekirdeklerinin süreleri",
+      cache: "Önbelleğin bant genişliğine etkisi",
     },
   }[lang];
 
@@ -68,29 +92,15 @@ export function Bf16RankCollapseNote({ lang }: { lang: Lang }) {
 
         <section aria-labelledby="bf16-numbers">
           <h2 id="bf16-numbers">{copy.s2Title}</h2>
-          <ul>
+          <ul className="plain">
             <li>
-              <strong>LayerNorm and Top-16 ranking (256 x 4096):</strong> BF16 records MSE 1.131e-5
-              yet drops Top-16 Kendall-tau from 1.0000 to 0.3536. Naive FP16 log-sum-exp overflows
-              on 100 percent of outlier rows.
+              <a href={source}>LayerNorm</a> · {copy.ranks}
             </li>
             <li>
-              <strong>Triclinic crystal PBC (4,096 pairs):</strong> FP32 keeps 0 neighbor-list flips
-              (max error 6.22e-4 A), whereas TF32/FP16 flips 17.97 percent (736 pairs) and BF16
-              flips 52.32 percent (2,143 pairs, 21.31 A max error).
+              <a href={source}>PBC</a> · {copy.neighbors}
             </li>
             <li>
-              <strong>D2Q9 LBM CFD on RX 6950 XT (512x512, 200 steps):</strong> FP64 delivers
-              2,087.13 MLUPS with 1.843e-14 relative mass drift vs FP32 at 2,136.54 MLUPS with
-              2.467e-6 drift. The 18.9 MB lattice fits in Navi 21's 128 MB Infinity Cache, so FP64
-              runs at 97.7 percent of FP32 throughput while conserving mass 1.3e8x tighter.
-            </li>
-            <li>
-              <strong>Custom OpenCL C GPU kernels on gfx1030:</strong> 16x16 local LDS-tiled GEMM
-              reaches 3,074.2 GFLOP/s FP32 (3.14x over naive) and 1,230.0 GFLOP/s native FP64
-              (2.3e-14 error vs BLAS). Fused local-memory online-softmax on 4096x4096 logits with
-              +85.0 outliers runs in 0.517 ms (26.20x faster than 3-pass, 259.61 GB/s effective
-              bandwidth, 0 NaN/Inf).
+              <a href={source}>D2Q9</a> · {copy.fluid}
             </li>
           </ul>
         </section>
@@ -98,17 +108,12 @@ export function Bf16RankCollapseNote({ lang }: { lang: Lang }) {
         <section aria-labelledby="bf16-guardrails">
           <h2 id="bf16-guardrails">{copy.s3Title}</h2>
           <p>{copy.s3Body}</p>
-          <p>
-            {copy.linksLabel}{" "}
-            <a href="https://github.com/zuhalsicim/sciml-precision-audit">sciml-precision-audit</a>
-            {" · "}
-            <a href="https://github.com/zuhalsicim/rx6950xt-gpu-kernel-suite">
-              rx6950xt-gpu-kernel-suite
+          <p className="study-links">
+            <a href={source}>{copy.data}</a>
+            <a href="https://github.com/zuhalsicim/rx6950xt-gpu-kernel-suite/blob/ca870b75d1683dee1ffe2f9e70a901c96a437441/results/rx6950xt_kernels.json">
+              {copy.kernels}
             </a>
-            {" · "}
-            <a href="https://proof-api.sicimzuhal.workers.dev/api/proofs">
-              proof-api.sicimzuhal.workers.dev
-            </a>
+            <a href={noteLanguages("navi21-infinity-cache-roofline")[lang]}>{copy.cache}</a>
           </p>
         </section>
       </article>
