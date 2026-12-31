@@ -127,6 +127,7 @@
 
 .btn-demo {
   display: inline-flex;
+  min-height: 2.25rem;
   align-items: center;
   gap: 0.35rem;
   padding: 0.38rem 0.78rem;
@@ -147,6 +148,9 @@
 }
 
 .demo-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
   font-family: var(--mono);
   font-size: 0.8rem;
 }

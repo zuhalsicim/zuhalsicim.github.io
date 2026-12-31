@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Zuhal Karadavut
 
-// Renders public/og.png (1200x630) with the site's own fonts, palette and portrait. Run `npm run og`
+// Renders the 1200x630 portfolio and lab cards with the site's fonts and portrait. Run `npm run og`
 // when headline results or the domain change; the PNG stays committed so CI builds without a browser.
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 
 async function dataUri(path: string, mime: string): Promise<string> {
@@ -18,7 +18,42 @@ const portrait = await dataUri("public/portrait.jpg", "image/jpeg");
 
 const band = await dataUri("public/automaton-poster.png", "image/png");
 
-const html = `<!doctype html>
+interface SocialCard {
+  readonly name: string;
+  readonly heading: string;
+  readonly subtitle: string;
+  readonly slug: string;
+}
+
+const cards: readonly SocialCard[] = [
+  {
+    name: "Zuhal Karadavut",
+    heading: "Scientific software<br>and formal verification",
+    subtitle: "Python in production<br>Open-source work in SciPy, PhiFlow and Z3",
+    slug: "",
+  },
+  {
+    name: "PhysDeck",
+    heading: "Pause a simulation.<br>Inspect the next step.",
+    subtitle: "Fluid flow, suspension stability<br>and floating-point rounding",
+    slug: "physdeck",
+  },
+  {
+    name: "Invaria",
+    heading: "When a good average<br>hides a wrong answer",
+    subtitle: "Test rounding, conservation laws<br>and statistical power in Python",
+    slug: "invaria",
+  },
+  {
+    name: "VeriCore",
+    heading: "From a counterexample<br>to a checked proof",
+    subtitle: "Ten systems bugs, Lean 4 proofs<br>and Rust checks in WebAssembly",
+    slug: "vericore",
+  },
+];
+
+function markup({ name, heading, subtitle, slug }: SocialCard): string {
+  return `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -101,15 +136,16 @@ const html = `<!doctype html>
     <div class="band"></div>
     <main>
       <div>
-        <h1>Zuhal Karadavut</h1>
-        <h2>Scientific software<br>and formal verification</h2>
-        <p>Python in production<br>Open-source work in SciPy, PhiFlow and Z3</p>
+        <h1>${name}</h1>
+        <h2>${heading}</h2>
+        <p>${subtitle}</p>
       </div>
       <img src="${portrait}" alt="Zuhal Karadavut">
     </main>
-    <footer><span>zuhalsicimkaradavut.com</span><span class="place">Marburg, Germany</span></footer>
+    <footer><span>zuhalsicimkaradavut.com${slug ? "/" + slug + "/" : ""}</span><span class="place">${slug ? "Zuhal Karadavut" : "Marburg, Germany"}</span></footer>
   </body>
 </html>`;
+}
 
 async function launchBrowser() {
   for (const channel of [undefined, "chrome", "msedge"] as const) {
@@ -124,16 +160,23 @@ async function launchBrowser() {
 
 const browser = await launchBrowser();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-await page.setContent(html, { waitUntil: "load" });
-await page.evaluate(() => document.fonts.ready);
-const fits = await page.evaluate(
-  () =>
-    document.documentElement.scrollWidth === 1200 &&
-    document.documentElement.scrollHeight === 630 &&
-    (document.querySelector("footer")?.getBoundingClientRect().bottom ?? Infinity) < 610,
-);
-if (!fits) throw new Error("Social card overflows the 1200 by 630 canvas");
-const png = await page.screenshot({ type: "png" });
-await browser.close();
-await writeFile("public/og.png", png);
-console.log(`Wrote public/og.png (${String(png.byteLength)} bytes).`);
+await mkdir("public/og", { recursive: true });
+try {
+  for (const card of cards) {
+    const path = card.slug ? "public/og/" + card.slug + ".png" : "public/og.png";
+    await page.setContent(markup(card), { waitUntil: "load" });
+    await page.evaluate(() => document.fonts.ready);
+    const fits = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth === 1200 &&
+        document.documentElement.scrollHeight === 630 &&
+        (document.querySelector("footer")?.getBoundingClientRect().bottom ?? Infinity) < 610,
+    );
+    if (!fits) throw new Error("Social card overflows the 1200 by 630 canvas");
+    const png = await page.screenshot({ type: "png" });
+    await writeFile(path, png);
+    console.log(`Wrote ${path} (${String(png.byteLength)} bytes).`);
+  }
+} finally {
+  await browser.close();
+}

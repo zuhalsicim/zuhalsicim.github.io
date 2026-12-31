@@ -8,11 +8,11 @@ const en = {
   home: "Home",
   skillsNav: "Skills & proofs",
   skillsPill: "Skills & proof atlas",
-  skillsHomeTitle: "Skills & technology stack",
+  skillsHomeTitle: "Tools and skills",
   skillsHomeLead:
-    "Every logo links directly to its verified pull requests, repositories, DOIs, or production work in the interactive atlas. A green dot marks a merged upstream pull request.",
-  skillsHomeCta:
-    "Explore full interactive skills & proof atlas ({areas} areas, {proofs} direct proofs)",
+    "Choose a field to see my work, or pick a tool to find the code, tests and reports that use it.",
+  browseTools: "Browse by tool",
+  skillsHomeCta: "All {areas} skill areas and {proofs} sources",
   skillsAtlasLink: "Open visual skills & proof atlas",
   menuOpen: "Open navigation menu",
   menuClose: "Close navigation menu",
@@ -123,11 +123,11 @@ const de: Strings = {
   home: "Startseite",
   skillsNav: "Kompetenzen",
   skillsPill: "Kompetenzen & Nachweise",
-  skillsHomeTitle: "Kompetenzen & Technologie-Stack",
+  skillsHomeTitle: "Werkzeuge und Kompetenzen",
   skillsHomeLead:
-    "Jedes Logo verlinkt direkt auf die geprüften Pull Requests, Repositories, DOIs oder Produktivprojekte im interaktiven Atlas. Ein grüner Punkt markiert einen gemergten Upstream-PR.",
-  skillsHomeCta:
-    "Interaktiven Kompetenzen- & Nachweis-Atlas öffnen ({areas} Felder, {proofs} direkte Nachweise)",
+    "Wähle einen Bereich oder ein Werkzeug. Dazu findest du meinen Code, Tests und Berichte.",
+  browseTools: "Nach Werkzeug suchen",
+  skillsHomeCta: "Alle {areas} Bereiche und {proofs} Quellen",
   skillsAtlasLink: "Kompetenzen- & Nachweis-Atlas öffnen",
   menuOpen: "Navigationsmenü öffnen",
   menuClose: "Navigationsmenü schließen",
@@ -236,11 +236,10 @@ const tr: Strings = {
   home: "Ana sayfa",
   skillsNav: "Beceriler & kanıtlar",
   skillsPill: "Beceriler ve kanıtlar",
-  skillsHomeTitle: "Beceriler ve teknoloji yığını",
-  skillsHomeLead:
-    "Her logo, etkileşimli atlastaki doğrulanmış pull request, repo, DOI veya production çalışmalarına doğrudan bağlanır. Yeşil nokta merge edilen bir upstream PR'ı gösterir.",
-  skillsHomeCta:
-    "Tam etkileşimli beceri ve kanıt atlasını aç ({areas} alan, {proofs} doğrudan kanıt)",
+  skillsHomeTitle: "Araçlar ve beceriler",
+  skillsHomeLead: "Yazdığım kodlara, testlere ve raporlara ulaşmak için bir alan veya araç seç.",
+  browseTools: "Araçlara göre göz at",
+  skillsHomeCta: "Tüm alanlar ({areas}) ve kaynaklar ({proofs})",
   skillsAtlasLink: "Görsel beceri ve kanıt atlasını aç",
   menuOpen: "Gezinme menüsünü aç",
   menuClose: "Gezinme menüsünü kapat",

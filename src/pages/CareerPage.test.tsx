@@ -133,7 +133,8 @@ describe("links between the profile, application documents and research", () => 
         localPath(lang, "/cv/"),
         "https://github.com/tum-pbs/PhiFlow/pull/219",
         "https://arxiv.org/abs/2612.35076",
-        "/sql-rewrite-scorecard/",
+        SITE_URL + "/sql-rewrite-scorecard/",
+        SITE_URL + "/tunnel-taught/",
       ]) {
         expect(hrefs).toContain(href);
       }

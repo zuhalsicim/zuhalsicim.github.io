@@ -18,6 +18,18 @@ test("without JavaScript the whole page is readable and nothing is hidden", asyn
   await expect(page.locator(".segmented")).toBeHidden();
 });
 
+test("the tool list and its direct links work without JavaScript", async ({ page }) => {
+  await page.goto("/");
+  const tools = page.locator("#skills details");
+  await tools.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  const scipy = tools.getByRole("link", { name: "SciPy", exact: true });
+  await expect(scipy).toBeVisible();
+  await expect(scipy).toHaveAttribute("href", "/skills/#q=scipy");
+  await scipy.click();
+  await expect(page.locator("#skills-atlas")).toBeVisible();
+});
+
 test("without JavaScript the figures show their proven values", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("link", { name: "3.2 points" }).first()).toBeVisible();

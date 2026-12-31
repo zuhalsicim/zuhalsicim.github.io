@@ -3,6 +3,7 @@
 
 import { ClaimText } from "../components/ClaimText.tsx";
 import { Layout } from "../components/Layout.tsx";
+import { SITE_URL } from "../config.ts";
 import { CV_LABEL, CV_TEXT_LABEL, cvContent } from "../data/cv.ts";
 import { HOURS, INTERESTS, PERSON, PLACE, WORK_INTRO, cvFor } from "../data/profile.ts";
 import type { Lang } from "../data/types.ts";
@@ -182,7 +183,7 @@ function Hiring({ lang }: { lang: Lang }) {
         </p>
         <p className="career-links">
           <a href="https://arxiv.org/abs/2612.35076">Tunnel-Taught · arXiv</a>
-          <a href="/tunnel-taught/">
+          <a href={SITE_URL + "/tunnel-taught/"}>
             {t("Try the wind tunnel", "Windkanal ausprobieren", "Rüzgâr tünelini dene")}
           </a>
           <a href={home + "projects/cooling-surrogate/"}>
@@ -207,7 +208,7 @@ function Hiring({ lang }: { lang: Lang }) {
           )}
         </p>
         <p className="career-links">
-          <a href="/sql-rewrite-scorecard/">SQL Rewrite Scorecard</a>
+          <a href={SITE_URL + "/sql-rewrite-scorecard/"}>SQL Rewrite Scorecard</a>
           <a href="https://github.com/tobymao/sqlglot/issues/9542">SQLGlot #9542</a>
           <a href="https://github.com/Z3Prover/z3/pull/12293">Z3 #12293</a>
           <a href="https://github.com/zuhalsicim/Text-2-SQL">

@@ -54,7 +54,7 @@ const ORDERED_PROJECTS: readonly Project[] = [
   ...projectList.filter((project) => !FLAGSHIP_SET.has(project.slug)),
 ];
 
-const FEATURED_REPO_COUNT = 8;
+const FEATURED_REPO_COUNT = 3;
 
 function ProjectCard({
   project,
@@ -259,7 +259,12 @@ export function Home({ lang }: { lang: Lang }) {
             );
           })}
         </ul>
-        <TechLogoWall lang={lang} embedded chipHrefBase={skillsHref} />
+        <details className="oss-more">
+          <summary>{t.browseTools}</summary>
+          <div className="oss-more-body">
+            <TechLogoWall lang={lang} embedded chipHrefBase={skillsHref} />
+          </div>
+        </details>
         <p className="home-skills-footer">
           <a className="btn-secondary" href={skillsHref}>
             {skillsCtaLabel} <span aria-hidden="true">→</span>

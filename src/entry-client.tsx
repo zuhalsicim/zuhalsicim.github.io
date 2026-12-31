@@ -35,8 +35,14 @@ if (root?.firstElementChild) {
   hydrateIslands();
   enhanceProjectFilters();
   enhanceSkillsAtlas();
-  enhanceFigures();
-  enhanceReveals();
+  // These optional animations measure text and card positions. Let the browser paint the
+  // static page before those reads so they don't force a full layout during startup.
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      enhanceFigures();
+      enhanceReveals();
+    });
+  });
   enhanceCopyEmail();
   enhanceEngineHud();
 } else if (import.meta.env.DEV) {

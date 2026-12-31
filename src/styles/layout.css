@@ -165,3 +165,39 @@ ul.plain li {
 ul.plain li::marker {
   color: var(--ink-3);
 }
+
+/* Keep the opening profile quick on a phone. Below the fold the browser can skip painting
+   long lists until they approach the viewport. The estimates reserve space before the first
+   visit. The auto value remembers the measured height on the way back. Headings stay outside
+   containment so section numbers and navigation targets stay in the document flow. */
+@media screen {
+  main .hero,
+  #article > ul,
+  #more > ul,
+  #background > .background-grid {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 56rem;
+  }
+
+  main .hero {
+    contain-intrinsic-block-size: auto 21rem;
+  }
+
+  #more > ul {
+    contain-intrinsic-block-size: auto 24rem;
+  }
+}
+
+@media screen and (max-width: 42rem) {
+  #background > .background-grid {
+    contain-intrinsic-block-size: auto 118rem;
+  }
+
+  #article > ul {
+    contain-intrinsic-block-size: auto 86rem;
+  }
+
+  #more > ul {
+    contain-intrinsic-block-size: auto 50rem;
+  }
+}

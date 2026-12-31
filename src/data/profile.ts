@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Zuhal Karadavut
 
+import { SITE_URL } from "../config.ts";
 import { PULL_REQUESTS } from "./open-source.ts";
 import type { Lang, Localized } from "./types.ts";
 
@@ -306,7 +307,10 @@ export const PROOF_STRIP: readonly ProofBadge[] = [
     href: "#open-source",
     merged: true,
   },
-  { label: { en: "Wind tunnel", de: "Windkanal", tr: "Rüzgâr tüneli" }, href: "/tunnel-taught/" },
+  {
+    label: { en: "Wind tunnel", de: "Windkanal", tr: "Rüzgâr tüneli" },
+    href: SITE_URL + "/tunnel-taught/",
+  },
   {
     label: { en: "GPU precision atlas", de: "GPU-Präzisionsatlas", tr: "GPU hassasiyet atlası" },
     href: "/blackwell-atlas/",
