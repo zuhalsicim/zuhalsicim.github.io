@@ -8,12 +8,32 @@
       content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-AuS7UAOxXUf5Qh8bsFUUMm0212S54cQKVQnEA2kCfNQ=&#x27; https://static.cloudflareinsights.com https://scripts.simpleanalyticscdn.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; https://queue.simpleanalyticscdn.com; font-src &#x27;self&#x27;; connect-src 'self' https://zuhalsicim-results-api.hf.space https://cloudflareinsights.com https://queue.simpleanalyticscdn.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>Why Float32 Eats Small Updates | Zuhal Karadavut</title>
+    <title>Why float32 loses small updates | Zuhal Karadavut</title>
     <!-- prettier-ignore -->
-    <meta name="description" content="Interactive IEEE-754 float32 number-line microscope and live 1D diffusion race by Zuhal Karadavut showing why 84.5% of updates round away on a 288 K background." />
+    <meta name="description" content="At 288 K, rounding erased 84.5% of the updates in my diffusion experiment. Change the numbers to see which updates survive." />
     <meta name="author" content="Zuhal Karadavut" />
     <link rel="canonical" href="https://zuhalsicimkaradavut.com/float32/" />
-    <meta property="og:image" content="https://zuhalsicimkaradavut.com/og.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Zuhal Karadavut" />
+    <meta property="og:title" content="Why float32 loses small updates | Zuhal Karadavut" />
+    <meta
+      property="og:description"
+      content="At 288 K, rounding erased 84.5% of the updates in my diffusion experiment. Change the numbers to see which updates survive."
+    />
+    <meta property="og:url" content="https://zuhalsicimkaradavut.com/float32/" />
+    <meta property="og:image" content="https://zuhalsicimkaradavut.com/og/float32.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Zuhal Karadavut on the 84.5% of float32 updates lost to rounding in a diffusion experiment."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://zuhalsicimkaradavut.com/og/float32.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Zuhal Karadavut on the 84.5% of float32 updates lost to rounding in a diffusion experiment."
+    />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

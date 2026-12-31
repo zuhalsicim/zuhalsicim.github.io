@@ -8,12 +8,32 @@
       content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-AuS7UAOxXUf5Qh8bsFUUMm0212S54cQKVQnEA2kCfNQ=&#x27; https://static.cloudflareinsights.com https://scripts.simpleanalyticscdn.com; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; https://queue.simpleanalyticscdn.com; font-src &#x27;self&#x27;; connect-src 'self' https://zuhalsicim-results-api.hf.space https://cloudflareinsights.com https://queue.simpleanalyticscdn.com; object-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; require-trusted-types-for &#x27;script&#x27;; trusted-types &#x27;none&#x27;"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>SQL Three-Valued Logic &amp; Lean 4 Rewrite Guard | Zuhal Karadavut</title>
+    <title>Why a SQL rewrite fails on NULL | Zuhal Karadavut</title>
     <!-- prettier-ignore -->
-    <meta name="description" content="Interactive Kleene three-valued logic sandbox by Zuhal Karadavut showing why rewriting SQL NOT IN to NOT EXISTS breaks on NULL, with Lean 4 proofs." />
+    <meta name="description" content="Change a value to NULL and compare NOT IN with NOT EXISTS. I show where the queries diverge and how to prove a safe rewrite in Lean 4." />
     <meta name="author" content="Zuhal Karadavut" />
     <link rel="canonical" href="https://zuhalsicimkaradavut.com/sql-null/" />
-    <meta property="og:image" content="https://zuhalsicimkaradavut.com/og.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Zuhal Karadavut" />
+    <meta property="og:title" content="Why a SQL rewrite fails on NULL | Zuhal Karadavut" />
+    <meta
+      property="og:description"
+      content="Change a value to NULL and compare NOT IN with NOT EXISTS. I show where the queries diverge and how to prove a safe rewrite in Lean 4."
+    />
+    <meta property="og:url" content="https://zuhalsicimkaradavut.com/sql-null/" />
+    <meta property="og:image" content="https://zuhalsicimkaradavut.com/og/sql-null.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Zuhal Karadavut compares SQL NOT IN and NOT EXISTS with NULL and a Lean 4 proof."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://zuhalsicimkaradavut.com/og/sql-null.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Zuhal Karadavut compares SQL NOT IN and NOT EXISTS with NULL and a Lean 4 proof."
+    />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

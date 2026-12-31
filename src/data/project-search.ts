@@ -17,7 +17,7 @@ export const PROJECT_TITLES: Readonly<Record<ProjectSlug, Localized<string>>> = 
   },
   "cooling-surrogate": {
     en: "Physics checks for a thermal surrogate model",
-    de: "Physikalische Tests für ein thermisches Ersatzmodell",
+    de: "Physiktests für ein thermisches Ersatzmodell",
     tr: "Isıl bir vekil model için fiziksel testler",
   },
   "differentiable-optics": {

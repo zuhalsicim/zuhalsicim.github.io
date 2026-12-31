@@ -24,6 +24,7 @@ async function filesIn(directory: string): Promise<string[]> {
 }
 
 const problems: string[] = [];
+const characters = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 const files = await filesIn(DIST);
 const pages = files.filter((file) => file.endsWith(".html"));
 
@@ -62,8 +63,7 @@ for (const file of pages) {
   }
 }
 
-// Lighthouse cannot check robots.txt: it fetches the file from inside the page, and the CSP allows
-// no connection to this origin. Crawlers fetch it on their own, so the check is done here.
+// Check the crawler rules and sitemap address directly against the published artifact.
 const robots = await readFile(join(DIST, "robots.txt"), "utf8");
 const robotsLines = robots.split(/\r?\n/).filter((line) => line !== "");
 const expectedRobots = ["User-agent: *", "Allow: /", `Sitemap: ${SITE}/sitemap.xml`];
@@ -80,6 +80,21 @@ for (const file of pages.filter((page) => !page.endsWith("404.html"))) {
     .replaceAll("\\", "/")
     .replace(/index\.html$/, "")}`;
   const selfCanonical = html.includes(`<link rel="canonical" href="${SITE}${path}"`);
+  if (selfCanonical) {
+    // Bing flags titles that can be cut off. Count decoded characters, including &amp;.
+    const raw = /<title>([^<]+)<\/title>/.exec(html)?.[1] ?? "";
+    const title = raw.replace(/&(?:[a-z]+|#\d+|#x[\da-f]+);/gi, ".");
+    if (Array.from(characters.segment(title)).length >= 70)
+      problems.push(`${path}: shorten the search title to under 70 characters`);
+    const url = /property="og:url"\s+content="([^"]+)"/.exec(html)?.[1];
+    if (url !== `${SITE}${path}`)
+      problems.push(`${path}: sharing URL must match the canonical link`);
+    for (const tag of ["title", "description", "image:alt", "type"]) {
+      if (!html.includes(`property="og:${tag}"`)) problems.push(`${path}: missing og:${tag}`);
+    }
+    // A decorative thumbnail can use alt="", but every image needs an explicit choice.
+    if (/<img\b(?![^>]*\salt=)/i.test(html)) problems.push(`${path}: missing image alt attribute`);
+  }
   if (selfCanonical && !sitemap.includes(`${SITE}${path}<`)) {
     problems.push(`sitemap.xml: missing ${path}`);
   }

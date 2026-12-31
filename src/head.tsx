@@ -314,21 +314,21 @@ function metaFor(route: Route, profileModified?: string): PageMeta {
           en: {
             headline:
               "Two production postmortems: an OpenShift memory leak and an OCR verification boundary",
-            title: "Production postmortems: OpenShift OOM & OCR boundary | Zuhal Karadavut",
+            title: "An OpenShift memory leak and OCR checks | Zuhal Karadavut",
             description:
               "How I traced a memory leak in an OpenShift pod and checked data extracted from scanned tables against the original documents.",
           },
           de: {
             headline:
               "Zwei Produktions-Postmortems: ein OpenShift-Speicherleck und eine OCR-Prüfgrenze",
-            title: "Produktions-Postmortems: OpenShift OOM & OCR-Grenze | Zuhal Karadavut",
+            title: "Ein Speicherleck in OpenShift und OCR-Prüfungen | Zuhal Karadavut",
             description:
               "Wie ich ein Speicherleck in einem OpenShift-Pod gefunden und die OCR-Ergebnisse gescannter Tabellen mit den Originalen abgeglichen habe.",
           },
           tr: {
             headline:
               "İki production incelemesi: bir OpenShift bellek sızıntısı ve bir OCR doğrulama sınırı",
-            title: "Production incelemeleri: OpenShift OOM ve OCR sınırı | Zuhal Karadavut",
+            title: "OpenShift bellek sızıntısı ve OCR kontrolleri | Zuhal Karadavut",
             description:
               "Bir OpenShift podundaki bellek sızıntısının nedenini nasıl buldum ve OCR ile okunan tabloları kaynak belgelerle nasıl karşılaştırdım?",
           },
@@ -446,7 +446,7 @@ function metaFor(route: Route, profileModified?: string): PageMeta {
           en: {
             headline:
               "How BF16 changed rankings and crystal neighbors despite a small average error",
-            title: "BF16 rank collapse and RX 6950 XT OpenCL precision audit | Zuhal Karadavut",
+            title: "How BF16 changed rankings on an RX 6950 XT | Zuhal Karadavut",
             description:
               "Small mean squared errors can hide changes in rankings and nearest neighbors. I tested BF16 precision on an AMD Radeon RX 6950 XT using OpenCL.",
           },

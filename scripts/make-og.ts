@@ -50,6 +50,24 @@ const cards: readonly SocialCard[] = [
     subtitle: "Ten systems bugs, Lean 4 proofs<br>and Rust checks in WebAssembly",
     slug: "vericore",
   },
+  {
+    name: "Float32",
+    heading: "Where did the heat go?",
+    subtitle: "At 288 K, rounding erased 84.5% of the<br>updates in my diffusion experiment.",
+    slug: "float32",
+  },
+  {
+    name: "SQL and NULL",
+    heading: "One missing value<br>can change a query.",
+    subtitle: "Compare NOT IN with NOT EXISTS<br>and check the proof in Lean 4.",
+    slug: "sql-null",
+  },
+  {
+    name: "Tunnel-Taught",
+    heading: "Five bugs in a wind tunnel<br>reward function",
+    subtitle: "655 answers exposed four weak spots.<br>Reviewing the fix revealed a fifth.",
+    slug: "five-judge-bugs",
+  },
 ];
 
 function markup({ name, heading, subtitle, slug }: SocialCard): string {
