@@ -111,6 +111,11 @@ export interface Project {
     readonly label: Localized<string>;
     readonly href: string;
   }[];
+  /** Related tools or resources linked only on the detailed project page. */
+  readonly relatedLinks?: readonly {
+    readonly label: Localized<string>;
+    readonly href: string;
+  }[];
   /**
    * The bare all-versions DOI of the repository's archive, such as "10.5281/zenodo.24711638".
    * It is listed with the proof, but no figure may cite it: it resolves to the newest release, not
