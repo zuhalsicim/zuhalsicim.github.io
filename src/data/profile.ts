@@ -266,10 +266,23 @@ export const PLACE: Localized<string> = {
   tr: "Marburg, Almanya · Uzaktan çalışmayı tercih ediyorum",
 };
 
-export const LEAD: Localized<string> = {
-  en: "I look for the cases where the code runs, the plot looks right and the result is wrong. I build Python services at Inosoft and contribute fixes to SciPy and PhiFlow.",
-  de: "Mich interessieren Fehler, bei denen der Code läuft und die Kurve plausibel aussieht, aber das Ergebnis falsch ist. Bei Inosoft entwickle ich Python-Dienste. In meiner Freizeit arbeite ich an SciPy und PhiFlow mit.",
-  tr: "Kod çalışıyor, grafik doğru görünüyor ama sonuç yanlış. Böyle hataların izini sürmeyi seviyorum. Inosoft'ta Python servisleri geliştiriyorum. Ayrıca SciPy ve PhiFlow'a katkıda bulunuyorum.",
+export const LEAD: Localized<{ before: string; link: string; after: string }> = {
+  en: {
+    before: "I’ve always liked physics. One of my side projects is a little ",
+    link: "wind tunnel",
+    after: " where you can draw a shape and watch the air flow around it.",
+  },
+  de: {
+    before: "Physik mochte ich schon immer. In meiner Freizeit habe ich einen kleinen ",
+    link: "Windkanal",
+    after:
+      " programmiert. Da kann man eine Form zeichnen und sehen, wie die Luft um sie herumströmt.",
+  },
+  tr: {
+    before: "Fiziği hep sevdim. Boş zamanlarımda bir ",
+    link: "rüzgâr tüneli simülasyonu",
+    after: " yazdım. Bir şekil çizip havanın etrafından nasıl aktığını izleyebilirsiniz.",
+  },
 };
 
 export const INTERESTS: Localized<string> = {

@@ -114,6 +114,7 @@ export function Home({ lang }: { lang: Lang }) {
     .replace("{areas}", String(SKILLS.length))
     .replace("{proofs}", String(totalSkillProofs));
   const neeLabel = lang === "de" ? "geb." : lang === "tr" ? "doğ." : "née";
+  const lead = LEAD[lang];
   const featuredRepos = MORE_REPOS.slice(0, FEATURED_REPO_COUNT);
   const secondaryRepos = MORE_REPOS.slice(FEATURED_REPO_COUNT);
 
@@ -156,7 +157,11 @@ export function Home({ lang }: { lang: Lang }) {
             <p className="role">{ROLE[lang]}</p>
             <p className="place">{PLACE[lang]}</p>
           </div>
-          <p className="lede">{LEAD[lang]}</p>
+          <p className="lede">
+            {lead.before}
+            <a href="#playground">{lead.link}</a>
+            {lead.after}
+          </p>
           <Portrait lang={lang} />
         </div>
 

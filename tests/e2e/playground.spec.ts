@@ -19,9 +19,12 @@ test("experience precedes the wave PDE and playground, which unlocks badges acro
   expect(positions.background).toBeGreaterThan(0);
   expect(positions.hero).toBeGreaterThan(positions.background);
 
-  // Scroll into view so Wind Tunnel lazy-loads and starts.
+  // Follow the introduction to the simulation it describes.
   const playground = page.locator("#playground");
-  await playground.scrollIntoViewIfNeeded();
+  const tunnel = page.locator(".profile-intro .lede").getByRole("link", { name: "wind tunnel" });
+  await expect(tunnel).toHaveAttribute("href", "#playground");
+  await tunnel.click();
+  await expect(playground).toBeInViewport();
   await expect(playground.locator(".wind-canvas")).toBeVisible();
 
   // Apply Teardrop preset and confirm controls update.
