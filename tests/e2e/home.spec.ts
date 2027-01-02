@@ -8,11 +8,16 @@ test("direct links and keyboard focus reach the catalogue before scrolling", asy
   await expect(page.locator("#skills-home-title")).toBeInViewport();
 
   await page.goto("/");
+  const panel = page.locator(".playground-panel");
+  const initialHeight = await panel.evaluate((element) => element.clientHeight);
   const firstExample = page.locator(".skill-area[open] h3 a").first();
   await firstExample.focus();
   await expect(firstExample).toBeFocused();
   await expect(firstExample).toBeInViewport();
   await page.keyboard.press("Tab");
+  // Loading the wind tunnel above the focused link must not push it out of view.
+  await expect(panel.locator(".wind-canvas")).toBeVisible();
+  expect(await panel.evaluate((element) => element.clientHeight)).toBe(initialHeight);
   await expect(page.locator("#skills :focus")).toBeInViewport();
 });
 

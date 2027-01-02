@@ -291,6 +291,39 @@
   background: var(--surface);
 }
 
+/* Reserve space for the canvas and controls from the first paint. Jumping straight to
+   Skills can otherwise leave the focused link below the screen when the lab loads.
+   The German controls wrap onto more lines. A manual start keeps the compact preview. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .playground-panel[data-lab="wind"] {
+    min-height: 51rem;
+  }
+
+  .playground-panel[data-lab="wind"]:lang(de) {
+    min-height: 54rem;
+  }
+
+  @media (max-width: 38rem) {
+    .playground-panel[data-lab="wind"] {
+      min-height: 55rem;
+    }
+
+    .playground-panel[data-lab="wind"]:lang(de) {
+      min-height: 62rem;
+    }
+  }
+
+  @media (max-width: 23rem) {
+    .playground-panel[data-lab="wind"] {
+      min-height: 64rem;
+    }
+
+    .playground-panel[data-lab="wind"]:lang(de) {
+      min-height: 67rem;
+    }
+  }
+}
+
 @media (max-width: 38rem) {
   .playground-panel {
     padding: 0.85rem 0.75rem;

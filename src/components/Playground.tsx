@@ -257,7 +257,7 @@ export function Playground({ lang }: { readonly lang: Lang }) {
     [copy.badgeUnlockedPrefix, copy.badges, soundOn],
   );
 
-  // Give the wind tunnel a screen of headroom to replace its shorter preview before
+  // Give the wind tunnel a screen of headroom to replace its preview before
   // the reader reaches it. Reduced-motion mode still waits for an explicit start.
   useEffect(() => {
     if (reducedMotion || windRequested) return;
@@ -370,6 +370,7 @@ export function Playground({ lang }: { readonly lang: Lang }) {
         role="tabpanel"
         aria-labelledby={`${baseId}-tab-${activeTab}`}
         className="playground-panel needs-js"
+        data-lab={activeTab}
       >
         {activeTab === "wind" &&
           (WindComp ? (
