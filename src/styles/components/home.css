@@ -1,0 +1,338 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright (c) 2026 Zuhal Karadavut */
+
+/* Compact reading layout for the homepage and its native disclosures. */
+.fold {
+  border-top: 1px solid var(--hair);
+  font-size: 1rem;
+}
+.fold > summary,
+.project-extra summary {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+  padding: 0.95rem 0;
+  font: 600 1rem/1.45 var(--sans);
+  letter-spacing: -0.015em;
+}
+.fold > summary::-webkit-details-marker,
+.project-extra summary::-webkit-details-marker {
+  display: none;
+}
+.fold > summary::after,
+.project-extra summary::after {
+  content: "+";
+  content: "+" / "";
+  color: var(--accent);
+  font: 400 1.15rem/1 var(--mono);
+}
+.fold[open] > summary::after,
+.project-extra[open] summary::after {
+  content: "−";
+  content: "−" / "";
+}
+.fold[open] > summary,
+.fold > summary:hover,
+.project-extra summary:hover {
+  color: var(--accent);
+}
+.fold > summary > span {
+  flex: 1;
+}
+.fold summary small,
+.minor,
+.eyebrow,
+.skill-stories h3 span {
+  color: var(--ink-2);
+  font: 400 0.8rem/1.55 var(--mono);
+  letter-spacing: normal;
+}
+.fold summary small {
+  margin-left: 0.5rem;
+}
+.subline {
+  display: block;
+  color: var(--ink-2);
+  font: 400 0.94rem/1.5 var(--sans);
+  margin-top: 0.25rem;
+  letter-spacing: normal;
+}
+.link-row,
+.xp-foot,
+.footer-tail,
+.footer-name,
+.xp-foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 1.1rem;
+}
+.link-row,
+.xp-foot a,
+.project-extra a,
+.study-history summary,
+.experience a,
+.work-story summary {
+  font: 500 0.92rem/1.5 var(--sans);
+}
+.link-row a,
+.experience a,
+.project-extra a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+}
+.link-row .run-project {
+  min-height: 40px;
+}
+@media (pointer: coarse) {
+  .link-row a,
+  .experience a,
+  .project-extra a {
+    min-height: 44px;
+  }
+}
+#open-source .oss td:first-child {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.work-full li:first-child {
+  margin-top: 0;
+}
+.link-row {
+  margin: 0.9rem 0;
+}
+:is(
+    .link-row,
+    .project-extra,
+    .experience,
+    .footer-tail,
+    .xp-foot,
+    .skill-stories,
+    .reading-list,
+    .essay,
+    .repo-links
+  )
+  a:not(:hover, :focus-visible, .fig) {
+  text-decoration: none;
+}
+#background,
+#skills,
+#projects,
+#open-source,
+#article,
+#rule-30,
+.site-end {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.eyebrow {
+  color: var(--accent);
+  margin: 0 0 0.45rem;
+}
+.experience {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  font-size: 1rem;
+}
+.experience h3 {
+  margin: 0.3rem 0;
+  font-size: 1.28rem;
+}
+.experience h3 + p {
+  margin-bottom: 1rem;
+}
+.experience summary {
+  color: var(--accent);
+  cursor: pointer;
+  padding: 0.6rem 0;
+  list-style: none;
+}
+.experience summary::-webkit-details-marker {
+  display: none;
+}
+.work-story[open] summary span:first-child,
+.work-story:not([open]) summary span:last-child {
+  display: none;
+}
+.work-full {
+  font-size: 0.94rem;
+}
+.work-full ul,
+.xp-foot ul,
+.skill-stories,
+.repo-links,
+.reading-list,
+.project-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.work-full li {
+  margin: 0.7rem 0;
+}
+.work-full strong {
+  display: block;
+}
+.study-history summary::after {
+  content: " +";
+}
+.study-history[open] summary::after {
+  content: " −";
+}
+.study-history h4 {
+  margin-top: 0.9rem;
+}
+.study-history {
+  font-size: 0.93rem;
+}
+.xp-foot {
+  align-items: center;
+  font-size: 0.95rem;
+  border-top: 1px solid var(--hair);
+  margin-top: 1.4rem;
+  padding-top: 1.1rem;
+}
+.xp-foot > div {
+  flex: 1 1 19rem;
+}
+.xp-foot ul {
+  gap: 0.15rem 1rem;
+}
+@media (min-width: 46rem) {
+  .experience:has(.work-story[open]) .work-column {
+    display: contents;
+  }
+  .experience:has(.work-story[open]) {
+    grid-template-rows: auto auto;
+    gap: 0 2rem;
+    align-items: start;
+  }
+  .experience:has(.work-story[open]) #education {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .experience:has(.work-story[open]) .work-column > * {
+    grid-column: 1;
+  }
+  .experience:has(.work-story[open]) .work-column .work-story {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .work-full ul {
+    columns: 2;
+    column-gap: 2rem;
+  }
+  .work-full li {
+    break-inside: avoid;
+  }
+}
+.skill-head {
+  font-size: 1.13rem;
+}
+.skill-head small {
+  float: right;
+}
+.skill-stories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.8rem;
+  margin: 0.25rem 0 1.55rem;
+}
+.skill-stories li {
+  padding-left: 0.88rem;
+  border-left: 2px solid var(--hair);
+}
+.skill-stories h3 {
+  font: 600 1rem/1.35 var(--sans);
+  margin: 0;
+}
+.skill-stories h3 a {
+  color: var(--ink);
+}
+.skill-stories h3 span {
+  display: block;
+  color: var(--accent);
+  margin-top: 0.16rem;
+}
+.skill-stories p {
+  font-size: 0.94rem;
+  line-height: 1.53;
+  margin: 0.45rem 0 0;
+}
+.skill-stories .fig,
+.project-line .fig,
+.pr-details .fig {
+  font: inherit;
+}
+#skills .by-tool {
+  margin-bottom: 1rem;
+}
+.playground.section-surface {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.playground .playground-tabs {
+  margin-top: 0;
+}
+.experiment-heading h3 {
+  margin: 0 0 0.4rem;
+}
+.experiment-heading p,
+.lab-options p {
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+.lab-options {
+  margin-top: 0.75rem;
+}
+.lab-options > summary,
+.challenges > summary {
+  font-size: 0.94rem;
+}
+.challenges {
+  margin-top: 1rem;
+}
+.challenges .badge-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.9rem;
+}
+.challenges .badge-pill {
+  white-space: normal;
+  font: 400 0.9rem/1.45 var(--sans);
+  border: 0;
+  background: none;
+  border-radius: 0;
+  align-items: baseline;
+}
+.challenges .badge-pill strong {
+  display: block;
+  color: var(--ink);
+}
+@media (max-width: 45.99rem) {
+  .experience,
+  .skill-stories {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .experience {
+    gap: 1.4rem;
+  }
+  .skill-head small {
+    float: none;
+    display: inline-block;
+  }
+}
+@media (max-width: 38rem) {
+  html {
+    scroll-padding-top: 7rem;
+  }
+  .xp-foot > div {
+    flex-basis: 100%;
+  }
+}

@@ -23,21 +23,33 @@ function itemsFor(lang: Lang): readonly NavItem[] {
     { id: "home", label: t.home, href: home },
     { id: "resume", label: t.readCv, href: home + "cv/" },
     { id: "teams", label: t.forTeams, href: home + "for-teams/" },
-    { id: "skills", label: t.skillsNav, href: skillsHref },
+    {
+      id: "highlights",
+      label: t.reviewerPath,
+      href: home + "#highlights",
+      sectionId: "highlights",
+    },
+    {
+      id: "background",
+      label: t.backgroundSection,
+      href: home + "#background",
+      sectionId: "background",
+    },
     {
       id: "playground",
       label: t.playgroundNav,
       href: `${home}#playground`,
       sectionId: "playground",
     },
-    { id: "work", label: t.work, href: `${home}#work`, sectionId: "work" },
-    { id: "education", label: t.educationNav, href: `${home}#education`, sectionId: "education" },
+    { id: "examples", label: t.skillsHomeTitle, href: home + "#skills", sectionId: "skills" },
+    { id: "skills", label: t.skillsNav, href: skillsHref },
+    { id: "projects", label: t.projects, href: home + "#projects", sectionId: "projects" },
   ];
   if (hasLiveDemos) {
-    items.push({ id: "demos", label: t.demosNav, href: `${home}#demos`, sectionId: "demos" });
+    items.push({ id: "demos", label: t.demosNav, href: `${home}#demos` });
   }
   items.push(
-    { id: "projects", label: t.projects, href: `${home}#projects`, sectionId: "projects" },
+    { id: "more", label: t.moreRepos, href: `${home}#more`, sectionId: "more" },
     {
       id: "open-source",
       label: t.openSourceNav,
@@ -49,7 +61,6 @@ function itemsFor(lang: Lang): readonly NavItem[] {
     items.push({ id: "article", label: t.article, href: `${home}#article`, sectionId: "article" });
   }
   items.push(
-    { id: "more", label: t.moreRepos, href: `${home}#more`, sectionId: "more" },
     { id: "rule-30", label: t.rule30Nav, href: `${home}#rule-30`, sectionId: "rule-30" },
     { id: "cv", label: t.cvPdf, href: cvFor(lang) },
   );
@@ -92,6 +103,7 @@ function detectActiveId(items: readonly NavItem[]): string {
       current = item.id;
     }
   }
+  if (current === "projects" && document.querySelector("[data-with-demos]:checked")) return "demos";
   return current;
 }
 

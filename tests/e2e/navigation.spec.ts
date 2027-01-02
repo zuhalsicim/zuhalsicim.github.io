@@ -126,6 +126,7 @@ test("the sidebar menu highlights Projects on a project page and jumps back home
     "aria-current",
     "location",
   );
-  await drawer.getByRole("link", { name: "Production work" }).click();
-  await expect(page).toHaveURL(/\/#work$/);
+  await drawer.getByRole("link", { name: "Experience & education" }).click();
+  await expect(page).toHaveURL(/\/#background$/);
+  await expect(page.locator("#background")).toBeInViewport();
 });

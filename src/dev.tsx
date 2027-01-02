@@ -6,6 +6,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App.tsx";
 import { enhanceCopyEmail } from "./lib/copy-email.ts";
 import { enhanceFigures } from "./lib/count-up.ts";
+import { observeHome } from "./lib/observe-home.ts";
 import { enhanceProjectFilters } from "./lib/project-filter.ts";
 import { enhanceReveals } from "./lib/reveal.ts";
 import { enhanceSkillsAtlas } from "./lib/skills-filter.ts";
@@ -24,6 +25,7 @@ export function renderForDevelopment(): void {
   );
   requestAnimationFrame(() => {
     enhanceProjectFilters();
+    observeHome();
     enhanceSkillsAtlas();
     enhanceFigures();
     enhanceReveals();

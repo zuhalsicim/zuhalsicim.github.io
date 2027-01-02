@@ -2,7 +2,14 @@
 // Copyright (c) 2026 Zuhal Karadavut
 
 import { observeVisibility } from "../lib/visibility.ts";
-import { flipSweep, growthSweep, paintCells, windowAt, type Sweep } from "./animation.ts";
+import {
+  flipSweep,
+  growthSweep,
+  litCellAt,
+  paintCells,
+  windowAt,
+  type Sweep,
+} from "./animation.ts";
 import { RULE, flip, grow } from "./rule.ts";
 import { AUTOMATON, layout, type Layout } from "./settings.ts";
 
@@ -204,7 +211,11 @@ function run(
   let onScreen = false;
   const glowWidth = () => (AUTOMATON.glow * geometry.pitch) / size.ratio;
 
+  const clearPointer = () => {
+    stage.classList.remove("over-cell");
+  };
   const paint = () => {
+    clearPointer();
     const { width, height } = stage.getBoundingClientRect();
     size = { width, height, ratio: Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO) };
     geometry = layout(width, height, size.ratio);
@@ -250,18 +261,27 @@ function run(
     sync();
   }
 
-  const onClick = (event: MouseEvent) => {
-    if (state !== "done") return;
+  const targetAt = (event: MouseEvent) => {
+    if (state !== "done") return null;
     const box = stage.getBoundingClientRect();
-    const x = (event.clientX - box.left) * size.ratio;
-    const y = (event.clientY - box.top) * size.ratio;
-    const generation = Math.floor((x - geometry.apexX) / geometry.pitch);
-    const row = Math.floor((y - geometry.centreY) / geometry.pitch);
-    const first = rows[0];
-    if (!first || generation < 0 || generation >= geometry.generations - 1) return;
-    if (Math.abs(row) > geometry.margin) return;
+    // Sample the canvas pixel under the pointer. The header can put the stage between
+    // CSS pixels, and on a high-density screen the first cell can start on a half pixel.
+    return litCellAt(
+      geometry,
+      rows,
+      Math.floor(event.clientX * size.ratio) - Math.round(box.left * size.ratio),
+      Math.floor(event.clientY * size.ratio) - Math.round(box.top * size.ratio),
+    );
+  };
+  const onPointerMove = (event: PointerEvent) => {
+    stage.classList.toggle("over-cell", targetAt(event) !== null);
+  };
+  const onClick = (event: MouseEvent) => {
+    const target = targetAt(event);
+    if (!target) return;
+    const { generation, cell } = target;
     cancelAll(flipping);
-    const changed = flip(activeRule, rows, generation, (first.length - 1) / 2 + row);
+    const changed = flip(activeRule, rows, generation, cell);
     let changedCount = 0;
     for (const rowMask of changed) {
       for (const cell of rowMask) changedCount += cell;
@@ -275,6 +295,8 @@ function run(
     sync();
   };
   stage.addEventListener("click", onClick);
+  stage.addEventListener("pointermove", onPointerMove);
+  stage.addEventListener("pointerleave", clearPointer);
 
   const resize = new ResizeObserver(() => {
     const { width, height } = stage.getBoundingClientRect();
@@ -300,6 +322,9 @@ function run(
       stopObserving();
       document.removeEventListener("visibilitychange", sync);
       stage.removeEventListener("click", onClick);
+      stage.removeEventListener("pointermove", onPointerMove);
+      stage.removeEventListener("pointerleave", clearPointer);
+      clearPointer();
       removeLayers();
     },
     setRule: (nextRule: number) => {

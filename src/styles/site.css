@@ -5,4 +5,7 @@
 @import "./skills.css";
 @import "./automaton.css";
 @import "./motion.css";
+@import "./components/home.css";
+@import "./components/catalogue.css";
+@import "./components/reading.css";
 @import "./print.css";

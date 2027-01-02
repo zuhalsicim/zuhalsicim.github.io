@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Zuhal Karadavut
 
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { flipSweep, growthSweep, paintCells, windowAt } from "./animation.ts";
+import { flipSweep, growthSweep, litCellAt, paintCells, windowAt } from "./animation.ts";
 import { RULE, grow } from "./rule.ts";
 import { AUTOMATON, layout } from "./settings.ts";
 
@@ -21,6 +21,29 @@ describe("the growth sweep", () => {
     expect(sweep.steps).toBe(band.generations - 1 + AUTOMATON.glow);
     expect(sweep.seconds).toBeLessThan(5);
   });
+});
+
+describe("picking a painted cell", () => {
+  for (const ratio of [1, 1.25, 1.5, 2]) {
+    it(`excludes dark cells and gaps on both axes at pixel ratio ${String(ratio)}`, () => {
+      const band = layout(1280, 152, ratio);
+      const rows = grow(RULE, band.generations, band.margin);
+      const { apexX, centreY, pitch, gap } = band;
+      const pick = (x: number, y: number) => litCellAt(band, rows, apexX + x, centreY + y);
+      expect(pick(0, 0)).toEqual({ generation: 0, cell: band.generations + band.margin });
+      expect(pick(pitch, -pitch)).toEqual({
+        generation: 1,
+        cell: band.generations + band.margin - 1,
+      });
+      expect(pick(-1, 0)).toBeNull();
+      expect(pick(pitch + 1, -9 * pitch)).toBeNull();
+      expect(pick(2 * pitch, 0)).toBeNull();
+      expect(pick(pitch - gap, 0)).toBeNull();
+      expect(pick(0, pitch - gap)).toBeNull();
+      expect(pick(pitch, -gap)).toBeNull();
+      expect(pick(pitch - gap - 1, pitch - gap - 1)).not.toBeNull();
+    });
+  }
 });
 
 describe("a flip's sweep", () => {

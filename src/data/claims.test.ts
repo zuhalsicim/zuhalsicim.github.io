@@ -520,7 +520,7 @@ describe("pinned commits, DOI format, and numeric consistency across audited pro
 describe("voice canon, verbatim bio, and privacy guardrails", () => {
   it("preserves INTRO.en verbatim public bio word-for-word", () => {
     expect(INTRO.en).toBe(
-      "I am a computer scientist and software engineer in Germany. I like problems with elegant solutions, and I have always liked physics, science, and formal reasoning. I want my work to actually matter for people. When I am not working, I spend time with cinema, art, and good deduction puzzles. I care a lot about working with kind, thoughtful people who respect good ideas and take the work seriously.",
+      "I am a computer scientist and software engineer in Germany. I like problems with elegant solutions, and I have always liked physics, science, and formal reasoning. I want my work to actually matter for people. When I am not working, I spend time with cinema, art, and good deduction puzzles.",
     );
   });
 

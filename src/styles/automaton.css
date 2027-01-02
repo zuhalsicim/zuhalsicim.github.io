@@ -6,7 +6,7 @@
  *
  * Values that must match src/automaton/settings.ts (settings.test.ts checks them): the apex at
  * 22cqw, the first cell's row centred, a 4px pitch with 3px cells, the cells' opacity, the poster
- * at 2000px by 284px.
+ * at 2000px by 164px.
  */
 main .automaton {
   grid-column: wide;
@@ -17,7 +17,8 @@ main .automaton {
 
 .automaton-stage {
   position: relative;
-  height: clamp(5.5rem, 4rem + 2.4cqw, 17rem);
+  height: clamp(7.5rem, 6.5rem + 3.75cqw, 9.5rem);
+  cursor: default;
   overflow: hidden;
   background: linear-gradient(to right, var(--band-from), var(--band-to));
 }
@@ -80,7 +81,7 @@ main .automaton {
 .automaton-poster {
   display: none;
   background: url("/automaton-poster.png") no-repeat;
-  background-size: 2000px 284px;
+  background-size: 2000px 164px;
   background-position: 22cqw center;
   background-position: round(22cqw, 1px) center;
   image-rendering: pixelated;
@@ -110,7 +111,7 @@ html[data-automaton="grown"] .automaton[data-band="idle"] .automaton-poster,
   }
 }
 
-.automaton[data-band="done"] .automaton-stage {
+.automaton[data-band="done"] .automaton-stage.over-cell {
   cursor: pointer;
 }
 
@@ -174,6 +175,16 @@ html[data-automaton="grown"] .automaton[data-band="idle"] .automaton-poster,
   background: var(--band-ink);
   border-color: var(--band-ink);
   color: var(--band-from);
+}
+
+/* Keep the rule picker clear of the upper edge of the wedge on small phones. */
+@container (max-width: 24rem) {
+  .automaton-rules {
+    top: 0.35rem;
+    left: 0.4rem;
+    gap: 0.08rem;
+    padding-inline: 0.14rem;
+  }
 }
 
 /* The longer label only where it ends before the cells reach the bottom corner. */

@@ -327,7 +327,26 @@ export function WindTunnelLab({ lang, onUnlockBadge }: Props) {
 
   return (
     <div className="lab-body">
-      <p className="lab-intro">{copy.intro}</p>
+      <div className="experiment-heading">
+        <h3>
+          {
+            {
+              en: "Which shape has the least drag?",
+              de: "Welche Form hat den geringsten Luftwiderstand?",
+              tr: "Hangi şeklin hava direnci en düşük?",
+            }[lang]
+          }
+        </h3>
+        <p>
+          {
+            {
+              en: "Try the wedge and the teardrop, or draw your own shape around the red block.",
+              de: "Testen Sie Keil und Tropfen oder zeichnen Sie eine Form um den roten Block.",
+              tr: "Kama ve damla şekillerini deneyin veya kırmızı bloğun çevresine kendi şeklinizi çizin.",
+            }[lang]
+          }
+        </p>
+      </div>
 
       <div className="lab-stage-wrap">
         <canvas
@@ -506,63 +525,74 @@ export function WindTunnelLab({ lang, onUnlockBadge }: Props) {
         </div>
       </div>
 
-      <div className="lab-sliders">
-        <div className="lab-slider">
-          <div className="lab-slider-head">
-            <label htmlFor={noseId}>{copy.noseLength}</label>
-            <span className="lab-slider-val">{String(nosePct)}%</span>
+      <details className="fold lab-options">
+        <summary>
+          {
+            {
+              en: "Shape and flow settings",
+              de: "Form und Strömung",
+              tr: "Şekil ve akış ayarları",
+            }[lang]
+          }
+        </summary>
+        <p>{copy.intro}</p>
+        <div className="lab-sliders">
+          <div className="lab-slider">
+            <div className="lab-slider-head">
+              <label htmlFor={noseId}>{copy.noseLength}</label>
+              <span className="lab-slider-val">{String(nosePct)}%</span>
+            </div>
+            <input
+              id={noseId}
+              type="range"
+              min={0}
+              max={100}
+              step={5}
+              value={nosePct}
+              onChange={(event) => {
+                handleNoseChange(Number(event.target.value));
+              }}
+            />
           </div>
-          <input
-            id={noseId}
-            type="range"
-            min={0}
-            max={100}
-            step={5}
-            value={nosePct}
-            onChange={(event) => {
-              handleNoseChange(Number(event.target.value));
-            }}
-          />
+
+          <div className="lab-slider">
+            <div className="lab-slider-head">
+              <label htmlFor={tailId}>{copy.tailTaper}</label>
+              <span className="lab-slider-val">{String(tailPct)}%</span>
+            </div>
+            <input
+              id={tailId}
+              type="range"
+              min={0}
+              max={100}
+              step={5}
+              value={tailPct}
+              onChange={(event) => {
+                handleTailChange(Number(event.target.value));
+              }}
+            />
+          </div>
         </div>
 
-        <div className="lab-slider">
-          <div className="lab-slider-head">
-            <label htmlFor={tailId}>{copy.tailTaper}</label>
-            <span className="lab-slider-val">{String(tailPct)}%</span>
-          </div>
-          <input
-            id={tailId}
-            type="range"
-            min={0}
-            max={100}
-            step={5}
-            value={tailPct}
-            onChange={(event) => {
-              handleTailChange(Number(event.target.value));
+        <div className="lab-challenge-row">
+          <button
+            type="button"
+            className={copiedChallenge ? "lab-btn is-copied" : "lab-btn"}
+            onClick={() => {
+              void handleCopyChallenge();
             }}
-          />
-        </div>
-      </div>
-
-      <div className="lab-challenge-row">
-        <button
-          type="button"
-          className={copiedChallenge ? "lab-btn is-copied" : "lab-btn"}
-          onClick={() => {
-            void handleCopyChallenge();
-          }}
-        >
-          {copiedChallenge ? copy.copiedChallenge : copy.copyChallenge}
-        </button>
-        {challenge && (
-          <button type="button" className="lab-btn" onClick={handleLoadChallenge}>
-            {challenge.targetPct !== null
-              ? `${copy.challengeTarget.replace("{drag}", String(challenge.targetPct))} · ${copy.loadChallenge}`
-              : copy.loadChallenge}
+          >
+            {copiedChallenge ? copy.copiedChallenge : copy.copyChallenge}
           </button>
-        )}
-      </div>
-
+          {challenge && (
+            <button type="button" className="lab-btn" onClick={handleLoadChallenge}>
+              {challenge.targetPct !== null
+                ? `${copy.challengeTarget.replace("{drag}", String(challenge.targetPct))} · ${copy.loadChallenge}`
+                : copy.loadChallenge}
+            </button>
+          )}
+        </div>
+      </details>
       <p className="lab-footer-link">
         <a href="https://zuhalsicimkaradavut.com/tunnel-taught/">
           {copy.fullTunnel} <span aria-hidden="true">→</span>

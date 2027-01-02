@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { OpenSource } from "../components/OpenSource.tsx";
 import { SITE_URL } from "../config.ts";
 import { cvContent, cvText } from "../data/cv.ts";
-import { PULL_REQUESTS } from "../data/open-source.ts";
+import { ADDITIONAL_PRS, PULL_REQUESTS } from "../data/open-source.ts";
 import { HOURS, INTERESTS, PERSON, cvFor } from "../data/profile.ts";
 import { sitemap } from "../entry-server.tsx";
 import { Head } from "../head.tsx";
@@ -143,12 +143,14 @@ describe("links between the profile, application documents and research", () => 
   it("shows a short list of merged work and keeps every PR accessible once", () => {
     const page = parse(renderToStaticMarkup(<OpenSource lang="en" />));
     const listed = Array.from(page.querySelectorAll("tbody a"), (a) => a.getAttribute("href"));
-    expect(listed.sort()).toEqual(PULL_REQUESTS.map((p) => p.url).sort());
-    const featured = Array.from(page.querySelectorAll("#open-source > table tbody a"), (a) =>
-      a.getAttribute("href"),
+    expect(new Set(listed).size).toBe(listed.length);
+    expect(listed.sort()).toEqual([...PULL_REQUESTS, ...ADDITIONAL_PRS].map((p) => p.url).sort());
+    const featured = Array.from(
+      page.querySelectorAll(".contribution .link-row a:first-of-type"),
+      (a) => a.getAttribute("href"),
     );
     expect(featured).toHaveLength(5);
-    expect(featured[0]).toBe("https://github.com/tum-pbs/PhiFlow/pull/219");
+    expect(featured[0]).toBe("https://github.com/pyro-ppl/numpyro/pull/2511");
     for (const url of featured)
       expect(PULL_REQUESTS.find((p) => p.url === url)?.state).toBe("merged");
   });

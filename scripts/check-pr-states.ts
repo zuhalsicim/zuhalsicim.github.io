@@ -3,7 +3,9 @@
 
 // Compares each pull request's state on the site with its state on GitHub. Runs weekly in CI, so
 // a merge or a close shows up as a failing run instead of an outdated line on the site.
-import { PULL_REQUESTS } from "../src/data/open-source.ts";
+import { ADDITIONAL_PRS, PULL_REQUESTS } from "../src/data/open-source.ts";
+
+const allPulls = [...PULL_REQUESTS, ...ADDITIONAL_PRS];
 
 interface GitHubPull {
   readonly state: "open" | "closed";
@@ -20,7 +22,7 @@ const headers: Record<string, string> = { accept: "application/vnd.github+json" 
 if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
 const changed: string[] = [];
-for (const pull of PULL_REQUESTS) {
+for (const pull of allPulls) {
   const response = await fetch(apiUrl(pull.url), { headers });
   if (!response.ok) throw new Error(`${pull.url}: GitHub answered ${String(response.status)}`);
   const actual = (await response.json()) as GitHubPull;
@@ -33,4 +35,4 @@ if (changed.length > 0) {
   console.error(changed.join("\n"));
   process.exit(1);
 }
-console.log(`All ${String(PULL_REQUESTS.length)} pull request states match GitHub.`);
+console.log(`All ${String(allPulls.length)} pull request states match GitHub.`);

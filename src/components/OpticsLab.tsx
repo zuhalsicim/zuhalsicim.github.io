@@ -104,53 +104,25 @@ export function OpticsLab({ lang, onUnlockBadge }: Props) {
 
   return (
     <div className="lab-body">
-      <p className="lab-intro">{copy.intro}</p>
-
-      <div className="lab-predict" role="group" aria-label={copy.predictPrompt}>
-        <p className="lab-predict-prompt">{copy.predictPrompt}</p>
-        <div className="lab-control-group">
-          <button
-            type="button"
-            className="lab-btn"
-            aria-pressed={guess === "clean"}
-            onClick={() => {
-              setGuess("clean");
-            }}
-          >
-            {copy.predictStayClean}
-          </button>
-          <button
-            type="button"
-            className="lab-btn"
-            aria-pressed={guess === "blur"}
-            onClick={() => {
-              setGuess("blur");
-            }}
-          >
-            {copy.predictBlur}
-          </button>
-          <button
-            type="button"
-            className="lab-btn"
-            aria-pressed={guess === "wrap"}
-            onClick={() => {
-              setGuess("wrap");
-              setZMm(70);
-            }}
-          >
-            {copy.predictWrap}
-          </button>
-        </div>
-        {guess !== null && (
-          <p
-            className={
-              guess === "wrap" ? "bug-puzzle-feedback is-correct" : "bug-puzzle-feedback is-wrong"
-            }
-            role="status"
-          >
-            {guess === "wrap" ? copy.predictRight : copy.predictWrong}
-          </p>
-        )}
+      <div className="experiment-heading">
+        <h3>
+          {
+            {
+              en: "When does the beam wrap around?",
+              de: "Wann erscheint der Strahl am gegenüberliegenden Rand?",
+              tr: "Işın ne zaman karşı kenardan geri gelir?",
+            }[lang]
+          }
+        </h3>
+        <p>
+          {
+            {
+              en: "Increase the distance from 10 to 70 mm. Compare the FFT result with the exact beam.",
+              de: "Erhöhen Sie die Entfernung von 10 auf 70 mm. Vergleichen Sie FFT und exakte Lösung.",
+              tr: "Mesafeyi 10 mm’den 70 mm’ye çıkarın. FFT sonucunu kesin çözümle karşılaştırın.",
+            }[lang]
+          }
+        </p>
       </div>
 
       <div className="lab-stage-wrap">
@@ -265,6 +237,64 @@ export function OpticsLab({ lang, onUnlockBadge }: Props) {
         </div>
       </div>
 
+      <details className="fold lab-options">
+        <summary>
+          {
+            {
+              en: "About the optical model",
+              de: "Zum optischen Modell",
+              tr: "Optik model hakkında",
+            }[lang]
+          }
+        </summary>
+        <p>{copy.intro}</p>
+        <div className="lab-predict" role="group" aria-label={copy.predictPrompt}>
+          <p className="lab-predict-prompt">{copy.predictPrompt}</p>
+          <div className="lab-control-group">
+            <button
+              type="button"
+              className="lab-btn"
+              aria-pressed={guess === "clean"}
+              onClick={() => {
+                setGuess("clean");
+              }}
+            >
+              {copy.predictStayClean}
+            </button>
+            <button
+              type="button"
+              className="lab-btn"
+              aria-pressed={guess === "blur"}
+              onClick={() => {
+                setGuess("blur");
+              }}
+            >
+              {copy.predictBlur}
+            </button>
+            <button
+              type="button"
+              className="lab-btn"
+              aria-pressed={guess === "wrap"}
+              onClick={() => {
+                setGuess("wrap");
+                setZMm(70);
+              }}
+            >
+              {copy.predictWrap}
+            </button>
+          </div>
+          {guess !== null && (
+            <p
+              className={
+                guess === "wrap" ? "bug-puzzle-feedback is-correct" : "bug-puzzle-feedback is-wrong"
+              }
+              role="status"
+            >
+              {guess === "wrap" ? copy.predictRight : copy.predictWrong}
+            </p>
+          )}
+        </div>
+      </details>
       <p className="lab-footer-link">
         <a href={projectHref}>
           {copy.caseStudy} <span aria-hidden="true">→</span>

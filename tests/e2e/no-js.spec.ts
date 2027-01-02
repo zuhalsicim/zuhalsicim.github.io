@@ -7,7 +7,7 @@ test("without JavaScript the whole page is readable and nothing is hidden", asyn
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Projects" })).toBeVisible();
   const cards = page.locator(".card");
-  await expect(cards).toHaveCount(13);
+  await expect(cards).toHaveCount(20);
   await cards.last().scrollIntoViewIfNeeded();
   await expect(cards.last()).toBeVisible();
   await expect(page.locator(".hero-poster")).toBeVisible();
@@ -20,7 +20,7 @@ test("without JavaScript the whole page is readable and nothing is hidden", asyn
 
 test("the tool list and its direct links work without JavaScript", async ({ page }) => {
   await page.goto("/");
-  const tools = page.locator("#skills details");
+  const tools = page.locator("#skills .by-tool");
   await tools.locator("summary").focus();
   await page.keyboard.press("Enter");
   const scipy = tools.getByRole("link", { name: "SciPy", exact: true });
@@ -55,7 +55,7 @@ test("a visitor can read the complete PR record and reach my email and CV withou
 }) => {
   await page.goto("/");
   const section = page.locator("#open-source");
-  const extra = section.locator("details").first();
+  const extra = section.locator("details.pr-archive").first();
   const link = extra.locator("tbody a").first();
   await expect(link).toBeHidden();
   await extra.locator("summary").focus();

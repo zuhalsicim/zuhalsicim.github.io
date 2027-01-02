@@ -177,20 +177,32 @@ test("a later page in the same tab shows the grown band at once", async ({ page 
   expect(states).not.toContain("running");
 });
 
-test("clicking the grown band flips a cell and shows what changes", async ({ page }) => {
+test("only painted squares can start a change on the grown band", async ({ page }) => {
   await page.goto("/");
   test.skip(!(await canAnimate(page)), "this browser cannot animate elements");
   const band = page.locator(".automaton");
   await expect(band).toHaveAttribute("data-band", "done", { timeout: GROWN_WITHIN });
-  const box = await page.locator(".automaton-stage").boundingBox();
+  const stage = page.locator(".automaton-stage");
+  const box = await stage.boundingBox();
   if (!box) throw new Error("The band has no box");
+  const seedX = box.x + box.width * 0.22 + 1;
+  const seedY = box.y + box.height / 2 - 1;
+  const point = async (clientX: number, clientY: number, cursor: string) => {
+    await stage.dispatchEvent("pointermove", { clientX, clientY });
+    await expect(stage).toHaveCSS("cursor", cursor);
+    await stage.dispatchEvent("click", { clientX, clientY });
+  };
+  // Above the wedge, then a dark cell between the two lit edges of generation two.
+  await point(seedX + 4, box.y + 10, "default");
+  await point(seedX + 8, seedY, "default");
+  // The unlit pixel between adjacent columns must not activate either square.
+  await point(Math.round(seedX) + 2, seedY, "default");
+  await expect(band.locator(".automaton-more")).toBeEmpty();
   // A dispatched click: a real one is also the page's first interaction and starts the wave hero,
   // whose start-up blocks the main thread of CI's software-rendered Firefox and WebKit for
   // seconds, longer than the flip is shown, so no screenshot would come in time.
-  await page.locator(".automaton-stage").dispatchEvent("click", {
-    clientX: box.x + box.width * 0.4,
-    clientY: box.y + box.height * 0.4,
-  });
+  await point(seedX, seedY, "pointer");
+  await expect(band.locator(".automaton-more")).toContainText("0→");
   await expect
     .poll(async () => (await measure(page, 0.4, 1)).orange, { intervals: [100], timeout: 3000 })
     .toBeGreaterThan(0.05);
@@ -200,7 +212,7 @@ test("clicking the grown band flips a cell and shows what changes", async ({ pag
 
 test("the explanation states the rule as its table", async ({ page }) => {
   await page.goto("/");
-  const table = page.locator(".rule-table");
+  const table = page.locator('.rule-table[data-rule-table="30"]');
   await expect(table.locator("tr").first().locator("code")).toHaveText([
     "111",
     "110",
@@ -222,7 +234,5 @@ test("the explanation states the rule as its table", async ({ page }) => {
     "0",
   ]);
   await page.getByRole("link", { name: /^Rule 30/ }).click();
-  await expect(
-    page.getByRole("heading", { name: "Rule 30: the band at the top" }),
-  ).toBeInViewport();
+  await expect(page.getByRole("heading", { name: "How the banner works" })).toBeInViewport();
 });

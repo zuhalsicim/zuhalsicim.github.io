@@ -16,7 +16,7 @@ export interface PullRequest {
 }
 
 /** Checked with `gh pr view` on this date; scripts/check-pr-states.ts compares it with GitHub again. */
-export const PR_STATES_CHECKED = "2026-12-31";
+export const PR_STATES_CHECKED = "2027-01-02";
 
 export const PULL_REQUESTS: readonly PullRequest[] = [
   {
@@ -1237,3 +1237,217 @@ export const PULL_REQUESTS: readonly PullRequest[] = [
     },
   },
 ];
+
+/** Additional public PRs, including directories. Keep separate from the reviewed contributions in the CV. Original titles are in English. */
+export const ADDITIONAL_PRS: readonly PullRequest[] = [
+  {
+    repo: "up-for-grabs.net",
+    number: 6891,
+    url: "https://github.com/up-for-grabs/up-for-grabs.net/pull/6891",
+    state: "merged",
+    merged: "2026-12-28",
+    what: title("Add sql-rewrite-scorecard"),
+  },
+  {
+    repo: "agentic-web",
+    number: 442,
+    url: "https://github.com/cognizant-ai-labs/agentic-web/pull/442",
+    state: "merged",
+    merged: "2026-12-29",
+    what: title("Add ProofGate Desk to Agentic Websites directory"),
+  },
+  {
+    repo: "agentic-web",
+    number: 432,
+    url: "https://github.com/cognizant-ai-labs/agentic-web/pull/432",
+    state: "merged",
+    merged: "2026-12-27",
+    what: title("Add RigForge Open to Agentic Websites directory"),
+  },
+  {
+    repo: "cookbook",
+    number: 162,
+    url: "https://github.com/Liquid4All/cookbook/pull/162",
+    state: "merged",
+    merged: "2026-12-14",
+    what: title("Add Tunnel-Taught to Community Projects"),
+  },
+  {
+    repo: "awesome-reinforcement-learning",
+    number: 35,
+    url: "https://github.com/awelist/awesome-reinforcement-learning/pull/35",
+    state: "merged",
+    merged: "2026-12-19",
+    what: title("Add Tunnel-Taught under Tools and Environments"),
+  },
+  {
+    repo: "optimum-quanto",
+    number: 461,
+    url: "https://github.com/huggingface/optimum-quanto/pull/461",
+    state: "open",
+    what: title(
+      "fix: guard zero scale in quantize_symmetric FP8 and handle axis=None in MaxOptimizer",
+    ),
+  },
+  {
+    repo: "constellaration",
+    number: 253,
+    url: "https://github.com/proximafusion/constellaration/pull/253",
+    state: "open",
+    what: title("Fix zero-denominator and Chebyshev boundary NaN gradients and length validation"),
+  },
+  {
+    repo: "graphify",
+    number: 6429,
+    url: "https://github.com/Graphify-Labs/graphify/pull/6429",
+    state: "open",
+    what: title("fix(sql): support MySQL backtick identifiers in error recovery and masking"),
+  },
+  {
+    repo: "build-your-own-x",
+    number: 2180,
+    url: "https://github.com/codecrafters-io/build-your-own-x/pull/2180",
+    state: "open",
+    what: title("Add Python Lattice-Boltzmann wind tunnel tutorial to Physics Engine"),
+  },
+  {
+    repo: "coilstellaration",
+    number: 37,
+    url: "https://github.com/proximafusion/coilstellaration/pull/37",
+    state: "open",
+    what: title("Scale pruned_min_distance lower-bound slack with dtype epsilon"),
+  },
+  {
+    repo: "anemoi-core",
+    number: 1722,
+    url: "https://github.com/ecmwf/anemoi-core/pull/1722",
+    state: "open",
+    what: title("fix(training): guard zero gradients in GraphVariogramScoreLoss and RMSELoss"),
+  },
+  {
+    repo: "langfuse-docs",
+    number: 5041,
+    url: "https://github.com/langfuse/langfuse-docs/pull/5041",
+    state: "open",
+    what: title("docs(integrations): add Release Gate statistical CI integration guide"),
+  },
+  {
+    repo: "cookbook",
+    number: 406,
+    url: "https://github.com/huggingface/cookbook/pull/406",
+    state: "open",
+    what: title("Add recipe: auditing quantized SciML models for physical and ranking drift"),
+  },
+  {
+    repo: "pgai-blueprints",
+    number: 10,
+    url: "https://github.com/EnterpriseDB/pgai-blueprints/pull/10",
+    state: "open",
+    what: title(
+      "fix(bfsi-fraud-detection): match reranker index order to array_agg in hybrid search",
+    ),
+  },
+  {
+    repo: "llama.cpp",
+    number: 36210,
+    url: "https://github.com/ggml-org/llama.cpp/pull/36210",
+    state: "open",
+    what: title("sycl : add binary release install/uninstall scripts for Ubuntu and Windows"),
+  },
+  {
+    repo: "tinygrad",
+    number: 20034,
+    url: "https://github.com/tinygrad/tinygrad/pull/20034",
+    state: "open",
+    what: title("rdna4 emulator: run all runtime tests in CI"),
+  },
+  {
+    repo: "PhiML",
+    number: 20,
+    url: "https://github.com/tum-pbs/PhiML/pull/20",
+    state: "open",
+    what: title("Fix cluster preconditioner for rank-deficient linear solves"),
+  },
+  {
+    repo: "sdk-python",
+    number: 354,
+    url: "https://github.com/cloudevents/sdk-python/pull/354",
+    state: "open",
+    what: title(
+      "feat(json): add overridable _dumps/_loads hooks and constructor args/kwargs on JSONFormat",
+    ),
+  },
+  {
+    repo: "awesome-sqlite",
+    number: 111,
+    url: "https://github.com/planetopendata/awesome-sqlite/pull/111",
+    state: "open",
+    what: title("Add sql-rewrite-scorecard to Misc"),
+  },
+  {
+    repo: "awesome-mysql",
+    number: 239,
+    url: "https://github.com/shlomi-noach/awesome-mysql/pull/239",
+    state: "open",
+    what: title("Add sql-rewrite-scorecard to Incubating"),
+  },
+  {
+    repo: "awesome-sql",
+    number: 115,
+    url: "https://github.com/danhuss/awesome-sql/pull/115",
+    state: "open",
+    what: title("Add sql-rewrite-scorecard to Tools"),
+  },
+  {
+    repo: "awesome-for-beginners",
+    number: 2259,
+    url: "https://github.com/MunGell/awesome-for-beginners/pull/2259",
+    state: "open",
+    what: title("[data.json] Add sql-rewrite-scorecard"),
+  },
+  {
+    repo: "marketplace",
+    number: 27,
+    url: "https://github.com/lemonade-sdk/marketplace/pull/27",
+    state: "open",
+    what: title("Add Lemonade OmniPulse Studio to the marketplace"),
+  },
+  {
+    repo: "webgpu-samples",
+    number: 576,
+    url: "https://github.com/webgpu/webgpu-samples/pull/576",
+    state: "open",
+    what: title("Add external Tunnel-Taught wind tunnel sample"),
+  },
+  {
+    repo: "awesome-physics",
+    number: 38,
+    url: "https://github.com/wbierbower/awesome-physics/pull/38",
+    state: "open",
+    what: title("Add Tunnel-Taught to Fluid Mechanics"),
+  },
+  {
+    repo: "awesome-scientific-machine-learning",
+    number: 17,
+    url: "https://github.com/MartinuzziFrancesco/awesome-scientific-machine-learning/pull/17",
+    state: "open",
+    what: title("[SOFTWARE] Add Tunnel-Taught"),
+  },
+  {
+    repo: "awesome-webgpu",
+    number: 161,
+    url: "https://github.com/mikbry/awesome-webgpu/pull/161",
+    state: "open",
+    what: title("Add Tunnel-Taught WebGPU Wind Tunnel demo"),
+  },
+  {
+    repo: "awesome-mcp-servers",
+    number: 21572,
+    url: "https://github.com/punkpeye/awesome-mcp-servers/pull/21572",
+    state: "open",
+    what: title("Add zuhalsicim/sim-tools-mcp under Research"),
+  },
+];
+function title(en: string) {
+  return { en, de: en, tr: en };
+}

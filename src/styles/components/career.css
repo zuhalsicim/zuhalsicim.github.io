@@ -429,7 +429,35 @@
   }
 
   @media (max-width: 22rem) {
+    .topbar .segmented span {
+      padding-inline: 0.31rem;
+    }
+
+    .topbar .launcher {
+      padding-inline: 0.45rem;
+    }
+
+    .profile-intro {
+      margin-top: 1rem;
+    }
+
+    .profile-intro .role,
+    .profile-intro .lede {
+      margin-top: 0.7rem;
+      font-size: 1rem;
+    }
+
+    .profile-intro .place {
+      margin-top: 0.25rem;
+      font-size: 0.875rem;
+    }
+
+    .profile-intro .lede {
+      line-height: 1.4;
+    }
+
     .profile-intro .intro-actions {
+      margin-top: 0.8rem;
       display: flex;
       gap: 0.5rem;
     }
@@ -452,7 +480,6 @@
 
 @media print {
   .role-fit,
-  #about,
   .career-actions {
     display: none;
   }

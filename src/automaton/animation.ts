@@ -54,6 +54,27 @@ export function windowAt(width: number, right: number): { outer: string; inner: 
   };
 }
 
+/** Invert paintCells in canvas pixels. Only lit squares with room for a sweep are targets. */
+export function litCellAt(
+  geometry: Layout,
+  rows: readonly Uint8Array[],
+  x: number,
+  y: number,
+): { generation: number; cell: number } | null {
+  const { apexX, centreY, pitch, gap, generations, width, height } = geometry;
+  if (x < apexX || x >= width || y < 0 || y >= height) return null;
+  const generation = Math.floor((x - apexX) / pitch);
+  const column = rows[generation];
+  if (!column || generation >= generations - 1) return null;
+  const row = Math.floor((y - centreY) / pitch);
+  const cell = (column.length - 1) / 2 + row;
+  if (column[cell] !== 1) return null;
+  // Subtract the square's origin so rows above the centre work just like those below.
+  const side = pitch - gap;
+  if (x - (apexX + generation * pitch) >= side || y - (centreY + row * pitch) >= side) return null;
+  return { generation, cell };
+}
+
 /**
  * Paints a square for every 1 in `rows` (row k is generation `first + k`) onto `context`, which
  * covers the band. Each cell becomes one pixel of a small image that is scaled up to the cell pitch

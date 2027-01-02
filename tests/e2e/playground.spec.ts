@@ -19,11 +19,14 @@ test("experience precedes the wave PDE and playground, which unlocks badges acro
   expect(positions.background).toBeGreaterThan(0);
   expect(positions.hero).toBeGreaterThan(positions.background);
 
-  // Follow the introduction to the simulation it describes.
+  // The selected work links still lead to both the research and the live experiments.
   const playground = page.locator("#playground");
-  const tunnel = page.locator(".profile-intro .lede").getByRole("link", { name: "wind tunnel" });
-  await expect(tunnel).toHaveAttribute("href", "#playground");
-  await tunnel.click();
+  const links = page.locator("#highlights .proof-strip");
+  await expect(links.getByRole("link", { name: "Wind tunnel" })).toHaveAttribute(
+    "href",
+    /\/tunnel-taught\/$/,
+  );
+  await links.locator('a[href="#playground"]').click();
   await expect(playground).toBeInViewport();
   await expect(playground.locator(".wind-canvas")).toBeVisible();
 
@@ -35,19 +38,19 @@ test("experience precedes the wave PDE and playground, which unlocks badges acro
   );
 
   // Switch to Float32 Freeze and confirm Precision Detective unlocks.
-  await playground.getByRole("tab", { name: "Float32 Freeze" }).click();
+  await playground.getByRole("tab", { name: "Float32" }).click();
   await expect(playground.getByRole("button", { name: "288 K (Earth, Freezes)" })).toBeVisible();
   await expect(playground.locator(".badge-tray-count")).toContainText("1 / 7");
 
   // Switch to Spot the Bug and catch PhiFlow #219.
-  await playground.getByRole("tab", { name: "Spot the Bug" }).click();
+  await playground.getByRole("tab", { name: "Find the bug" }).click();
   await playground
     .getByRole("button", { name: /v4 = make_incompressible\(v \+ dt \* rhs2\)/ })
     .click();
   await expect(playground.locator(".badge-tray-count")).toContainText("2 / 7");
 
   // Switch to Optical Aliasing and cross 40.4 mm.
-  await playground.getByRole("tab", { name: "Optical Aliasing" }).click();
+  await playground.getByRole("tab", { name: "Optics" }).click();
   await playground.getByRole("button", { name: "70 mm (Aliased)" }).click();
   await expect(playground.locator(".badge-tray-count")).toContainText("3 / 7");
 
@@ -58,7 +61,7 @@ test("experience precedes the wave PDE and playground, which unlocks badges acro
 
 test("playground localizes cleanly in German and Turkish", async ({ page }) => {
   await page.goto("/de/");
-  await expect(page.getByRole("heading", { name: "Interaktives Labor" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Experimente" })).toBeVisible();
   await page.goto("/tr/");
-  await expect(page.getByRole("heading", { name: "Etkileşimli laboratuvar" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Deneyler" })).toBeVisible();
 });

@@ -32,11 +32,11 @@ describe("Playground", () => {
     const user = userEvent.setup();
     render(<Playground lang="en" />);
 
-    const windTab = screen.getByRole("tab", { name: "Wind Tunnel" });
-    const floatTab = screen.getByRole("tab", { name: "Float32 Freeze" });
-    const bugTab = screen.getByRole("tab", { name: "Spot the Bug" });
-    const opticsTab = screen.getByRole("tab", { name: "Optical Aliasing" });
-    const qecTab = screen.getByRole("tab", { name: "QEC Surface Code" });
+    const windTab = screen.getByRole("tab", { name: "Wind tunnel" });
+    const floatTab = screen.getByRole("tab", { name: "Float32" });
+    const bugTab = screen.getByRole("tab", { name: "Find the bug" });
+    const opticsTab = screen.getByRole("tab", { name: "Optics" });
+    const qecTab = screen.getByRole("tab", { name: "Surface code" });
 
     expect(windTab.getAttribute("aria-selected")).toBe("true");
     expect(screen.getByText("0 / 7 badges unlocked")).toBeTruthy();
@@ -56,7 +56,7 @@ describe("Playground", () => {
     const user = userEvent.setup();
     render(<Playground lang="en" />);
 
-    await user.click(screen.getByRole("tab", { name: "Spot the Bug" }));
+    await user.click(screen.getByRole("tab", { name: "Find the bug" }));
     const buggyLine = await screen.findByRole(
       "button",
       { name: /v4 = make_incompressible\(v \+ dt \* rhs2\)/ },
@@ -74,7 +74,7 @@ describe("Playground", () => {
     const user = userEvent.setup();
     render(<Playground lang="en" />);
 
-    await user.click(screen.getByRole("tab", { name: "Optical Aliasing" }));
+    await user.click(screen.getByRole("tab", { name: "Optics" }));
     const aliasedBtn = await screen.findByRole(
       "button",
       { name: "70 mm (Aliased)" },
@@ -92,7 +92,7 @@ describe("Playground", () => {
     const user = userEvent.setup();
     render(<Playground lang="en" />);
 
-    await user.click(screen.getByRole("tab", { name: "QEC Surface Code" }));
+    await user.click(screen.getByRole("tab", { name: "Surface code" }));
     await waitFor(
       () => {
         expect(screen.getByText("1 / 7 badges unlocked")).toBeTruthy();
@@ -104,11 +104,11 @@ describe("Playground", () => {
 
   it("renders German and Turkish headers and badge counters", () => {
     const { rerender } = render(<Playground lang="de" />);
-    expect(screen.getByRole("heading", { name: "Interaktives Labor" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Experimente" })).toBeTruthy();
     expect(screen.getByText("0 / 7 Abzeichen freigeschaltet")).toBeTruthy();
 
     rerender(<Playground lang="tr" />);
-    expect(screen.getByRole("heading", { name: "Etkileşimli laboratuvar" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Deneyler" })).toBeTruthy();
     expect(screen.getByText("0 / 7 rozet açıldı")).toBeTruthy();
   });
 });

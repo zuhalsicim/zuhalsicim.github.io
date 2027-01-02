@@ -34,7 +34,7 @@ interface LabProps {
 
 interface ShellCopy {
   readonly title: string;
-  readonly lede: string;
+
   readonly tablistLabel: string;
   readonly tabs: Readonly<Record<TabId, string>>;
   readonly badgesHeading: string;
@@ -52,17 +52,17 @@ interface ShellCopy {
 
 const SHELL_COPY: Readonly<Record<Lang, ShellCopy>> = {
   en: {
-    title: "Interactive playground",
-    lede: "Five live experiments behind my projects: sculpt a low-drag fairing in a fluid solver, freeze float32 diffusion, catch a silent bug, trigger optical FFT aliasing, and decode planar surface-code QEC errors.",
+    title: "Experiments",
+
     tablistLabel: "Interactive labs",
     tabs: {
-      wind: "Wind Tunnel",
-      float32: "Float32 Freeze",
-      bugs: "Spot the Bug",
-      optics: "Optical Aliasing",
-      qec: "QEC Surface Code",
+      wind: "Wind tunnel",
+      float32: "Float32",
+      bugs: "Find the bug",
+      optics: "Optics",
+      qec: "Surface code",
     },
-    badgesHeading: "Lab badges",
+    badgesHeading: "Challenges",
     badgesCount: "{count} / 7 badges unlocked",
     badgeUnlockedPrefix: "Badge unlocked:",
     badges: {
@@ -105,17 +105,17 @@ const SHELL_COPY: Readonly<Record<Lang, ShellCopy>> = {
     soundOn: "Sound on",
   },
   de: {
-    title: "Interaktives Labor",
-    lede: "Fünf Live-Experimente aus meinen Projekten: eine strömungsgünstige Verkleidung im Windkanal formen, float32 einfrieren, einen stillen Fehler finden, optisches FFT-Aliasing auslösen und Surface-Code-QEC-Fehler korrigieren.",
+    title: "Experimente",
+
     tablistLabel: "Interaktive Labore",
     tabs: {
       wind: "Windkanal",
-      float32: "Float32-Stillstand",
+      float32: "Float32",
       bugs: "Fehler finden",
-      optics: "Optik-Aliasing",
-      qec: "QEC Surface Code",
+      optics: "Optik",
+      qec: "Oberflächencode",
     },
-    badgesHeading: "Labor-Abzeichen",
+    badgesHeading: "Aufgaben",
     badgesCount: "{count} / 7 Abzeichen freigeschaltet",
     badgeUnlockedPrefix: "Abzeichen freigeschaltet:",
     badges: {
@@ -159,15 +159,15 @@ const SHELL_COPY: Readonly<Record<Lang, ShellCopy>> = {
     soundOn: "Ton an",
   },
   tr: {
-    title: "Etkileşimli laboratuvar",
-    lede: "Projelerimin arkasındaki beş canlı deney: akışkan çözücüde düşük sürüklenmeli kaporta tasarlayın, float32 difüzyonunu dondurun, sessiz bir hatayı yakalayın, optik FFT örtüşmesini görün ve yüzey kodu QEC hatalarını çözün.",
+    title: "Deneyler",
+
     tablistLabel: "Etkileşimli laboratuvarlar",
     tabs: {
-      wind: "Rüzgar Tüneli",
-      float32: "Float32 Donması",
-      bugs: "Hatayı Bul",
-      optics: "Optik Örtüşme",
-      qec: "QEC Yüzey Kodu",
+      wind: "Rüzgâr tüneli",
+      float32: "Float32",
+      bugs: "Hatayı bul",
+      optics: "Optik",
+      qec: "Yüzey kodu",
     },
     badgesHeading: "Laboratuvar rozetleri",
     badgesCount: "{count} / 7 rozet açıldı",
@@ -332,51 +332,6 @@ export function Playground({ lang }: { readonly lang: Lang }) {
       aria-labelledby="playground-title"
     >
       <h2 id="playground-title">{copy.title}</h2>
-      <p className="section-lede playground-lede">{copy.lede}</p>
-
-      <div className="badge-tray" role="group" aria-label={copy.badgesHeading}>
-        <div className="badge-tray-head">
-          <span className="badge-tray-count">{badgeCountText}</span>
-          <span className="badge-toast" role="status" aria-live="polite">
-            {announcement}
-          </span>
-          <button
-            type="button"
-            className="sound-toggle needs-js"
-            aria-pressed={soundOn}
-            onClick={() => {
-              const next = !soundOn;
-              setSoundOn(next);
-              if (next) {
-                void import("../lib/sound.ts").then((mod) => {
-                  mod.playCue("tick");
-                });
-              }
-            }}
-          >
-            {soundOn ? copy.soundOn : copy.soundOff}
-          </button>
-        </div>
-        <ul className="badge-list">
-          {BADGE_IDS.map((id) => {
-            const unlocked = badges.includes(id);
-            const meta = copy.badges[id];
-            return (
-              <li
-                key={id}
-                className={unlocked ? "badge-pill is-unlocked" : "badge-pill"}
-                title={meta.hint}
-              >
-                <span className="badge-dot" aria-hidden="true">
-                  {unlocked ? "✓" : ""}
-                </span>
-                <span>{meta.name}</span>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
       <div className="playground-tabs needs-js" role="tablist" aria-label={copy.tablistLabel}>
         {TAB_IDS.map((id, index) => {
           const selected = activeTab === id;
@@ -406,11 +361,9 @@ export function Playground({ lang }: { readonly lang: Lang }) {
           );
         })}
       </div>
-
       <noscript>
         <p className="note">{copy.noJsFallback}</p>
       </noscript>
-
       <div
         id={`${baseId}-panel-${activeTab}`}
         role="tabpanel"
@@ -469,6 +422,56 @@ export function Playground({ lang }: { readonly lang: Lang }) {
             </div>
           ))}
       </div>
+      <details className="fold challenges needs-js">
+        <summary>
+          <span>
+            {copy.badgesHeading} <small className="badge-tray-count">{badgeCountText}</small>
+          </span>
+        </summary>{" "}
+        <div className="badge-tray" role="group" aria-label={copy.badgesHeading}>
+          <div className="badge-tray-head">
+            <span className="badge-toast" role="status" aria-live="polite">
+              {announcement}
+            </span>
+            <button
+              type="button"
+              className="sound-toggle needs-js"
+              aria-pressed={soundOn}
+              onClick={() => {
+                const next = !soundOn;
+                setSoundOn(next);
+                if (next) {
+                  void import("../lib/sound.ts").then((mod) => {
+                    mod.playCue("tick");
+                  });
+                }
+              }}
+            >
+              {soundOn ? copy.soundOn : copy.soundOff}
+            </button>
+          </div>
+          <ul className="badge-list">
+            {BADGE_IDS.map((id) => {
+              const unlocked = badges.includes(id);
+              const meta = copy.badges[id];
+              return (
+                <li
+                  key={id}
+                  className={unlocked ? "badge-pill is-unlocked" : "badge-pill"}
+                  title={meta.hint}
+                >
+                  <span className="badge-dot" aria-hidden="true">
+                    {unlocked ? "✓" : ""}
+                  </span>
+                  <span>
+                    <strong>{meta.name}</strong> {meta.hint}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </details>{" "}
     </section>
   );
 }

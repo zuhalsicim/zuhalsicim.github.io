@@ -79,7 +79,7 @@ export const PROJECT_SLUGS = [
 
 export type ProjectSlug = (typeof PROJECT_SLUGS)[number];
 
-export type ProjectTopic = "science" | "formal-data" | "systems";
+export type ProjectTopic = "science" | "ml" | "formal-data" | "systems";
 
 interface AnalysisPoint {
   readonly label: string;

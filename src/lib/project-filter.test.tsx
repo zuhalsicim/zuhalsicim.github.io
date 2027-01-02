@@ -4,6 +4,8 @@
 // @vitest-environment jsdom
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
+import { ARTICLES, DEMOS } from "../data/pending.ts";
+import { MORE_REPOS } from "../data/profile.ts";
 import { Home } from "../pages/Home.tsx";
 import { enhanceProjectFilters } from "./project-filter.ts";
 
@@ -12,12 +14,28 @@ describe("enhanceProjectFilters", () => {
     document.body.innerHTML = "";
   });
 
-  it("shows 6 flagship projects initially, expands all 13 on demand, and filters by topic", () => {
+  it.each(["en", "de", "tr"] as const)(
+    "keeps the complete archive and demos available in %s without scripting",
+    (lang) => {
+      document.body.innerHTML = renderToStaticMarkup(<Home lang={lang} />);
+      expect(document.querySelectorAll(".skill-stories li")).toHaveLength(22);
+      expect(document.querySelectorAll(".repo-links li")).toHaveLength(MORE_REPOS.length);
+      expect(document.querySelectorAll("#article a")).toHaveLength(ARTICLES.length);
+      const links = [...document.querySelectorAll("#projects a")].map((a) =>
+        a.getAttribute("href"),
+      );
+      for (const demo of DEMOS.filter((d) => d.live)) {
+        expect(links).toContain("https://huggingface.co/spaces/" + demo.space);
+      }
+    },
+  );
+
+  it("shows 6 flagship projects initially, expands all 20 on demand, and filters by topic", () => {
     document.body.innerHTML = renderToStaticMarkup(<Home lang="en" />);
     enhanceProjectFilters();
 
     const cards = [...document.querySelectorAll<HTMLElement>("#projects .card[data-topic]")];
-    expect(cards).toHaveLength(13);
+    expect(cards).toHaveLength(20);
     expect(cards.filter((card) => !card.hidden)).toHaveLength(6);
 
     const showAllBtn = document.querySelector<HTMLButtonElement>("button[data-show-all-projects]");
@@ -39,16 +57,16 @@ describe("enhanceProjectFilters", () => {
     scienceBtn?.click();
     expect(scienceBtn?.getAttribute("aria-pressed")).toBe("true");
     expect(allBtn?.getAttribute("aria-pressed")).toBe("false");
-    expect(cards.filter((card) => !card.hidden)).toHaveLength(5);
+    expect(cards.filter((card) => !card.hidden)).toHaveLength(8);
     expect(showAllBtn?.hidden).toBe(true);
 
     formalBtn?.click();
     expect(formalBtn?.getAttribute("aria-pressed")).toBe("true");
-    expect(cards.filter((card) => !card.hidden)).toHaveLength(4);
+    expect(cards.filter((card) => !card.hidden)).toHaveLength(6);
 
     systemsBtn?.click();
     expect(systemsBtn?.getAttribute("aria-pressed")).toBe("true");
-    expect(cards.filter((card) => !card.hidden)).toHaveLength(4);
+    expect(cards.filter((card) => !card.hidden)).toHaveLength(6);
 
     allBtn?.click();
     expect(allBtn?.getAttribute("aria-pressed")).toBe("true");
@@ -57,7 +75,7 @@ describe("enhanceProjectFilters", () => {
 
     showAllBtn?.click();
     expect(showAllBtn?.getAttribute("aria-expanded")).toBe("true");
-    expect(cards.filter((card) => !card.hidden)).toHaveLength(13);
+    expect(cards.filter((card) => !card.hidden)).toHaveLength(20);
 
     showAllBtn?.click();
     expect(showAllBtn?.getAttribute("aria-expanded")).toBe("false");

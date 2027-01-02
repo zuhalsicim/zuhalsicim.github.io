@@ -4,7 +4,9 @@
 // Checks open pull requests in src/data/open-source.ts against GitHub and updates any that were
 // merged. Exits cleanly without touching files when nothing changed.
 import { readFile, writeFile } from "node:fs/promises";
-import { PULL_REQUESTS, type PullRequest } from "../src/data/open-source.ts";
+import { ADDITIONAL_PRS, PULL_REQUESTS, type PullRequest } from "../src/data/open-source.ts";
+
+const allPulls = [...PULL_REQUESTS, ...ADDITIONAL_PRS];
 
 interface GitHubPull {
   readonly state: "open" | "closed";
@@ -18,30 +20,38 @@ function apiUrl(url: string): string {
 }
 
 function renderOpenSource(today: string, pulls: readonly PullRequest[]): string {
-  const entries = pulls.map((pull) => {
-    const lines = [
-      "  {",
-      `    repo: ${JSON.stringify(pull.repo)},`,
-      `    number: ${String(pull.number)},`,
-      `    url: ${JSON.stringify(pull.url)},`,
-      `    state: ${JSON.stringify(pull.state)},`,
-    ];
-    if (pull.approved) {
-      lines.push("    approved: true,");
-    }
-    if (pull.merged !== undefined) {
-      lines.push(`    merged: ${JSON.stringify(pull.merged)},`);
-    }
-    lines.push(
-      "    what: {",
-      `      en: ${JSON.stringify(pull.what.en)},`,
-      `      de: ${JSON.stringify(pull.what.de)},`,
-      `      tr: ${JSON.stringify(pull.what.tr)},`,
-      "    },",
-      "  },",
-    );
-    return lines.join("\n");
-  });
+  const extraUrls = new Set(ADDITIONAL_PRS.map((p) => p.url));
+  const entries = (archive: boolean) =>
+    pulls
+      .filter((p) => extraUrls.has(p.url) === archive)
+      .map((pull) => {
+        const lines = [
+          "  {",
+          `    repo: ${JSON.stringify(pull.repo)},`,
+          `    number: ${String(pull.number)},`,
+          `    url: ${JSON.stringify(pull.url)},`,
+          `    state: ${JSON.stringify(pull.state)},`,
+        ];
+        if (pull.approved) {
+          lines.push("    approved: true,");
+        }
+        if (pull.merged !== undefined) {
+          lines.push(`    merged: ${JSON.stringify(pull.merged)},`);
+        }
+        if (archive) {
+          lines.push("    what: title(" + JSON.stringify(pull.what.en) + "),", "  },");
+          return lines.join("\n");
+        }
+        lines.push(
+          "    what: {",
+          `      en: ${JSON.stringify(pull.what.en)},`,
+          `      de: ${JSON.stringify(pull.what.de)},`,
+          `      tr: ${JSON.stringify(pull.what.tr)},`,
+          "    },",
+          "  },",
+        );
+        return lines.join("\n");
+      });
 
   return [
     "// SPDX-License-Identifier: Apache-2.0",
@@ -65,8 +75,16 @@ function renderOpenSource(today: string, pulls: readonly PullRequest[]): string 
     `export const PR_STATES_CHECKED = ${JSON.stringify(today)};`,
     "",
     "export const PULL_REQUESTS: readonly PullRequest[] = [",
-    ...entries,
+    ...entries(false),
     "];",
+    "",
+    "/** Additional public PRs, including directories. Keep separate from the reviewed contributions in the CV. Original titles are in English. */",
+    "export const ADDITIONAL_PRS: readonly PullRequest[] = [",
+    ...entries(true),
+    "];",
+    "function title(en: string) {",
+    "  return { en, de: en, tr: en };",
+    "}",
     "",
   ].join("\n");
 }
@@ -78,7 +96,7 @@ if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITH
 const mergedDates = new Map<string, string>();
 const closedWithoutMerge: PullRequest[] = [];
 
-for (const pull of PULL_REQUESTS) {
+for (const pull of allPulls) {
   if (pull.state !== "open") continue;
   const response = await fetch(apiUrl(pull.url), { headers });
   if (!response.ok) throw new Error(`${pull.url}: GitHub answered ${String(response.status)}`);
@@ -102,11 +120,11 @@ if (mergedDates.size === 0) {
 }
 
 const today = new Date().toISOString().slice(0, 10);
-const alreadyMerged = PULL_REQUESTS.filter((pull) => pull.state === "merged");
+const alreadyMerged = allPulls.filter((pull) => pull.state === "merged");
 const newlyMerged: PullRequest[] = [];
 const stillOpen: PullRequest[] = [];
 
-for (const pull of PULL_REQUESTS) {
+for (const pull of allPulls) {
   if (pull.state === "merged") continue;
   const merged = mergedDates.get(pull.url);
   if (merged !== undefined) {

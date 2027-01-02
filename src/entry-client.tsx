@@ -7,6 +7,7 @@ import { isIslandName, ISLANDS } from "./islands.tsx";
 import { enhanceCopyEmail } from "./lib/copy-email.ts";
 import { enhanceFigures } from "./lib/count-up.ts";
 import { enhanceEngineHud } from "./lib/hud-boot.ts";
+import { observeHome } from "./lib/observe-home.ts";
 import { enhanceProjectFilters } from "./lib/project-filter.ts";
 import { enhanceReveals } from "./lib/reveal.ts";
 import { enhanceSkillsAtlas } from "./lib/skills-filter.ts";
@@ -34,6 +35,7 @@ const root = document.getElementById("root");
 if (root?.firstElementChild) {
   hydrateIslands();
   enhanceProjectFilters();
+  observeHome();
   enhanceSkillsAtlas();
   // These optional animations measure text and card positions. Let the browser paint the
   // static page before those reads so they don't force a full layout during startup.

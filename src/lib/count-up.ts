@@ -23,6 +23,7 @@ export function enhanceFigures(): void {
   // Every layout read comes before the first write, so the browser lays out the page once.
   const counted = [...document.querySelectorAll<HTMLElement>(".fig")].filter(
     (figure) =>
+      !figure.closest("details:not([open]), [hidden]") &&
       isCountable(figure.textContent) &&
       !isInViewport(figure) &&
       figure.getClientRects().length === 1,

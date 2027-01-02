@@ -255,34 +255,15 @@ export const ABOUT_TR =
   "Marburg, Almanya'da yazılım mühendisiyim. Inosoft AG'de Python servisleri geliştiriyor ve işletiyorum. Açık kaynak çalışmalarım bilimsel hesaplama, sayısal simülasyon ve biçimsel doğrulama üzerine. SciPy ve PhiFlow'a katkıda bulundum. SQL Rewrite Scorecard'ın bakımını yapıyorum ve Tunnel-Taught ön baskısının ilk yazarıyım.";
 
 export const ROLE: Localized<string> = {
-  en: "Software engineer · Scientific computing and verification",
-  de: "Softwareentwicklerin · Numerik und Verifikation",
-  tr: "Yazılım mühendisi · Bilimsel hesaplama ve doğrulama",
+  en: "Software engineer · Scientific computing, machine learning and formal verification",
+  de: "Softwareentwicklerin · Wissenschaftliches Rechnen, maschinelles Lernen und formale Verifikation",
+  tr: "Yazılım mühendisi · Bilimsel hesaplama, makine öğrenmesi ve biçimsel doğrulama",
 };
 
 export const PLACE: Localized<string> = {
   en: "Marburg, Germany · Remote preferred",
   de: "Marburg · Bevorzugt remote aus Deutschland",
   tr: "Marburg, Almanya · Uzaktan çalışmayı tercih ediyorum",
-};
-
-export const LEAD: Localized<{ before: string; link: string; after: string }> = {
-  en: {
-    before: "I’ve always liked physics. One of my side projects is a little ",
-    link: "wind tunnel",
-    after: " where you can draw a shape and watch the air flow around it.",
-  },
-  de: {
-    before: "Physik mochte ich schon immer. In meiner Freizeit habe ich einen kleinen ",
-    link: "Windkanal",
-    after:
-      " programmiert. Da kann man eine Form zeichnen und sehen, wie die Luft um sie herumströmt.",
-  },
-  tr: {
-    before: "Fiziği hep sevdim. Boş zamanlarımda bir ",
-    link: "rüzgâr tüneli simülasyonu",
-    after: " yazdım. Bir şekil çizip havanın etrafından nasıl aktığını izleyebilirsiniz.",
-  },
 };
 
 export const INTERESTS: Localized<string> = {
@@ -296,8 +277,6 @@ export const HOURS: Localized<string> = {
   de: "Ich suche eine unbefristete Vollzeitstelle. Für reine Remote-Stellen kommen auch 20 bis 32 Wochenstunden oder eine Vier-Tage-Woche infrage.",
   tr: "Süresiz tam zamanlı bir iş arıyorum. Tamamen uzaktan çalışabileceğim, haftada 20 ila 32 saatlik veya dört günlük pozisyonlara da açığım.",
 };
-
-export const ABOUT_ME: Localized<string> = { en: "About me", de: "Über mich", tr: "Hakkımda" };
 
 const MERGED_PR_COUNT = PULL_REQUESTS.filter((pr) => pr.state === "merged").length;
 const APPROVED_PR_COUNT = PULL_REQUESTS.filter((pr) => pr.state === "open" && pr.approved).length;
@@ -313,9 +292,9 @@ export interface ProofBadge {
 export const PROOF_STRIP: readonly ProofBadge[] = [
   {
     label: {
-      en: `${String(MERGED_PR_COUNT)} merged pull requests`,
-      de: `${String(MERGED_PR_COUNT)} übernommene Pull Requests`,
-      tr: `${String(MERGED_PR_COUNT)} kabul edilen katkı`,
+      en: `${String(MERGED_PR_COUNT)} merged code contributions`,
+      de: `${String(MERGED_PR_COUNT)} übernommene Codebeiträge`,
+      tr: `${String(MERGED_PR_COUNT)} kabul edilen kod katkısı`,
     },
     href: "#open-source",
     merged: true,
@@ -351,59 +330,63 @@ export const REVIEWER_PATH: readonly BriefCard<"numerics" | "simulation" | "veri
   {
     id: "numerics",
     heading: {
-      en: "Restoring fourth-order accuracy",
-      de: "Wieder vierte Ordnung",
-      tr: "Dördüncü mertebeye dönüş",
+      en: "Restoring fourth-order accuracy in PhiFlow",
+      de: "Wieder vierte Ordnung in PhiFlow",
+      tr: "PhiFlow’da dördüncü mertebeden doğruluğu geri kazandırmak",
     },
     body: {
-      en: "PhiFlow’s Runge-Kutta solver reused the wrong intermediate value. I fixed the update and added a test that measures how fast the error shrinks as the time step gets smaller.",
-      de: "Im Runge-Kutta-Verfahren von PhiFlow wurde der falsche Zwischenwert verwendet. Ich habe das korrigiert und einen Test ergänzt, der misst, wie schnell der Fehler bei kleineren Zeitschritten sinkt.",
-      tr: "PhiFlow'un Runge-Kutta çözücüsü yanlış ara değeri kullanıyordu. Hesabı düzelttim ve zaman adımı küçüldükçe hatanın ne hızla azaldığını ölçen bir test ekledim.",
+      en: "A fourth-order fluid solver was converging at third order. I fixed a bug in the last Runge-Kutta stage and added a regression test using a decaying shear wave.",
+      de: "Ein Strömungslöser vierter Ordnung konvergierte nur mit dritter Ordnung. Ich habe einen Fehler in der letzten Runge-Kutta-Stufe behoben und einen Regressionstest mit einer abklingenden Scherwelle ergänzt.",
+      tr: "Dördüncü mertebeden bir akışkan çözücüsü üçüncü mertebeden yakınsıyordu. Son Runge-Kutta aşamasındaki hatayı düzelttim ve sönümlenen bir kayma dalgasıyla regresyon testi ekledim.",
     },
     href: "https://github.com/tum-pbs/PhiFlow/pull/219",
     linkLabel: {
-      en: "Read the merged fix",
+      en: "See the fix and the test",
       de: "Änderung und Test ansehen",
-      tr: "Kabul edilen düzeltme",
+      tr: "Düzeltmeyi ve testi incele",
     },
   },
   {
     id: "simulation",
     heading: {
-      en: "The test shape was in the training data",
-      de: "Die Testform war im Trainingssatz",
-      tr: "Test şekli eğitim verisindeydi",
+      en: "Tunnel-Taught",
+      de: "Tunnel-Taught",
+      tr: "Tunnel-Taught",
     },
     body: {
-      en: "My model led the drag benchmark in a GPU wind tunnel I built. I found training data overlap, reran the experiment on unseen shapes and published both results. The model lost its lead.",
-      de: "Im GPU-Windkanal lag mein Modell vorn. Dann fand ich die Testform in den Trainingsdaten und wiederholte den Versuch mit unbekannten Formen. Das Modell verlor den Vorsprung. Ich habe beide Ergebnisse veröffentlicht.",
-      tr: "Geliştirdiğim GPU rüzgâr tünelinde modelim ilk sıradaydı. Test şeklini eğitim verisinde bulunca deneyi yeni şekillerle tekrarladım. Model liderliği kaybetti. İki sonucu da yayımladım.",
+      en: "I built a GPU wind tunnel and trained a small language model to reduce drag around cargo. It ranked first. When I retrained it without the test cargo, it ranked sixth out of 38. I published both results.",
+      de: "Ich habe einen GPU-Windkanal gebaut und ein kleines Sprachmodell darauf trainiert, den Luftwiderstand von Ladung zu verringern. Es belegte Platz eins. Ohne die Testladung im Training kam es auf Platz sechs von 38. Ich habe beide Ergebnisse veröffentlicht.",
+      tr: "GPU üzerinde çalışan bir rüzgâr tüneli geliştirdim ve yükün hava direncini azaltmak için küçük bir dil modeli eğittim. Model ilk sıraya yerleşti. Test yükünü eğitim verisinden çıkarıp modeli yeniden eğittiğimde 38 model arasında altıncı oldu. Her iki sonucu da yayımladım.",
     },
     href: "https://arxiv.org/abs/2612.35076",
     linkLabel: {
-      en: "Read Tunnel-Taught",
-      de: "Tunnel-Taught lesen",
-      tr: "Tunnel-Taught makalesi",
+      en: "Read the paper",
+      de: "Publikation lesen",
+      tr: "Makaleyi oku",
     },
   },
   {
     id: "verification",
     heading: {
-      en: "When a SQL rewrite drops rows",
-      de: "Wenn bei SQL Zeilen fehlen",
-      tr: "SQL sorgusu satır kaybedince",
+      en: "SQL Rewrite Scorecard",
+      de: "SQL Rewrite Scorecard",
+      tr: "SQL Rewrite Scorecard",
     },
     body: {
-      en: "A query rewrite can change the answer when a column contains NULL. I maintain SQL Rewrite Scorecard, which pairs Lean proofs with examples you can run against database engines.",
-      de: "Enthält eine Spalte NULL, kann eine umgeschriebene Abfrage andere Zeilen liefern. Ich betreue SQL Rewrite Scorecard. Das Projekt verbindet Beweise in Lean mit ausführbaren Gegenbeispielen.",
-      tr: "Bir sütunda NULL varsa eşdeğer görünen iki sorgu farklı satırlar döndürebilir. Bakımını yaptığım SQL Rewrite Scorecard, Lean ispatlarını çalıştırılabilir karşı örneklerle birleştiriyor.",
+      en: "I maintain a collection of SQL rewrites with proofs in Lean and examples you can run. In this one, a single NULL makes NOT IN and NOT EXISTS return different rows.",
+      de: "Ich betreue eine Sammlung von SQL-Umformungen mit Beweisen in Lean und ausführbaren Beispielen. In diesem Beispiel genügt ein einziger NULL-Wert, damit NOT IN und NOT EXISTS unterschiedliche Zeilen liefern.",
+      tr: "SQL sorgularını yeniden yazma yöntemlerini Lean ispatları ve çalıştırılabilir örneklerle bir araya getiren bir projenin bakımını yapıyorum. Bu örnekte tek bir NULL değeri, NOT IN ve NOT EXISTS ifadelerinin farklı satırlar döndürmesine yetiyor.",
     },
     href: "/sql-null/",
-    linkLabel: { en: "Try the NULL example", de: "NULL-Beispiel testen", tr: "NULL örneğini dene" },
+    linkLabel: {
+      en: "Compare the two queries",
+      de: "Abfragen vergleichen",
+      tr: "İki sorguyu karşılaştır",
+    },
   },
 ];
 
-export const STACK_SUMMARY: Localized<string> = {
+const STACK_SUMMARY: Localized<string> = {
   en: "Python, async FastAPI, PostgreSQL (row-level security), Kubernetes (OpenShift), PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, TypeScript, WebGPU, and CUDA.",
   de: "Python, async FastAPI, PostgreSQL (Row-Level Security), Kubernetes (OpenShift), PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, TypeScript, WebGPU und CUDA.",
   tr: "Python, async FastAPI, PostgreSQL (row-level security), Kubernetes (OpenShift), PyTorch, JAX, NVIDIA Warp, Rust, Lean 4, TypeScript, WebGPU ve CUDA.",
@@ -477,9 +460,9 @@ export const EXECUTIVE_BRIEF: readonly BriefCard[] = [
 ];
 
 export const INTRO: Localized<string> = {
-  en: "I am a computer scientist and software engineer in Germany. I like problems with elegant solutions, and I have always liked physics, science, and formal reasoning. I want my work to actually matter for people. When I am not working, I spend time with cinema, art, and good deduction puzzles. I care a lot about working with kind, thoughtful people who respect good ideas and take the work seriously.",
-  de: "Ich bin Informatikerin und Softwareentwicklerin in Deutschland. Ich mag Probleme mit eleganten Lösungen, und Physik, Wissenschaft und formale Logik haben mich schon immer interessiert. Mir ist wichtig, dass meine Arbeit für Menschen wirklich etwas bedeutet. Wenn ich nicht arbeite, verbringe ich Zeit mit Kino, Kunst und guten Logikrätseln. Mir liegt viel daran, mit freundlichen, reflektierten Menschen zusammenzuarbeiten, die gute Ideen respektieren und die Arbeit ernst nehmen.",
-  tr: "Almanya'da yaşayan bir bilgisayar bilimci ve yazılım mühendisiyim. Zarif çözümleri olan problemleri seviyorum; fizik, bilim ve formel akıl yürütme her zaman ilgimi çekti. Yaptığım işin insanlar için gerçekten anlamlı olmasını istiyorum. Çalışmadığım zamanlarda sinema, sanat ve iyi mantık bulmacalarıyla vakit geçiriyorum. İyi fikirlere saygı duyan, işini ciddiye alan nazik ve düşünceli insanlarla çalışmaya çok önem veriyorum.",
+  en: "I am a computer scientist and software engineer in Germany. I like problems with elegant solutions, and I have always liked physics, science, and formal reasoning. I want my work to actually matter for people. When I am not working, I spend time with cinema, art, and good deduction puzzles.",
+  de: "Ich bin Informatikerin und Softwareentwicklerin in Deutschland. Ich mag Probleme mit eleganten Lösungen, und Physik, Wissenschaft und formale Logik haben mich schon immer interessiert. Mir ist wichtig, dass meine Arbeit für Menschen wirklich etwas bedeutet. Wenn ich nicht arbeite, verbringe ich Zeit mit Kino, Kunst und guten Logikrätseln.",
+  tr: "Almanya'da yaşayan bir bilgisayar bilimci ve yazılım mühendisiyim. Zarif çözümleri olan problemleri seviyorum. Fizik, bilim ve formel akıl yürütme her zaman ilgimi çekti. Yaptığım işin insanlar için gerçekten anlamlı olmasını istiyorum. Çalışmadığım zamanlarda sinema, sanat ve iyi mantık bulmacalarıyla vakit geçiriyorum.",
 };
 
 export const WORK_INTRO: Localized<string> = {
@@ -510,12 +493,6 @@ export const WORK: readonly Localized<string>[] = [
     tr: "Tabloları ve listeleri bölmeden işleyen bir belge ayrıştırıcı, kişisel verileri farklı dillerde maskeleyen bir adım ve yanıtları kaynak metne bağlayan arama araçları geliştirdim.",
   },
 ];
-
-export const WORK_NOTE: Localized<string> = {
-  en: "This is customer work, so there are no links here. The projects test the same kind of questions in public.",
-  de: "Das ist Kundenarbeit, deshalb gibt es hier keine Links. Die Projekte prüfen dieselbe Art von Fragen öffentlich.",
-  tr: "Bunlar müşteri projeleri olduğu için burada bağlantı yok. Projeler bölümünde aynı türden soruları herkese açık şekilde test ediyorum.",
-};
 
 export interface MoreRepo {
   readonly name: string;

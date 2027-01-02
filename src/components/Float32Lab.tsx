@@ -173,53 +173,25 @@ export function Float32Lab({ lang, onUnlockBadge }: Props) {
 
   return (
     <div className="lab-body">
-      <p className="lab-intro">{copy.intro}</p>
-
-      <div className="lab-predict" role="group" aria-label={copy.predictPrompt}>
-        <p className="lab-predict-prompt">{copy.predictPrompt}</p>
-        <div className="lab-control-group">
-          <button
-            type="button"
-            className="lab-btn"
-            aria-pressed={guess === "smooth"}
-            onClick={() => {
-              setGuess("smooth");
-            }}
-          >
-            {copy.predictSmooth}
-          </button>
-          <button
-            type="button"
-            className="lab-btn"
-            aria-pressed={guess === "drift"}
-            onClick={() => {
-              setGuess("drift");
-            }}
-          >
-            {copy.predictDrift}
-          </button>
-          <button
-            type="button"
-            className="lab-btn"
-            aria-pressed={guess === "freeze"}
-            onClick={() => {
-              setGuess("freeze");
-              applyTemperature(288);
-            }}
-          >
-            {copy.predictFreeze}
-          </button>
-        </div>
-        {guess !== null && (
-          <p
-            className={
-              guess === "freeze" ? "bug-puzzle-feedback is-correct" : "bug-puzzle-feedback is-wrong"
-            }
-            role="status"
-          >
-            {guess === "freeze" ? copy.predictRight : copy.predictWrong}
-          </p>
-        )}
+      <div className="experiment-heading">
+        <h3>
+          {
+            {
+              en: "Can rounding stop heat from spreading?",
+              de: "Kann Rundung die Wärmeausbreitung stoppen?",
+              tr: "Yuvarlama ısının yayılmasını durdurabilir mi?",
+            }[lang]
+          }
+        </h3>
+        <p>
+          {
+            {
+              en: "Compare the same 0.01 K temperature bump at 0 K and 288 K. Watch the float32 curve.",
+              de: "Vergleichen Sie eine Erwärmung um 0,01 K bei 0 K und 288 K. Beobachten Sie die float32-Kurve.",
+              tr: "0 K ve 288 K üzerinde aynı 0,01 K artışı karşılaştırın. float32 eğrisini izleyin.",
+            }[lang]
+          }
+        </p>
       </div>
 
       <div className="lab-stage-wrap">
@@ -337,6 +309,66 @@ export function Float32Lab({ lang, onUnlockBadge }: Props) {
         </div>
       </div>
 
+      <details className="fold lab-options">
+        <summary>
+          {
+            {
+              en: "About the calculation",
+              de: "Zur Berechnung",
+              tr: "Hesaplama hakkında",
+            }[lang]
+          }
+        </summary>
+        <p>{copy.intro}</p>
+        <div className="lab-predict" role="group" aria-label={copy.predictPrompt}>
+          <p className="lab-predict-prompt">{copy.predictPrompt}</p>
+          <div className="lab-control-group">
+            <button
+              type="button"
+              className="lab-btn"
+              aria-pressed={guess === "smooth"}
+              onClick={() => {
+                setGuess("smooth");
+              }}
+            >
+              {copy.predictSmooth}
+            </button>
+            <button
+              type="button"
+              className="lab-btn"
+              aria-pressed={guess === "drift"}
+              onClick={() => {
+                setGuess("drift");
+              }}
+            >
+              {copy.predictDrift}
+            </button>
+            <button
+              type="button"
+              className="lab-btn"
+              aria-pressed={guess === "freeze"}
+              onClick={() => {
+                setGuess("freeze");
+                applyTemperature(288);
+              }}
+            >
+              {copy.predictFreeze}
+            </button>
+          </div>
+          {guess !== null && (
+            <p
+              className={
+                guess === "freeze"
+                  ? "bug-puzzle-feedback is-correct"
+                  : "bug-puzzle-feedback is-wrong"
+              }
+              role="status"
+            >
+              {guess === "freeze" ? copy.predictRight : copy.predictWrong}
+            </p>
+          )}
+        </div>
+      </details>
       <p className="lab-footer-link">
         <a href={projectHref}>
           {copy.caseStudy} <span aria-hidden="true">→</span>

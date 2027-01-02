@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Zuhal Karadavut
 
-import { PERSON, cvFor } from "../../src/data/profile.ts";
+import { INTERESTS, INTRO, PERSON, ROLE, cvFor } from "../../src/data/profile.ts";
 import { localPath } from "../../src/routes.ts";
 import { expect, test } from "./api.ts";
 
@@ -19,6 +19,12 @@ for (const lang of ["en", "de", "tr"] as const) {
     const teams = localPath(lang, "/for-teams/");
     await page.goto(localPath(lang, "/"));
     await fits();
+    const intro = page.locator(".profile-intro");
+    await expect(intro.locator(".role")).toHaveText(ROLE[lang]);
+    await expect(intro.locator(".lede#about")).toHaveText(INTRO[lang]);
+    await expect(page.getByText(INTRO[lang], { exact: true })).toHaveCount(1);
+    await expect(intro.locator(".role-fit p")).toHaveText(INTERESTS[lang]);
+    await expect(intro.locator(".role-fit a")).toHaveAttribute("href", teams);
     for (const language of await page.locator(".tools a").all()) {
       const code = await language.getAttribute("hreflang");
       expect(code).toBeTruthy();

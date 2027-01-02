@@ -136,48 +136,20 @@ export function QecLab({ lang, onUnlockBadge }: Props) {
 
   return (
     <div className="lab-body">
-      <p className="lab-intro">{copy.intro}</p>
+      <div className="experiment-heading">
+        <h3>
+          {
+            {
+              en: "Which errors can the decoder miss?",
+              de: "Welche Fehler kann der Decoder übersehen?",
+              tr: "Çözücü hangi hataları gözden kaçırabilir?",
+            }[lang]
+          }
+        </h3>
+        <p>{copy.edgeHint}</p>
+      </div>
 
       <div className="lab-controls">
-        <div className="lab-control-group" role="group" aria-label={copy.distanceLabel}>
-          {([3, 5, 7] as const).map((d) => (
-            <button
-              key={d}
-              type="button"
-              className="lab-btn"
-              aria-pressed={distance === d}
-              onClick={() => {
-                handleDistance(d);
-              }}
-            >
-              {`d=${String(d)}`}
-            </button>
-          ))}
-        </div>
-
-        <div className="lab-control-group" role="group" aria-label={copy.precisionLabel}>
-          <button
-            type="button"
-            className="lab-btn"
-            aria-pressed={precision === "fp64"}
-            onClick={() => {
-              setPrecision("fp64");
-            }}
-          >
-            {copy.fp64Label}
-          </button>
-          <button
-            type="button"
-            className="lab-btn"
-            aria-pressed={precision === "int8"}
-            onClick={() => {
-              setPrecision("int8");
-            }}
-          >
-            {copy.int8Label}
-          </button>
-        </div>
-
         <div className="lab-control-group">
           <button
             type="button"
@@ -325,7 +297,52 @@ export function QecLab({ lang, onUnlockBadge }: Props) {
         </svg>
       </div>
 
-      <p className="note">{copy.edgeHint}</p>
+      <details className="fold lab-options">
+        <summary>
+          {{ en: "Decoder settings", de: "Decoder-Einstellungen", tr: "Çözücü ayarları" }[lang]}
+        </summary>
+        <div className="lab-controls">
+          {" "}
+          <div className="lab-control-group" role="group" aria-label={copy.distanceLabel}>
+            {([3, 5, 7] as const).map((d) => (
+              <button
+                key={d}
+                type="button"
+                className="lab-btn"
+                aria-pressed={distance === d}
+                onClick={() => {
+                  handleDistance(d);
+                }}
+              >
+                {`d=${String(d)}`}
+              </button>
+            ))}
+          </div>
+          <div className="lab-control-group" role="group" aria-label={copy.precisionLabel}>
+            <button
+              type="button"
+              className="lab-btn"
+              aria-pressed={precision === "fp64"}
+              onClick={() => {
+                setPrecision("fp64");
+              }}
+            >
+              {copy.fp64Label}
+            </button>
+            <button
+              type="button"
+              className="lab-btn"
+              aria-pressed={precision === "int8"}
+              onClick={() => {
+                setPrecision("int8");
+              }}
+            >
+              {copy.int8Label}
+            </button>
+          </div>
+        </div>
+        <p>{copy.intro}</p>
+      </details>
       <p className="lab-links">
         <a href="https://github.com/zuhalsicim/qec-compiler-verifier">{copy.repoLink}</a>
         {" · "}
