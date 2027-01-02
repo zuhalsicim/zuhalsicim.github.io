@@ -166,11 +166,29 @@ ul.plain li::marker {
   color: var(--ink-3);
 }
 
-/* Keep the opening profile quick on a phone. Below the fold the browser can skip painting
-   long lists until they approach the viewport. The estimates reserve space before the first
-   visit. The auto value remembers the measured height on the way back. Headings stay outside
-   containment so section numbers and navigation targets stay in the document flow. */
+/* Keep the catalogue in the static HTML. A single block lets the browser defer its layout
+   without moving the individual headings as the reader scrolls. A fragment or keyboard
+   focus inside the catalogue always gets the real layout immediately. */
 @media screen {
+  .home-catalogue {
+    display: flow-root;
+    min-width: 0;
+  }
+
+  /* The first child starts a new counter scope after the three opening sections. */
+  .home-catalogue > :first-child {
+    counter-reset: section 3;
+  }
+
+  /* WebKit can leave the viewport at the top when scrolling directly to a skipped
+     descendant. Keep the normal layout there, including before the first scroll. */
+  @supports (content-visibility: auto) and (not (-webkit-hyphens: none)) {
+    .home-catalogue:not(:focus-within, :has(:target)) {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 325rem;
+    }
+  }
+
   main .hero,
   #background > .experience,
   #projects .project-entry:not([data-flagship]),
@@ -195,6 +213,10 @@ ul.plain li::marker {
 }
 
 @media screen and (max-width: 46rem) {
+  .home-catalogue:not(:focus-within, :has(:target)) {
+    contain-intrinsic-block-size: auto 445rem;
+  }
+
   #background > .experience {
     contain-intrinsic-block-size: auto 40rem;
   }

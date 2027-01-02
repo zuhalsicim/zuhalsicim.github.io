@@ -3,6 +3,19 @@
 
 import { expect, test } from "./api.ts";
 
+test("direct links and keyboard focus reach the catalogue before scrolling", async ({ page }) => {
+  await page.goto("/tr/#skills");
+  await expect(page.locator("#skills-home-title")).toBeInViewport();
+
+  await page.goto("/");
+  const firstExample = page.locator(".skill-area[open] h3 a").first();
+  await firstExample.focus();
+  await expect(firstExample).toBeFocused();
+  await expect(firstExample).toBeInViewport();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#skills :focus")).toBeInViewport();
+});
+
 test("the demos link, topic filters and inline previews work together", async ({ page }) => {
   await page.goto("/#demos");
   const demos = page.locator("[data-with-demos]");

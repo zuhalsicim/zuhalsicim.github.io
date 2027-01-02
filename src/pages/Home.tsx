@@ -82,11 +82,13 @@ export function Home({ lang }: { lang: Lang }) {
       <Experience lang={lang} />
       <Island name="hero" lang={lang} />
       <Island name="playground" lang={lang} />
-      <TechnicalSkills lang={lang} />
-      <ProjectIndex lang={lang} />
-      <OpenSource lang={lang} />
-      <Writing lang={lang} />
-      <RuleSection lang={lang} />
+      <div className="home-catalogue">
+        <TechnicalSkills lang={lang} />
+        <ProjectIndex lang={lang} />
+        <OpenSource lang={lang} />
+        <Writing lang={lang} />
+        <RuleSection lang={lang} />
+      </div>
     </Layout>
   );
 }

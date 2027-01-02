@@ -257,7 +257,8 @@ export function Playground({ lang }: { readonly lang: Lang }) {
     [copy.badgeUnlockedPrefix, copy.badges, soundOn],
   );
 
-  // Auto-load Wind Tunnel only when scrolled into view (and not in reduced-motion mode).
+  // Give the wind tunnel a screen of headroom to replace its shorter preview before
+  // the reader reaches it. Reduced-motion mode still waits for an explicit start.
   useEffect(() => {
     if (reducedMotion || windRequested) return;
     const el = sectionRef.current;
@@ -269,7 +270,7 @@ export function Playground({ lang }: { readonly lang: Lang }) {
           observer.disconnect();
         }
       },
-      { threshold: 0.05 },
+      { rootMargin: "800px 0px" },
     );
     observer.observe(el);
     return () => {
