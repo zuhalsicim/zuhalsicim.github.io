@@ -31,12 +31,9 @@ export function enhanceProjectFilters(): void {
         (selected === "all" || card.dataset.topic?.split(" ").includes(selected)) &&
         (!showToggle || expanded || card.dataset.flagship === "true");
       card.hidden = !visible;
-      if (visible) shown++;
       if (visible) {
+        shown++;
         card.classList.remove("is-pending");
-        for (const fig of card.querySelectorAll<HTMLElement>(".fig[data-shown]")) {
-          delete fig.dataset.shown;
-        }
       }
     }
     if (count)

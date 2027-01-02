@@ -172,32 +172,30 @@ ul.plain li::marker {
    containment so section numbers and navigation targets stay in the document flow. */
 @media screen {
   main .hero,
-  #article > ul,
-  #more > ul,
-  #background > .background-grid {
+  #background > .experience,
+  #projects .project-entry:not([data-flagship]),
+  #projects #more,
+  #article > .essay {
     content-visibility: auto;
-    contain-intrinsic-block-size: auto 56rem;
-  }
-
-  main .hero {
     contain-intrinsic-block-size: auto 21rem;
   }
 
-  #more > ul {
-    contain-intrinsic-block-size: auto 24rem;
+  #projects #more {
+    contain-intrinsic-block-size: auto 26rem;
+  }
+
+  #article > .essay {
+    contain-intrinsic-block-size: auto 11rem;
+  }
+
+  /* Keep the browser from repeatedly balancing the lines in long catalogues. */
+  :is(#projects, #skills, #open-source, #article) :is(p, li, h3) {
+    text-wrap: wrap;
   }
 }
 
-@media screen and (max-width: 42rem) {
-  #background > .background-grid {
-    contain-intrinsic-block-size: auto 118rem;
-  }
-
-  #article > ul {
-    contain-intrinsic-block-size: auto 86rem;
-  }
-
-  #more > ul {
-    contain-intrinsic-block-size: auto 50rem;
+@media screen and (max-width: 46rem) {
+  #background > .experience {
+    contain-intrinsic-block-size: auto 40rem;
   }
 }

@@ -35,13 +35,12 @@ const root = document.getElementById("root");
 if (root?.firstElementChild) {
   hydrateIslands();
   enhanceProjectFilters();
+  enhanceFigures();
   observeHome();
   enhanceSkillsAtlas();
-  // These optional animations measure text and card positions. Let the browser paint the
-  // static page before those reads so they don't force a full layout during startup.
+  // Let the browser paint before the optional reveal effect measures card positions.
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
-      enhanceFigures();
       enhanceReveals();
     });
   });

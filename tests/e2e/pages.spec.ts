@@ -95,11 +95,14 @@ test("figures count up as an overlay and finish, while their text stays exact", 
   page,
 }) => {
   await page.goto("/");
-  const figures = page.locator("a.fig:visible");
+  const figures = page.locator("a.fig");
   const before = await figures.allTextContents();
+  await expect(page.locator("a.fig[data-shown]")).toHaveCount(0);
+  await page.locator(".skill-area[open] a.fig").first().scrollIntoViewIfNeeded();
   await expect(page.locator("a.fig[data-shown]").first()).toBeAttached();
-  const count = await figures.count();
-  for (let at = 0; at < count; at++) await figures.nth(at).scrollIntoViewIfNeeded();
+  const visible = page.locator("a.fig:visible");
+  const count = await visible.count();
+  for (let at = 0; at < count; at++) await visible.nth(at).scrollIntoViewIfNeeded();
   await expect(page.locator("a.fig[data-shown]")).toHaveCount(0);
   expect(await figures.allTextContents()).toEqual(before);
 });
